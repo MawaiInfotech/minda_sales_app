@@ -12,7 +12,7 @@ class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text("Hello"),),
+      appBar: AppBar(title: Text("Hello flutter"),),
     );
   }
 }

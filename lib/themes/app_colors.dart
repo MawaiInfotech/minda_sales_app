@@ -11,4 +11,5 @@ class AppColors {
   static const blue = Colors.blue;
   static Color lightBlue = Colors.blue.shade100;
   static const grey = Colors.grey;
+  static const lightGrey = Color(0xfff5f5f5);
 }

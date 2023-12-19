@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:minda_sales/themes/app_colors.dart';
 import 'package:minda_sales/utils/screen_size_config.dart';
 
 class LoginPage extends StatefulWidget {
@@ -39,10 +40,10 @@ class _LoginPageState extends State<LoginPage> {
                       decoration:  InputDecoration(
                           hintText: "Email Address",
                           hintStyle: TextStyle(
-                            color: Colors.grey.shade800,
+                            color: AppColors.grey.shade800,
                             fontSize: 20.dw,
                           ),
-                          suffixIcon:  Icon(Icons.email,color: Colors.black,size: 25.dw,)
+                          suffixIcon:  Icon(Icons.email,color: AppColors.black,size: 25.dw,)
                       ),
                     ),
                      SizedBox(height: 20.dh,),
@@ -51,17 +52,17 @@ class _LoginPageState extends State<LoginPage> {
                       decoration:  InputDecoration(
                           hintText: "Password",
                           hintStyle: TextStyle(
-                            color: Colors.grey.shade800,
+                            color: AppColors.grey.shade800,
                             fontSize: 20.dw,
                           ),
-                          suffixIcon:  Icon(Icons.visibility,color: Colors.black,size: 25.dw,)
+                          suffixIcon:  Icon(Icons.visibility,color: AppColors.black,size: 25.dw,)
                       ),
                     ),
                      SizedBox(height: 20.dh,),
                      Align(
                       alignment: Alignment.topRight,
                       child: Text("Forgot Password?",style: TextStyle(
-                          color: Colors.black,
+                          color: AppColors.black,
                           fontSize: 17.dw,
                           fontWeight: FontWeight.bold
                       ),),
@@ -71,12 +72,12 @@ class _LoginPageState extends State<LoginPage> {
                       height: 50.dh,
                       width: 300.dw,
                       decoration: BoxDecoration(
-                          color: Colors.orange.shade800,
+                          color: AppColors.darkOrange,
                           borderRadius: BorderRadius.circular(10.dw)
                       ),
                       child:  Center(
                         child: Text("Login",style: TextStyle(
-                            color: Colors.white,
+                            color: AppColors.white,
                             fontSize: 25.dw
                         ),),
                       ),
@@ -87,7 +88,7 @@ class _LoginPageState extends State<LoginPage> {
                       children: [
                         Text("Don't have an account? ",style: TextStyle(fontSize: 17.dw),),
                         Text("Sign Up  ",style: TextStyle(
-                            color: Colors.red.shade900,
+                            color: AppColors.darkOrange,
                             fontWeight: FontWeight.bold,
                             fontSize: 17.dw
                         ),),

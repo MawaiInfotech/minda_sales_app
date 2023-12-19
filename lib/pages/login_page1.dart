@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:minda_sales/themes/app_colors.dart';
 import 'package:minda_sales/utils/screen_size_config.dart';
 
 class LoginPage1 extends StatelessWidget {
@@ -7,7 +8,7 @@ class LoginPage1 extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return  Scaffold(
-      backgroundColor: const Color(0xfff5f5f5),
+      backgroundColor: AppColors.lightGrey,
       body: SingleChildScrollView(
         child: Stack(
           children: [
@@ -21,8 +22,8 @@ class LoginPage1 extends StatelessWidget {
                 decoration: const BoxDecoration(
                     shape: BoxShape.circle,
                     gradient: LinearGradient(colors: [
-                      Colors.red,
-                      Colors.orange,
+                      AppColors.red,
+                      AppColors.orange,
                       // Colors.white
                     ])
                 ),
@@ -32,7 +33,7 @@ class LoginPage1 extends StatelessWidget {
               top:80.dh,
               left: 70.dw,
               child: Text("LOGIN",style: TextStyle(
-                  color: Colors.white,
+                  color: AppColors.white,
                   fontSize: 30.dw,
                   fontWeight: FontWeight.w500
               ),),
@@ -55,7 +56,7 @@ class LoginPage1 extends StatelessWidget {
                       //   width: double.infinity,
                       padding:  EdgeInsets.only(top: 20.dh,left: 20.dw,bottom: 40.dh),
                       decoration:  BoxDecoration(
-                          color: Colors.white,
+                          color: AppColors.white,
                           borderRadius: BorderRadius.circular(5.dw)
                       ),
                       child: Column(
@@ -65,7 +66,7 @@ class LoginPage1 extends StatelessWidget {
                                 prefixIcon: Icon(Icons.person,size: 25.dw,color: Colors.black,),
                                 hintText: "Username",
                                 hintStyle: TextStyle(
-                                    color: Colors.grey,
+                                    color: AppColors.grey,
                                     fontSize: 20.dw,
                                     fontWeight: FontWeight.w500
                                 )
@@ -74,10 +75,10 @@ class LoginPage1 extends StatelessWidget {
                            SizedBox(height: 15.dh,),
                           TextFormField(
                             decoration:  InputDecoration(
-                                prefixIcon: Icon(Icons.lock,size: 25.dw,color: Colors.black,),
+                                prefixIcon: Icon(Icons.lock,size: 25.dw,color: AppColors.black,),
                                 hintText: "Password",
                                 hintStyle: TextStyle(
-                                    color: Colors.grey,
+                                    color: AppColors.grey,
                                     fontSize: 20.dw,
                                     fontWeight: FontWeight.w500
                                 )
@@ -88,7 +89,7 @@ class LoginPage1 extends StatelessWidget {
                             alignment: Alignment.topRight,
                             padding:  EdgeInsets.only(right: 20.dw),
                             child:  Text("Forgot Password?",style: TextStyle(
-                                color: Colors.blue,
+                                color: AppColors.blue,
                                 fontWeight: FontWeight.bold,
                                 fontSize: 15.dw
                             ),),
@@ -105,7 +106,7 @@ class LoginPage1 extends StatelessWidget {
                       painter: CustomShape(),
                       child:  Center(
                         child: Text("Login",style: TextStyle(
-                            color: Colors.white,
+                            color: AppColors.white,
                             fontWeight: FontWeight.bold,
                             fontSize: 25.dw
                         ),),
@@ -124,12 +125,12 @@ class LoginPage1 extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                      Text("Don't have an account? ",style: TextStyle(
-                        color: Colors.grey,
+                        color: AppColors.grey,
                         fontWeight: FontWeight.w500,
                         fontSize: 18.dw
                     ),),
                     Text("Sign Up",style: TextStyle(
-                        color: Colors.orange.shade900,
+                        color: AppColors.darkOrange,
                         fontWeight: FontWeight.bold,
                         fontSize: 18.dw
                     ),),
@@ -146,7 +147,7 @@ class CustomShape extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint();
-    paint.color = Colors.orange.shade800;
+    paint.color = AppColors.darkOrange;
     paint.style = PaintingStyle.fill;
     paint.strokeWidth = 1;
     final path = Path();

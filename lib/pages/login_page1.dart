@@ -12,23 +12,16 @@ class LoginPage1 extends StatelessWidget {
       body: SingleChildScrollView(
         child: Stack(
           children: [
-            Container(height: MediaQuery.of(context).size.height*1,),
-            Positioned(
-              top: -180.dh,
-              left: -100.dw,
-              child: Container(
-                height: 400.dh,
-                width: 400.dw,
-                decoration: const BoxDecoration(
-                    shape: BoxShape.circle,
-                    gradient: LinearGradient(colors: [
-                      AppColors.red,
-                      AppColors.orange,
-                      // Colors.white
-                    ])
-                ),
+            Container(
+              height: MediaQuery.of(context).size.height*1,
+              decoration: const BoxDecoration(
+                image: DecorationImage(
+                  image: AssetImage("assets/images/login.png",),
+                  fit: BoxFit.fill
+                )
               ),
             ),
+
              Positioned(
               top:80.dh,
               left: 70.dw,
@@ -63,7 +56,7 @@ class LoginPage1 extends StatelessWidget {
                         children: [
                           TextFormField(
                             decoration:  InputDecoration(
-                                prefixIcon: Icon(Icons.person,size: 25.dw,color: Colors.black,),
+                                prefixIcon: Icon(Icons.person,size: 25.dw,color: AppColors.black,),
                                 hintText: "Username",
                                 hintStyle: TextStyle(
                                     color: AppColors.grey,
@@ -130,7 +123,7 @@ class LoginPage1 extends StatelessWidget {
                         fontSize: 18.dw
                     ),),
                     Text("Sign Up",style: TextStyle(
-                        color: AppColors.darkOrange,
+                        color: AppColors.blue,
                         fontWeight: FontWeight.bold,
                         fontSize: 18.dw
                     ),),
@@ -147,7 +140,7 @@ class CustomShape extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint();
-    paint.color = AppColors.darkOrange;
+    paint.color = AppColors.blue;
     paint.style = PaintingStyle.fill;
     paint.strokeWidth = 1;
     final path = Path();

@@ -5,6 +5,7 @@ import '../pages/loginPage.dart';
 import '../pages/login_page1.dart';
 import '../pages/login_page2.dart';
 import '../pages/login_page3.dart';
+import '../pages/login_page4.dart';
 
 class AppRoutes {
   static const loginPage = '/login_page';
@@ -12,6 +13,7 @@ class AppRoutes {
   static const loginPage1 = '/loginPage1';
   static const loginPage2 = '/loginPage2';
   static const loginPage3 = '/loginPage3';
+  static const loginPage4 = '/loginPage4';
 
   static Map<String, Widget Function(BuildContext)> getRoutes(BuildContext _) {
     return <String, Widget Function(BuildContext)>{
@@ -19,7 +21,8 @@ class AppRoutes {
       loginPage: (_) => const LoginPage(),
       loginPage2: (_) => const LoginPage2(),
       homePage: (_) => const HomePage(),
-      loginPage3: (_) => const LoginPage3()
+      loginPage3: (_) => const LoginPage3(),
+      loginPage4: (_) => const LoginPage4(),
     };
   }
 }

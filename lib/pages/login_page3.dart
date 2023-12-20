@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:minda_sales/themes/app_colors.dart';
 import 'package:minda_sales/utils/screen_size_config.dart';
-import '../config/palette.dart';
 
 class LoginPage3 extends StatefulWidget {
   const LoginPage3({Key? key}) : super(key: key);
@@ -19,7 +18,7 @@ class _LoginPage3State extends State<LoginPage3> {
   @override
   Widget build(BuildContext context) {
     return  Scaffold(
-      backgroundColor: Palette.backgroundColor,
+      backgroundColor: AppColors.backgroundColor,
       body: Stack(
         children: [
           Positioned(
@@ -84,7 +83,7 @@ class _LoginPage3State extends State<LoginPage3> {
                                   style: TextStyle(
                                       fontSize: 20.dw,
                                       fontWeight: FontWeight.bold,
-                                      color: !isSignupScreen? Palette.activeColor :Palette.textColor1
+                                      color: !isSignupScreen? AppColors.activeColor :AppColors.textColor1
                                   ),
                                 ),
                                 if(!isSignupScreen)
@@ -110,7 +109,7 @@ class _LoginPage3State extends State<LoginPage3> {
                                   style: GoogleFonts.inter(
                                       fontSize: 18.dw,
                                       fontWeight: FontWeight.bold,
-                                      color: isSignupScreen? Palette.activeColor : Palette.textColor1
+                                      color: isSignupScreen? AppColors.activeColor : AppColors.textColor1
                                   ),
                                 ),
                                 if(isSignupScreen)
@@ -156,7 +155,7 @@ class _LoginPage3State extends State<LoginPage3> {
                                     borderRadius: BorderRadius.circular(20.dw)
                                 ),
                                 foregroundColor: AppColors.white,
-                                backgroundColor: Palette.facebookColor
+                                backgroundColor: AppColors.facebookColor
                             ),
                             child:  Row(
                               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -175,7 +174,7 @@ class _LoginPage3State extends State<LoginPage3> {
                                     borderRadius: BorderRadius.circular(20)
                                 ),
                                 foregroundColor: AppColors.white,
-                                backgroundColor: Palette.googleColor
+                                backgroundColor: AppColors.googleColor
                             ),
                             child:  Row(
                               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -266,17 +265,17 @@ class _LoginPage3State extends State<LoginPage3> {
                         width: 30.dw,
                         margin:  EdgeInsets.only(right: 8.dw),
                         decoration: BoxDecoration(
-                            color: isMale ? Palette.textColor2 : Colors.transparent,
+                            color: isMale ? AppColors.textColor2 : Colors.transparent,
                             border: Border.all(width: 1,
-                                color: isMale ? Colors.transparent : Palette.textColor1
+                                color: isMale ? Colors.transparent : AppColors.textColor1
                             ),
                             borderRadius: BorderRadius.circular(15.dw)
                         ),
                         child:  Icon(Icons.person_outline,
-                          color: isMale ? AppColors.white : Palette.iconColor,),
+                          color: isMale ? AppColors.white : AppColors.iconColor,),
                       ),
                       const Text('Male',style: TextStyle(
-                          color: Palette.textColor1
+                          color: AppColors.textColor1
                       ),
                       )
                     ],
@@ -297,15 +296,15 @@ class _LoginPage3State extends State<LoginPage3> {
                         width: 30.dw,
                         margin:  EdgeInsets.only(right: 8.dw),
                         decoration: BoxDecoration(
-                            color: isMale ? Colors.transparent : Palette.textColor2,
+                            color: isMale ? Colors.transparent : AppColors.textColor2,
                             border: Border.all(width: 1.dw,
-                                color: isMale ? Palette.textColor1 : Colors.transparent),
+                                color: isMale ? AppColors.textColor1 : Colors.transparent),
                             borderRadius: BorderRadius.circular(15.dw)
                         ),
                         child: Icon(Icons.person_outline,
-                            color: isMale ? Palette.iconColor : AppColors.white),
+                            color: isMale ? AppColors.iconColor : AppColors.white),
                       ),
-                      const Text('Female',style: TextStyle(color: Palette.textColor1),)
+                      const Text('Female',style: TextStyle(color: AppColors.textColor1),)
                     ],
                   ),
                 )
@@ -318,7 +317,7 @@ class _LoginPage3State extends State<LoginPage3> {
                 textAlign: TextAlign.center,
                 text: const TextSpan(
                     text: "By pressing 'Submit' you agree to our",
-                    style: TextStyle(color: Palette.textColor2),
+                    style: TextStyle(color: AppColors.textColor2),
                     children: [
                       TextSpan(
                           text: " terms & conditions",
@@ -355,7 +354,7 @@ class _LoginPage3State extends State<LoginPage3> {
                       }
                   ),
                    Text('Remember me',style: TextStyle(
-                      fontSize: 15.dw,color: Palette.textColor1
+                      fontSize: 15.dw,color: AppColors.textColor1
                   ),)
                 ],
               ),
@@ -363,7 +362,7 @@ class _LoginPage3State extends State<LoginPage3> {
                   onPressed: (){},
                   child:  Text("Forgot Password?",style: TextStyle(
                       fontSize: 15.dw,
-                      color: Palette.textColor1
+                      color: AppColors.textColor1
                   ),)
               )
             ],
@@ -383,20 +382,20 @@ Widget buildTextField(
       obscureText: isPassword,
       keyboardType: isEmail ? TextInputType.emailAddress : TextInputType.text,
       decoration: InputDecoration(
-          prefixIcon:  Icon(icon,color: Palette.iconColor,),
+          prefixIcon:  Icon(icon,color: AppColors.iconColor,),
           enabledBorder: OutlineInputBorder(
-              borderSide:  BorderSide(color: Palette.textColor1,width:2.dw),
+              borderSide:  BorderSide(color: AppColors.textColor1,width:2.dw),
               borderRadius: BorderRadius.circular(35.dw)
           ),
           focusedBorder: OutlineInputBorder(
-              borderSide:  BorderSide(color: Palette.textColor1,width: 2.dw),
+              borderSide:  BorderSide(color: AppColors.textColor1,width: 2.dw),
               borderRadius: BorderRadius.circular(35.dw)
           ),
           contentPadding: EdgeInsets.all(10.dw),
           hintText: hintText,
           hintStyle:  TextStyle(
               fontSize: 14.dw,
-              color: Palette.textColor1
+              color: AppColors.textColor1
           )
       ),
     ),

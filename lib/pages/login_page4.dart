@@ -2,16 +2,22 @@ import 'package:flutter/material.dart';
 import 'package:minda_sales/themes/app_colors.dart';
 import 'package:minda_sales/utils/screen_size_config.dart';
 
-class LoginPage4 extends StatelessWidget {
+class LoginPage4 extends StatefulWidget {
   const LoginPage4({super.key});
 
   @override
+  State<LoginPage4> createState() => _LoginPage4State();
+}
+
+class _LoginPage4State extends State<LoginPage4> {
+
+   List<Color> signInGradients = [
+    AppColors.blueShade1,
+    AppColors.blueShade2,
+  ];
+  @override
   Widget build(BuildContext context) {
 
-    const List<Color> signInGradients = [
-      AppColors.blueShade1,
-      AppColors.blueShade2,
-    ];
     return Scaffold(
       backgroundColor: AppColors.grey.shade100,
       body: Column(
@@ -21,7 +27,7 @@ class LoginPage4 extends StatelessWidget {
               ClipPath(
                 clipper: TopWaveClipper(),
                 child: Container(
-                  decoration: const BoxDecoration(
+                  decoration:  BoxDecoration(
                     gradient: LinearGradient(
                         colors: signInGradients,
                         begin: Alignment.topLeft,
@@ -37,7 +43,6 @@ class LoginPage4 extends StatelessWidget {
           Expanded(
             child: Stack(
               children: [
-
                 Positioned(bottom: 0,
                   //  right: 0,
                   child: Transform.translate(
@@ -76,50 +81,33 @@ class LoginPage4 extends StatelessWidget {
                   child: SingleChildScrollView(
                     child: Column(
                       children: [
-                         Material(
+                         Card(
                           elevation: 10.0.dw,
                           color: AppColors.white,
                           shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.only(
                                   topRight: Radius.circular(30.0.dw))),
                           child: Padding(
-                            padding: EdgeInsets.only(left: 40.0.dw, right: 20.0.dw, top: 10.0.dw, bottom: 10.0.dw),
+                            padding: EdgeInsets.only(left: 20.0.dw, right: 20.0.dw, top: 10.0.dw, bottom: 10.0.dw),
                             child: Column(
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 _buildTextField("Enter your email here...", Icons.email_outlined),
                                  SizedBox(height: 10.dw,),
                                 _buildTextField("Enter your password", Icons.key),
+                                SizedBox(height: 20.dh,),
+                                _buildLoginButton()
                               ],
                             ),
                           ),
                         ),
                          SizedBox(height: 20.dh,),
-                        Padding(
-                          padding:  EdgeInsets.symmetric(horizontal: 20.0.dw),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                               Text("LOG IN",style: TextStyle(color: AppColors.blue,fontSize: 25.dw,fontWeight: FontWeight.bold),),
-                              Container(
-                                  padding:  EdgeInsets.all(15.dw),
-                                  decoration: const ShapeDecoration(
-                                    shape: CircleBorder(),
-                                    gradient: LinearGradient(
-                                        colors: signInGradients,
-                                        begin: Alignment.topLeft,
-                                        end: Alignment.bottomRight),),
-                                  child:  Icon(Icons.arrow_forward,color: AppColors.white,size: 40.dw,)
-                              )
-                            ],
-                          ),
-                        ),
                          SizedBox(height: 20.dh,),
                          Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Text("Don't have an account ?  ",style: TextStyle(fontSize: 18.dw),),
-                            Text("Sign Up ",style: TextStyle(fontSize: 18.dw,color: AppColors.blue),),
+                            Text("Don't have an account ?  ",style: TextStyle(fontSize: 20.dw,fontWeight: FontWeight.w500),),
+                            Text("Sign Up ",style: TextStyle(fontSize: 20.dw,color: AppColors.blue,fontWeight: FontWeight.w500),),
                           ],)
                       ],
                     ),
@@ -132,15 +120,43 @@ class LoginPage4 extends StatelessWidget {
       ),
     );
   }
+
   _buildTextField(String hintText, IconData icon){
     return TextField(
       decoration: InputDecoration(
-          prefixIcon:  Icon(icon,color: AppColors.grey,),
-          border: InputBorder.none,
+          prefixIcon:  Icon(icon,color: AppColors.grey.shade800,),
+         // border: InputBorder.none,
           hintText: hintText,
-          hintStyle: TextStyle(color: AppColors.grey, fontSize: 16.dw)),
+          hintStyle: TextStyle(color: AppColors.grey, fontSize: 20.dw),
+
+      ),
     );
   }
+
+  _buildLoginButton(){
+    return Container(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          colors: signInGradients
+        )
+      ),
+      child: ElevatedButton(onPressed: (){},
+          style: ElevatedButton.styleFrom(
+            backgroundColor: Colors.transparent
+          ),
+          child: Center(
+            child: Padding(
+              padding:  EdgeInsets.all(13.0.dw),
+              child: const Text("Login",style: TextStyle(fontSize: 20,fontWeight: FontWeight.bold),),
+            ),
+          )
+      ),
+    );
+  }
+
+  _border() => OutlineInputBorder(
+      borderRadius: BorderRadius.circular(8.dw),
+      borderSide: BorderSide(width: 2.dw, color: AppColors.grey,));
 }
 
 class TopWaveClipper extends CustomClipper<Path> {
@@ -150,21 +166,21 @@ class TopWaveClipper extends CustomClipper<Path> {
     var path = Path();
     path.lineTo(0.0, size.height);
 
-    //creating first curver near bottom left corner
+    //creating first curve near bottom left corner
     var firstControlPoint = Offset(size.width / 7, size.height - 30);
     var firstEndPoint = Offset(size.width / 6, size.height / 1.5);
 
     path.quadraticBezierTo(firstControlPoint.dx, firstControlPoint.dy,
         firstEndPoint.dx, firstEndPoint.dy);
 
-    //creating second curver near center
+    //creating second curve near center
     var secondControlPoint = Offset(size.width / 5, size.height / 4);
     var secondEndPoint = Offset(size.width / 1.5, size.height / 5);
 
     path.quadraticBezierTo(secondControlPoint.dx, secondControlPoint.dy,
         secondEndPoint.dx, secondEndPoint.dy);
 
-    //creating third curver near top right corner
+    //creating third curve near top right corner
     var thirdControlPoint = Offset(size.width - (size.width / 9), size.height / 6);
     var thirdEndPoint = Offset(size.width, 0.0);
 

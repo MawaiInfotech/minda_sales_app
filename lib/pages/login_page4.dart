@@ -87,20 +87,9 @@ class LoginPage4 extends StatelessWidget {
                             child: Column(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                TextField(
-                                  decoration: InputDecoration(
-                                      prefixIcon: const Icon(Icons.email_outlined,color: AppColors.grey,),
-                                      border: InputBorder.none,
-                                      hintText: "Enter your email here...",
-                                      hintStyle: TextStyle(color: AppColors.grey, fontSize: 16.dw)),
-                                ),
-                                TextField(
-                                  decoration: InputDecoration(
-                                      prefixIcon: const Icon(Icons.key,color: AppColors.grey,),
-                                      border: InputBorder.none,
-                                      hintText: "Enter your password",
-                                      hintStyle: TextStyle(color: AppColors.grey, fontSize: 16.dw)),
-                                ),
+                                _buildTextField("Enter your email here...", Icons.email_outlined),
+                                 SizedBox(height: 10.dw,),
+                                _buildTextField("Enter your password", Icons.key),
                               ],
                             ),
                           ),
@@ -141,6 +130,15 @@ class LoginPage4 extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+  _buildTextField(String hintText, IconData icon){
+    return TextField(
+      decoration: InputDecoration(
+          prefixIcon:  Icon(icon,color: AppColors.grey,),
+          border: InputBorder.none,
+          hintText: hintText,
+          hintStyle: TextStyle(color: AppColors.grey, fontSize: 16.dw)),
     );
   }
 }

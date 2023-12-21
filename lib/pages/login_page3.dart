@@ -18,124 +18,125 @@ class _LoginPage3State extends State<LoginPage3> {
   @override
   Widget build(BuildContext context) {
     return  Scaffold(
-      backgroundColor: AppColors.backgroundColor,
-      body: Stack(
-        children: [
-          Positioned(
-              top: 0,
-              left: 0,
-              right: 0,
-              child: Container(
-                height: MediaQuery.of(context).size.height*0.35,
-                decoration: const BoxDecoration(
-                    image: DecorationImage(
-                        image: AssetImage('assets/images/bg1.webp'),
-                        fit: BoxFit.cover
-                    )
-                ),
-                child: Container(
-                  color: AppColors.black.withOpacity(.8),
-                  child: Image.asset("assets/images/minda.png",alignment: Alignment.center,),
-                ),
-              )),
+      body: Container(
+        decoration:  BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [
+            AppColors.orange.shade100,
+           // AppColors.backgroundColor,
+            AppColors.lightBlue
+          ])
+        ),
+        child: Stack(
+          children: [
 
 
-          buildBottomHalfContainer(true),
 
-          AnimatedPositioned(
-              duration: const Duration(milliseconds: 500),
-              curve: Curves.easeInOut,
-              top: 230.dh,
-              child: AnimatedContainer(
+            buildBottomHalfContainer(true),
+
+            AnimatedPositioned(
                 duration: const Duration(milliseconds: 500),
                 curve: Curves.easeInOut,
-                height: isSignupScreen ? MediaQuery.of(context).size.height*0.54
-                    : MediaQuery.of(context).size.height*0.38,
-                padding:  EdgeInsets.all(20.dw),
-                width: MediaQuery.of(context).size.width-40,
-                margin:  EdgeInsets.symmetric(horizontal: 20.dh),
-                decoration: BoxDecoration(
-                    color: AppColors.white,
-                    borderRadius: BorderRadius.circular(15.dw),
-                    boxShadow: [
-                      BoxShadow(
-                          color: AppColors.black.withOpacity(0.3),
-                          blurRadius: 15,
-                          spreadRadius: 5
+                top: 120.dh,
+                child: Column(
+                  children: [
+                    Image.asset("assets/images/minda.png",alignment: Alignment.center,),
+                    SizedBox(height: 80.dw,),
+                    AnimatedContainer(
+                      duration: const Duration(milliseconds: 500),
+                      curve: Curves.easeInOut,
+                      height: isSignupScreen ? MediaQuery.of(context).size.height*0.40
+                          : MediaQuery.of(context).size.height*0.38,
+                      padding:  EdgeInsets.all(20.dw),
+                      width: MediaQuery.of(context).size.width-40,
+                      margin:  EdgeInsets.symmetric(horizontal: 20.dh),
+                      decoration: BoxDecoration(
+                          color: AppColors.white,
+                          borderRadius: BorderRadius.circular(15.dw),
+                          boxShadow: [
+                            BoxShadow(
+                                color: AppColors.black.withOpacity(0.3),
+                                blurRadius: 15,
+                                spreadRadius: 5
+                            ),
+                          ]
                       ),
-                    ]
-                ),
-                child: SingleChildScrollView(
-                  child: Column(
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceAround,
-                        children: [
-                          GestureDetector(
-                            onTap: () {
-                              setState(() {
-                                isSignupScreen=false;
-                              });
-                            },
-                            child: Column(
+                      child: SingleChildScrollView(
+                        child: Column(
+                          children: [
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceAround,
                               children: [
-                                Text('LOGIN',
-                                  style: TextStyle(
-                                      fontSize: 20.dw,
-                                      fontWeight: FontWeight.bold,
-                                      color: !isSignupScreen? AppColors.blue :AppColors.grey
+                                GestureDetector(
+                                  onTap: () {
+                                    setState(() {
+                                      isSignupScreen=false;
+                                    });
+                                  },
+                                  child: Column(
+                                    children: [
+                                      Text('LOGIN',
+                                        style: TextStyle(
+                                            fontSize: 20.dw,
+                                            fontWeight: FontWeight.bold,
+                                            color: !isSignupScreen? AppColors.blue :AppColors.grey
+                                        ),
+                                      ),
+                                      if(!isSignupScreen)
+                                        Container(
+                                          margin:  EdgeInsets.only(top: 5.dh),
+                                          height: 3.dh,
+                                          width: 55.dw,
+                                          color: AppColors.orange,
+                                        )
+                                    ],
                                   ),
                                 ),
-                                if(!isSignupScreen)
-                                  Container(
-                                    margin:  EdgeInsets.only(top: 5.dh),
-                                    height: 3.dh,
-                                    width: 55.dw,
-                                    color: AppColors.orange,
-                                  )
-                              ],
-                            ),
-                          ),
 
-                          GestureDetector(
-                            onTap: () {
-                              setState(() {
-                                isSignupScreen=true;
-                              });
-                            },
-                            child: Column(
-                              children: [
-                                Text('SIGNUP',
-                                  style: GoogleFonts.inter(
-                                      fontSize: 19.dw,
-                                      fontWeight: FontWeight.bold,
-                                      color: isSignupScreen? AppColors.blue : AppColors.grey
+                                GestureDetector(
+                                  onTap: () {
+                                    setState(() {
+                                      isSignupScreen=true;
+                                    });
+                                  },
+                                  child: Column(
+                                    children: [
+                                      Text('SIGNUP',
+                                        style: GoogleFonts.inter(
+                                            fontSize: 19.dw,
+                                            fontWeight: FontWeight.bold,
+                                            color: isSignupScreen? AppColors.blue : AppColors.grey
+                                        ),
+                                      ),
+                                      if(isSignupScreen)
+                                        Container(
+                                          margin:  EdgeInsets.only(top: 5.dh),
+                                          height: 3.dh,
+                                          width: 70.dw,
+                                          color: AppColors.orange,
+                                        )
+                                    ],
                                   ),
-                                ),
-                                if(isSignupScreen)
-                                  Container(
-                                    margin:  EdgeInsets.only(top: 5.dh),
-                                    height: 3.dh,
-                                    width: 70.dw,
-                                    color: AppColors.orange,
-                                  )
+                                )
                               ],
                             ),
-                          )
-                        ],
+
+                            if(isSignupScreen) buildSignupSection(),
+                            if(!isSignupScreen) buildSignInScreen()
+                          ],
+                        ),
                       ),
-
-                      if(isSignupScreen) buildSignupSection(),
-                      if(!isSignupScreen) buildSignInScreen()
-                    ],
-                  ),
-                ),
-              )
-          ),
-          buildBottomHalfContainer(false),
+                    ),
+                  ],
+                )
+            ),
+            buildBottomHalfContainer(false),
 
 
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -145,13 +146,13 @@ class _LoginPage3State extends State<LoginPage3> {
     return AnimatedPositioned(
         duration: const Duration(milliseconds: 500),
         curve: Curves.easeInOut,
-        top: isSignupScreen ? MediaQuery.of(context).size.height*0.75
-            : MediaQuery.of(context).size.height*0.59,
+        top: isSignupScreen ? MediaQuery.of(context).size.height*0.65
+            : MediaQuery.of(context).size.height*0.63,
         left: 0,
         right: 0,
         child: Center(
           child: Container(
-            height: 90.dh,
+            height: 90.dw,
             width: 90.dw,
             padding:  EdgeInsets.all(15.dw),
             decoration: BoxDecoration(
@@ -193,86 +194,7 @@ class _LoginPage3State extends State<LoginPage3> {
           buildTextField(Icons.email_outlined,'email',false,false),
           SizedBox(height: 10.dh,),
           buildTextField(Icons.key_outlined,'password',false,false),
-          Padding(
-            padding:  EdgeInsets.only(top: 10.0.dh,left: 10.dw),
-            child: Row(
-              children: [
-                GestureDetector(
-                  onTap: (){
-                    setState(() {
-                      isMale = true;
-                    });
-                  },
-                  child: Row(
-                    children: [
-                      Container(
-                        height: 30.dw,
-                        width: 30.dw,
-                        margin:  EdgeInsets.only(right: 8.dw),
-                        decoration: BoxDecoration(
-                            color: isMale ? AppColors.grey.shade900 : Colors.transparent,
-                            border: Border.all(width: 1,
-                                color: isMale ? Colors.transparent : AppColors.textColor1
-                            ),
-                            borderRadius: BorderRadius.circular(15.dw)
-                        ),
-                        child:  Icon(Icons.person_outline,
-                          color: isMale ? AppColors.white : AppColors.iconColor,),
-                      ),
-                       Text('Male',style: TextStyle(
-                          color: AppColors.black,
-                        fontSize: 15.dw
-                      ),
-                      )
-                    ],
-                  ),
-                ),
-                 SizedBox(width: 30.dw,),
 
-                GestureDetector(
-                  onTap: (){
-                    setState(() {
-                      isMale= false;
-                    });
-                  },
-                  child: Row(
-                    children: [
-                      Container(
-                        height: 30.dw,
-                        width: 30.dw,
-                        margin:  EdgeInsets.only(right: 8.dw),
-                        decoration: BoxDecoration(
-                            color: isMale ? Colors.transparent : AppColors.grey.shade900,
-                            border: Border.all(width: 1.dw,
-                                color: isMale ? AppColors.textColor1 : Colors.transparent),
-                            borderRadius: BorderRadius.circular(15.dw)
-                        ),
-                        child: Icon(Icons.person_outline,
-                            color: isMale ? AppColors.iconColor : AppColors.white),
-                      ),
-                       Text('Female',style: TextStyle(color: AppColors.black,fontSize: 15.dw),)
-                    ],
-                  ),
-                )
-              ],
-            ),
-          ),
-          Padding(
-            padding:  EdgeInsets.only(top: 30.0.dh),
-            child: RichText(
-                textAlign: TextAlign.center,
-                text:  TextSpan(
-                    text: "By pressing 'Submit' you agree to our",
-                    style: TextStyle(color: AppColors.black,fontSize: 17.dw),
-                    children: [
-                      TextSpan(
-                          text: " terms & conditions",
-                          style: TextStyle(color: AppColors.orange,fontSize: 17.dw )
-                      )
-                    ]
-                )
-            ),
-          )
         ],
       ),
     );

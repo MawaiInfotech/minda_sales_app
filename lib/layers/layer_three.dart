@@ -146,12 +146,13 @@ class _LayerThreeState extends State<LayerThree> {
              SizedBox(
               height: 30.dh,
             ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text("Don't have an account ?  ",style: TextStyle(fontSize: 20.dw,fontWeight: FontWeight.w500),),
-                Text("Sign Up ",style: TextStyle(fontSize: 20.dw,color: AppColors.blue,fontWeight: FontWeight.w500),),
-              ],)
+           Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text("Don't have an account ?  ",style: TextStyle(fontSize: 17.dw,fontWeight: FontWeight.w500),),
+                  Text("Sign Up ",style: TextStyle(fontSize: 17.dw,color: AppColors.blue,fontWeight: FontWeight.w500),),
+                ],),
+
           ],
         ),
       ),

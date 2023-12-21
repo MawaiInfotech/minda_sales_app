@@ -46,7 +46,7 @@ class _LoginPage4State extends State<LoginPage4> {
                 Positioned(bottom: 0,
                   //  right: 0,
                   child: Transform.translate(
-                    offset:  Offset(200.0.dw, 100.0.dw),
+                    offset:  Offset(200.0.dw, 170.0.dw),
                     child:  Material(
                       color: AppColors.blueShade3,
                       shape: CircleBorder(side: BorderSide(color: AppColors.white, width: 15.0.dw)),
@@ -57,7 +57,7 @@ class _LoginPage4State extends State<LoginPage4> {
                 Positioned(bottom: 0,
                   left: 0,
                   child: Transform.translate(
-                    offset:  Offset(-100.0.dw, 80.0.dw),
+                    offset:  Offset(-100.0.dw, 150.0.dw),
                     child:  Material(
                       color: AppColors.blueShade4,
                       shape: CircleBorder(side: BorderSide(color: AppColors.white, width: 15.0.dw)),
@@ -68,7 +68,7 @@ class _LoginPage4State extends State<LoginPage4> {
                 Positioned(bottom: 0,
                   left: 0,
                   child: Transform.translate(
-                    offset:  Offset(0.0, 180.0.dw),
+                    offset:  Offset(50.0, 200.0.dw),
                     child:  Material(
                       color: AppColors.blueShade5,
                       shape: CircleBorder(side: BorderSide(color: AppColors.white, width: 15.0.dw)),
@@ -88,7 +88,7 @@ class _LoginPage4State extends State<LoginPage4> {
                               borderRadius: BorderRadius.only(
                                   topRight: Radius.circular(30.0.dw))),
                           child: Padding(
-                            padding: EdgeInsets.only(left: 20.0.dw, right: 20.0.dw, top: 10.0.dw, bottom: 10.0.dw),
+                            padding: EdgeInsets.only(left: 20.0.dw, right: 20.0.dw, top: 20.0.dw, bottom: 20.0.dw),
                             child: Column(
                               mainAxisSize: MainAxisSize.min,
                               children: [
@@ -96,19 +96,20 @@ class _LoginPage4State extends State<LoginPage4> {
                                  SizedBox(height: 20.dw,),
                                 _buildTextField("Enter your password", Icons.key),
                                 SizedBox(height: 30.dh,),
-                                _buildLoginButton()
+                                _buildLoginButton(),
+                                SizedBox(height: 30.dw,),
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Text("Don't have an account ?  ",style: TextStyle(fontSize: 20.dw,fontWeight: FontWeight.bold),),
+                                    Text("Sign Up ",style: TextStyle(fontSize: 20.dw,color: AppColors.blue,fontWeight: FontWeight.bold),),
+                                  ],)
                               ],
                             ),
                           ),
                         ),
-                         SizedBox(height: 20.dh,),
-                         SizedBox(height: 20.dh,),
-                         Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Text("Don't have an account ?  ",style: TextStyle(fontSize: 20.dw,fontWeight: FontWeight.bold),),
-                            Text("Sign Up ",style: TextStyle(fontSize: 20.dw,color: AppColors.blue,fontWeight: FontWeight.bold),),
-                          ],)
+
+
                       ],
                     ),
                   ),
@@ -124,11 +125,12 @@ class _LoginPage4State extends State<LoginPage4> {
   _buildTextField(String hintText, IconData icon){
     return TextField(
       decoration: InputDecoration(
-          prefixIcon:  Icon(icon,color: AppColors.grey.shade800,),
+          prefixIcon:  Icon(icon,color: AppColors.grey.shade700,),
          // border: InputBorder.none,
           hintText: hintText,
-          hintStyle: TextStyle(color: AppColors.grey, fontSize: 20.dw),
-
+          hintStyle: TextStyle(color: AppColors.grey, fontSize: 18.dw),
+        enabledBorder: _border(),
+        focusedBorder: _border()
       ),
     );
   }
@@ -139,13 +141,15 @@ class _LoginPage4State extends State<LoginPage4> {
       child: Container(
         width: 170.dw,
         decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(10.dw),
           gradient: LinearGradient(
             colors: signInGradients
           )
         ),
         child: ElevatedButton(onPressed: (){},
             style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.transparent
+              backgroundColor: Colors.transparent,
+              shape: RoundedRectangleBorder(borderRadius:BorderRadius.circular(10.dw))
             ),
             child: Center(
               child: Padding(
@@ -159,8 +163,8 @@ class _LoginPage4State extends State<LoginPage4> {
   }
 
   _border() => OutlineInputBorder(
-      borderRadius: BorderRadius.circular(8.dw),
-      borderSide: BorderSide(width: 2.dw, color: AppColors.grey,));
+      borderRadius: BorderRadius.circular(10.dw),
+      borderSide: BorderSide(width: 1.dw, color: AppColors.blueShade4,));
 }
 
 class TopWaveClipper extends CustomClipper<Path> {

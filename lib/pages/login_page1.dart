@@ -21,15 +21,13 @@ class LoginPage1 extends StatelessWidget {
                 )
               ),
             ),
-
-
             Positioned(
-                top: MediaQuery.of(context).size.height*0.27,
+                top: MediaQuery.of(context).size.height*0.25,
                 left: 100.dw,
                 right: 100.dw,
                 child: Image.asset("assets/images/minda.png",alignment: Alignment.center,)),
             Positioned(
-              top: MediaQuery.of(context).size.height*0.4,
+              top: MediaQuery.of(context).size.height*0.35,
               left: 20.dw,
               right: 20.dw,
               child: Column(
@@ -37,35 +35,63 @@ class LoginPage1 extends StatelessWidget {
                 children: [
                   Card(
                     elevation: 10.dw,
-                    child: Container(
-                      //   width: double.infinity,
-                      padding:  EdgeInsets.only(top: 20.dh,left: 20.dw,bottom: 40.dh),
-                      decoration:  BoxDecoration(
-                          color: AppColors.white,
-                          borderRadius: BorderRadius.circular(5.dw)
-                      ),
+                    child: Padding(
+                      padding:  EdgeInsets.only(top: 20.dh,left: 10.dw,right: 10,bottom: 30.dh),
                       child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
+                          Text("Username",style: TextStyle(color: Colors.black,fontSize: 20.dw,fontWeight: FontWeight.bold),),
+                          SizedBox(height: 5.dh,),
                           TextFormField(
                             decoration:  InputDecoration(
-                                prefixIcon: Icon(Icons.person,size: 25.dw,color: AppColors.black,),
-                                hintText: "Username",
+                                prefixIcon: Icon(Icons.person,size: 25.dw,color: AppColors.grey.shade700,),
+                                hintText: "Enter your email here..",
                                 hintStyle: TextStyle(
                                     color: AppColors.grey,
                                     fontSize: 20.dw,
                                     fontWeight: FontWeight.w500
+                                ),
+                              enabledBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(5.dw),
+                                borderSide: BorderSide(
+                                  color: AppColors.blue,
+                                  width: 1.dw
+                                )
+                              ),
+                                focusedBorder: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(5.dw),
+                                    borderSide: BorderSide(
+                                      color: AppColors.blue,
+                                      width: 1.dw
+                                    )
                                 )
                             ),
                           ),
                            SizedBox(height: 15.dh,),
+                          Text("Password",style: TextStyle(color: Colors.black,fontSize: 20.dw,fontWeight: FontWeight.bold),),
+                          SizedBox(height: 5.dh,),
                           TextFormField(
                             decoration:  InputDecoration(
-                                prefixIcon: Icon(Icons.lock,size: 25.dw,color: AppColors.black,),
-                                hintText: "Password",
+                                prefixIcon: Icon(Icons.lock,size: 25.dw,color: AppColors.grey.shade700,),
+                                hintText: "Enter your Password",
                                 hintStyle: TextStyle(
                                     color: AppColors.grey,
                                     fontSize: 20.dw,
                                     fontWeight: FontWeight.w500
+                                ),
+                                enabledBorder: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(5.dw),
+                                    borderSide: BorderSide(
+                                      color: AppColors.blue,
+                                      width: 1.dw
+                                    )
+                                ),
+                                focusedBorder: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(5.dw),
+                                    borderSide: BorderSide(
+                                      color: AppColors.blue,
+                                      width: 1.dw
+                                    )
                                 )
                             ),
                           ),
@@ -101,9 +127,8 @@ class LoginPage1 extends StatelessWidget {
                 ],
               ),
             ),
-
             Positioned(
-                bottom: 150.dh,
+                bottom: 100.dh,
                 left: 0,
                 right: 0,
                 child: Row(

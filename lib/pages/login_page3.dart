@@ -45,7 +45,7 @@ class _LoginPage3State extends State<LoginPage3> {
           AnimatedPositioned(
               duration: const Duration(milliseconds: 500),
               curve: Curves.easeInOut,
-              top: 200.dh,
+              top: 230.dh,
               child: AnimatedContainer(
                 duration: const Duration(milliseconds: 500),
                 curve: Curves.easeInOut,
@@ -83,7 +83,7 @@ class _LoginPage3State extends State<LoginPage3> {
                                   style: TextStyle(
                                       fontSize: 20.dw,
                                       fontWeight: FontWeight.bold,
-                                      color: !isSignupScreen? AppColors.activeColor :AppColors.textColor1
+                                      color: !isSignupScreen? AppColors.blue :AppColors.grey
                                   ),
                                 ),
                                 if(!isSignupScreen)
@@ -107,9 +107,9 @@ class _LoginPage3State extends State<LoginPage3> {
                               children: [
                                 Text('SIGNUP',
                                   style: GoogleFonts.inter(
-                                      fontSize: 18.dw,
+                                      fontSize: 19.dw,
                                       fontWeight: FontWeight.bold,
-                                      color: isSignupScreen? AppColors.activeColor : AppColors.textColor1
+                                      color: isSignupScreen? AppColors.blue : AppColors.grey
                                   ),
                                 ),
                                 if(isSignupScreen)
@@ -134,62 +134,7 @@ class _LoginPage3State extends State<LoginPage3> {
           ),
           buildBottomHalfContainer(false),
 
-          Positioned(
-              left: 0,
-              right: 0,
-              top: MediaQuery.of(context).size.height-100,
-              child: Column(
-                children: [
-                  Text(isSignupScreen ? 'Or Signup with' : 'Or SignIn with',
-                    style:  TextStyle(fontSize: 16.dw,fontWeight: FontWeight.bold),),
-                  Padding(
-                    padding:  EdgeInsets.all(12.0.dw),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                      children: [
-                        TextButton(onPressed: (){},
-                            style: TextButton.styleFrom(
-                                side:  BorderSide(width: 1.dw,color: AppColors.grey),
-                                maximumSize:  Size(145.dw, 40.dw),
-                                shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(20.dw)
-                                ),
-                                foregroundColor: AppColors.white,
-                                backgroundColor: AppColors.facebookColor
-                            ),
-                            child:  Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                              children: [
-                                const Icon(Icons.facebook_outlined),
-                                Text('facebook',style: TextStyle(fontSize: 16.dw,),)
-                              ],
-                            )),
 
-                        //Google Signup
-                        TextButton(onPressed: (){},
-                            style: TextButton.styleFrom(
-                                side:  BorderSide(width: 1.dw,color: AppColors.grey),
-                                maximumSize:  Size(145.dw, 40.dw),
-                                shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(20)
-                                ),
-                                foregroundColor: AppColors.white,
-                                backgroundColor: AppColors.googleColor
-                            ),
-                            child:  Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                              children: [
-                                //  Icon(Icons.facebook_outlined),
-                                Text('Google',style: TextStyle(fontSize: 16.dw),)
-                              ],
-                            ))
-
-                      ],
-                    ),
-                  )
-                ],
-              )
-          )
         ],
       ),
     );
@@ -200,8 +145,8 @@ class _LoginPage3State extends State<LoginPage3> {
     return AnimatedPositioned(
         duration: const Duration(milliseconds: 500),
         curve: Curves.easeInOut,
-        top: isSignupScreen ? MediaQuery.of(context).size.height*0.71
-            : MediaQuery.of(context).size.height*0.54,
+        top: isSignupScreen ? MediaQuery.of(context).size.height*0.75
+            : MediaQuery.of(context).size.height*0.59,
         left: 0,
         right: 0,
         child: Center(
@@ -265,7 +210,7 @@ class _LoginPage3State extends State<LoginPage3> {
                         width: 30.dw,
                         margin:  EdgeInsets.only(right: 8.dw),
                         decoration: BoxDecoration(
-                            color: isMale ? AppColors.textColor2 : Colors.transparent,
+                            color: isMale ? AppColors.grey.shade900 : Colors.transparent,
                             border: Border.all(width: 1,
                                 color: isMale ? Colors.transparent : AppColors.textColor1
                             ),
@@ -274,8 +219,9 @@ class _LoginPage3State extends State<LoginPage3> {
                         child:  Icon(Icons.person_outline,
                           color: isMale ? AppColors.white : AppColors.iconColor,),
                       ),
-                      const Text('Male',style: TextStyle(
-                          color: AppColors.textColor1
+                       Text('Male',style: TextStyle(
+                          color: AppColors.black,
+                        fontSize: 15.dw
                       ),
                       )
                     ],
@@ -296,7 +242,7 @@ class _LoginPage3State extends State<LoginPage3> {
                         width: 30.dw,
                         margin:  EdgeInsets.only(right: 8.dw),
                         decoration: BoxDecoration(
-                            color: isMale ? Colors.transparent : AppColors.textColor2,
+                            color: isMale ? Colors.transparent : AppColors.grey.shade900,
                             border: Border.all(width: 1.dw,
                                 color: isMale ? AppColors.textColor1 : Colors.transparent),
                             borderRadius: BorderRadius.circular(15.dw)
@@ -304,7 +250,7 @@ class _LoginPage3State extends State<LoginPage3> {
                         child: Icon(Icons.person_outline,
                             color: isMale ? AppColors.iconColor : AppColors.white),
                       ),
-                      const Text('Female',style: TextStyle(color: AppColors.textColor1),)
+                       Text('Female',style: TextStyle(color: AppColors.black,fontSize: 15.dw),)
                     ],
                   ),
                 )
@@ -312,16 +258,16 @@ class _LoginPage3State extends State<LoginPage3> {
             ),
           ),
           Padding(
-            padding:  EdgeInsets.only(top: 20.0.dh),
+            padding:  EdgeInsets.only(top: 30.0.dh),
             child: RichText(
                 textAlign: TextAlign.center,
-                text: const TextSpan(
+                text:  TextSpan(
                     text: "By pressing 'Submit' you agree to our",
-                    style: TextStyle(color: AppColors.textColor2),
+                    style: TextStyle(color: AppColors.black,fontSize: 17.dw),
                     children: [
                       TextSpan(
                           text: " terms & conditions",
-                          style: TextStyle(color: AppColors.orange )
+                          style: TextStyle(color: AppColors.orange,fontSize: 17.dw )
                       )
                     ]
                 )
@@ -354,15 +300,15 @@ class _LoginPage3State extends State<LoginPage3> {
                       }
                   ),
                    Text('Remember me',style: TextStyle(
-                      fontSize: 15.dw,color: AppColors.textColor1
+                      fontSize: 16.dw,color: AppColors.black
                   ),)
                 ],
               ),
               TextButton(
                   onPressed: (){},
                   child:  Text("Forgot Password?",style: TextStyle(
-                      fontSize: 15.dw,
-                      color: AppColors.textColor1
+                      fontSize: 16.dw,
+                      color: AppColors.blue
                   ),)
               )
             ],
@@ -382,20 +328,20 @@ Widget buildTextField(
       obscureText: isPassword,
       keyboardType: isEmail ? TextInputType.emailAddress : TextInputType.text,
       decoration: InputDecoration(
-          prefixIcon:  Icon(icon,color: AppColors.iconColor,),
+          prefixIcon:  Icon(icon,color: AppColors.black,),
           enabledBorder: OutlineInputBorder(
-              borderSide:  BorderSide(color: AppColors.textColor1,width:2.dw),
+              borderSide:  BorderSide(color: AppColors.grey,width:2.dw),
               borderRadius: BorderRadius.circular(35.dw)
           ),
           focusedBorder: OutlineInputBorder(
-              borderSide:  BorderSide(color: AppColors.textColor1,width: 2.dw),
+              borderSide:  BorderSide(color: AppColors.grey,width: 2.dw),
               borderRadius: BorderRadius.circular(35.dw)
           ),
           contentPadding: EdgeInsets.all(10.dw),
           hintText: hintText,
           hintStyle:  TextStyle(
-              fontSize: 14.dw,
-              color: AppColors.textColor1
+              fontSize: 16.dw,
+              color: AppColors.grey
           )
       ),
     ),

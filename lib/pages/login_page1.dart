@@ -22,24 +22,16 @@ class LoginPage1 extends StatelessWidget {
               ),
             ),
 
-             Positioned(
-              top:80.dh,
-              left: 70.dw,
-              child: Text("LOGIN",style: TextStyle(
-                  color: AppColors.white,
-                  fontSize: 30.dw,
-                  fontWeight: FontWeight.w500
-              ),),
-            ),
+
             Positioned(
-                top: MediaQuery.of(context).size.height*0.29,
+                top: MediaQuery.of(context).size.height*0.27,
                 left: 100.dw,
                 right: 100.dw,
                 child: Image.asset("assets/images/minda.png",alignment: Alignment.center,)),
             Positioned(
               top: MediaQuery.of(context).size.height*0.4,
               left: 20.dw,
-              right: 0,
+              right: 20.dw,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
@@ -84,7 +76,7 @@ class LoginPage1 extends StatelessWidget {
                             child:  Text("Forgot Password?",style: TextStyle(
                                 color: AppColors.blue,
                                 fontWeight: FontWeight.bold,
-                                fontSize: 15.dw
+                                fontSize: 18.dw
                             ),),
                           )
                         ],
@@ -111,21 +103,21 @@ class LoginPage1 extends StatelessWidget {
             ),
 
             Positioned(
-                bottom: 20.dh,
+                bottom: 150.dh,
                 left: 0,
                 right: 0,
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                      Text("Don't have an account? ",style: TextStyle(
-                        color: AppColors.grey,
+                        color: AppColors.black,
                         fontWeight: FontWeight.w500,
-                        fontSize: 18.dw
+                        fontSize: 20.dw
                     ),),
-                    Text("Sign Up",style: TextStyle(
-                        color: AppColors.blue,
+                    Text(" Sign Up",style: TextStyle(
+                        color: AppColors.darkOrange,
                         fontWeight: FontWeight.bold,
-                        fontSize: 18.dw
+                        fontSize: 20.dw
                     ),),
                   ],
                 ))

@@ -10,7 +10,7 @@ class LayerOne extends StatelessWidget {
       width: MediaQuery.of(context).size.width,
       height: 654.dh,
       decoration:  BoxDecoration(
-        color: Colors.orange.shade100,
+        color: Colors.blue.shade200,
         borderRadius: BorderRadius.only(
             topLeft: Radius.circular(60.0.dw),
             bottomRight: Radius.circular(60.0.dw)

@@ -10,7 +10,7 @@ class LayerTwo extends StatelessWidget {
       width: 399.dw,
       height: 584.dh,
       decoration:  BoxDecoration(
-        color: Colors.orange.shade50,
+        color: Colors.blue.shade50,
         borderRadius: BorderRadius.only(
           topLeft: Radius.circular(60.0.dw),
           bottomRight: Radius.circular(60.0.dw),

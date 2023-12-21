@@ -13,7 +13,7 @@ class MyApp extends StatelessWidget{
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
         theme:  AppTheme.theme,
-        initialRoute:  AppRoutes.loginPage4,
+        initialRoute:  AppRoutes.loginPage2,
         routes: AppRoutes.getRoutes(context),
       ),
     );

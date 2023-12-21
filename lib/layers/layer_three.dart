@@ -116,7 +116,7 @@ class _LayerThreeState extends State<LayerThree> {
                   width: 100.dw,
                   height: 40.dh,
                   decoration:  BoxDecoration(
-                    color: Colors.orange,
+                    color: Colors.blue,
                     borderRadius: BorderRadius.only(
                         topLeft: Radius.circular(30.dw),
                         bottomRight: Radius.circular(30.dw)),
@@ -147,43 +147,11 @@ class _LayerThreeState extends State<LayerThree> {
               height: 30.dh,
             ),
             Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: <Widget>[
-                Container(
-                  width: 60.dw,
-                  height: 50.dh,
-                  decoration: BoxDecoration(
-                      border: Border.all(color: Colors.black),
-                      borderRadius:  BorderRadius.only(
-                          topLeft: Radius.circular(20.dw),
-                          bottomRight: Radius.circular(20.dw))),
-                  child: Image.asset(
-                    'assets/images/icon_google.png',
-                    width: 20.dw,
-                    height: 21.dh,
-                    color: AppColors.blue,
-                  ),
-                ),
-                 Text(
-                  'or',
-                  style: TextStyle(
-                      fontSize: 18.dw,
-                      fontFamily: 'Poppins-Regular',
-                      color: AppColors.grey),
-                ),
-                Container(
-                  width: 60.dw,
-                  height: 50.dh,
-                  decoration: BoxDecoration(
-                      border: Border.all(color: Colors.black),
-                      borderRadius:  BorderRadius.only(
-                          topLeft: Radius.circular(20.dw),
-                          bottomRight: Radius.circular(20.dw)),
-                  ),
-                  child: const Icon(Icons.facebook_outlined,color: AppColors.blue,)
-                ),
-              ],
-            )
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text("Don't have an account ?  ",style: TextStyle(fontSize: 20.dw,fontWeight: FontWeight.w500),),
+                Text("Sign Up ",style: TextStyle(fontSize: 20.dw,color: AppColors.blue,fontWeight: FontWeight.w500),),
+              ],)
           ],
         ),
       ),

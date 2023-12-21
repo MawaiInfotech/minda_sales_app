@@ -93,9 +93,9 @@ class _LoginPage4State extends State<LoginPage4> {
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 _buildTextField("Enter your email here...", Icons.email_outlined),
-                                 SizedBox(height: 10.dw,),
+                                 SizedBox(height: 20.dw,),
                                 _buildTextField("Enter your password", Icons.key),
-                                SizedBox(height: 20.dh,),
+                                SizedBox(height: 30.dh,),
                                 _buildLoginButton()
                               ],
                             ),
@@ -134,22 +134,26 @@ class _LoginPage4State extends State<LoginPage4> {
   }
 
   _buildLoginButton(){
-    return Container(
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: signInGradients
-        )
-      ),
-      child: ElevatedButton(onPressed: (){},
-          style: ElevatedButton.styleFrom(
-            backgroundColor: Colors.transparent
-          ),
-          child: Center(
-            child: Padding(
-              padding:  EdgeInsets.all(13.0.dw),
-              child: const Text("Login",style: TextStyle(fontSize: 20,fontWeight: FontWeight.bold),),
-            ),
+    return Align(
+      alignment: Alignment.centerRight,
+      child: Container(
+        width: 170.dw,
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            colors: signInGradients
           )
+        ),
+        child: ElevatedButton(onPressed: (){},
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.transparent
+            ),
+            child: Center(
+              child: Padding(
+                padding:  EdgeInsets.symmetric(vertical: 12.0.dw),
+                child: const Text("Login",style: TextStyle(fontSize: 20,fontWeight: FontWeight.bold),),
+              ),
+            )
+        ),
       ),
     );
   }

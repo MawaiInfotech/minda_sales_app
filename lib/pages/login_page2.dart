@@ -13,13 +13,14 @@ class LoginPage2 extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Container(
-        decoration: const BoxDecoration(
+        decoration:  BoxDecoration(
             gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
                 colors: [
-                  AppColors.orange,
-                  AppColors.white
+                  AppColors.white,
+                  AppColors.blue,
+
                 ]
             )
         ),

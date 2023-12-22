@@ -103,13 +103,12 @@ class _LoginPage4State extends State<LoginPage4> {
                                   children: [
                                     Text("Don't have an account ?  ",style: TextStyle(fontSize: 20.dw,fontWeight: FontWeight.bold),),
                                     Text("Sign Up ",style: TextStyle(fontSize: 20.dw,color: AppColors.blue,fontWeight: FontWeight.bold),),
-                                  ],)
+                                  ],
+                                ),
                               ],
                             ),
                           ),
                         ),
-
-
                       ],
                     ),
                   ),
@@ -137,7 +136,7 @@ class _LoginPage4State extends State<LoginPage4> {
 
   _buildLoginButton(){
     return Align(
-      alignment: Alignment.centerRight,
+      alignment: Alignment.center,
       child: Container(
         width: 170.dw,
         decoration: BoxDecoration(

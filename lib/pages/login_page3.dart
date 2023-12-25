@@ -146,8 +146,8 @@ class _LoginPage3State extends State<LoginPage3> {
     return AnimatedPositioned(
         duration: const Duration(milliseconds: 500),
         curve: Curves.easeInOut,
-        top: isSignupScreen ? MediaQuery.of(context).size.height*0.65
-            : MediaQuery.of(context).size.height*0.63,
+        top: isSignupScreen ? 560.dh
+            : 540.dh,
         left: 0,
         right: 0,
         child: Center(

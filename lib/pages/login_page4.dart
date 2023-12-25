@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:minda_sales/themes/app_colors.dart';
 import 'package:minda_sales/utils/screen_size_config.dart';
 
+import '../routes/app_routes.dart';
+
 class LoginPage4 extends StatefulWidget {
   const LoginPage4({super.key});
 
@@ -102,7 +104,11 @@ class _LoginPage4State extends State<LoginPage4> {
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
                                     Text("Don't have an account ?  ",style: TextStyle(fontSize: 18.dw,fontWeight: FontWeight.bold),),
-                                    Text("Sign Up ",style: TextStyle(fontSize: 18.dw,color: AppColors.blue,fontWeight: FontWeight.bold),),
+                                    InkWell(
+                                      onTap: (){
+                                        Navigator.pushNamed(context, AppRoutes.signupPage4);
+                                      },
+                                        child: Text("Sign Up ",style: TextStyle(fontSize: 18.dw,color: AppColors.blue,fontWeight: FontWeight.bold),)),
                                   ],
                                 ),
                               ],

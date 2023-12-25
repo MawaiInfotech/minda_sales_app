@@ -19,21 +19,26 @@ class _LoginPageState extends State<LoginPage> {
     return Scaffold(
         body: Container(
       width: double.infinity,
+          height: MediaQuery.of(context).size.height*1,
       decoration: const BoxDecoration(
           image: DecorationImage(
-              image: AssetImage("assets/images/bg1.jpg"), fit: BoxFit.cover)),
+              image: AssetImage("assets/images/bg1.jpg"), fit: BoxFit.fill)),
       padding: EdgeInsets.only(top: 10.0.dh),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
+      child: SingleChildScrollView(
+        child: Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
 
-          Image.asset(
-            "assets/images/mindaIcon.png",
-            scale: 2.5,
+              Image.asset(
+                "assets/images/mindaIcon.png",
+                scale: 2.5,
+              ),
+              _buildFormCard(),
+             _sizeBox,
+            ],
           ),
-          _buildFormCard(),
-         _sizeBox,
-        ],
+        ),
       ),
     ));
   }

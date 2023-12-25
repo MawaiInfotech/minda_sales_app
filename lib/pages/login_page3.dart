@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:minda_sales/themes/app_colors.dart';
-import 'package:minda_sales/utils/screen_size_config.dart';
 
 class LoginPage3 extends StatefulWidget {
   const LoginPage3({Key? key}) : super(key: key);
@@ -184,11 +183,11 @@ class _LoginPage3State extends State<LoginPage3> {
       child: Column(
         children: [
 
-          buildTextField(Icons.person_outline,'User Name',false,false),
+          buildTextField(Icons.person_outline,'User Name',false),
           const SizedBox(height: 10,),
-          buildTextField(Icons.email_outlined,'User Code',false,false),
+          buildTextField(Icons.person,'User Code',false),
           const SizedBox(height: 10,),
-          buildTextField(Icons.key_outlined,'password',false,false),
+          buildTextField(Icons.key_outlined,'password',false),
 
         ],
       ),
@@ -200,9 +199,9 @@ class _LoginPage3State extends State<LoginPage3> {
       margin:  const EdgeInsets.only(top: 20),
       child: Column(
         children: [
-          buildTextField(Icons.person, 'Enter user code', false, true),
+          buildTextField(Icons.person, 'Enter user code', false, ),
           const SizedBox(height: 10,),
-          buildTextField(Icons.lock_outline, '********', true, false),
+          buildTextField(Icons.lock_outline, '********', true, ),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween ,
             children: [
@@ -237,13 +236,12 @@ class _LoginPage3State extends State<LoginPage3> {
 }
 
 Widget buildTextField(
-    IconData icon, String hintText, bool isPassword, bool isEmail
+    IconData icon, String hintText, bool isPassword,
     ) {
   return Padding(
     padding:  const EdgeInsets.only(bottom: 8.0),
     child: TextField(
       obscureText: isPassword,
-      keyboardType: isEmail ? TextInputType.emailAddress : TextInputType.text,
       decoration: InputDecoration(
           prefixIcon:  Icon(icon,color: AppColors.black,),
           enabledBorder: OutlineInputBorder(

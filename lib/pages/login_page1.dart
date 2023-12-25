@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:minda_sales/themes/app_colors.dart';
 import 'package:minda_sales/utils/screen_size_config.dart';
 
+import '../routes/app_routes.dart';
+
 class LoginPage1 extends StatelessWidget {
   const LoginPage1({super.key});
 
@@ -141,11 +143,16 @@ class LoginPage1 extends StatelessWidget {
                         fontWeight: FontWeight.w500,
                         fontSize: 20.dw
                     ),),
-                    Text(" Sign Up",style: TextStyle(
-                        color: AppColors.darkOrange,
-                        fontWeight: FontWeight.bold,
-                        fontSize: 20.dw
-                    ),),
+                    TextButton(
+                      onPressed: () {
+                        Navigator.pushNamed(context, AppRoutes.signupPage1);
+                      },
+                      child: Text(" Sign Up",style: TextStyle(
+                          color: AppColors.darkOrange,
+                          fontWeight: FontWeight.bold,
+                          fontSize: 20.dw
+                      ),),
+                    ),
                   ],
                 ))
           ],

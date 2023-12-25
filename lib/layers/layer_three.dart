@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:minda_sales/utils/screen_size_config.dart';
 
+import '../routes/app_routes.dart';
 import '../themes/app_colors.dart';
 
 class LayerThree extends StatefulWidget {
@@ -123,7 +124,7 @@ class _LayerThreeState extends State<LayerThree> {
                   ),
                   child: Center(
                     child: Text(
-                      'Sign In',
+                      'Login',
                       textAlign: TextAlign.center,
                       style: TextStyle(
                           color: Colors.white,
@@ -150,7 +151,11 @@ class _LayerThreeState extends State<LayerThree> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text("Don't have an account ?  ",style: TextStyle(fontSize: 17.dw,fontWeight: FontWeight.w500),),
-                  Text("Sign Up ",style: TextStyle(fontSize: 17.dw,color: AppColors.blue,fontWeight: FontWeight.w500),),
+                  InkWell(
+                      onTap: (){
+                        Navigator.pushNamed(context, AppRoutes.signupPage2);
+                      },
+                      child: Text("Sign Up ",style: TextStyle(fontSize: 17.dw,color: AppColors.blue,fontWeight: FontWeight.w500),)),
                 ],),
 
           ],

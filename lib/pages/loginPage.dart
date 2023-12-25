@@ -26,9 +26,10 @@ class _LoginPageState extends State<LoginPage> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-         _sizeBox,
+
           Image.asset(
-            "assets/images/minda.png",
+            "assets/images/mindaIcon.png",
+            scale: 2.5,
           ),
           _buildFormCard(),
          _sizeBox,
@@ -50,7 +51,7 @@ class _LoginPageState extends State<LoginPage> {
               ),
               TextFormField(
                 decoration: InputDecoration(
-                    hintText: "Email Address",
+                    hintText: "User Code",
                     hintStyle: TextStyle(
                       color: AppColors.grey.shade800,
                       fontSize: 20.dw,

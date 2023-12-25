@@ -22,10 +22,10 @@ class LoginPage1 extends StatelessWidget {
               ),
             ),
             Positioned(
-                top: MediaQuery.of(context).size.height*0.25,
-                left: 100.dw,
-                right: 100.dw,
-                child: Image.asset("assets/images/minda.png",alignment: Alignment.center,)),
+                top: MediaQuery.of(context).size.height*0.18,
+                left: 10.dw,
+                right: 10.dw,
+                child: Image.asset("assets/images/mindaIcon.png",alignment: Alignment.center,scale: 2.5,)),
             Positioned(
               top: MediaQuery.of(context).size.height*0.35,
               left: 20.dw,
@@ -40,12 +40,12 @@ class LoginPage1 extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text("Username",style: TextStyle(color: Colors.black,fontSize: 20.dw,fontWeight: FontWeight.bold),),
+                          Text("User Code",style: TextStyle(color: Colors.black,fontSize: 20.dw,fontWeight: FontWeight.bold),),
                           SizedBox(height: 5.dh,),
                           TextFormField(
                             decoration:  InputDecoration(
                                 prefixIcon: Icon(Icons.person,size: 25.dw,color: AppColors.grey.shade700,),
-                                hintText: "Enter your email here..",
+                                hintText: "Enter your User Code",
                                 hintStyle: TextStyle(
                                     color: AppColors.grey,
                                     fontSize: 20.dw,

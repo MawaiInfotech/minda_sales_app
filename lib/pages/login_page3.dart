@@ -38,15 +38,15 @@ class _LoginPage3State extends State<LoginPage3> {
                 top: 120,
                 child: Column(
                   children: [
-                    Image.asset("assets/images/minda.png",alignment: Alignment.center,),
-                    SizedBox(height: 80,),
+                    Image.asset("assets/images/mindaIcon.png",alignment: Alignment.center,scale: 2.5,),
+                    const SizedBox(height: 40,),
                     AnimatedContainer(
                       duration: const Duration(milliseconds: 500),
                       curve: Curves.easeInOut,
 
-                      padding:  EdgeInsets.only(left:20,right: 20,top: 20,bottom: 40),
+                      padding:  const EdgeInsets.only(left:20,right: 20,top: 20,bottom: 40),
                       width: MediaQuery.of(context).size.width-40,
-                      margin:  EdgeInsets.symmetric(horizontal: 20),
+                      margin:  const EdgeInsets.symmetric(horizontal: 20),
                       decoration: BoxDecoration(
                           color: AppColors.white,
                           borderRadius: BorderRadius.circular(15),
@@ -81,7 +81,7 @@ class _LoginPage3State extends State<LoginPage3> {
                                       ),
                                       if(!isSignupScreen)
                                         Container(
-                                          margin:  EdgeInsets.only(top: 5),
+                                          margin:  const EdgeInsets.only(top: 5),
                                           height: 3,
                                           width: 55,
                                           color: AppColors.orange,
@@ -107,7 +107,7 @@ class _LoginPage3State extends State<LoginPage3> {
                                       ),
                                       if(isSignupScreen)
                                         Container(
-                                          margin:  EdgeInsets.only(top: 5),
+                                          margin:  const EdgeInsets.only(top: 5),
                                           height: 3,
                                           width: 70,
                                           color: AppColors.orange,
@@ -140,15 +140,15 @@ class _LoginPage3State extends State<LoginPage3> {
     return AnimatedPositioned(
         duration: const Duration(milliseconds: 500),
         curve: Curves.easeInOut,
-        top: isSignupScreen ? 530
-            : 500,
+        top: isSignupScreen ? 560
+            : 535,
         left: 0,
         right: 0,
         child: Center(
           child: Container(
             height: 90,
             width: 90,
-            padding:  EdgeInsets.all(15),
+            padding:  const EdgeInsets.all(15),
             decoration: BoxDecoration(
                 color: AppColors.white,
                 borderRadius: BorderRadius.circular(50)
@@ -171,7 +171,7 @@ class _LoginPage3State extends State<LoginPage3> {
                       )
                   ]
               ),
-              child:  Icon(Icons.arrow_forward,color: AppColors.white,size: 35,),
+              child:  const Icon(Icons.arrow_forward,color: AppColors.white,size: 35,),
             ) : const Center(),
           ),
         )
@@ -180,14 +180,14 @@ class _LoginPage3State extends State<LoginPage3> {
 
   buildSignupSection() {
     return Container(
-      margin:  EdgeInsets.only(top: 25),
+      margin:  const EdgeInsets.only(top: 25),
       child: Column(
         children: [
 
           buildTextField(Icons.person_outline,'User Name',false,false),
-          SizedBox(height: 10,),
-          buildTextField(Icons.email_outlined,'email',false,false),
-          SizedBox(height: 10,),
+          const SizedBox(height: 10,),
+          buildTextField(Icons.email_outlined,'User Code',false,false),
+          const SizedBox(height: 10,),
           buildTextField(Icons.key_outlined,'password',false,false),
 
         ],
@@ -197,11 +197,11 @@ class _LoginPage3State extends State<LoginPage3> {
 
   Container  buildSignInScreen() {
     return Container(
-      margin:  EdgeInsets.only(top: 20),
+      margin:  const EdgeInsets.only(top: 20),
       child: Column(
         children: [
-          buildTextField(Icons.mail_outline, 'Info@gmail.com', false, true),
-          SizedBox(height: 10,),
+          buildTextField(Icons.mail_outline, 'Enter user code', false, true),
+          const SizedBox(height: 10,),
           buildTextField(Icons.lock_outline, '********', true, false),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween ,
@@ -216,14 +216,14 @@ class _LoginPage3State extends State<LoginPage3> {
                         });
                       }
                   ),
-                   Text('Remember me',style: TextStyle(
+                   const Text('Remember me',style: TextStyle(
                       fontSize: 13,color: AppColors.black
                   ),)
                 ],
               ),
               TextButton(
                   onPressed: (){},
-                  child:  Text("Forgot Password?",style: TextStyle(
+                  child:  const Text("Forgot Password?",style: TextStyle(
                       fontSize: 13,
                       color: AppColors.blue
                   ),)
@@ -240,23 +240,23 @@ Widget buildTextField(
     IconData icon, String hintText, bool isPassword, bool isEmail
     ) {
   return Padding(
-    padding:  EdgeInsets.only(bottom: 8.0),
+    padding:  const EdgeInsets.only(bottom: 8.0),
     child: TextField(
       obscureText: isPassword,
       keyboardType: isEmail ? TextInputType.emailAddress : TextInputType.text,
       decoration: InputDecoration(
           prefixIcon:  Icon(icon,color: AppColors.black,),
           enabledBorder: OutlineInputBorder(
-              borderSide:  BorderSide(color: AppColors.grey,width:2),
+              borderSide:  const BorderSide(color: AppColors.grey,width:2),
               borderRadius: BorderRadius.circular(35)
           ),
           focusedBorder: OutlineInputBorder(
-              borderSide:  BorderSide(color: AppColors.grey,width: 2),
+              borderSide:  const BorderSide(color: AppColors.grey,width: 2),
               borderRadius: BorderRadius.circular(35)
           ),
-          contentPadding: EdgeInsets.all(10),
+          contentPadding: const EdgeInsets.all(10),
           hintText: hintText,
-          hintStyle:  TextStyle(
+          hintStyle:  const TextStyle(
               fontSize: 16,
               color: AppColors.grey
           )

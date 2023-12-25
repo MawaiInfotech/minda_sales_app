@@ -26,7 +26,7 @@ class _LayerThreeState extends State<LayerThree> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
              Text(
-              'Username',
+              'User Code',
               style: TextStyle(
                   fontFamily: 'Poppins-Medium',
                   fontSize: 24.dw,
@@ -37,7 +37,7 @@ class _LayerThreeState extends State<LayerThree> {
               child: TextField(
                 decoration: InputDecoration(
                   border: UnderlineInputBorder(),
-                  hintText: 'Enter User ID or Email',
+                  hintText: 'Enter User Code',
                   hintStyle: TextStyle(color: AppColors.grey),
                 ),
               ),

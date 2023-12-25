@@ -36,7 +36,7 @@ class _LoginPage4State extends State<LoginPage4> {
                   height: MediaQuery.of(context).size.height / 2.5,
                 ),
               ),
-              Positioned(top:170.dh,right:50.dw,child: Image.asset("assets/images/minda.png"))
+              Positioned(top:170.dh,right:50.dw,child: Image.asset("assets/images/mindaIcon.png",scale: 2.5,))
             ],
 
           ),
@@ -92,7 +92,7 @@ class _LoginPage4State extends State<LoginPage4> {
                             child: Column(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                _buildTextField("Enter your email here...", Icons.email_outlined),
+                                _buildTextField("Enter your user code", Icons.email_outlined),
                                  SizedBox(height: 20.dw,),
                                 _buildTextField("Enter your password", Icons.key),
                                 SizedBox(height: 30.dh,),

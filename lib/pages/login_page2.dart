@@ -27,9 +27,10 @@ class LoginPage2 extends StatelessWidget {
         child: Stack(
           children: <Widget>[
             Positioned(
-                top: MediaQuery.of(context).size.height * 0.1,
-                left: 100.dw,
-                child: Image.asset("assets/images/minda.png")),
+                top: MediaQuery.of(context).size.height * 0.05,
+                left: 10.dw,
+                right: 10.dw,
+                child: Image.asset("assets/images/mindaIcon.png",scale: 2.5,)),
             Positioned(
                 top: MediaQuery.of(context).size.height * 0.3,
                 right: 0,

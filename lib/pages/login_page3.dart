@@ -31,11 +31,7 @@ class _LoginPage3State extends State<LoginPage3> {
         ),
         child: Stack(
           children: [
-
-
-
             buildBottomHalfContainer(true),
-
             AnimatedPositioned(
                 duration: const Duration(milliseconds: 500),
                 curve: Curves.easeInOut,
@@ -133,8 +129,6 @@ class _LoginPage3State extends State<LoginPage3> {
                 )
             ),
             buildBottomHalfContainer(false),
-
-
           ],
         ),
       ),

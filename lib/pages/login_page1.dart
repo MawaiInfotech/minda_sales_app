@@ -165,12 +165,8 @@ class CustomShape extends CustomPainter {
     path.lineTo(size.width, 0);
     path.lineTo(size.width, size.height);
     path.lineTo(0, size.height);
-    path.cubicTo(size.width * 0, size.height * 1, size.width * 0.25,
-        size.height * 0.2, size.width * 0.3, 0);
-
-
+    path.cubicTo(size.width * 0, size.height * 1, size.width * 0.25, size.height * 0.2, size.width * 0.3, 0);
     path.close();
-
     canvas.drawPath(path, paint);
   }
 

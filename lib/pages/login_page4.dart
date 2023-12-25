@@ -92,7 +92,7 @@ class _LoginPage4State extends State<LoginPage4> {
                             child: Column(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                _buildTextField("Enter your user code", Icons.email_outlined),
+                                _buildTextField("Enter your user code", Icons.person),
                                  SizedBox(height: 10.dw,),
                                 _buildTextField("Enter your password", Icons.key),
                                 SizedBox(height: 20.dh,),

@@ -1,5 +1,6 @@
 import 'package:animated_splash_screen/animated_splash_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:minda_sales/pages/loginPage.dart';
 import 'package:minda_sales/pages/login_page1.dart';
 import 'package:minda_sales/pages/login_page2.dart';
 import 'package:minda_sales/pages/login_page3.dart';
@@ -25,7 +26,7 @@ class MyApp extends StatelessWidget{
             duration: 2000,
             animationDuration:const Duration(milliseconds: 2000),
             splash: 'assets/images/mindaIcon.png',
-            nextScreen: const LoginPage3(),
+            nextScreen: const LoginPage4(),
             splashIconSize: 2000.0,
             splashTransition: SplashTransition.scaleTransition,
             backgroundColor: Colors.white),

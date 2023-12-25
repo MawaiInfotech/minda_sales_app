@@ -66,7 +66,7 @@ class _LoginPageState extends State<LoginPage> {
                         borderSide:
                         BorderSide(color: AppColors.orange.shade300)),
                     prefixIcon: Icon(
-                      Icons.email,
+                      Icons.person,
                       color: AppColors.black,
                       size: 25.dw,
                     )),

@@ -200,7 +200,7 @@ class _LoginPage3State extends State<LoginPage3> {
       margin:  const EdgeInsets.only(top: 20),
       child: Column(
         children: [
-          buildTextField(Icons.mail_outline, 'Enter user code', false, true),
+          buildTextField(Icons.person, 'Enter user code', false, true),
           const SizedBox(height: 10,),
           buildTextField(Icons.lock_outline, '********', true, false),
           Row(

@@ -36,7 +36,7 @@ class _LoginPage4State extends State<LoginPage4> {
                   height: MediaQuery.of(context).size.height / 2.5,
                 ),
               ),
-              Positioned(top:170.dh,right:50.dw,child: Image.asset("assets/images/mindaIcon.png",scale: 2.5,))
+              Positioned(top:160.dh,right:40.dw,child: Image.asset("assets/images/mindaIcon.png",scale: 2.5,))
             ],
 
           ),
@@ -77,7 +77,7 @@ class _LoginPage4State extends State<LoginPage4> {
                   ),
                 ),
                 Padding(
-                  padding:  EdgeInsets.only(top:20.dh,right: 30.dw),
+                  padding:  EdgeInsets.only(right: 30.dw),
                   child: SingleChildScrollView(
                     child: Column(
                       children: [
@@ -93,16 +93,16 @@ class _LoginPage4State extends State<LoginPage4> {
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 _buildTextField("Enter your user code", Icons.email_outlined),
-                                 SizedBox(height: 20.dw,),
+                                 SizedBox(height: 10.dw,),
                                 _buildTextField("Enter your password", Icons.key),
-                                SizedBox(height: 30.dh,),
+                                SizedBox(height: 20.dh,),
                                 _buildLoginButton(),
-                                SizedBox(height: 30.dw,),
+                                SizedBox(height: 20.dw,),
                                 Row(
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
-                                    Text("Don't have an account ?  ",style: TextStyle(fontSize: 20.dw,fontWeight: FontWeight.bold),),
-                                    Text("Sign Up ",style: TextStyle(fontSize: 20.dw,color: AppColors.blue,fontWeight: FontWeight.bold),),
+                                    Text("Don't have an account ?  ",style: TextStyle(fontSize: 18.dw,fontWeight: FontWeight.bold),),
+                                    Text("Sign Up ",style: TextStyle(fontSize: 18.dw,color: AppColors.blue,fontWeight: FontWeight.bold),),
                                   ],
                                 ),
                               ],
@@ -128,6 +128,7 @@ class _LoginPage4State extends State<LoginPage4> {
          // border: InputBorder.none,
           hintText: hintText,
           hintStyle: TextStyle(color: AppColors.grey, fontSize: 18.dw),
+        contentPadding: EdgeInsets.all(10.dw),
         enabledBorder: _border(),
         focusedBorder: _border()
       ),

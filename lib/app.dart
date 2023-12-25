@@ -1,8 +1,12 @@
 import 'package:animated_splash_screen/animated_splash_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:minda_sales/pages/login_page1.dart';
+import 'package:minda_sales/pages/login_page2.dart';
+import 'package:minda_sales/pages/login_page3.dart';
 import 'package:minda_sales/pages/login_page4.dart';
 import 'package:minda_sales/routes/app_routes.dart';
 import 'package:minda_sales/themes/app_theme.dart';
+import 'package:minda_sales/utils/screen_size_config.dart';
 import 'package:minda_sales/widgets/screen_size_init.dart';
 
 class MyApp extends StatelessWidget{
@@ -19,10 +23,11 @@ class MyApp extends StatelessWidget{
         routes: AppRoutes.getRoutes(context),
         home: AnimatedSplashScreen(
             duration: 2000,
-            animationDuration:Duration(milliseconds: 1000),
+            animationDuration:const Duration(milliseconds: 2000),
             splash: 'assets/images/mindaIcon.png',
-            nextScreen: LoginPage4(),
-            splashTransition: SplashTransition.rotationTransition,
+            nextScreen: const LoginPage3(),
+            splashIconSize: 2000.0,
+            splashTransition: SplashTransition.scaleTransition,
             backgroundColor: Colors.white),
       ),
     );

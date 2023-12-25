@@ -47,7 +47,7 @@ class _LoginPageState extends State<LoginPage> {
           child: Column(
             children: [
               SizedBox(
-                height: 70.dh,
+                height: 20.dh,
               ),
               TextFormField(
                 decoration: InputDecoration(
@@ -56,6 +56,7 @@ class _LoginPageState extends State<LoginPage> {
                       color: AppColors.grey.shade800,
                       fontSize: 20.dw,
                     ),
+                    contentPadding: EdgeInsets.all(10.dw),
                     enabledBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(5),
                         borderSide:
@@ -81,6 +82,7 @@ class _LoginPageState extends State<LoginPage> {
                       color: AppColors.grey.shade800,
                       fontSize: 20.dw,
                     ),
+                    contentPadding: EdgeInsets.all(10.dw),
                     enabledBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(5),
                         borderSide:
@@ -116,12 +118,12 @@ class _LoginPageState extends State<LoginPage> {
                 //width: 300.dw,
                 decoration: BoxDecoration(
                     color: AppColors.darkOrange,
-                    borderRadius: BorderRadius.circular(10.dw)),
+                    borderRadius: BorderRadius.circular(5.dw)),
                 child: Center(
                   child: Text(
                     "Login",
                     style: TextStyle(
-                        color: AppColors.white, fontSize: 25.dw),
+                        color: AppColors.white, fontSize: 20.dw),
                   ),
                 ),
               ),

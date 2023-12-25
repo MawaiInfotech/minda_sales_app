@@ -22,7 +22,7 @@ class LoginPage1 extends StatelessWidget {
               ),
             ),
             Positioned(
-                top: MediaQuery.of(context).size.height*0.18,
+                top: 130.dh,
                 left: 10.dw,
                 right: 10.dw,
                 child: Image.asset("assets/images/mindaIcon.png",alignment: Alignment.center,scale: 2.5,)),
@@ -46,6 +46,7 @@ class LoginPage1 extends StatelessWidget {
                             decoration:  InputDecoration(
                                 prefixIcon: Icon(Icons.person,size: 25.dw,color: AppColors.grey.shade700,),
                                 hintText: "Enter your User Code",
+                                contentPadding: EdgeInsets.all(10.dw),
                                 hintStyle: TextStyle(
                                     color: AppColors.grey,
                                     fontSize: 20.dw,
@@ -79,6 +80,7 @@ class LoginPage1 extends StatelessWidget {
                                     fontSize: 20.dw,
                                     fontWeight: FontWeight.w500
                                 ),
+                                contentPadding: EdgeInsets.all(10.dw),
                                 enabledBorder: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(5.dw),
                                     borderSide: BorderSide(

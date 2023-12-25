@@ -35,11 +35,11 @@ class _LoginPage3State extends State<LoginPage3> {
             AnimatedPositioned(
                 duration: const Duration(milliseconds: 500),
                 curve: Curves.easeInOut,
-                top: 120,
+                top: 40,
                 child: Column(
                   children: [
                     Image.asset("assets/images/mindaIcon.png",alignment: Alignment.center,scale: 2.5,),
-                    const SizedBox(height: 40,),
+                    const SizedBox(height: 20,),
                     AnimatedContainer(
                       duration: const Duration(milliseconds: 500),
                       curve: Curves.easeInOut,
@@ -140,8 +140,8 @@ class _LoginPage3State extends State<LoginPage3> {
     return AnimatedPositioned(
         duration: const Duration(milliseconds: 500),
         curve: Curves.easeInOut,
-        top: isSignupScreen ? 560
-            : 535,
+        top: isSignupScreen ? 460
+            : 440,
         left: 0,
         right: 0,
         child: Center(

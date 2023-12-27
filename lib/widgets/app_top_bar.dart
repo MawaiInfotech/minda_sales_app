@@ -1,6 +1,4 @@
-import 'package:minda_sales/routes/app_routes.dart';
 import 'package:minda_sales/utils/screen_size_config.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import '../themes/app_colors.dart';
 

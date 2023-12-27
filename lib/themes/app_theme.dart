@@ -5,7 +5,6 @@ class AppTheme {
   static final theme = ThemeData(
       fontFamily: "RaleWay",
       primaryTextTheme: const TextTheme(),
-      backgroundColor: Colors.white,
-      scaffoldBackgroundColor: Colors.white,
+     // scaffoldBackgroundColor: Colors.white, colorScheme: const ColorScheme(background: Colors.white),
   );
 }

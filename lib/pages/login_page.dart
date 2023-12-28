@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:minda_sales/routes/app_routes.dart';
 import 'package:minda_sales/themes/app_colors.dart';
+import 'package:minda_sales/utils/screen_size_config.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({Key? key}) : super(key: key);
@@ -11,20 +12,21 @@ class LoginPage extends StatefulWidget {
 }
 
 class _LoginPageState extends State<LoginPage> {
+
   bool isSignupScreen = false;
+
   bool isRememberMe = false;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: Container(
-        decoration: BoxDecoration(
-            gradient: LinearGradient(
+        width: ScreenSizeConfig.getFullWidth,
+        decoration: BoxDecoration(gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
                 colors: [
               AppColors.orangeShade100,
-              // AppColors.backgroundColor,
               AppColors.lightBlue
             ])),
         child: Stack(
@@ -33,32 +35,29 @@ class _LoginPageState extends State<LoginPage> {
             AnimatedPositioned(
                 duration: const Duration(milliseconds: 500),
                 curve: Curves.easeInOut,
-                top: 40,
+              //  top: 40,
                 child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     Image.asset(
                       "assets/images/mindaIcon.png",
                       alignment: Alignment.center,
-                      scale: 2.5,
-                    ),
-                    const SizedBox(
-                      height: 20,
+                      scale: 2.dw,
                     ),
                     AnimatedContainer(
                       duration: const Duration(milliseconds: 500),
                       curve: Curves.easeInOut,
-                      padding: const EdgeInsets.only(
-                          left: 20, right: 20, top: 20, bottom: 40),
-                      width: MediaQuery.of(context).size.width - 40,
-                      margin: const EdgeInsets.symmetric(horizontal: 20),
+                      padding: EdgeInsets.only(left: 20.dw, right: 20.dw, top: 20.dh, bottom: 40.dh),
+                      margin: EdgeInsets.symmetric(horizontal: 20.dh),
                       decoration: BoxDecoration(
                           color: AppColors.white,
-                          borderRadius: BorderRadius.circular(15),
+                          borderRadius: BorderRadius.circular(20.dw),
                           boxShadow: [
                             BoxShadow(
                                 color: AppColors.black.withOpacity(0.3),
-                                blurRadius: 15,
-                                spreadRadius: 5),
+                                blurRadius: 15.dw,
+                                spreadRadius: 5.dw),
                           ]),
                       child: SingleChildScrollView(
                         child: Column(
@@ -77,7 +76,7 @@ class _LoginPageState extends State<LoginPage> {
                                       Text(
                                         'LOGIN',
                                         style: TextStyle(
-                                            fontSize: 20,
+                                            fontSize: 20.dw,
                                             fontWeight: FontWeight.bold,
                                             color: !isSignupScreen
                                                 ? AppColors.blue
@@ -85,7 +84,7 @@ class _LoginPageState extends State<LoginPage> {
                                       ),
                                       if (!isSignupScreen)
                                         Container(
-                                          margin: const EdgeInsets.only(top: 5),
+                                          margin: EdgeInsets.only(top: 5.dw),
                                           height: 3,
                                           width: 55,
                                           color: AppColors.orange,
@@ -104,7 +103,7 @@ class _LoginPageState extends State<LoginPage> {
                                       Text(
                                         'SIGNUP',
                                         style: GoogleFonts.inter(
-                                            fontSize: 19,
+                                            fontSize: 20.dw,
                                             fontWeight: FontWeight.bold,
                                             color: isSignupScreen
                                                 ? AppColors.blue
@@ -112,9 +111,9 @@ class _LoginPageState extends State<LoginPage> {
                                       ),
                                       if (isSignupScreen)
                                         Container(
-                                          margin: const EdgeInsets.only(top: 5),
-                                          height: 3,
-                                          width: 70,
+                                          margin: EdgeInsets.only(top: 5.dw),
+                                          height: 3.dw,
+                                          width: 70.dw,
                                           color: AppColors.orange,
                                         )
                                     ],
@@ -141,14 +140,14 @@ class _LoginPageState extends State<LoginPage> {
     return AnimatedPositioned(
         duration: const Duration(milliseconds: 500),
         curve: Curves.easeInOut,
-        top: isSignupScreen ? 460 : 440,
-        left: 0,
-        right: 0,
+        top: isSignupScreen ? 640.dw : 620.dw,
+        left: 0.dw,
+        right: 0.dw,
         child: Center(
           child: Container(
-            height: 90,
-            width: 90,
-            padding: const EdgeInsets.all(15),
+            height: 90.dw,
+            width: 90.dh,
+            padding: EdgeInsets.all(15.dw),
             decoration: BoxDecoration(
                 color: AppColors.white,
                 borderRadius: BorderRadius.circular(50)),
@@ -162,12 +161,12 @@ class _LoginPageState extends State<LoginPage> {
                             ],
                             begin: Alignment.topLeft,
                             end: Alignment.bottomRight),
-                        borderRadius: BorderRadius.circular(30),
+                        borderRadius: BorderRadius.circular(30.dw),
                         boxShadow: [
                           if (showShadow)
                             BoxShadow(
                                 color: AppColors.black.withOpacity(.3),
-                                spreadRadius: 1.5,
+                                spreadRadius: 1.5.dw,
                                 blurRadius: 10,
                                 offset: const Offset(1, 2))
                         ]),
@@ -178,7 +177,7 @@ class _LoginPageState extends State<LoginPage> {
                       icon: Icon(
                         Icons.arrow_forward,
                         color: AppColors.white,
-                        size: 35,
+                        size: 35.dw,
                       ),
                     ),
                   )
@@ -189,17 +188,13 @@ class _LoginPageState extends State<LoginPage> {
 
   buildSignupSection() {
     return Container(
-      margin: const EdgeInsets.only(top: 25),
+      height: 220.dh,
+      margin: EdgeInsets.only(top: 25.dw),
       child: Column(
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
           buildTextField(Icons.person_outline, 'User Name', false),
-          const SizedBox(
-            height: 10,
-          ),
           buildTextField(Icons.person, 'User Code', false),
-          const SizedBox(
-            height: 10,
-          ),
           buildTextField(Icons.key_outlined, 'password', false),
         ],
       ),
@@ -208,7 +203,7 @@ class _LoginPageState extends State<LoginPage> {
 
   Container buildSignInScreen() {
     return Container(
-      margin: const EdgeInsets.only(top: 20),
+      margin:  EdgeInsets.only(top: 20.dw),
       child: Column(
         children: [
           buildTextField(
@@ -216,8 +211,8 @@ class _LoginPageState extends State<LoginPage> {
             'Enter user code',
             false,
           ),
-          const SizedBox(
-            height: 10,
+          SizedBox(
+            height: 10.dh,
           ),
           buildTextField(
             Icons.lock_outline,
@@ -236,17 +231,17 @@ class _LoginPageState extends State<LoginPage> {
                           isRememberMe = !isRememberMe;
                         });
                       }),
-                  const Text(
+                  Text(
                     'Remember me',
-                    style: TextStyle(fontSize: 13, color: AppColors.black),
+                    style: TextStyle(fontSize: 13.dw, color: AppColors.black),
                   )
                 ],
               ),
               TextButton(
                   onPressed: () {},
-                  child: const Text(
+                  child: Text(
                     "Forgot Password?",
-                    style: TextStyle(fontSize: 13, color: AppColors.blue),
+                    style: TextStyle(fontSize: 13.dw, color: AppColors.blue),
                   ))
             ],
           )
@@ -256,13 +251,9 @@ class _LoginPageState extends State<LoginPage> {
   }
 }
 
-Widget buildTextField(
-  IconData icon,
-  String hintText,
-  bool isPassword,
-) {
+Widget buildTextField(IconData icon, String hintText, bool isPassword){
   return Padding(
-    padding: const EdgeInsets.only(bottom: 8.0),
+    padding: EdgeInsets.only(bottom: 8.0.dw),
     child: TextField(
       obscureText: isPassword,
       decoration: InputDecoration(
@@ -271,14 +262,14 @@ Widget buildTextField(
             color: AppColors.black,
           ),
           enabledBorder: OutlineInputBorder(
-              borderSide: const BorderSide(color: AppColors.grey, width: 2),
-              borderRadius: BorderRadius.circular(35)),
+              borderSide: BorderSide(color: AppColors.grey, width: 2.dw),
+              borderRadius: BorderRadius.circular(35.dw)),
           focusedBorder: OutlineInputBorder(
-              borderSide: const BorderSide(color: AppColors.grey, width: 2),
-              borderRadius: BorderRadius.circular(35)),
-          contentPadding: const EdgeInsets.all(10),
+              borderSide: BorderSide(color: AppColors.grey, width: 2.dw),
+              borderRadius: BorderRadius.circular(35.dw)),
+          contentPadding: EdgeInsets.all(10.dw),
           hintText: hintText,
-          hintStyle: const TextStyle(fontSize: 16, color: AppColors.grey)),
+          hintStyle: TextStyle(fontSize: 16.dw, color: AppColors.grey)),
     ),
   );
 }

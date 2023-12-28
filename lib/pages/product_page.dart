@@ -42,6 +42,7 @@ class _ProductPageState extends State<ProductPage> {
       appBar: const AppTopBar(),
       body: Column(
         children: [
+          _buildBoldHeadingText("Products"),
           _buildSearchField(),
           Expanded(
             child: ListView(
@@ -57,6 +58,28 @@ class _ProductPageState extends State<ProductPage> {
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  _buildBoldHeadingText(String title){
+    return Padding(
+      padding: EdgeInsets.symmetric(vertical: 8.dw, horizontal: 8.dw),
+      child: Container(
+        width: ScreenSizeConfig.getFullWidth,
+        decoration:BoxDecoration(gradient: LinearGradient(
+            begin: Alignment.bottomLeft,
+            end: Alignment.topRight,
+            colors: [
+              AppColors.blue,
+              AppColors.orangeShade300
+            ])),
+        child: Padding(
+          padding: EdgeInsets.all(8.0.dw),
+          child: Text(title,
+            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20.dw),
+          ),
+        ),
       ),
     );
   }
@@ -86,21 +109,31 @@ class _ProductPageState extends State<ProductPage> {
   }
 
   _buildCard(){
-    return Card(
-      child: Padding(
-        padding: EdgeInsets.symmetric(vertical: 10.dw, horizontal: 5.dw),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-          children: [
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                _buildImageRow(),
-                _buildProductDetailsColumn()
-              ],
-            ),
-            _buildCartButtonRow(),
-          ],
+    return Container(
+      width: ScreenSizeConfig.getFullWidth,
+      decoration:BoxDecoration(gradient: LinearGradient(
+          begin: Alignment.bottomLeft,
+          end: Alignment.topRight,
+          colors: [
+            AppColors.blue,
+            AppColors.orangeShade300
+          ])),
+      child: Card(
+        child: Padding(
+          padding: EdgeInsets.symmetric(vertical: 10.dw, horizontal: 5.dw),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _buildImageRow(),
+                  _buildProductDetailsColumn()
+                ],
+              ),
+              _buildCartButtonRow(),
+            ],
+          ),
         ),
       ),
     );
@@ -138,6 +171,7 @@ class _ProductPageState extends State<ProductPage> {
               SizedBox(
                 height: 10.dw,
               ),
+              _buildItemQuantityRow()
             ],
           ),
         ));
@@ -229,37 +263,48 @@ class _ProductPageState extends State<ProductPage> {
 
   _buildPriceQuantityRow() {
     return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Container(
-          width: 200.dw,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(5.dw),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                "Price",
-                style: TextStyle(
-                    fontSize: 17.dw,
-                    color: Colors.grey.shade700,
-                    fontWeight: FontWeight.w500),
-              ),
-              Text(
-                NumberFormat.currency(
-                  symbol: '₹ ',
-                  locale: "HI",
-                  decimalDigits: 2,
-                ).format(1234),
-                style: TextStyle(
-                    fontSize: 17.dw,
-                    color: AppColors.black,
-                    fontWeight: FontWeight.w500),
-              ),
-              SizedBox(height: 20.dh,),
-              _buildItemQuantityRow()
-            ],
-          ),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              "Price",
+              style: TextStyle(
+                  fontSize: 17.dw,
+                  color: Colors.grey.shade700,
+                  fontWeight: FontWeight.w500),
+            ),
+            Text(
+              NumberFormat.currency(
+                symbol: '₹ ',
+                locale: "HI",
+                decimalDigits: 2,
+              ).format(12304),
+              maxLines: 2,
+              style: TextStyle(
+                  fontSize: 17.dw,
+
+                  color: AppColors.black,
+                  fontWeight: FontWeight.w500),
+            )
+          ],
+        ),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              "Pack QTY",
+              style: TextStyle(
+                  fontSize: 17.dw,
+                  color: Colors.grey.shade700,
+                  fontWeight: FontWeight.w500),
+            ),
+            Text("10",style: TextStyle(
+                fontSize: 17.dw,
+                color: AppColors.black,
+                fontWeight: FontWeight.w500),)
+          ],
         ),
       ],
     );
@@ -296,11 +341,13 @@ class _SomethingState extends State<Something> {
   @override
   Widget build(BuildContext context) {
     return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       children: [
         InkWell(
           onTap: widget.onSubtract,
           child: Container(
             padding: EdgeInsets.all(5.dw),
+            width: 60.dw,
             decoration: BoxDecoration(
                 color: const Color(0xffdcdcdc),
                 borderRadius: BorderRadius.circular(5.dw)),
@@ -314,7 +361,7 @@ class _SomethingState extends State<Something> {
           width: 6.dw,
         ),
         SizedBox(
-          width: 40.dw,
+          width: 80.dw,
           height: 35.dh,
           child: Center(child: Text(widget.count.toString())),
         ),
@@ -324,6 +371,7 @@ class _SomethingState extends State<Something> {
         InkWell(
           onTap: widget.onAdd,
           child: Container(
+            width: 60.dw,
             padding: EdgeInsets.all(5.dw),
             decoration: BoxDecoration(
                 color: const Color(0xffdcdcdc),

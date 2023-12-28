@@ -64,7 +64,6 @@ class _HomePageState extends State<HomePage> {
   _buildTiles() {
     return Column(
       children: [
-        _buildButtons("Order"),
         _buildButtons("Catalogue"),
         _buildButtons("Complain"),
         _buildButtons("Feedback"),
@@ -77,11 +76,14 @@ class _HomePageState extends State<HomePage> {
     return Padding(
       padding: EdgeInsets.symmetric(vertical: 8.dw, horizontal: 30.dw),
       child: Container(
-        decoration: const BoxDecoration(
+        decoration:BoxDecoration(
             gradient: LinearGradient(
                 begin: Alignment.bottomLeft,
                 end: Alignment.topRight,
-                colors: [AppColors.blueShade1, AppColors.facebookColor])),
+                colors: [
+                  AppColors.blue,
+                  AppColors.orangeShade300
+                ])),
         child: ElevatedButton(
             onPressed: () {},
             style: ElevatedButton.styleFrom(
@@ -95,17 +97,4 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
-  _buildBottomBar() {
-    return BottomAppBar(
-      color: AppColors.orange,
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-        children: [
-          IconButton(onPressed: () {}, icon: const Icon(Icons.list_alt)),
-          IconButton(onPressed: () {}, icon: const Icon(Icons.pending)),
-          IconButton(onPressed: () {}, icon: const Icon(Icons.favorite)),
-        ],
-      ),
-    );
-  }
 }

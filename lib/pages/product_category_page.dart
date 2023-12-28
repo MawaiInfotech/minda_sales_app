@@ -22,23 +22,37 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
   }
 
   _buildCard(){
-    return Container(
-      height: ScreenSizeConfig.getFullHeight,
-      decoration: const BoxDecoration(
-          image: DecorationImage(
-              image: AssetImage("assets/images/background.jpg"),
-              fit: BoxFit.cover
-          )
+    return SafeArea(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _buildHeadingText("Category"),
+          _buildSearchField(),
+          _buildGrid()
+        ],
+      ),);
+  }
+
+  _buildHeadingText(String title){
+    return Padding(
+      padding: EdgeInsets.symmetric(vertical: 8.dw, horizontal: 8.dw),
+      child: Container(
+        width: ScreenSizeConfig.getFullWidth,
+        decoration:BoxDecoration(gradient: LinearGradient(
+                begin: Alignment.bottomLeft,
+                end: Alignment.topRight,
+                colors: [
+                  AppColors.blue,
+                  AppColors.orangeShade300
+                ])),
+        child: Padding(
+          padding: EdgeInsets.all(8.0.dw),
+          child: Text(title,
+            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20.dw),
+          ),
+        ),
       ),
-      child: SafeArea(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.start,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _buildSearchField(),
-            _buildGrid()
-          ],
-        ),),
     );
   }
 
@@ -84,26 +98,35 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
                 onTap: () {
                   Navigator.pushNamed(context, AppRoutes.productDetailPage);
                 },
-                child: Card(
-                  color: Colors.white,
-                  elevation: 20.dw,
-                  shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(20.dw)),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Image.asset("assets/images/mindaIcon.png",fit: BoxFit.cover, scale: 4.dw,),
-                      Padding(
-                        padding: EdgeInsets.all(2.0.dw),
-                        child: Text("Car Key Shells",
-                          maxLines: 2,
-                          style: TextStyle(
-                              fontWeight: FontWeight.bold,
-                              color: AppColors.black,
-                              fontSize: 14.dw),
+                child: Container(
+                  decoration:BoxDecoration(gradient: LinearGradient(
+                      begin: Alignment.bottomLeft,
+                      end: Alignment.topRight,
+                      colors: [
+                        AppColors.blue,
+                        AppColors.orangeShade300
+                      ])),
+                  child: Card(
+                    color: AppColors.white,
+                    elevation: 20.dw,
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(20.dw)),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Image.asset("assets/images/mindaIcon.png",fit: BoxFit.cover, scale: 4.dw,),
+                        Padding(
+                          padding: EdgeInsets.all(2.0.dw),
+                          child: Text("Car Key Shells",
+                            maxLines: 2,
+                            style: TextStyle(
+                                fontWeight: FontWeight.bold,
+                                color: AppColors.black,
+                                fontSize: 14.dw),
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               );

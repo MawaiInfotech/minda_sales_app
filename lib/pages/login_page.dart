@@ -23,7 +23,7 @@ class _LoginPageState extends State<LoginPage> {
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
                 colors: [
-              AppColors.orange.shade100,
+              AppColors.orangeShade100,
               // AppColors.backgroundColor,
               AppColors.lightBlue
             ])),
@@ -157,7 +157,7 @@ class _LoginPageState extends State<LoginPage> {
                     decoration: BoxDecoration(
                         gradient: LinearGradient(
                             colors: [
-                              AppColors.orange.shade200,
+                              AppColors.orangeShade200,
                               AppColors.red.shade400
                             ],
                             begin: Alignment.topLeft,

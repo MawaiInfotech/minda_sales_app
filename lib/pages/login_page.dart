@@ -13,268 +13,274 @@ class LoginPage extends StatefulWidget {
 
 class _LoginPageState extends State<LoginPage> {
 
+  TextEditingController userCodeController = TextEditingController();
+  TextEditingController passwordController = TextEditingController();
+  TextEditingController userNameController = TextEditingController();
+  TextEditingController signupUserCodeController = TextEditingController();
+  TextEditingController signupPasswordController = TextEditingController();
+
   bool isSignupScreen = false;
   bool isRememberMe = false;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Container(
-        width: ScreenSizeConfig.getFullWidth,
-        decoration: BoxDecoration(gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [
-              AppColors.orangeShade100,
-              AppColors.lightBlue,
+      body: SingleChildScrollView(
+        child: Container(
+          width: ScreenSizeConfig.getFullWidth,
+          height: MediaQuery.of(context).size.height*1,
+          decoration: BoxDecoration(gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                AppColors.orangeShade100,
+                AppColors.lightBlue,
 
-            ])),
-        child: Stack(
-          children: [
-            buildBottomHalfContainer(true),
-            AnimatedPositioned(
-                duration: const Duration(milliseconds: 500),
-                curve: Curves.easeInOut,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    SizedBox(height: 100.dh,),
-                    Image.asset(
-                      "assets/images/mindaIcon.png",
-                      alignment: Alignment.topCenter,
-                      scale: 4.dw,
-                    ),
-                    SizedBox(height: 100.dh,),
-                    AnimatedContainer(
-                      duration: const Duration(milliseconds: 500),
-                      curve: Curves.easeInOut,
-                      padding: EdgeInsets.only(left: 20.dw, right: 20.dw, top: 20.dh, bottom: 40.dh),
-                      margin: EdgeInsets.symmetric(horizontal: 20.dh),
-                      decoration: BoxDecoration(
-                          color: AppColors.white,
-                          borderRadius: BorderRadius.circular(20.dw),
-                          boxShadow: [
-                            BoxShadow(
-                                color: AppColors.black.withOpacity(0.3),
-                                blurRadius: 15.dw,
-                                spreadRadius: 5.dw),
-                          ]),
-                      child: SingleChildScrollView(
-                        child: Column(
-                          children: [
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceAround,
-                              children: [
-                                GestureDetector(
-                                  onTap: () {
-                                    setState(() {
-                                      isSignupScreen = false;
-                                    });
-                                  },
-                                  child: Column(
-                                    children: [
-                                      Text(
-                                        'LOGIN',
-                                        style: TextStyle(
-                                            fontSize: 20.dw,
-                                            fontWeight: FontWeight.bold,
-                                            color: !isSignupScreen
-                                                ? AppColors.blue
-                                                : AppColors.grey),
-                                      ),
-                                      if (!isSignupScreen)
-                                        Container(
-                                          margin: EdgeInsets.only(top: 5.dw),
-                                          height: 3,
-                                          width: 55,
-                                          color: AppColors.orange,
-                                        )
-                                    ],
-                                  ),
-                                ),
-                                GestureDetector(
-                                  onTap: () {
-                                    setState(() {
-                                      isSignupScreen = true;
-                                    });
-                                  },
-                                  child: Column(
-                                    children: [
-                                      Text(
-                                        'SIGNUP',
-                                        style: GoogleFonts.inter(
-                                            fontSize: 20.dw,
-                                            fontWeight: FontWeight.bold,
-                                            color: isSignupScreen
-                                                ? AppColors.blue
-                                                : AppColors.grey),
-                                      ),
-                                      if (isSignupScreen)
-                                        Container(
-                                          margin: EdgeInsets.only(top: 5.dw),
-                                          height: 3.dw,
-                                          width: 70.dw,
-                                          color: AppColors.orange,
-                                        )
-                                    ],
-                                  ),
-                                )
-                              ],
-                            ),
-                            if (!isSignupScreen) buildSignInScreen(),
-                            if (isSignupScreen) buildSignupSection(),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ],
-                )),
-            buildBottomHalfContainer(false),
-          ],
+              ])),
+          child: _buildContainer(),
         ),
       ),
     );
   }
 
-  Widget buildBottomHalfContainer(bool showShadow) {
-    return AnimatedPositioned(
-        duration: const Duration(milliseconds: 500),
-        curve: Curves.easeInOut,
-        top: isSignupScreen ? 555.dw : 500.dw,
-        left: 0.dw,
-        right: 0.dw,
-        child: Center(
-          child: Container(
-            height: 80,
-            width: 80,
-            padding: EdgeInsets.all(15.dw),
-            decoration: BoxDecoration(
-                color: AppColors.white,
-                borderRadius: BorderRadius.circular(60.dw)),
-            child: !showShadow
-                ? Container(
-                    decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                            colors: [
-                              AppColors.orangeShade200,
-                              AppColors.red.shade400
-                            ],
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight),
-                        borderRadius: BorderRadius.circular(60.dw),
-                        boxShadow: [
-                          if (showShadow)
-                            BoxShadow(
-                                color: AppColors.black.withOpacity(.3),
-                                spreadRadius: 1.5.dw,
-                                blurRadius: 10,
-                                offset: const Offset(1, 2))
-                        ]
+  _buildContainer(){
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+
+        _buildLogoImage(),
+        SizedBox(height: 50.dh,),
+       _buildFormContainer()
+      ],
+    );
+  }
+
+  _buildFormContainer(){
+    return  AnimatedContainer(
+      duration: const Duration(milliseconds: 500),
+      curve: Curves.easeInOut,
+      padding:  EdgeInsets.all(20.dw),
+      margin: const EdgeInsets.symmetric(horizontal: 20),
+      decoration: BoxDecoration(
+          color: AppColors.white,
+          borderRadius: BorderRadius.circular(20.dw),
+          boxShadow: [
+            BoxShadow(
+                color: AppColors.black.withOpacity(0.3),
+                blurRadius: 15.dw,
+                spreadRadius: 5.dw
+            ),
+          ]),
+      child: Column(
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceAround,
+            children: [
+              GestureDetector(
+                onTap: () {
+                  setState(() {
+                    isSignupScreen = false;
+                  });
+                },
+                child: Column(
+                  children: [
+                    Text(
+                      'LOGIN',
+                      style: TextStyle(
+                          fontSize: 20.dw,
+                          fontWeight: FontWeight.bold,
+                          color: !isSignupScreen
+                              ? AppColors.blue
+                              : AppColors.grey),
                     ),
-                    child: IconButton(
-                      onPressed: () {
-                        Navigator.pushNamed(context, AppRoutes.navigationPage);
-                      },
-                      icon: Icon(
-                        Icons.arrow_forward,
-                        color: AppColors.white,
-                        size: 35.dw,
-                      ),
+                    if (!isSignupScreen)
+                      Container(
+                        margin:  EdgeInsets.only(top: 5.dh),
+                        height: 3.dh,
+                        width: 55.dw,
+                        color: AppColors.orange,
+                      )
+                  ],
+                ),
+              ),
+              GestureDetector(
+                onTap: () {
+                  setState(() {
+                    isSignupScreen = true;
+                  });
+                },
+                child: Column(
+                  children: [
+                    Text(
+                      'SIGNUP',
+                      style: GoogleFonts.inter(
+                          fontSize: 20.dw,
+                          fontWeight: FontWeight.bold,
+                          color: isSignupScreen
+                              ? AppColors.blue
+                              : AppColors.grey),
                     ),
-                  )
-                : const Center(),
+                    if (isSignupScreen)
+                      Container(
+                        margin:  EdgeInsets.only(top: 5.dh),
+                        height: 3.dh,
+                        width: 70.dw,
+                        color: AppColors.orange,
+                      )
+                  ],
+                ),
+              )
+            ],
           ),
-        ));
+          if (!isSignupScreen) buildSignInScreen(),
+          if (isSignupScreen) buildSignupSection(),
+        ],
+      ),
+    );
+  }
+
+  Widget buildSubmitContainer() {
+    return Center(
+      child: Container(
+        height: 70.dw,
+        width: 70.dw,
+          margin: EdgeInsets.only(top: 20.dw),
+        decoration: BoxDecoration(
+            color: AppColors.white,
+            borderRadius: BorderRadius.circular(60.dw)),
+        child: Container(
+                decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                        colors: [
+                          AppColors.orangeShade200,
+                          AppColors.red.shade400
+                        ],
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight),
+                    borderRadius: BorderRadius.circular(60.dw),
+                    boxShadow: [
+                        BoxShadow(
+                            color: AppColors.black.withOpacity(.3),
+                            spreadRadius: 1.5.dw,
+                            blurRadius: 10.dw,
+                          //  offset: const Offset(1, 2)
+                              )
+                    ]
+                ),
+                child: IconButton(
+                  onPressed: () {
+                    Navigator.pushNamed(context, AppRoutes.loginOtpPage);
+                  },
+                  icon:  Icon(
+                    Icons.arrow_forward,
+                    color: AppColors.white,
+                    size: 35.dw,
+                  ),
+                ),
+              )
+      ),
+    );
   }
 
   buildSignupSection() {
     return Container(
-      height: 250.dh,
-      margin: EdgeInsets.only(top: 25.dw),
+
+      margin:  EdgeInsets.only(top: 25.dh),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
-          buildTextField(Icons.person_outline, 'User Name', false),
-          buildTextField(Icons.person, 'User Code', false),
-          buildTextField(Icons.key_outlined, 'password', false),
+          buildTextField(Icons.person_outline, 'User Name',false, userNameController),
+          SizedBox(height: 10.dh,),
+          buildTextField(Icons.person, 'User Code', false,signupUserCodeController),
+          SizedBox(height: 10.dh,),
+          buildTextField(Icons.key_outlined, 'password', true,signupPasswordController),
+          buildSubmitContainer()
         ],
       ),
     );
   }
 
-  Container buildSignInScreen() {
+   buildSignInScreen() {
     return Container(
-      margin:  EdgeInsets.only(top: 20.dw),
+      margin:   EdgeInsets.only(top: 20.dh),
       child: Column(
         children: [
-          buildTextField(
-            Icons.person,
-            'Enter user code',
-            false,
-          ),
-          SizedBox(
-            height: 10.dh,
-          ),
-          buildTextField(
-            Icons.lock_outline,
-            '********',
-            true,
-          ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Row(
-                children: [
-                  Checkbox(
-                      value: isRememberMe,
-                      onChanged: (value) {
-                        setState(() {
-                          isRememberMe = !isRememberMe;
-                        });
-                      }),
-                  Text(
-                    'Remember me',
-                    style: TextStyle(fontSize: 14.dw, color: AppColors.black),
-                  )
-                ],
-              ),
-              TextButton(
-                  onPressed: () {},
-                  child: Text(
-                    "Forgot Password?",
-                    style: TextStyle(fontSize: 14.dw, color: AppColors.blue),
-                  ))
-            ],
-          )
+          buildTextField(Icons.person, 'Enter user code', false,userCodeController),
+           SizedBox(height: 10.dh,),
+          buildTextField(Icons.lock_outline, '********', true,passwordController),
+          _buildRememberRow(),
+          buildSubmitContainer()
         ],
       ),
     );
   }
+
+  _buildLogoImage(){
+    return  Image.asset(
+      "assets/images/mindaIcon.png",
+      alignment: Alignment.topCenter,
+      scale: 4,
+    );
+  }
+
+   buildTextField(IconData icon, String hintText, bool isPassword,TextEditingController controller) {
+    return Padding(
+      padding:  EdgeInsets.only(bottom: 8.0.dh),
+      child: TextField(
+        controller: controller,
+        obscureText: isPassword,
+        decoration: InputDecoration(
+            prefixIcon: Icon(
+              icon,
+              color: AppColors.black,
+            ),
+            enabledBorder: _border(),
+            focusedBorder: _border(),
+            contentPadding:  EdgeInsets.all(10.dw),
+            hintText: hintText,
+            hintStyle:  TextStyle(fontSize: 16.dw, color: AppColors.grey)),
+      ),
+    );
+  }
+
+  _border(){
+    return OutlineInputBorder(
+        borderSide:  BorderSide(color: AppColors.grey, width: 2.dw),
+        borderRadius: BorderRadius.circular(35.dw));
+  }
+
+  _buildRememberRow(){
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Row(
+          children: [
+            Checkbox(
+                value: isRememberMe,
+                onChanged: (value) {
+                  setState(() {
+                    isRememberMe = !isRememberMe;
+                  });
+                }),
+             Text(
+              'Remember me',
+              style: TextStyle(fontSize: 14.dw, color: AppColors.black),
+            )
+          ],
+        ),
+        TextButton(
+            onPressed: () {
+              Navigator.pushNamed(context, AppRoutes.forgetPasswordPage);
+            },
+            child:  Text(
+              "Forgot Password?",
+              style: TextStyle(fontSize: 14.dw, color: AppColors.blue),
+            ))
+      ],
+    );
+  }
 }
 
-Widget buildTextField(
-  IconData icon,
-  String hintText,
-  bool isPassword,
-) {
-  return Padding(
-    padding: const EdgeInsets.only(bottom: 8.0),
-    child: TextField(
-      obscureText: isPassword,
-      decoration: InputDecoration(
-          prefixIcon: Icon(
-            icon,
-            color: AppColors.black,
-          ),
-          enabledBorder: OutlineInputBorder(
-              borderSide: const BorderSide(color: AppColors.grey, width: 2),
-              borderRadius: BorderRadius.circular(35)),
-          focusedBorder: OutlineInputBorder(
-              borderSide: const BorderSide(color: AppColors.grey, width: 2),
-              borderRadius: BorderRadius.circular(35)),
-          contentPadding: const EdgeInsets.all(10),
-          hintText: hintText,
-          hintStyle: const TextStyle(fontSize: 16, color: AppColors.grey)),
-    ),
-  );
-}
+
+
+

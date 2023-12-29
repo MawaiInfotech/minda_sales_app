@@ -26,7 +26,8 @@ class _LoginPageState extends State<LoginPage> {
                 end: Alignment.bottomCenter,
                 colors: [
               AppColors.orangeShade100,
-              AppColors.lightBlue
+              AppColors.lightBlue,
+
             ])),
         child: Stack(
           children: [

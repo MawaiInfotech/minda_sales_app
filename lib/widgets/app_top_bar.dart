@@ -16,7 +16,7 @@ class AppTopBar extends StatelessWidget implements PreferredSizeWidget {
       toolbarHeight: 80.dw,
       title: Image.asset(
         "assets/images/mindaIcon.png",
-        scale: 5.dw,
+        scale: 6.dw,
       ),
     );
   }

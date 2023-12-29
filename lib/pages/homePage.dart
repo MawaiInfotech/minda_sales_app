@@ -50,8 +50,9 @@ class _HomePageState extends State<HomePage> {
                 borderRadius: BorderRadius.circular(10),
                 child: Image.asset(
                   "assets/images/mindaIcon.png",
-                  fit: BoxFit.fill,
-                  width: double.infinity,
+                  scale: 5.dw,
+                  fit: BoxFit.scaleDown,
+                  //width: double.infinity,
                 ),
               ),
             ),

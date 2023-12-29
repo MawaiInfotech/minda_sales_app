@@ -34,17 +34,16 @@ class _LoginPageState extends State<LoginPage> {
             AnimatedPositioned(
                 duration: const Duration(milliseconds: 500),
                 curve: Curves.easeInOut,
-              //  top: 40,
                 child: Column(
-                  //mainAxisAlignment: MainAxisAlignment.center,
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    SizedBox(height: 60.dh,),
+                    SizedBox(height: 100.dh,),
                     Image.asset(
                       "assets/images/mindaIcon.png",
                       alignment: Alignment.topCenter,
-                      scale: 2.dw,
+                      scale: 4.dw,
                     ),
+                    SizedBox(height: 100.dh,),
                     AnimatedContainer(
                       duration: const Duration(milliseconds: 500),
                       curve: Curves.easeInOut,

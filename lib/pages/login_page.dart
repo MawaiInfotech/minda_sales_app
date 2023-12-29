@@ -14,7 +14,6 @@ class LoginPage extends StatefulWidget {
 class _LoginPageState extends State<LoginPage> {
 
   bool isSignupScreen = false;
-
   bool isRememberMe = false;
 
   @override
@@ -37,12 +36,13 @@ class _LoginPageState extends State<LoginPage> {
                 curve: Curves.easeInOut,
               //  top: 40,
                 child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
+                  //mainAxisAlignment: MainAxisAlignment.center,
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
+                    SizedBox(height: 60.dh,),
                     Image.asset(
                       "assets/images/mindaIcon.png",
-                      alignment: Alignment.center,
+                      alignment: Alignment.topCenter,
                       scale: 2.dw,
                     ),
                     AnimatedContainer(
@@ -140,17 +140,17 @@ class _LoginPageState extends State<LoginPage> {
     return AnimatedPositioned(
         duration: const Duration(milliseconds: 500),
         curve: Curves.easeInOut,
-        top: isSignupScreen ? 640.dw : 620.dw,
+        top: isSignupScreen ? 555.dw : 500.dw,
         left: 0.dw,
         right: 0.dw,
         child: Center(
           child: Container(
-            height: 90.dw,
-            width: 90.dh,
+            height: 80,
+            width: 80,
             padding: EdgeInsets.all(15.dw),
             decoration: BoxDecoration(
                 color: AppColors.white,
-                borderRadius: BorderRadius.circular(50)),
+                borderRadius: BorderRadius.circular(60.dw)),
             child: !showShadow
                 ? Container(
                     decoration: BoxDecoration(
@@ -161,7 +161,7 @@ class _LoginPageState extends State<LoginPage> {
                             ],
                             begin: Alignment.topLeft,
                             end: Alignment.bottomRight),
-                        borderRadius: BorderRadius.circular(30.dw),
+                        borderRadius: BorderRadius.circular(60.dw),
                         boxShadow: [
                           if (showShadow)
                             BoxShadow(
@@ -169,7 +169,8 @@ class _LoginPageState extends State<LoginPage> {
                                 spreadRadius: 1.5.dw,
                                 blurRadius: 10,
                                 offset: const Offset(1, 2))
-                        ]),
+                        ]
+                    ),
                     child: IconButton(
                       onPressed: () {
                         Navigator.pushNamed(context, AppRoutes.navigationPage);
@@ -188,7 +189,7 @@ class _LoginPageState extends State<LoginPage> {
 
   buildSignupSection() {
     return Container(
-      height: 220.dh,
+      height: 250.dh,
       margin: EdgeInsets.only(top: 25.dw),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -233,7 +234,7 @@ class _LoginPageState extends State<LoginPage> {
                       }),
                   Text(
                     'Remember me',
-                    style: TextStyle(fontSize: 13.dw, color: AppColors.black),
+                    style: TextStyle(fontSize: 14.dw, color: AppColors.black),
                   )
                 ],
               ),
@@ -241,7 +242,7 @@ class _LoginPageState extends State<LoginPage> {
                   onPressed: () {},
                   child: Text(
                     "Forgot Password?",
-                    style: TextStyle(fontSize: 13.dw, color: AppColors.blue),
+                    style: TextStyle(fontSize: 14.dw, color: AppColors.blue),
                   ))
             ],
           )
@@ -251,9 +252,13 @@ class _LoginPageState extends State<LoginPage> {
   }
 }
 
-Widget buildTextField(IconData icon, String hintText, bool isPassword){
+Widget buildTextField(
+  IconData icon,
+  String hintText,
+  bool isPassword,
+) {
   return Padding(
-    padding: EdgeInsets.only(bottom: 8.0.dw),
+    padding: const EdgeInsets.only(bottom: 8.0),
     child: TextField(
       obscureText: isPassword,
       decoration: InputDecoration(
@@ -262,14 +267,14 @@ Widget buildTextField(IconData icon, String hintText, bool isPassword){
             color: AppColors.black,
           ),
           enabledBorder: OutlineInputBorder(
-              borderSide: BorderSide(color: AppColors.grey, width: 2.dw),
-              borderRadius: BorderRadius.circular(35.dw)),
+              borderSide: const BorderSide(color: AppColors.grey, width: 2),
+              borderRadius: BorderRadius.circular(35)),
           focusedBorder: OutlineInputBorder(
-              borderSide: BorderSide(color: AppColors.grey, width: 2.dw),
-              borderRadius: BorderRadius.circular(35.dw)),
-          contentPadding: EdgeInsets.all(10.dw),
+              borderSide: const BorderSide(color: AppColors.grey, width: 2),
+              borderRadius: BorderRadius.circular(35)),
+          contentPadding: const EdgeInsets.all(10),
           hintText: hintText,
-          hintStyle: TextStyle(fontSize: 16.dw, color: AppColors.grey)),
+          hintStyle: const TextStyle(fontSize: 16, color: AppColors.grey)),
     ),
   );
 }

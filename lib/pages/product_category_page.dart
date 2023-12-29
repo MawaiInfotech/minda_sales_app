@@ -112,17 +112,16 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
                     shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(20.dw)),
                     child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Image.asset("assets/images/mindaIcon.png",fit: BoxFit.cover, scale: 4.dw,),
+                        Expanded(child: Center(child: Image.asset("assets/images/mindaIcon.png",fit: BoxFit.cover, scale: 8.dw,))),
                         Padding(
-                          padding: EdgeInsets.all(2.0.dw),
+                          padding: EdgeInsets.all(10.0.dw),
                           child: Text("Car Key Shells",
                             maxLines: 2,
                             style: TextStyle(
                                 fontWeight: FontWeight.bold,
                                 color: AppColors.black,
-                                fontSize: 14.dw),
+                                fontSize: 16.dw),
                           ),
                         ),
                       ],

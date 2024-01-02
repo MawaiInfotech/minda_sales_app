@@ -1,6 +1,7 @@
 import 'package:curved_navigation_bar/curved_navigation_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:minda_sales/pages/login_page.dart';
+import 'package:minda_sales/pages/order_history_page.dart';
 import 'package:minda_sales/pages/product_category_page.dart';
 import 'package:minda_sales/pages/product_page.dart';
 import 'package:minda_sales/utils/screen_size_config.dart';
@@ -48,7 +49,8 @@ class _NavigationPageState extends State<NavigationPage> {
 
   List<Widget> tabPages = [
     const HomePage(),
-    const ProductCategoryPage()
+    const ProductCategoryPage(),
+    const OrderHistoryPage(),
   ];
 
   @override
@@ -79,7 +81,6 @@ class _NavigationPageState extends State<NavigationPage> {
 
   final double xOffset = 230;
 
-  //HELLO
 
   @override
   Widget build(BuildContext context) {

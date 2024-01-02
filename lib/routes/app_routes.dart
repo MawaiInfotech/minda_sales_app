@@ -3,6 +3,7 @@ import 'package:minda_sales/app.dart';
 import 'package:minda_sales/pages/forget_password_page.dart';
 import 'package:minda_sales/pages/homePage.dart';
 import 'package:minda_sales/pages/login_otp_page.dart';
+import 'package:minda_sales/pages/order_history_page.dart';
 import 'package:minda_sales/pages/product_page.dart';
 import '../pages/navigation_page.dart';
 import '../pages/login_page.dart';
@@ -16,6 +17,7 @@ class AppRoutes {
   static const splashScreenPage = '/splashScreenPage';
   static const forgetPasswordPage = '/forgetPasswordPage';
   static const loginOtpPage = '/loginOtpPage';
+  static const orderHistoryPage = '/orderHistoryPage';
 
 
   static Map<String, Widget Function(BuildContext)> getRoutes(BuildContext _) {
@@ -27,6 +29,7 @@ class AppRoutes {
       splashScreenPage: (_) => SplashScreen(),
       forgetPasswordPage: (_) => ForgetPasswordPage(),
       loginOtpPage: (_) => LoginOtpPage(),
+      orderHistoryPage: (_) => OrderHistoryPage(),
     };
   }
 }

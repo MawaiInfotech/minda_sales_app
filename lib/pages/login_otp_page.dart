@@ -46,6 +46,18 @@ class _LoginOtpPageState extends State<LoginOtpPage> {
 
 
     return Scaffold(
+      appBar: AppBar(
+        elevation: 0,
+        leading: IconButton(
+          icon:  const Icon(Icons.arrow_back, color: AppColors.black,),
+          onPressed: () => Navigator.of(context).pop(),
+        ),
+        flexibleSpace:  Container(
+        width: ScreenSizeConfig.getFullWidth,
+        height: MediaQuery.of(context).size.height*1,
+        decoration: BoxDecoration(color: AppColors.orangeShade100),
+        ),
+      ),
       body:  Container(
         width: ScreenSizeConfig.getFullWidth,
         height: MediaQuery.of(context).size.height*1,
@@ -64,7 +76,8 @@ class _LoginOtpPageState extends State<LoginOtpPage> {
             _buildLogoImage(),
             SizedBox(height:50.dh),
            _buildHeaderText(),
-            _buildFormContainer()
+            _buildFormContainer(),
+            SizedBox(height: 100.dh,)
           ],
         ),
       ),

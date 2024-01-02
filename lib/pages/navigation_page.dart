@@ -48,7 +48,7 @@ class _NavigationPageState extends State<NavigationPage> {
 
   List<Widget> tabPages = [
     const HomePage(),
-    ProductCategoryPage()
+    const ProductCategoryPage()
   ];
 
   @override
@@ -78,6 +78,8 @@ class _NavigationPageState extends State<NavigationPage> {
   }
 
   final double xOffset = 230;
+
+  //HELLO
 
   @override
   Widget build(BuildContext context) {

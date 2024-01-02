@@ -18,19 +18,17 @@ class _LoginOtpPageState extends State<LoginOtpPage> {
   final focusNode = FocusNode();
   final formKey = GlobalKey<FormState>();
 
-  Color focusedBorderColor = Color.fromRGBO(23, 171, 144, 1);
-  Color fillColor = Color.fromRGBO(243, 246, 249, 0);
-  Color borderColor = Color.fromRGBO(23, 171, 144, 0.4);
+
 
   final defaultPinTheme = PinTheme(
-    width: 56,
-    height: 56,
-    textStyle: const TextStyle(
-      fontSize: 22,
-      color: Color.fromRGBO(30, 60, 87, 1),
+    width: 56.dw,
+    height: 56.dw,
+    textStyle:  TextStyle(
+      fontSize: 22.dw,
+      color: AppColors.otpFontColor
     ),
     decoration: BoxDecoration(
-      borderRadius: BorderRadius.circular(19),
+      borderRadius: BorderRadius.circular(19.dw),
       border: Border.all(color: AppColors.grey),
     ),
   );
@@ -154,7 +152,7 @@ class _LoginOtpPageState extends State<LoginOtpPage> {
               AndroidSmsAutofillMethod.smsUserConsentApi,
               listenForMultipleSmsOnAndroid: true,
               defaultPinTheme: defaultPinTheme,
-              separatorBuilder: (index) => const SizedBox(width: 8),
+              separatorBuilder: (index) =>  SizedBox(width: 8.dw),
               validator: (value) {
                 return value == '2222' ? null : 'Pin is incorrect';
               },
@@ -173,24 +171,24 @@ class _LoginOtpPageState extends State<LoginOtpPage> {
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
                   Container(
-                    margin: const EdgeInsets.only(bottom: 9),
-                    width: 22,
-                    height: 1,
-                    color: focusedBorderColor,
+                    margin:  EdgeInsets.only(bottom: 9.dh),
+                    width: 22.dw,
+                    height: 1.dh,
+                    color: AppColors.otpFocusedBorderColor,
                   ),
                 ],
               ),
               focusedPinTheme: defaultPinTheme.copyWith(
                 decoration: defaultPinTheme.decoration!.copyWith(
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: BorderRadius.circular(8.dw),
                   border: Border.all(color: Colors.blue),
                 ),
               ),
               submittedPinTheme: defaultPinTheme.copyWith(
                 decoration: defaultPinTheme.decoration!.copyWith(
-                  color: fillColor,
-                  borderRadius: BorderRadius.circular(19),
-                  border: Border.all(color: focusedBorderColor),
+                  color: AppColors.otpFillColor,
+                  borderRadius: BorderRadius.circular(19.dw),
+                  border: Border.all(color: AppColors.otpBorderColor),
                 ),
               ),
               errorPinTheme: defaultPinTheme.copyBorderWith(

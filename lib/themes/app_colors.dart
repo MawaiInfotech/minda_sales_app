@@ -16,5 +16,10 @@ class AppColors {
   static const grey = Colors.grey;
   static const lightGrey = Color(0xfff5f5f5);
 
+  static Color otpFocusedBorderColor = const Color.fromRGBO(23, 171, 144, 1);
+  static Color otpFillColor = const Color.fromRGBO(243, 246, 249, 0);
+  static Color otpBorderColor = const Color.fromRGBO(23, 171, 144, 0.4);
+  static Color otpFontColor = const Color.fromRGBO(30, 60, 87, 1);
+
 
 }

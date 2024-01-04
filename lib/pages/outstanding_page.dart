@@ -1,5 +1,5 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:minda_sales/utils/screen_size_config.dart';
 
 import '../themes/app_colors.dart';
@@ -69,20 +69,19 @@ class _OutstandingPageState extends State<OutstandingPage> {
             AppColors.orangeShade300
           ])),
       child: Card(
+      //  color: AppColors.grey.shade200,
         child: Padding(
           padding: EdgeInsets.symmetric(vertical: 10.dw, horizontal: 5.dw),
           child: Column(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+         //   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
               Row(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  _buildImageRow(),
-                  _buildProductDetailsColumn()
+                                  _buildProductDetailsColumn()
                 ],
               ),
-            //  _buildCartButtonRow(),
             ],
           ),
         ),
@@ -90,18 +89,6 @@ class _OutstandingPageState extends State<OutstandingPage> {
     );
   }
 
-  _buildImageRow() {
-    return SizedBox(
-      width: 170.dw,
-      height: 100.dw,
-      child: Image.asset(
-        "assets/images/mindaIcon.png",
-        alignment: Alignment.center,
-        fit: BoxFit.scaleDown,
-        //   height: 200.dw,
-      ),
-    );
-  }
 
   _buildProductDetailsColumn() {
     return Expanded(
@@ -112,8 +99,8 @@ class _OutstandingPageState extends State<OutstandingPage> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _buildHeadingText("Product Code",),
-              _buildHeadingText("Product Name",),
+              // _buildHeadingText("Product Code",),
+              // _buildHeadingText("Product Name",),
               _buildMRPDiscountRow(),
               SizedBox(
                 height: 10.dh,
@@ -122,66 +109,31 @@ class _OutstandingPageState extends State<OutstandingPage> {
               SizedBox(
                 height: 10.dw,
               ),
-              _buildExpDateRow()
+              _buildCurrentShipmentRow(),
+              SizedBox(height: 10.dw,),
+              _buildAddressRow()
             ],
           ),
         ));
   }
 
-  _buildHeadingText(String title){
-    return Padding(padding: EdgeInsets.only(bottom: 10.dw),
-      child: Text(title, style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18.dw),),
-    );
-  }
 
   _buildMRPDiscountRow() {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Text(
-              " MRP",
-              style: TextStyle(
-                  fontSize: 17.dw,
-                  color: Colors.grey.shade700,
-                  fontWeight: FontWeight.w500),
-            ),
-            Text(
-              NumberFormat.currency(
-                symbol: '₹ ',
-                locale: "HI",
-                decimalDigits: 2,
-              ).format(1234),
-              style: TextStyle(
-                  fontSize: 17.dw,
-                  color: AppColors.black,
-                  fontWeight: FontWeight.w500),
-            )
+            _buildTitleText("Order Id"),
+            _buildText("754W6327D327")
           ],
         ),
         Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Text(
-              "Discount",
-              style: TextStyle(
-                  fontSize: 17.dw,
-                  color: Colors.grey.shade700,
-                  fontWeight: FontWeight.w500),
-            ),
-            Text(
-              NumberFormat.currency(
-                symbol: '₹ ',
-                locale: "HI",
-                decimalDigits: 2,
-              ).format(20),
-              style: TextStyle(
-                  fontSize: 17.dw,
-                  color: AppColors.black,
-                  fontWeight: FontWeight.w500),
-            )
+            _buildTitleText("Price"),
+            _buildText("₹ 8300.00")
           ],
         ),
       ],
@@ -189,41 +141,74 @@ class _OutstandingPageState extends State<OutstandingPage> {
   }
 
   _buildPendingQtyRow() {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(
-          "Pending Quantity",
-          style: TextStyle(
-              fontSize: 17.dw,
-              color: Colors.grey.shade700,
-              fontWeight: FontWeight.w500),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            _buildTitleText("Qty ordered"),
+            _buildText("10"),
+          ],
         ),
-        Text("10",style: TextStyle(
-            fontSize: 17.dw,
-            color: AppColors.black,
-            fontWeight: FontWeight.w500),)
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            _buildTitleText("Qty Remaining"),
+            _buildText("4")
+          ],
+        ),
       ],
     );
   }
 
-  _buildExpDateRow() {
+  _buildCurrentShipmentRow() {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            _buildTitleText("Current Shipment"),
+           _buildText("6")
+          ],
+        ),
+        Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          _buildTitleText("Order Date"),
+          _buildText("16-Oct-2023")
+        ],
+        )
+      ],
+    );
+  }
+
+  _buildAddressRow() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          "Expected Date",
-          style: TextStyle(
-              fontSize: 17.dw,
-              color: Colors.grey.shade700,
-              fontWeight: FontWeight.w500),
-        ),
-        Text("01-Aug-2024",style: TextStyle(
-            fontSize: 17.dw,
-            color: AppColors.black,
-            fontWeight: FontWeight.w500),)
+        _buildTitleText("Ship to"),
+        _buildText("Aman Lock House Tale Wali Gali Chowk Faizabad, Up, India Faizabad Uttar ")
       ],
     );
+  }
+
+  _buildTitleText(String text){
+    return  Text(
+      text,
+      style: TextStyle(
+          fontSize: 17.dw,
+          color: Colors.grey.shade700,
+          fontWeight: FontWeight.w500),
+    );
+  }
+
+  _buildText(String text){
+    return  Text(text,style: TextStyle(
+        fontSize: 17.dw,
+        color: AppColors.black,
+        fontWeight: FontWeight.w500),);
   }
 
 

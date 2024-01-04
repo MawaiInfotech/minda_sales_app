@@ -82,7 +82,7 @@ class _LoginOtpPageState extends State<LoginOtpPage> {
             ),),
             ),
             Padding(padding: EdgeInsets.only(bottom: 40.dh),
-              child: Text("+919001529900",style: TextStyle(
+              child: const Text("+919001529900",style: TextStyle(
                 fontWeight: FontWeight.bold
               ),),),
             _buildFormContainer(),
@@ -130,14 +130,6 @@ class _LoginOtpPageState extends State<LoginOtpPage> {
               begin: Alignment.topLeft,
               end: Alignment.bottomRight),
           borderRadius: BorderRadius.circular(10.dw),
-          boxShadow: [
-            BoxShadow(
-              color: AppColors.black.withOpacity(.3),
-              spreadRadius: 1.dw,
-              blurRadius: 5.dw,
-              //  offset: const Offset(1, 2)
-            )
-          ]
       ),
       child:ElevatedButton(
         onPressed: () {
@@ -178,10 +170,6 @@ class _LoginOtpPageState extends State<LoginOtpPage> {
               validator: (value) {
                 return value == '2222' ? null : 'Pin is incorrect';
               },
-              // onClipboardFound: (value) {
-              //   debugPrint('onClipboardFound: $value');
-              //   pinController.setText(value);
-              // },
               hapticFeedbackType: HapticFeedbackType.lightImpact,
               onCompleted: (pin) {
                 print('onCompleted: $pin');

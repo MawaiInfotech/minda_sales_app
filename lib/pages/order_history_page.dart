@@ -22,7 +22,6 @@ class _OrderHistoryPageState extends State<OrderHistoryPage> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             _buildHeadingText("Order History"),
-
             _buildCard(),
           ],
         ),
@@ -56,7 +55,7 @@ class _OrderHistoryPageState extends State<OrderHistoryPage> {
     return ListView.builder(
       itemCount: 5,
       shrinkWrap: true,
-      physics: ScrollPhysics(),
+      physics: const ScrollPhysics(),
       itemBuilder: (BuildContext context, int index) {
         return Padding(
           padding: EdgeInsets.symmetric(vertical: 10.dw, horizontal: 10.dw),
@@ -66,13 +65,7 @@ class _OrderHistoryPageState extends State<OrderHistoryPage> {
               mainAxisAlignment: MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    _buildText("Status", AppColors.black),
-                    Image.asset("assets/images/dispatched.jpeg", scale: 10.dw,)
-                  ],
-                ),
+               _buildStatusRow(),
                _buildCardRow("Order id", "A247/32/3"),
                _buildCardRow("Total Amount", "₹ 8300.00"),
                _buildCardRow("Distributor", "Aman Lock House"),
@@ -89,6 +82,16 @@ class _OrderHistoryPageState extends State<OrderHistoryPage> {
           ),
         );
       },
+    );
+  }
+
+  _buildStatusRow(){
+    return  Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        _buildText("Status", AppColors.black),
+        Image.asset("assets/images/dispatched.jpeg", scale: 10.dw,)
+      ],
     );
   }
 
@@ -139,7 +142,7 @@ class _OrderHistoryPageState extends State<OrderHistoryPage> {
         child: ElevatedButton(
           onPressed: () {
             Navigator.push(context, CupertinoPageRoute(
-                builder: (context) => OrderDetailsPage()));
+                builder: (context) => const OrderDetailsPage()));
           },
           style: ElevatedButton.styleFrom(
               backgroundColor: AppColors.lightBlue,

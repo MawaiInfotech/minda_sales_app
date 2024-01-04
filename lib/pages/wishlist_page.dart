@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:minda_sales/widgets/app_top_bar.dart';
 
 import '../themes/app_colors.dart';
 import '../utils/screen_size_config.dart';
@@ -57,7 +56,7 @@ class _WishlistPageState extends State<WishlistPage> {
       physics: const ScrollPhysics(),
       gridDelegate:  SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 2,
-        mainAxisSpacing: 8.0.dw, 
+        mainAxisSpacing: 8.0.dw,
         crossAxisSpacing: 8.0.dw,
         childAspectRatio: 2/3
       ),
@@ -67,7 +66,7 @@ class _WishlistPageState extends State<WishlistPage> {
         return Container(
           decoration: BoxDecoration(
             border: Border.all(color: AppColors.grey),
-            borderRadius: BorderRadius.circular(10.dw)
+            borderRadius: BorderRadius.circular(8.dw)
           ),
           padding: EdgeInsets.all(10.dw),
           child: Column(
@@ -87,7 +86,7 @@ class _WishlistPageState extends State<WishlistPage> {
   }
 
   _buildImage(){
-    return  SizedBox(height: 100,child:  Image.asset("assets/images/mindaIcon.png",),);
+    return  SizedBox(height: 80.dw,child:  Image.asset("assets/images/mindaIcon.png",),);
   }
 
   _buildCartButton() {
@@ -95,9 +94,9 @@ class _WishlistPageState extends State<WishlistPage> {
         onPressed: () {},
         style: ElevatedButton.styleFrom(
             backgroundColor: AppColors.white,
-            side: BorderSide(color: AppColors.grey)
+            side: const BorderSide(color: AppColors.grey)
         ),
-        child: Center(child: Text(" MOVE TO CART",style: TextStyle(color: AppColors.black),)));
+        child: const Center(child: Text(" MOVE TO CART",style: TextStyle(color: AppColors.black),)));
   }
 
   _buildRemoveButton(int index) {

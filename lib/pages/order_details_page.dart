@@ -68,22 +68,26 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  _buildHeadingText("Order Id"),
-                  _buildHeaderCardText("A166/-7-23/1077"),
-                ],
+              Expanded(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _buildHeadingText("Order Id"),
+                    _buildHeaderCardText("A166/-7-23/1077"),
+                  ],
+                ),
               ),
 
-              Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  _buildHeadingText("Date & Time"),
-                  _buildHeaderCardText("2023-07-28 2:49:42"),
-                ],
+              Expanded(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _buildHeadingText("Date & Time"),
+                    _buildHeaderCardText("2023-07-28 2:49:42"),
+                  ],
+                ),
               )
             ],
           ),

@@ -183,11 +183,6 @@ class _ProductPageState extends State<ProductPage> {
     );
   }
 
-  _buildText(String title){
-    return Padding(padding: EdgeInsets.only(bottom: 8.dw),
-    child: Text(title, style: TextStyle(fontWeight: FontWeight.w500),),
-    );
-  }
 
   _buildCartButtonRow() {
     return Row(
@@ -206,7 +201,7 @@ class _ProductPageState extends State<ProductPage> {
           onPressed: () {},
           style: ElevatedButton.styleFrom(
             backgroundColor: AppColors.white,
-            side: BorderSide(color: AppColors.grey)
+            side: const BorderSide(color: AppColors.grey)
           ),
           child: const Row(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -235,47 +230,23 @@ class _ProductPageState extends State<ProductPage> {
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              " MRP",
-              style: TextStyle(
-                  fontSize: 17.dw,
-                  color: Colors.grey.shade700,
-                  fontWeight: FontWeight.w500),
-            ),
-            Text(
-              NumberFormat.currency(
-                symbol: '₹ ',
-                locale: "HI",
-                decimalDigits: 2,
-              ).format(1234),
-              style: TextStyle(
-                  fontSize: 17.dw,
-                  color: AppColors.black,
-                  fontWeight: FontWeight.w500),
-            )
+            _buildTitleText("MRP"),
+            _buildText(NumberFormat.currency(
+              symbol: '₹ ',
+              locale: "HI",
+              decimalDigits: 2,
+            ).format(1234)),
           ],
         ),
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              "Discount",
-              style: TextStyle(
-                  fontSize: 17.dw,
-                  color: Colors.grey.shade700,
-                  fontWeight: FontWeight.w500),
-            ),
-            Text(
-              NumberFormat.currency(
-                symbol: '₹ ',
-                locale: "HI",
-                decimalDigits: 2,
-              ).format(20),
-              style: TextStyle(
-                  fontSize: 17.dw,
-                  color: AppColors.black,
-                  fontWeight: FontWeight.w500),
-            )
+            _buildTitleText("Discount"),
+            _buildText(NumberFormat.currency(
+              symbol: '₹ ',
+              locale: "HI",
+              decimalDigits: 2,
+            ).format(20)),
           ],
         ),
       ],
@@ -289,46 +260,41 @@ class _ProductPageState extends State<ProductPage> {
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              "Price",
-              style: TextStyle(
-                  fontSize: 17.dw,
-                  color: Colors.grey.shade700,
-                  fontWeight: FontWeight.w500),
-            ),
-            Text(
-              NumberFormat.currency(
-                symbol: '₹ ',
-                locale: "HI",
-                decimalDigits: 2,
-              ).format(12304),
-              maxLines: 2,
-              style: TextStyle(
-                  fontSize: 17.dw,
+            _buildTitleText("Price"),
+            _buildText(NumberFormat.currency(
+              symbol: '₹ ',
+              locale: "HI",
+              decimalDigits: 2,
+            ).format(12304)),
 
-                  color: AppColors.black,
-                  fontWeight: FontWeight.w500),
-            )
           ],
         ),
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              "Pack QTY",
-              style: TextStyle(
-                  fontSize: 17.dw,
-                  color: Colors.grey.shade700,
-                  fontWeight: FontWeight.w500),
-            ),
-            Text("10",style: TextStyle(
-                fontSize: 17.dw,
-                color: AppColors.black,
-                fontWeight: FontWeight.w500),)
+            _buildTitleText("Pack QTY"),
+            _buildText("10"),
           ],
         ),
       ],
     );
+  }
+
+  _buildTitleText(String text){
+    return  Text(
+      text,
+      style: TextStyle(
+          fontSize: 17.dw,
+          color: Colors.grey.shade700,
+          fontWeight: FontWeight.w500),
+    );
+  }
+
+  _buildText(String text){
+    return  Text(text,style: TextStyle(
+        fontSize: 17.dw,
+        color: AppColors.black,
+        fontWeight: FontWeight.w500),);
   }
 
   _buildItemQuantityRow() {

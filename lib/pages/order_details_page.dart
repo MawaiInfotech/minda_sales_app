@@ -16,26 +16,7 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: const AppTopBar(),
-      bottomNavigationBar: Padding(
-        padding:  EdgeInsets.all(8.0.dw),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Text("*Excluding GST",style: TextStyle(color: AppColors.red),),
-            RichText(
-              text:  TextSpan(
-
-                children: <TextSpan>[
-                  TextSpan(text: "Disclaimer",style: TextStyle(fontWeight: FontWeight.bold,color: AppColors.red)),
-                  TextSpan(text: ' : Prices & the availability of products aresubject to change at the time of Invoicing. Management reserves the right to accept and exicute any order.', style: TextStyle(color: AppColors.red)),
-
-                ],
-              ),
-            )
-          ],
-        ),
-      ),
+      bottomNavigationBar: _buildBottomBar(),
       body: SingleChildScrollView(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.start,
@@ -128,7 +109,6 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
             height: 0.dw,
             color: AppColors.grey,
           ),
-
           Column(
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -147,7 +127,7 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
     return ListView.builder(
       itemCount: 2,
       shrinkWrap: true,
-      physics: ScrollPhysics(),
+      physics: const ScrollPhysics(),
       itemBuilder: (BuildContext context, int index) {
       return Padding(
         padding: EdgeInsets.symmetric(vertical: 10.dw, horizontal: 10.dw),
@@ -260,6 +240,29 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
             fontSize: 16.dw,
             fontWeight: FontWeight.w600,
             color: AppColors.grey),
+      ),
+    );
+  }
+
+  _buildBottomBar(){
+    return Padding(
+      padding:  EdgeInsets.all(8.0.dw),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Text("*Excluding GST",style: TextStyle(color: AppColors.red),),
+          RichText(
+            text:  const TextSpan(
+
+              children: <TextSpan>[
+                TextSpan(text: "Disclaimer",style: TextStyle(fontWeight: FontWeight.bold,color: AppColors.red)),
+                TextSpan(text: ' : Prices & the availability of products aresubject to change at the time of Invoicing. Management reserves the right to accept and exicute any order.', style: TextStyle(color: AppColors.red)),
+
+              ],
+            ),
+          )
+        ],
       ),
     );
   }

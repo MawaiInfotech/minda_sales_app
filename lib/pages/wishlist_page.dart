@@ -54,7 +54,7 @@ class _WishlistPageState extends State<WishlistPage> {
   _buildGridviewList(){
     return GridView.builder(
       shrinkWrap: true,
-      physics: ScrollPhysics(),
+      physics: const ScrollPhysics(),
       gridDelegate:  SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 2,
         mainAxisSpacing: 8.0.dw, 
@@ -74,10 +74,9 @@ class _WishlistPageState extends State<WishlistPage> {
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(height: 100,child:  Image.asset("assets/images/mindaIcon.png",),),
-
+              _buildImage(),
                Text(productName[index]),
-              const Text("₹ 5305.00",style: TextStyle(fontWeight: FontWeight.bold),),
+               const Text("₹ 5305.00",style: TextStyle(fontWeight: FontWeight.bold),),
               _buildCartButton(),
               _buildRemoveButton(index)
             ],
@@ -85,6 +84,10 @@ class _WishlistPageState extends State<WishlistPage> {
         );
       },
     );
+  }
+
+  _buildImage(){
+    return  SizedBox(height: 100,child:  Image.asset("assets/images/mindaIcon.png",),);
   }
 
   _buildCartButton() {
@@ -106,8 +109,8 @@ class _WishlistPageState extends State<WishlistPage> {
         },
         style: ElevatedButton.styleFrom(
             backgroundColor: AppColors.white,
-            side: BorderSide(color: AppColors.grey)
+            side: const BorderSide(color: AppColors.grey)
         ),
-        child: Center(child: Text(" REMOVE FROM LIST",style: TextStyle(color: AppColors.black),)));
+        child: const Center(child: Text(" REMOVE FROM LIST",style: TextStyle(color: AppColors.black),)));
   }
 }

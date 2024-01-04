@@ -1,8 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:minda_sales/routes/app_routes.dart';
 import 'package:minda_sales/themes/app_colors.dart';
 import 'package:minda_sales/utils/screen_size_config.dart';
+import 'package:provider/provider.dart';
+
+import '../bloc/login_bloc.dart';
+import '../services/login_service.dart';
+import '../state/login_state.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({Key? key}) : super(key: key);
@@ -21,6 +27,15 @@ class _LoginPageState extends State<LoginPage> {
 
   bool isSignupScreen = false;
   bool isRememberMe = false;
+
+  late final LoginPageBloc bloc;
+
+  @override
+  void initState() {
+    super.initState();
+    final loginService = Provider.of<LoginService>(context, listen: false);
+    bloc = LoginPageBloc(loginService);
+  }
 
 
   @override
@@ -48,7 +63,6 @@ class _LoginPageState extends State<LoginPage> {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-
         _buildLogoImage(),
         SizedBox(height: 50.dh,),
        _buildFormContainer()
@@ -133,7 +147,7 @@ class _LoginPageState extends State<LoginPage> {
               )
             ],
           ),
-          if (!isSignupScreen) buildSignInScreen(),
+          if (!isSignupScreen)    buildLogInScreen(),
           if (isSignupScreen) buildSignupSection(),
         ],
       ),
@@ -159,14 +173,12 @@ class _LoginPageState extends State<LoginPage> {
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight),
                     borderRadius: BorderRadius.circular(60.dw),
-                    boxShadow: [
-                        BoxShadow(
+                    boxShadow: [BoxShadow(
                             color: AppColors.black.withOpacity(.3),
                             spreadRadius: 1.5.dw,
                             blurRadius: 10.dw,
                           //  offset: const Offset(1, 2)
-                              )
-                    ]
+                              )]
                 ),
                 child: IconButton(
                   onPressed: () {
@@ -185,7 +197,6 @@ class _LoginPageState extends State<LoginPage> {
 
   buildSignupSection() {
     return Container(
-
       margin:  EdgeInsets.only(top: 25.dh),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -201,7 +212,7 @@ class _LoginPageState extends State<LoginPage> {
     );
   }
 
-   buildSignInScreen() {
+  buildLogInScreen() {
     return Container(
       margin:   EdgeInsets.only(top: 20.dh),
       child: Column(
@@ -210,9 +221,74 @@ class _LoginPageState extends State<LoginPage> {
            SizedBox(height: 10.dh,),
           buildTextField(Icons.lock_outline, '********', true,passwordController),
           _buildRememberRow(),
-          buildSubmitContainer()
+          buildLoginButon()
         ],
       ),
+    );
+  }
+
+  buildLoginButon() {
+    return BlocConsumer<LoginPageBloc, LoginState>(
+      bloc: bloc,
+      listener: (_, state) {
+        state.maybeWhen(
+            success: (_,redirectPage) {
+              Navigator.pushNamed(context, AppRoutes.loginOtpPage);
+              ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Logged in Successfully")));
+            },
+            failed: (_, message) {
+              final message = state.maybeWhen(failed: (_, msg) => msg, orElse: () => null);
+              _showSnackBar(message!);
+            },
+            orElse: () {});
+      },
+      builder: (context, state) {
+        return state.maybeWhen(
+          loading: (_) {
+            return const CircularProgressIndicator();
+          },
+          orElse: () {
+            return Center(
+              child: Container(
+                  height: 70.dw,
+                  width: 70.dw,
+                  margin: EdgeInsets.only(top: 20.dw),
+                  decoration: BoxDecoration(
+                      color: AppColors.white,
+                      borderRadius: BorderRadius.circular(60.dw)),
+                  child: Container(
+                    decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                            colors: [
+                              AppColors.orangeShade200,
+                              AppColors.red.shade400
+                            ],
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight),
+                        borderRadius: BorderRadius.circular(60.dw),
+                        boxShadow: [BoxShadow(
+                          color: AppColors.black.withOpacity(.3),
+                          spreadRadius: 1.5.dw,
+                          blurRadius: 10.dw,
+                          //  offset: const Offset(1, 2)
+                        )]
+                    ),
+                    child: IconButton(
+                      onPressed: () {
+                        bloc.logIn(userCodeController.text, passwordController.text);
+                      },
+                      icon:  Icon(
+                        Icons.arrow_forward,
+                        color: AppColors.white,
+                        size: 35.dw,
+                      ),
+                    ),
+                  )
+              ),
+            );
+          },
+        );
+      },
     );
   }
 
@@ -279,6 +355,12 @@ class _LoginPageState extends State<LoginPage> {
             ))
       ],
     );
+  }
+
+  _showSnackBar(String message) {
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        backgroundColor: Colors.black,
+        content: Text(message, style: const TextStyle(color: Colors.white))));
   }
 }
 

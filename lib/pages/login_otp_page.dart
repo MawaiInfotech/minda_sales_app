@@ -76,6 +76,15 @@ class _LoginOtpPageState extends State<LoginOtpPage> {
             _buildLogoImage(),
             SizedBox(height:50.dh),
            _buildHeaderText(),
+            Padding(padding: EdgeInsets.only(bottom: 20.dh),
+            child: Text("Enter the code sent to the number",style: TextStyle(
+              color: AppColors.grey.shade800
+            ),),
+            ),
+            Padding(padding: EdgeInsets.only(bottom: 40.dh),
+              child: Text("+919001529900",style: TextStyle(
+                fontWeight: FontWeight.bold
+              ),),),
             _buildFormContainer(),
             SizedBox(height: 100.dh,)
           ],

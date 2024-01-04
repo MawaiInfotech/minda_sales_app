@@ -5,6 +5,7 @@ import 'package:minda_sales/pages/order_details_page.dart';
 import 'package:minda_sales/pages/order_history_page.dart';
 import 'package:minda_sales/pages/product_category_page.dart';
 import 'package:minda_sales/pages/product_page.dart';
+import 'package:minda_sales/pages/wishlist_page.dart';
 import 'package:minda_sales/utils/screen_size_config.dart';
 import 'package:minda_sales/themes/app_colors.dart';
 import 'package:minda_sales/pages/homePage.dart';
@@ -52,6 +53,9 @@ class _NavigationPageState extends State<NavigationPage> {
     const HomePage(),
     const ProductCategoryPage(),
     const OrderHistoryPage(),
+    const OrderHistoryPage(),
+    const WishlistPage(),
+    const WishlistPage(),
   ];
 
   @override

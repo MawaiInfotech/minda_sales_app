@@ -193,8 +193,29 @@ class _ProductPageState extends State<ProductPage> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       children: [
+        _buildWishlistButton(),
+        SizedBox(width: 10.dw,),
         _buildAddToCartButton()
       ],
+    );
+  }
+
+  _buildWishlistButton() {
+    return Expanded(
+      child: ElevatedButton(
+          onPressed: () {},
+          style: ElevatedButton.styleFrom(
+            backgroundColor: AppColors.white,
+            side: BorderSide(color: AppColors.grey)
+          ),
+          child: const Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(Icons.favorite_border,color: AppColors.black,),
+              Text(" WISHLIST",style: TextStyle(color: AppColors.black),),
+
+            ],
+          )),
     );
   }
 

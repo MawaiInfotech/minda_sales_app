@@ -3,6 +3,8 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:minda_sales/utils/screen_size_config.dart';
 import 'package:minda_sales/themes/app_colors.dart';
 
+import '../routes/app_routes.dart';
+
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
 
@@ -65,15 +67,15 @@ class _HomePageState extends State<HomePage> {
   _buildTiles() {
     return Column(
       children: [
-        _buildButtons("Catalogue"),
-        _buildButtons("Complain"),
-        _buildButtons("Feedback"),
-        _buildButtons("Newsletter"),
+        _buildButtons("Catalogue",1),
+        _buildButtons("Complain",2),
+        _buildButtons("Feedback",3),
+        _buildButtons("Newsletter",4),
       ],
     );
   }
 
-  _buildButtons(String title) {
+  _buildButtons(String title, int number) {
     return Padding(
       padding: EdgeInsets.symmetric(vertical: 8.dw, horizontal: 30.dw),
       child: Container(
@@ -86,7 +88,14 @@ class _HomePageState extends State<HomePage> {
                   AppColors.orangeShade300
                 ])),
         child: ElevatedButton(
-            onPressed: () {},
+            onPressed: () {
+              if(number == 1){
+                Navigator.pushNamed(context, AppRoutes.cataloguePage);
+              }
+              if(number == 4){
+                Navigator.pushNamed(context, AppRoutes.newsletterPage);
+              }
+            },
             style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.transparent,
                 fixedSize: Size(600.dw, 50.dh)),

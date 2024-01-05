@@ -12,7 +12,7 @@ class WishlistPage extends StatefulWidget {
 
 class _WishlistPageState extends State<WishlistPage> {
 
-  List productName = ["Key1","Key2","Key3","Key4"];
+  List productName = ["Key1","Key2","Key3","Key4","Key5","key6"];
 
   @override
   Widget build(BuildContext context) {

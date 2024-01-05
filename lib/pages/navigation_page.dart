@@ -1,5 +1,6 @@
 import 'package:curved_navigation_bar/curved_navigation_bar.dart';
 import 'package:flutter/material.dart';
+import 'package:minda_sales/pages/cart_page.dart';
 import 'package:minda_sales/pages/login_page.dart';
 import 'package:minda_sales/pages/order_details_page.dart';
 import 'package:minda_sales/pages/order_history_page.dart';
@@ -55,7 +56,7 @@ class _NavigationPageState extends State<NavigationPage> {
     const OrderHistoryPage(),
     const OutstandingPage(),
     const WishlistPage(),
-    const WishlistPage(),
+    const CartPage(),
   ];
 
   @override

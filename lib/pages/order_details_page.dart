@@ -17,16 +17,20 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
     return Scaffold(
       appBar: const AppTopBar(),
       bottomNavigationBar: _buildBottomBar(),
-      body: SingleChildScrollView(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.start,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
+      body: _buildBody(),
+    );
+  }
+
+  _buildBody(){
+    return SingleChildScrollView(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
           _buildHeadingMainText("Order History Details"),
-            _buildContainer(),
-            _buildListCard()
-          ],
-        ),
+          _buildContainer(),
+          _buildListCard()
+        ],
       ),
     );
   }
@@ -145,12 +149,12 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
-                  IconButton(onPressed: (){}, icon: Icon(Icons.edit)),
+                  IconButton(onPressed: (){}, icon: const Icon(Icons.edit)),
                   IconButton(onPressed: (){
                     setState(() {
 
                     });
-                  }, icon: Icon(Icons.delete_forever))
+                  }, icon: const Icon(Icons.delete_forever))
                 ],
               ),
               Column(

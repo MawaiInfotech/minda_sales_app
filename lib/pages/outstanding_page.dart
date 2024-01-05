@@ -15,21 +15,25 @@ class _OutstandingPageState extends State<OutstandingPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Column(
-        children: [
-          _buildBoldHeadingText("Outstanding Summary"),
-          Expanded(
-            child: ListView(
-              shrinkWrap: true,
-              children: [
-                _buildCard(),
-                _buildCard(),
-                _buildCard(),
-              ],
-            ),
+      body: _buildBody(),
+    );
+  }
+
+  _buildBody(){
+    return Column(
+      children: [
+        _buildBoldHeadingText("Outstanding Summary"),
+        Expanded(
+          child: ListView(
+            shrinkWrap: true,
+            children: [
+              _buildCard(),
+              _buildCard(),
+              _buildCard(),
+            ],
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 
@@ -101,7 +105,7 @@ class _OutstandingPageState extends State<OutstandingPage> {
             children: [
               // _buildHeadingText("Product Code",),
               // _buildHeadingText("Product Name",),
-              _buildMRPDiscountRow(),
+              _buildOrderIdRow(),
               SizedBox(
                 height: 10.dh,
               ),
@@ -118,19 +122,19 @@ class _OutstandingPageState extends State<OutstandingPage> {
   }
 
 
-  _buildMRPDiscountRow() {
+  _buildOrderIdRow() {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             _buildTitleText("Order Id"),
             _buildText("754W6327D327")
           ],
         ),
         Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.end,
           children: [
             _buildTitleText("Price"),
             _buildText("₹ 8300.00")
@@ -145,14 +149,14 @@ class _OutstandingPageState extends State<OutstandingPage> {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             _buildTitleText("Qty ordered"),
             _buildText("10"),
           ],
         ),
         Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.end,
           children: [
             _buildTitleText("Qty Remaining"),
             _buildText("4")
@@ -167,14 +171,14 @@ class _OutstandingPageState extends State<OutstandingPage> {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             _buildTitleText("Current Shipment"),
            _buildText("6")
           ],
         ),
         Column(
-          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisAlignment: MainAxisAlignment.end,
         children: [
           _buildTitleText("Order Date"),
           _buildText("16-Oct-2023")

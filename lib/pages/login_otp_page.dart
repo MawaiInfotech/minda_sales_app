@@ -58,40 +58,35 @@ class _LoginOtpPageState extends State<LoginOtpPage> {
         decoration: BoxDecoration(color: AppColors.orangeShade100),
         ),
       ),
-      body:  Container(
-        width: ScreenSizeConfig.getFullWidth,
-        height: MediaQuery.of(context).size.height*1,
-        decoration: BoxDecoration(gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              AppColors.orangeShade100,
-              AppColors.lightBlue,
+      body: _buildBody(),
+    );
+  }
 
-            ])),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
+  _buildBody(){
+    return  Container(
+      width: ScreenSizeConfig.getFullWidth,
+      height: MediaQuery.of(context).size.height*1,
+      decoration: BoxDecoration(gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            AppColors.orangeShade100,
+            AppColors.lightBlue,
 
-            _buildLogoImage(),
-            SizedBox(height:50.dh),
-           _buildHeaderText(),
-            Padding(padding: EdgeInsets.only(bottom: 20.dh),
-            child: Text("Enter the code sent to the number",style: TextStyle(
-              color: AppColors.grey.shade800
-            ),),
-            ),
-            Padding(padding: EdgeInsets.only(bottom: 40.dh),
-              child: const Text("+919001529900",style: TextStyle(
-                fontWeight: FontWeight.bold
-              ),),),
-            _buildFormContainer(),
-            SizedBox(height: 100.dh,)
-          ],
-        ),
+          ])),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+
+          _buildLogoImage(),
+          SizedBox(height:50.dh),
+          _buildHeaderText(),
+          _buildText(),
+          _buildMobileText(),
+          _buildFormContainer(),
+          SizedBox(height: 100.dh,)
+        ],
       ),
-
-
     );
   }
 
@@ -114,6 +109,21 @@ class _LoginOtpPageState extends State<LoginOtpPage> {
           fontWeight: FontWeight.bold
       ),),
     );
+  }
+
+  _buildText(){
+    return  Padding(padding: EdgeInsets.only(bottom: 20.dh),
+      child: Text("Enter the code sent to the number",style: TextStyle(
+          color: AppColors.grey.shade800
+      ),),
+    );
+  }
+
+  _buildMobileText(){
+    return Padding(padding: EdgeInsets.only(bottom: 40.dh),
+      child: const Text("+919001529900",style: TextStyle(
+          fontWeight: FontWeight.bold
+      ),),);
   }
 
   Widget buildSubmitContainer() {
@@ -211,4 +221,5 @@ class _LoginOtpPageState extends State<LoginOtpPage> {
       ),
     );
   }
+
 }

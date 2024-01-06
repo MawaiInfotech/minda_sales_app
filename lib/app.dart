@@ -18,7 +18,7 @@ class MyApp extends StatelessWidget{
         debugShowCheckedModeBanner: false,
         theme:  AppTheme.theme,
         routes: AppRoutes.getRoutes(context),
-        initialRoute:  AppRoutes.loginPage,
+        initialRoute:  AppRoutes.profilePage,
         //home: SplashScreen(),
       ),
     );

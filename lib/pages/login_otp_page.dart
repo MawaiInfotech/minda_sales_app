@@ -27,10 +27,10 @@ class _LoginOtpPageState extends State<LoginOtpPage> {
   late LoginOTPBloc loginOTPBloc;
 
   final defaultPinTheme = PinTheme(
-    width: 56.dw,
-    height: 56.dw,
+    width: 50.dw,
+    height: 50.dw,
     textStyle:  TextStyle(
-      fontSize: 22.dw,
+      fontSize: 20.dw,
       color: AppColors.otpFontColor
     ),
     decoration: BoxDecoration(
@@ -84,17 +84,19 @@ class _LoginOtpPageState extends State<LoginOtpPage> {
             AppColors.lightBlue,
 
           ])),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          _buildLogoImage(),
-          SizedBox(height:50.dh),
-          _buildHeaderText(),
-          _buildText(),
-          _buildMobileText(),
-          _buildFormContainer(),
-          SizedBox(height: 100.dh,)
-        ],
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            _buildLogoImage(),
+            SizedBox(height:50.dh),
+            _buildHeaderText(),
+            _buildText(),
+            _buildMobileText(),
+            _buildFormContainer(),
+            SizedBox(height: 100.dh,)
+          ],
+        ),
       ),
     );
   }

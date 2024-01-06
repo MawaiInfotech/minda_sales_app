@@ -192,14 +192,18 @@ class _FeedbackPageState extends State<FeedbackPage> {
   }
 
   _buildBody(){
-    return Column(
-      children: [
-        _buildHeadingText("Feedback"),
-        _buildUserTypeDropdown(),
-        _buildSearchName(),
-        _buildDetailsTextField(),
-        _buildUploadImageContainer()
-      ],
+    return SingleChildScrollView(
+      child: Column(
+        children: [
+          _buildHeadingText("Feedback"),
+          _buildUserTypeDropdown(),
+          _buildSearchName(),
+          _buildDetailsTextField(),
+          _buildUploadImageContainer(),
+          _buildCameraText(),
+          _buildSubmit()
+        ],
+      ),
     );
   }
 
@@ -311,7 +315,7 @@ class _FeedbackPageState extends State<FeedbackPage> {
       padding:  EdgeInsets.all(10.dw),
       child: Column(
         children: [
-        Row(
+          Row(
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
            if(pickedImage == null)
@@ -326,7 +330,8 @@ class _FeedbackPageState extends State<FeedbackPage> {
                   child: Image.asset("assets/images/camera.png",height: 100.dw,width: 100.dw,))
             else SizedBox(height: 100.dw,width: 100.dw,child:  Image.file(File(pickedImage1!.path)),),
           ],
-        ),SizedBox(height: 50.dh,),
+        ),
+          SizedBox(height: 50.dh,),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
@@ -357,4 +362,25 @@ class _FeedbackPageState extends State<FeedbackPage> {
     );
   }
 
+  _buildCameraText(){
+    return Padding(
+      padding:  EdgeInsets.symmetric(vertical: 10.0.dh),
+      child: Text("*kindly upload the picture of related feedback",style: TextStyle(
+        color: AppColors.blue,
+        fontSize: 11.dw
+      ),),
+    );
+  }
+
+  _buildSubmit(){
+    return Padding(
+      padding:  EdgeInsets.all(10.dw),
+      child: ElevatedButton(
+        style: ElevatedButton.styleFrom(
+        ),
+          onPressed: (){}
+          ,
+          child: const Center(child: Text("Submit"))),
+    );
+  }
 }

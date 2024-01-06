@@ -1,6 +1,9 @@
 import 'package:flutter/cupertino.dart';
 import 'package:minda_sales/app.dart';
 import 'package:minda_sales/pages/catalogue_page.dart';
+import 'package:minda_sales/pages/complain_history_page.dart';
+import 'package:minda_sales/pages/complain_page.dart';
+import 'package:minda_sales/pages/employee_report_page.dart';
 import 'package:minda_sales/pages/feedback_page.dart';
 import 'package:minda_sales/pages/forget_password_page.dart';
 import 'package:minda_sales/pages/homePage.dart';
@@ -9,6 +12,8 @@ import 'package:minda_sales/pages/newsletter_page.dart';
 import 'package:minda_sales/pages/order_details_page.dart';
 import 'package:minda_sales/pages/order_history_page.dart';
 import 'package:minda_sales/pages/product_page.dart';
+import 'package:minda_sales/pages/profile_page.dart';
+import 'package:minda_sales/pages/report_history_page.dart';
 import '../pages/navigation_page.dart';
 import '../pages/login_page.dart';
 
@@ -26,6 +31,11 @@ class AppRoutes {
   static const cataloguePage = '/cataloguePage';
   static const newsletterPage = '/newsletterPage';
   static const feedbackPage = '/feedbackPage';
+  static const complainHistoryPage = '/complainHistoryPage';
+  static const complainPage = '/complainPage';
+  static const employeeReportPage = '/employeeReportPage';
+  static const reportHistoryPage = '/reportHistoryPage';
+  static const profilePage = '/profilePage';
 
 
   static Map<String, Widget Function(BuildContext)> getRoutes(BuildContext _) {
@@ -42,6 +52,11 @@ class AppRoutes {
       cataloguePage: (_) => CataloguePage(),
       newsletterPage: (_) => NewsletterPage(),
       feedbackPage: (_) => FeedbackPage(),
+      complainHistoryPage: (_) => ComplainHistoryPage(),
+      complainPage: (_) => ComplainPage(),
+      employeeReportPage: (_) => EmployeeReportPage(),
+      reportHistoryPage: (_) => ReportHistoryPage(),
+      profilePage: (_) => const ProfilePage(),
     };
   }
 }

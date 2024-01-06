@@ -76,7 +76,6 @@ class _OrderHistoryPageState extends State<OrderHistoryPage> {
                   color: AppColors.black,
                 ),
                 _buildElevatedButton()
-
               ],
             ),
           ),

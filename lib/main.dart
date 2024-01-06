@@ -17,6 +17,8 @@ Future<void> main() async {
     ..registerAdapter(LoginModelAdapter());
 
   await Hive.openBox(kPrefsBox);
+  await Hive.openBox('login_box');
+  await Hive.openBox('userFrom');
 
   final loginService = LoginService();
   final myApp = MultiProvider(providers: [Provider<LoginService>(create: (_) => loginService),],

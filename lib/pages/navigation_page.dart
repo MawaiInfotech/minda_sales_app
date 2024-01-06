@@ -1,10 +1,12 @@
 import 'package:curved_navigation_bar/curved_navigation_bar.dart';
 import 'package:flutter/material.dart';
+import 'package:minda_sales/pages/cart_page.dart';
 import 'package:minda_sales/pages/login_page.dart';
 import 'package:minda_sales/pages/order_details_page.dart';
 import 'package:minda_sales/pages/order_history_page.dart';
+import 'package:minda_sales/pages/outstanding_page.dart';
 import 'package:minda_sales/pages/product_category_page.dart';
-import 'package:minda_sales/pages/product_page.dart';
+import 'package:minda_sales/pages/wishlist_page.dart';
 import 'package:minda_sales/utils/screen_size_config.dart';
 import 'package:minda_sales/themes/app_colors.dart';
 import 'package:minda_sales/pages/homePage.dart';
@@ -52,6 +54,9 @@ class _NavigationPageState extends State<NavigationPage> {
     const HomePage(),
     const ProductCategoryPage(),
     const OrderHistoryPage(),
+    const OutstandingPage(),
+    const WishlistPage(),
+    const CartPage(),
   ];
 
   @override

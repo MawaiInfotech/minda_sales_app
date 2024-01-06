@@ -16,29 +16,29 @@ final _privateConstructorUsedError = UnsupportedError(
 
 /// @nodoc
 mixin _$LoginState {
-  LoginModel get loginModel => throw _privateConstructorUsedError;
+  LoginForm get loginModel => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function(LoginModel loginModel) loading,
-    required TResult Function(LoginModel loginModel) content,
-    required TResult Function(LoginModel loginModel, dynamic message) success,
-    required TResult Function(LoginModel loginModel, String message) failed,
+    required TResult Function(LoginForm loginModel) loading,
+    required TResult Function(LoginForm loginModel) content,
+    required TResult Function(LoginForm loginModel) success,
+    required TResult Function(LoginForm loginModel, String message) failed,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(LoginModel loginModel)? loading,
-    TResult? Function(LoginModel loginModel)? content,
-    TResult? Function(LoginModel loginModel, dynamic message)? success,
-    TResult? Function(LoginModel loginModel, String message)? failed,
+    TResult? Function(LoginForm loginModel)? loading,
+    TResult? Function(LoginForm loginModel)? content,
+    TResult? Function(LoginForm loginModel)? success,
+    TResult? Function(LoginForm loginModel, String message)? failed,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function(LoginModel loginModel)? loading,
-    TResult Function(LoginModel loginModel)? content,
-    TResult Function(LoginModel loginModel, dynamic message)? success,
-    TResult Function(LoginModel loginModel, String message)? failed,
+    TResult Function(LoginForm loginModel)? loading,
+    TResult Function(LoginForm loginModel)? content,
+    TResult Function(LoginForm loginModel)? success,
+    TResult Function(LoginForm loginModel, String message)? failed,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -79,7 +79,9 @@ abstract class $LoginStateCopyWith<$Res> {
           LoginState value, $Res Function(LoginState) then) =
       _$LoginStateCopyWithImpl<$Res, LoginState>;
   @useResult
-  $Res call({LoginModel loginModel});
+  $Res call({LoginForm loginModel});
+
+  $LoginFormCopyWith<$Res> get loginModel;
 }
 
 /// @nodoc
@@ -101,8 +103,16 @@ class _$LoginStateCopyWithImpl<$Res, $Val extends LoginState>
       loginModel: null == loginModel
           ? _value.loginModel
           : loginModel // ignore: cast_nullable_to_non_nullable
-              as LoginModel,
+              as LoginForm,
     ) as $Val);
+  }
+
+  @override
+  @pragma('vm:prefer-inline')
+  $LoginFormCopyWith<$Res> get loginModel {
+    return $LoginFormCopyWith<$Res>(_value.loginModel, (value) {
+      return _then(_value.copyWith(loginModel: value) as $Val);
+    });
   }
 }
 
@@ -114,7 +124,10 @@ abstract class _$$LoadingImplCopyWith<$Res>
       __$$LoadingImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({LoginModel loginModel});
+  $Res call({LoginForm loginModel});
+
+  @override
+  $LoginFormCopyWith<$Res> get loginModel;
 }
 
 /// @nodoc
@@ -134,7 +147,7 @@ class __$$LoadingImplCopyWithImpl<$Res>
       null == loginModel
           ? _value.loginModel
           : loginModel // ignore: cast_nullable_to_non_nullable
-              as LoginModel,
+              as LoginForm,
     ));
   }
 }
@@ -145,7 +158,7 @@ class _$LoadingImpl implements _Loading {
   const _$LoadingImpl(this.loginModel);
 
   @override
-  final LoginModel loginModel;
+  final LoginForm loginModel;
 
   @override
   String toString() {
@@ -173,10 +186,10 @@ class _$LoadingImpl implements _Loading {
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function(LoginModel loginModel) loading,
-    required TResult Function(LoginModel loginModel) content,
-    required TResult Function(LoginModel loginModel, dynamic message) success,
-    required TResult Function(LoginModel loginModel, String message) failed,
+    required TResult Function(LoginForm loginModel) loading,
+    required TResult Function(LoginForm loginModel) content,
+    required TResult Function(LoginForm loginModel) success,
+    required TResult Function(LoginForm loginModel, String message) failed,
   }) {
     return loading(loginModel);
   }
@@ -184,10 +197,10 @@ class _$LoadingImpl implements _Loading {
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(LoginModel loginModel)? loading,
-    TResult? Function(LoginModel loginModel)? content,
-    TResult? Function(LoginModel loginModel, dynamic message)? success,
-    TResult? Function(LoginModel loginModel, String message)? failed,
+    TResult? Function(LoginForm loginModel)? loading,
+    TResult? Function(LoginForm loginModel)? content,
+    TResult? Function(LoginForm loginModel)? success,
+    TResult? Function(LoginForm loginModel, String message)? failed,
   }) {
     return loading?.call(loginModel);
   }
@@ -195,10 +208,10 @@ class _$LoadingImpl implements _Loading {
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function(LoginModel loginModel)? loading,
-    TResult Function(LoginModel loginModel)? content,
-    TResult Function(LoginModel loginModel, dynamic message)? success,
-    TResult Function(LoginModel loginModel, String message)? failed,
+    TResult Function(LoginForm loginModel)? loading,
+    TResult Function(LoginForm loginModel)? content,
+    TResult Function(LoginForm loginModel)? success,
+    TResult Function(LoginForm loginModel, String message)? failed,
     required TResult orElse(),
   }) {
     if (loading != null) {
@@ -246,10 +259,10 @@ class _$LoadingImpl implements _Loading {
 }
 
 abstract class _Loading implements LoginState {
-  const factory _Loading(final LoginModel loginModel) = _$LoadingImpl;
+  const factory _Loading(final LoginForm loginModel) = _$LoadingImpl;
 
   @override
-  LoginModel get loginModel;
+  LoginForm get loginModel;
   @override
   @JsonKey(ignore: true)
   _$$LoadingImplCopyWith<_$LoadingImpl> get copyWith =>
@@ -264,7 +277,10 @@ abstract class _$$ContentImplCopyWith<$Res>
       __$$ContentImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({LoginModel loginModel});
+  $Res call({LoginForm loginModel});
+
+  @override
+  $LoginFormCopyWith<$Res> get loginModel;
 }
 
 /// @nodoc
@@ -284,7 +300,7 @@ class __$$ContentImplCopyWithImpl<$Res>
       null == loginModel
           ? _value.loginModel
           : loginModel // ignore: cast_nullable_to_non_nullable
-              as LoginModel,
+              as LoginForm,
     ));
   }
 }
@@ -295,7 +311,7 @@ class _$ContentImpl implements _Content {
   const _$ContentImpl(this.loginModel);
 
   @override
-  final LoginModel loginModel;
+  final LoginForm loginModel;
 
   @override
   String toString() {
@@ -323,10 +339,10 @@ class _$ContentImpl implements _Content {
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function(LoginModel loginModel) loading,
-    required TResult Function(LoginModel loginModel) content,
-    required TResult Function(LoginModel loginModel, dynamic message) success,
-    required TResult Function(LoginModel loginModel, String message) failed,
+    required TResult Function(LoginForm loginModel) loading,
+    required TResult Function(LoginForm loginModel) content,
+    required TResult Function(LoginForm loginModel) success,
+    required TResult Function(LoginForm loginModel, String message) failed,
   }) {
     return content(loginModel);
   }
@@ -334,10 +350,10 @@ class _$ContentImpl implements _Content {
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(LoginModel loginModel)? loading,
-    TResult? Function(LoginModel loginModel)? content,
-    TResult? Function(LoginModel loginModel, dynamic message)? success,
-    TResult? Function(LoginModel loginModel, String message)? failed,
+    TResult? Function(LoginForm loginModel)? loading,
+    TResult? Function(LoginForm loginModel)? content,
+    TResult? Function(LoginForm loginModel)? success,
+    TResult? Function(LoginForm loginModel, String message)? failed,
   }) {
     return content?.call(loginModel);
   }
@@ -345,10 +361,10 @@ class _$ContentImpl implements _Content {
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function(LoginModel loginModel)? loading,
-    TResult Function(LoginModel loginModel)? content,
-    TResult Function(LoginModel loginModel, dynamic message)? success,
-    TResult Function(LoginModel loginModel, String message)? failed,
+    TResult Function(LoginForm loginModel)? loading,
+    TResult Function(LoginForm loginModel)? content,
+    TResult Function(LoginForm loginModel)? success,
+    TResult Function(LoginForm loginModel, String message)? failed,
     required TResult orElse(),
   }) {
     if (content != null) {
@@ -396,10 +412,10 @@ class _$ContentImpl implements _Content {
 }
 
 abstract class _Content implements LoginState {
-  const factory _Content(final LoginModel loginModel) = _$ContentImpl;
+  const factory _Content(final LoginForm loginModel) = _$ContentImpl;
 
   @override
-  LoginModel get loginModel;
+  LoginForm get loginModel;
   @override
   @JsonKey(ignore: true)
   _$$ContentImplCopyWith<_$ContentImpl> get copyWith =>
@@ -414,7 +430,10 @@ abstract class _$$SuccessImplCopyWith<$Res>
       __$$SuccessImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({LoginModel loginModel, dynamic message});
+  $Res call({LoginForm loginModel});
+
+  @override
+  $LoginFormCopyWith<$Res> get loginModel;
 }
 
 /// @nodoc
@@ -429,14 +448,12 @@ class __$$SuccessImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? loginModel = null,
-    Object? message = freezed,
   }) {
     return _then(_$SuccessImpl(
       null == loginModel
           ? _value.loginModel
           : loginModel // ignore: cast_nullable_to_non_nullable
-              as LoginModel,
-      freezed == message ? _value.message! : message,
+              as LoginForm,
     ));
   }
 }
@@ -444,16 +461,14 @@ class __$$SuccessImplCopyWithImpl<$Res>
 /// @nodoc
 
 class _$SuccessImpl implements _Success {
-  const _$SuccessImpl(this.loginModel, this.message);
+  const _$SuccessImpl(this.loginModel);
 
   @override
-  final LoginModel loginModel;
-  @override
-  final dynamic message;
+  final LoginForm loginModel;
 
   @override
   String toString() {
-    return 'LoginState.success(loginModel: $loginModel, message: $message)';
+    return 'LoginState.success(loginModel: $loginModel)';
   }
 
   @override
@@ -462,13 +477,11 @@ class _$SuccessImpl implements _Success {
         (other.runtimeType == runtimeType &&
             other is _$SuccessImpl &&
             (identical(other.loginModel, loginModel) ||
-                other.loginModel == loginModel) &&
-            const DeepCollectionEquality().equals(other.message, message));
+                other.loginModel == loginModel));
   }
 
   @override
-  int get hashCode => Object.hash(
-      runtimeType, loginModel, const DeepCollectionEquality().hash(message));
+  int get hashCode => Object.hash(runtimeType, loginModel);
 
   @JsonKey(ignore: true)
   @override
@@ -479,36 +492,36 @@ class _$SuccessImpl implements _Success {
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function(LoginModel loginModel) loading,
-    required TResult Function(LoginModel loginModel) content,
-    required TResult Function(LoginModel loginModel, dynamic message) success,
-    required TResult Function(LoginModel loginModel, String message) failed,
+    required TResult Function(LoginForm loginModel) loading,
+    required TResult Function(LoginForm loginModel) content,
+    required TResult Function(LoginForm loginModel) success,
+    required TResult Function(LoginForm loginModel, String message) failed,
   }) {
-    return success(loginModel, message);
+    return success(loginModel);
   }
 
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(LoginModel loginModel)? loading,
-    TResult? Function(LoginModel loginModel)? content,
-    TResult? Function(LoginModel loginModel, dynamic message)? success,
-    TResult? Function(LoginModel loginModel, String message)? failed,
+    TResult? Function(LoginForm loginModel)? loading,
+    TResult? Function(LoginForm loginModel)? content,
+    TResult? Function(LoginForm loginModel)? success,
+    TResult? Function(LoginForm loginModel, String message)? failed,
   }) {
-    return success?.call(loginModel, message);
+    return success?.call(loginModel);
   }
 
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function(LoginModel loginModel)? loading,
-    TResult Function(LoginModel loginModel)? content,
-    TResult Function(LoginModel loginModel, dynamic message)? success,
-    TResult Function(LoginModel loginModel, String message)? failed,
+    TResult Function(LoginForm loginModel)? loading,
+    TResult Function(LoginForm loginModel)? content,
+    TResult Function(LoginForm loginModel)? success,
+    TResult Function(LoginForm loginModel, String message)? failed,
     required TResult orElse(),
   }) {
     if (success != null) {
-      return success(loginModel, message);
+      return success(loginModel);
     }
     return orElse();
   }
@@ -552,12 +565,10 @@ class _$SuccessImpl implements _Success {
 }
 
 abstract class _Success implements LoginState {
-  const factory _Success(final LoginModel loginModel, final dynamic message) =
-      _$SuccessImpl;
+  const factory _Success(final LoginForm loginModel) = _$SuccessImpl;
 
   @override
-  LoginModel get loginModel;
-  dynamic get message;
+  LoginForm get loginModel;
   @override
   @JsonKey(ignore: true)
   _$$SuccessImplCopyWith<_$SuccessImpl> get copyWith =>
@@ -572,7 +583,10 @@ abstract class _$$FailedImplCopyWith<$Res>
       __$$FailedImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({LoginModel loginModel, String message});
+  $Res call({LoginForm loginModel, String message});
+
+  @override
+  $LoginFormCopyWith<$Res> get loginModel;
 }
 
 /// @nodoc
@@ -593,7 +607,7 @@ class __$$FailedImplCopyWithImpl<$Res>
       null == loginModel
           ? _value.loginModel
           : loginModel // ignore: cast_nullable_to_non_nullable
-              as LoginModel,
+              as LoginForm,
       null == message
           ? _value.message
           : message // ignore: cast_nullable_to_non_nullable
@@ -608,7 +622,7 @@ class _$FailedImpl implements _Failed {
   const _$FailedImpl(this.loginModel, this.message);
 
   @override
-  final LoginModel loginModel;
+  final LoginForm loginModel;
   @override
   final String message;
 
@@ -639,10 +653,10 @@ class _$FailedImpl implements _Failed {
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function(LoginModel loginModel) loading,
-    required TResult Function(LoginModel loginModel) content,
-    required TResult Function(LoginModel loginModel, dynamic message) success,
-    required TResult Function(LoginModel loginModel, String message) failed,
+    required TResult Function(LoginForm loginModel) loading,
+    required TResult Function(LoginForm loginModel) content,
+    required TResult Function(LoginForm loginModel) success,
+    required TResult Function(LoginForm loginModel, String message) failed,
   }) {
     return failed(loginModel, message);
   }
@@ -650,10 +664,10 @@ class _$FailedImpl implements _Failed {
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(LoginModel loginModel)? loading,
-    TResult? Function(LoginModel loginModel)? content,
-    TResult? Function(LoginModel loginModel, dynamic message)? success,
-    TResult? Function(LoginModel loginModel, String message)? failed,
+    TResult? Function(LoginForm loginModel)? loading,
+    TResult? Function(LoginForm loginModel)? content,
+    TResult? Function(LoginForm loginModel)? success,
+    TResult? Function(LoginForm loginModel, String message)? failed,
   }) {
     return failed?.call(loginModel, message);
   }
@@ -661,10 +675,10 @@ class _$FailedImpl implements _Failed {
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function(LoginModel loginModel)? loading,
-    TResult Function(LoginModel loginModel)? content,
-    TResult Function(LoginModel loginModel, dynamic message)? success,
-    TResult Function(LoginModel loginModel, String message)? failed,
+    TResult Function(LoginForm loginModel)? loading,
+    TResult Function(LoginForm loginModel)? content,
+    TResult Function(LoginForm loginModel)? success,
+    TResult Function(LoginForm loginModel, String message)? failed,
     required TResult orElse(),
   }) {
     if (failed != null) {
@@ -712,11 +726,11 @@ class _$FailedImpl implements _Failed {
 }
 
 abstract class _Failed implements LoginState {
-  const factory _Failed(final LoginModel loginModel, final String message) =
+  const factory _Failed(final LoginForm loginModel, final String message) =
       _$FailedImpl;
 
   @override
-  LoginModel get loginModel;
+  LoginForm get loginModel;
   String get message;
   @override
   @JsonKey(ignore: true)

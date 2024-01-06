@@ -1,14 +1,15 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:minda_sales/model/login_form.dart';
 import '../model/login_model.dart';
 
 part 'login_state.freezed.dart';
 
 @freezed
 class LoginState with _$LoginState{
-  const factory LoginState.loading(LoginModel loginModel) = _Loading;
-  const factory LoginState.content(LoginModel loginModel) = _Content;
-  const factory LoginState.success(LoginModel loginModel, message) = _Success;
-  const factory LoginState.failed(LoginModel loginModel, String message) = _Failed;
+  const factory LoginState.loading(LoginForm loginModel) = _Loading;
+  const factory LoginState.content(LoginForm loginModel) = _Content;
+  const factory LoginState.success(LoginForm loginModel) = _Success;
+  const factory LoginState.failed(LoginForm loginModel, String message) = _Failed;
 
-  factory LoginState.initial() => LoginState.content(LoginModel());
+  factory LoginState.initial() => LoginState.content(LoginForm());
 }

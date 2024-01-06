@@ -1,12 +1,8 @@
 import 'dart:async';
-
-import 'package:animated_splash_screen/animated_splash_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
 import 'package:minda_sales/pages/login_page.dart';
-import 'package:minda_sales/pages/navigation_page.dart';
 import 'package:minda_sales/routes/app_routes.dart';
-import 'package:minda_sales/themes/app_colors.dart';
 import 'package:minda_sales/themes/app_theme.dart';
 import 'package:minda_sales/utils/screen_size_config.dart';
 import 'package:minda_sales/widgets/screen_size_init.dart';
@@ -22,7 +18,7 @@ class MyApp extends StatelessWidget{
         debugShowCheckedModeBanner: false,
         theme:  AppTheme.theme,
         routes: AppRoutes.getRoutes(context),
-        initialRoute:  AppRoutes.navigationPage,
+        initialRoute:  AppRoutes.loginPage,
         //home: SplashScreen(),
       ),
     );
@@ -44,7 +40,7 @@ class _SplashScreenState extends State<SplashScreen> {
   void initState() {
     super.initState();
     Timer(const Duration(seconds: 5),
-            ()=>Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => LoginPage()))
+            ()=>Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => const LoginPage()))
     );
   }
 

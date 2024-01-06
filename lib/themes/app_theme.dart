@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 
 class AppTheme {
   static final theme = ThemeData(
-      fontFamily: "RaleWay",
+      fontFamily: "OpenSans",
       primaryTextTheme: const TextTheme(),
      // scaffoldBackgroundColor: Colors.white, colorScheme: const ColorScheme(background: Colors.white),
   );

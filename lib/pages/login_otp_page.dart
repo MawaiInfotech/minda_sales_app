@@ -58,31 +58,35 @@ class _LoginOtpPageState extends State<LoginOtpPage> {
         decoration: BoxDecoration(color: AppColors.orangeShade100),
         ),
       ),
-      body:  Container(
-        width: ScreenSizeConfig.getFullWidth,
-        height: MediaQuery.of(context).size.height*1,
-        decoration: BoxDecoration(gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              AppColors.orangeShade100,
-              AppColors.lightBlue,
+      body: _buildBody(),
+    );
+  }
 
-            ])),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
+  _buildBody(){
+    return  Container(
+      width: ScreenSizeConfig.getFullWidth,
+      height: MediaQuery.of(context).size.height*1,
+      decoration: BoxDecoration(gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            AppColors.orangeShade100,
+            AppColors.lightBlue,
 
-            _buildLogoImage(),
-            SizedBox(height:50.dh),
-           _buildHeaderText(),
-            _buildFormContainer(),
-            SizedBox(height: 100.dh,)
-          ],
-        ),
+          ])),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+
+          _buildLogoImage(),
+          SizedBox(height:50.dh),
+          _buildHeaderText(),
+          _buildText(),
+          _buildMobileText(),
+          _buildFormContainer(),
+          SizedBox(height: 100.dh,)
+        ],
       ),
-
-
     );
   }
 
@@ -107,6 +111,21 @@ class _LoginOtpPageState extends State<LoginOtpPage> {
     );
   }
 
+  _buildText(){
+    return  Padding(padding: EdgeInsets.only(bottom: 20.dh),
+      child: Text("Enter the code sent to the number",style: TextStyle(
+          color: AppColors.grey.shade800
+      ),),
+    );
+  }
+
+  _buildMobileText(){
+    return Padding(padding: EdgeInsets.only(bottom: 40.dh),
+      child: const Text("+919001529900",style: TextStyle(
+          fontWeight: FontWeight.bold
+      ),),);
+  }
+
   Widget buildSubmitContainer() {
     return Container(
       height: 60.dh,
@@ -121,14 +140,6 @@ class _LoginOtpPageState extends State<LoginOtpPage> {
               begin: Alignment.topLeft,
               end: Alignment.bottomRight),
           borderRadius: BorderRadius.circular(10.dw),
-          boxShadow: [
-            BoxShadow(
-              color: AppColors.black.withOpacity(.3),
-              spreadRadius: 1.dw,
-              blurRadius: 5.dw,
-              //  offset: const Offset(1, 2)
-            )
-          ]
       ),
       child:ElevatedButton(
         onPressed: () {
@@ -169,10 +180,6 @@ class _LoginOtpPageState extends State<LoginOtpPage> {
               validator: (value) {
                 return value == '2222' ? null : 'Pin is incorrect';
               },
-              // onClipboardFound: (value) {
-              //   debugPrint('onClipboardFound: $value');
-              //   pinController.setText(value);
-              // },
               hapticFeedbackType: HapticFeedbackType.lightImpact,
               onCompleted: (pin) {
                 print('onCompleted: $pin');
@@ -214,4 +221,5 @@ class _LoginOtpPageState extends State<LoginOtpPage> {
       ),
     );
   }
+
 }

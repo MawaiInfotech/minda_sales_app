@@ -16,168 +16,214 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: const AppTopBar(),
-      body: Column(
+      bottomNavigationBar: _buildBottomBar(),
+      body: _buildBody(),
+    );
+  }
+
+  _buildBody(){
+    return SingleChildScrollView(
+      child: Column(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Padding(
-            padding: EdgeInsets.symmetric(vertical: 8.dw, horizontal: 10.dw),
-            child: Container(
-              decoration: BoxDecoration(
-                  color: AppColors.white,
-                  border: Border.all(color: AppColors.black),
-              ),
-              child: Padding(
-                padding: EdgeInsets.all(5.0.dw),
-                child: Text(
-                  "Order History Details",
-                  style:
-                  TextStyle(fontSize: 20.dw, fontWeight: FontWeight.bold),
-                ),
-              ),
-            ),
-          ),
+          _buildHeadingMainText("Order History Details"),
+          _buildContainer(),
           _buildListCard()
         ],
       ),
     );
   }
 
-  Widget _buildListCard() {
+  _buildHeadingMainText(String title){
     return Padding(
-      padding: EdgeInsets.symmetric(vertical: 10.dw, horizontal: 10.dw),
-      child: Card(
-        color: Colors.grey.shade100,
-        elevation: 10.dw,
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    _buildHeadingText("Placed On"),
-                    _buildText("01-Dec-2023"),
-                  ],
-                ),
-                SizedBox(
-                  height: 90.dh,
-                  child: VerticalDivider(
-                    width: 10.dw,
-                    color: AppColors.black,
-                  ),
-                ),
-                Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    _buildHeadingText("Order Number"),
-                    _buildText("784845421"),
-                  ],
-                )
-              ],
-            ),
-            Divider(
-              height: 0.dw,
-              color: AppColors.black,
-            ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    _buildHeadingText("Product Code"),
-                    _buildText("TA50061300"),
-                  ],
-                ),
-                Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    _buildHeadingText("Product Value"),
-                    Padding(
-                      padding: EdgeInsets.all(8.0.dw),
-                      child: Text(
-                        "₹ 8,300.00",
-                        style: TextStyle(fontSize: 18.dw, fontWeight: FontWeight.bold),
-                      ),
-                    ),
+      padding: EdgeInsets.symmetric(vertical: 8.dw, horizontal: 8.dw),
+      child: Container(
+        width: ScreenSizeConfig.getFullWidth,
+        decoration:BoxDecoration(gradient: LinearGradient(
+            begin: Alignment.bottomLeft,
+            end: Alignment.topRight,
+            colors: [
+              AppColors.blue,
+              AppColors.orangeShade300
+            ])),
+        child: Padding(
+          padding: EdgeInsets.all(8.0.dw),
+          child: Text(title,
+            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20.dw),
+          ),
+        ),
+      ),
+    );
+  }
 
-                  ],
-                )
-              ],
-            ),
-            Divider(
-              height: 0.dw,
-              color: AppColors.black,
-            ),
-            Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                _buildHeadingText("Product Description"),
-                _buildText("Bonn SS304 wardrobe handle 320mm(PVD)")
-              ],
-            ),
-            Divider(
-              height: 0.dw,
-              color: AppColors.black,
-            ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Column(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    _buildHeadingText("Item Qty"),
-                    _buildText("40 Pc"),
-                  ],
-                ),
-                Column(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    _buildHeadingText("Total Value"),
-                    Padding(
-                      padding: EdgeInsets.all(8.0.dw),
-                      child: Text(
-                       "₹ 24,900.00",
-                        style: TextStyle(fontSize: 18.dw, fontWeight: FontWeight.bold),
-                      ),
-                    ),
-                    //_buildText("₹${model.totalorderNetPrice}"),
-                  ],
-                ),
-                Column(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+  _buildContainer(){
+    return Container(
+    padding: EdgeInsets.all(10.dw),
+    margin: EdgeInsets.all(10.dw),
+      decoration: BoxDecoration(
+      //  color: const Color(0xffF6F1F1FF),
+        borderRadius: BorderRadius.circular(10.dw)
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    _buildHeadingText("Status"),
-                    Padding(
-                      padding: EdgeInsets.all(8.0.dw),
-                      child: Text(
-                        "Dispatched",
-                        style: TextStyle(
-                            fontSize: 20.dw,
-                            color: Colors.green,
-                            fontWeight: FontWeight.bold),
-                      ),
-                    )
+                    _buildHeadingText("Order Id"),
+                    _buildHeaderCardText("A166/-7-23/1077"),
                   ],
                 ),
-              ],
-            ),
-          ],
+              ),
+
+              Expanded(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _buildHeadingText("Date & Time"),
+                    _buildHeaderCardText("2023-07-28 2:49:42"),
+                  ],
+                ),
+              )
+            ],
+          ),
+          Divider(
+            height: 0.dw,
+            color: AppColors.grey,
+          ),
+          Row(
+          //  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+              child: _buildHeadingText("Distributor Name"),
+              ),
+              Expanded(
+                child:  _buildHeaderCardText("Aman Lock House")
+              ),
+
+
+            ],
+          ),
+          Divider(
+            height: 0.dw,
+            color: AppColors.grey,
+          ),
+          Column(
+            mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _buildHeadingText("Shipping Address"),
+              _buildHeaderCardText("Aman Lock House Tale Wali Gali Chowk Faizabad, Up, India Faizabad Uttar Pradesh 221308 India")
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+
+  Widget _buildListCard() {
+    return ListView.builder(
+      itemCount: 2,
+      shrinkWrap: true,
+      physics: const ScrollPhysics(),
+      itemBuilder: (BuildContext context, int index) {
+      return Padding(
+        padding: EdgeInsets.symmetric(vertical: 10.dw, horizontal: 10.dw),
+        child: Card(
+          color: Colors.grey.shade100,
+          elevation: 10.dw,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  IconButton(onPressed: (){}, icon: const Icon(Icons.edit)),
+                  IconButton(onPressed: (){
+                    setState(() {
+
+                    });
+                  }, icon: const Icon(Icons.delete_forever))
+                ],
+              ),
+              Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _buildHeadingText("Part Number"),
+                  _buildText("T7017 KEYS FOR BAJAJ DISCOVER")
+                ],
+              ),
+              Divider(
+                height: 0.dw,
+                color: AppColors.black,
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Column(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      _buildHeadingText("Billing Price"),
+                      _buildText("10.62"),
+                    ],
+                  ),
+                  Column(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      _buildHeadingText("Quantity"),
+                      Padding(
+                        padding: EdgeInsets.all(8.0.dw),
+                        child: Text(
+                          "500",
+                          style: TextStyle(fontSize: 18.dw, fontWeight: FontWeight.bold),
+                        ),
+                      ),
+                      //_buildText("₹${model.totalorderNetPrice}"),
+                    ],
+                  ),
+                  Column(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      _buildHeadingText("Total"),
+                      _buildText("₹ 5305.00")
+                    ],
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      );
+    },);
+  }
+
+  _buildHeaderCardText(String title) {
+    return Padding(
+      padding: EdgeInsets.all(8.0.dw),
+      child: Text(
+        title,
+        style: TextStyle(
+            fontSize: 16.dw,
+            fontWeight: FontWeight.w500,
+          fontFamily: "OpenSans-Bold",
+            color: AppColors.blue,
+
         ),
       ),
     );
@@ -202,6 +248,29 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
             fontSize: 16.dw,
             fontWeight: FontWeight.w600,
             color: AppColors.grey),
+      ),
+    );
+  }
+
+  _buildBottomBar(){
+    return Padding(
+      padding:  EdgeInsets.all(8.0.dw),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Text("*Excluding GST",style: TextStyle(color: AppColors.red),),
+          RichText(
+            text:  const TextSpan(
+
+              children: <TextSpan>[
+                TextSpan(text: "Disclaimer",style: TextStyle(fontWeight: FontWeight.bold,color: AppColors.red)),
+                TextSpan(text: ' : Prices & the availability of products aresubject to change at the time of Invoicing. Management reserves the right to accept and exicute any order.', style: TextStyle(color: AppColors.red)),
+
+              ],
+            ),
+          )
+        ],
       ),
     );
   }

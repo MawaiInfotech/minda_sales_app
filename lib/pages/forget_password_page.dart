@@ -20,26 +20,30 @@ class _ForgetPasswordPageState extends State<ForgetPasswordPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SingleChildScrollView(
-        child: Container(
-          width: ScreenSizeConfig.getFullWidth,
-          height: MediaQuery.of(context).size.height*1,
-          decoration: BoxDecoration(gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [
-                AppColors.orangeShade100,
-                AppColors.lightBlue,
+      body: _buildBody(),
+    );
+  }
 
-              ])),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              _buildLogoImage(),
-              SizedBox(height: 50.dh,),
-              _buildFormContainer()
-            ],
-          ),
+  _buildBody(){
+    return SingleChildScrollView(
+      child: Container(
+        width: ScreenSizeConfig.getFullWidth,
+        height: MediaQuery.of(context).size.height*1,
+        decoration: BoxDecoration(gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              AppColors.orangeShade100,
+              AppColors.lightBlue,
+
+            ])),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            _buildLogoImage(),
+            SizedBox(height: 50.dh,),
+            _buildFormContainer()
+          ],
         ),
       ),
     );
@@ -64,10 +68,7 @@ class _ForgetPasswordPageState extends State<ForgetPasswordPage> {
           padding:  EdgeInsets.all(15.0.dw),
           child: Column(
             children: [
-              Padding(
-                padding: EdgeInsets.only(bottom: 20.0.dh),
-                child: Text("Forgot Password ",style: TextStyle(fontSize: 22.dw,fontWeight: FontWeight.bold),),
-              ),
+              _buildHeadingText(),
               _buildTextField(Icons.person, "Enter User Code", false, userCodeController),
               SizedBox(height: 15.dh,),
               _buildTextField(Icons.key, "Enter new password", true, passwordController),
@@ -76,6 +77,13 @@ class _ForgetPasswordPageState extends State<ForgetPasswordPage> {
           ),
         ),
       ),
+    );
+  }
+
+  _buildHeadingText(){
+    return Padding(
+      padding: EdgeInsets.only(bottom: 20.0.dh),
+      child: Text("Forgot Password ",style: TextStyle(fontSize: 22.dw,fontWeight: FontWeight.bold),),
     );
   }
 

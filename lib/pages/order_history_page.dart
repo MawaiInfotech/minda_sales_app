@@ -21,24 +21,31 @@ class _OrderHistoryPageState extends State<OrderHistoryPage> {
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Padding(
-              padding: EdgeInsets.symmetric(vertical: 8.dw, horizontal: 10.dw),
-              child: Container(
-                decoration:
-                BoxDecoration(border: Border.all(color: AppColors.black)),
-                child: Padding(
-                  padding: EdgeInsets.all(5.0.dw),
-                  child: Text(
-                    "Order History",
-                    style:
-                    TextStyle(fontSize: 20.dw, fontWeight: FontWeight.bold),
-                  ),
-                ),
-              ),
-            ),
-
+            _buildHeadingText("Order History"),
             _buildCard(),
           ],
+        ),
+      ),
+    );
+  }
+
+  _buildHeadingText(String title){
+    return Padding(
+      padding: EdgeInsets.symmetric(vertical: 8.dw, horizontal: 8.dw),
+      child: Container(
+        width: ScreenSizeConfig.getFullWidth,
+        decoration:BoxDecoration(gradient: LinearGradient(
+            begin: Alignment.bottomLeft,
+            end: Alignment.topRight,
+            colors: [
+              AppColors.blue,
+              AppColors.orangeShade300
+            ])),
+        child: Padding(
+          padding: EdgeInsets.all(8.0.dw),
+          child: Text(title,
+            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20.dw),
+          ),
         ),
       ),
     );
@@ -48,7 +55,7 @@ class _OrderHistoryPageState extends State<OrderHistoryPage> {
     return ListView.builder(
       itemCount: 5,
       shrinkWrap: true,
-      physics: ScrollPhysics(),
+      physics: const ScrollPhysics(),
       itemBuilder: (BuildContext context, int index) {
         return Padding(
           padding: EdgeInsets.symmetric(vertical: 10.dw, horizontal: 10.dw),
@@ -58,63 +65,18 @@ class _OrderHistoryPageState extends State<OrderHistoryPage> {
               mainAxisAlignment: MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    _buildText("Status", AppColors.black),
-                    Image.asset("assets/images/dispatched.jpeg", scale: 10.dw,)
-                  ],
-                ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [_buildHeading(), _buildColon(), _buildSideText()],
-                ),
+               _buildStatusRow(),
+               _buildCardRow("Order id", "A247/32/3"),
+               _buildCardRow("Total Amount", "₹ 8300.00"),
+               _buildCardRow("Distributor", "Aman Lock House"),
+               _buildCardRow("Remark", "Test"),
+               _buildCardRow("Date", "01-Dec-2023"),
                 Divider(
                   height: 5.dh,
                   color: AppColors.black,
                 ),
-                Padding(
-                  padding: EdgeInsets.all(8.0.dw),
-                  child: Center(
-                      child: Text(
-                        "Freight & GST will be extra",
-                        style: TextStyle(fontSize: 20.dw, fontWeight: FontWeight.bold),
-                      )),
-                ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  children: [
-                    _buildElevatedButton("Cancel Order", "assets/images/delete_order.png"),
-                    Padding(
-                      padding: EdgeInsets.all(8.0.dw),
-                      child: ElevatedButton(
-                        onPressed: () {
-                          Navigator.push(context, CupertinoPageRoute(
-                              builder: (context) => OrderDetailsPage()));
-                        },
-                        style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.white,
-                            fixedSize: Size(175.dw, 50.dh)),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                          children: [
-                            Text(
-                              "Details",
-                              style: TextStyle(
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 18.dw,
-                                  color: AppColors.black),
-                            ),
-                            Image.asset(
-                              "assets/images/right-arrow.png",
-                              scale: 20.dw,
-                            )
-                          ],
-                        ),
-                      ),
-                    ),
-                  ],
-                )
+                _buildElevatedButton()
+
               ],
             ),
           ),
@@ -123,85 +85,84 @@ class _OrderHistoryPageState extends State<OrderHistoryPage> {
     );
   }
 
+  _buildStatusRow(){
+    return  Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        _buildText("Status", AppColors.black),
+        Image.asset("assets/images/dispatched.jpeg", scale: 10.dw,)
+      ],
+    );
+  }
+
+  _buildCardRow(String heading, String text){
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [_buildHeading(heading), _buildColon(), _buildSideText(text)],
+    );
+  }
+
   _buildText(String title, Color color) {
     return Padding(
       padding: EdgeInsets.all(8.0.dw),
       child: Text(
         title,
+        maxLines: 4,
+        overflow: TextOverflow.ellipsis,
         style: TextStyle(
             fontSize: 18.dw, fontWeight: FontWeight.w600, color: color),
       ),
     );
   }
 
-  _buildHeading() {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        _buildText("Order Number", AppColors.black),
-        _buildText("Total Price", AppColors.black),
-        _buildText("Placed On", AppColors.black),
-        _buildText("ERP Order No.", AppColors.black),
-        _buildText("Order Status", AppColors.black),
-      ],
+  _buildHeading(String heading) {
+    return SizedBox(
+      width: 150.dw,
+      child: _buildText(heading, AppColors.black),
     );
+
   }
 
   _buildColon() {
-    return Column(
-      children: [
-        _buildText(":", AppColors.black),
-        _buildText(":", AppColors.black),
-        _buildText(":", AppColors.black),
-        _buildText(":", AppColors.black),
-        _buildText(":", AppColors.black),
-      ],
+    return SizedBox(
+      width: 50.dw,
+      child: _buildText(":", AppColors.black),
     );
   }
 
-  _buildSideText() {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        _buildText("A247/32/3", AppColors.black),
-        Padding(
-          padding: EdgeInsets.all(8.0.dw),
-          child: Text(
-            "₹ 8300.00",
-            style: TextStyle(
-                fontSize: 18.dw, fontWeight: FontWeight.w600, color: AppColors.black),
+  _buildSideText(String text) {
+    return Expanded(child: _buildText(text, AppColors.black));
+  }
+
+  _buildElevatedButton() {
+    return Align(
+      alignment: Alignment.center,
+      child: Padding(
+        padding: EdgeInsets.all(8.0.dw),
+        child: ElevatedButton(
+          onPressed: () {
+            Navigator.push(context, CupertinoPageRoute(
+                builder: (context) => const OrderDetailsPage()));
+          },
+          style: ElevatedButton.styleFrom(
+              backgroundColor: AppColors.lightBlue,
+              fixedSize: Size(175.dw, 50.dh)),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: [
+              Text(
+                "Details",
+                style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 18.dw,
+                    color: AppColors.black),
+              ),
+              Image.asset(
+                "assets/images/right-arrow.png",
+                scale: 20.dw,
+              )
+            ],
           ),
-        ),
-        _buildText("01-Dec-2023", AppColors.black),
-        _buildText("", AppColors.black),
-        _buildText("Order Approved", Colors.green),
-
-      ],
-    );
-  }
-
-  _buildElevatedButton(String title,  String image) {
-    return Padding(
-      padding: EdgeInsets.all(8.0.dw),
-      child: ElevatedButton(
-        onPressed: (){},
-        style: ElevatedButton.styleFrom(
-            backgroundColor: AppColors.white, fixedSize: Size(175.dw, 50.dh)),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-          children: [
-            Text(
-              title,
-              style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                  fontSize: 16.dw,
-                  color: AppColors.black),
-            ),
-            Image.asset(
-              image,
-              scale: 3.dw,
-            ),
-          ],
         ),
       ),
     );

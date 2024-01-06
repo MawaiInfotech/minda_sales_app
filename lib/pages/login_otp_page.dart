@@ -198,6 +198,7 @@ class _LoginOtpPageState extends State<LoginOtpPage> {
             // Specify direction if desired
             textDirection: TextDirection.ltr,
             child: Pinput(
+              length: 6,
               controller: pinController,
               focusNode: focusNode,
               androidSmsAutofillMethod:
@@ -205,9 +206,7 @@ class _LoginOtpPageState extends State<LoginOtpPage> {
               listenForMultipleSmsOnAndroid: true,
               defaultPinTheme: defaultPinTheme,
               separatorBuilder: (index) =>  SizedBox(width: 8.dw),
-              validator: (value) {
-                return value == '2222' ? null : 'Pin is incorrect';
-              },
+
               hapticFeedbackType: HapticFeedbackType.lightImpact,
               onCompleted: (pin) {
                 print('onCompleted: $pin');
@@ -251,6 +250,7 @@ class _LoginOtpPageState extends State<LoginOtpPage> {
   }
 
   void _submitOTP() async {
+    print(pinController.text);
     final data = {
       'user_id': loginService.getUserCode,
       'otp': pinController.text,

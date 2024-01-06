@@ -113,7 +113,8 @@ class _NewsletterPageState extends State<NewsletterPage> {
                 onChanged: (val){
                   setState(() {
                     selectedMonthIndex  = _monthList.indexOf(val!);
-                    selectedMonth = val??"";
+                    selectedMonth = val;
+                    print(selectedMonth);
                   });
                 },
               ),
@@ -140,7 +141,8 @@ class _NewsletterPageState extends State<NewsletterPage> {
                 value: selectedYear,
                 onChanged: (val){
                   setState(() {
-                    selectedYear = val??"";
+                    selectedYear = val!;
+                    print(selectedYear);
                   });
                 },
               ),

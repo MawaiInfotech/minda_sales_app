@@ -92,6 +92,9 @@ class _HomePageState extends State<HomePage> {
               if(number == 1){
                 Navigator.pushNamed(context, AppRoutes.cataloguePage);
               }
+              if(number == 3){
+                Navigator.pushNamed(context, AppRoutes.feedbackPage);
+              }
               if(number == 4){
                 Navigator.pushNamed(context, AppRoutes.newsletterPage);
               }

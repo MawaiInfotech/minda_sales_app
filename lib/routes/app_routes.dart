@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:minda_sales/app.dart';
 import 'package:minda_sales/pages/catalogue_page.dart';
+import 'package:minda_sales/pages/feedback_page.dart';
 import 'package:minda_sales/pages/forget_password_page.dart';
 import 'package:minda_sales/pages/homePage.dart';
 import 'package:minda_sales/pages/login_otp_page.dart';
@@ -24,6 +25,7 @@ class AppRoutes {
   static const orderDetailsPage = '/orderDetailsPage';
   static const cataloguePage = '/cataloguePage';
   static const newsletterPage = '/newsletterPage';
+  static const feedbackPage = '/feedbackPage';
 
 
   static Map<String, Widget Function(BuildContext)> getRoutes(BuildContext _) {
@@ -39,6 +41,7 @@ class AppRoutes {
       orderDetailsPage: (_) => OrderDetailsPage(),
       cataloguePage: (_) => CataloguePage(),
       newsletterPage: (_) => NewsletterPage(),
+      feedbackPage: (_) => FeedbackPage(),
     };
   }
 }

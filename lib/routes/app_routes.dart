@@ -3,6 +3,7 @@ import 'package:minda_sales/app.dart';
 import 'package:minda_sales/pages/catalogue_page.dart';
 import 'package:minda_sales/pages/complain_history_page.dart';
 import 'package:minda_sales/pages/complain_page.dart';
+import 'package:minda_sales/pages/edit_order_page.dart';
 import 'package:minda_sales/pages/employee_report_page.dart';
 import 'package:minda_sales/pages/feedback_page.dart';
 import 'package:minda_sales/pages/forget_password_page.dart';
@@ -36,6 +37,7 @@ class AppRoutes {
   static const employeeReportPage = '/employeeReportPage';
   static const reportHistoryPage = '/reportHistoryPage';
   static const profilePage = '/profilePage';
+  static const editOrderPage = '/editOrderPage';
 
 
   static Map<String, Widget Function(BuildContext)> getRoutes(BuildContext _) {
@@ -44,19 +46,20 @@ class AppRoutes {
       homePage: (_) => const HomePage(),
       navigationPage: (_) => const NavigationPage(),
       productDetailPage: (_) => const ProductPage(),
-      splashScreenPage: (_) => SplashScreen(),
-      forgetPasswordPage: (_) => ForgetPasswordPage(),
-      loginOtpPage: (_) => LoginOtpPage(),
-      orderHistoryPage: (_) => OrderHistoryPage(),
-      orderDetailsPage: (_) => OrderDetailsPage(),
-      cataloguePage: (_) => CataloguePage(),
-      newsletterPage: (_) => NewsletterPage(),
-      feedbackPage: (_) => FeedbackPage(),
-      complainHistoryPage: (_) => ComplainHistoryPage(),
-      complainPage: (_) => ComplainPage(),
-      employeeReportPage: (_) => EmployeeReportPage(),
-      reportHistoryPage: (_) => ReportHistoryPage(),
+      splashScreenPage: (_) => const SplashScreen(),
+      forgetPasswordPage: (_) => const ForgetPasswordPage(),
+      loginOtpPage: (_) => const LoginOtpPage(),
+      orderHistoryPage: (_) => const OrderHistoryPage(),
+      orderDetailsPage: (_) => const OrderDetailsPage(),
+      cataloguePage: (_) => const CataloguePage(),
+      newsletterPage: (_) => const NewsletterPage(),
+      feedbackPage: (_) => const FeedbackPage(),
+      complainHistoryPage: (_) => const ComplainHistoryPage(),
+      complainPage: (_) => const ComplainPage(),
+      employeeReportPage: (_) => const EmployeeReportPage(),
+      reportHistoryPage: (_) => const ReportHistoryPage(),
       profilePage: (_) => const ProfilePage(),
+      editOrderPage: (_) => const EditOrderPage(),
     };
   }
 }

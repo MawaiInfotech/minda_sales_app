@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:minda_sales/utils/screen_size_config.dart';
 import 'package:minda_sales/widgets/app_top_bar.dart';
+import 'package:slider_button/slider_button.dart';
 
 import '../routes/app_routes.dart';
 import '../themes/app_colors.dart';
@@ -29,7 +30,7 @@ class _ProfilePageState extends State<ProfilePage> {
         children: [
           Center(
             child: Container(
-              margin: EdgeInsets.only(top: 80.dw),
+              margin: EdgeInsets.only(top: 50.dw),
               height: 120.dw,
               width: 120.dw,
               padding: EdgeInsets.all(2.dw),
@@ -150,18 +151,26 @@ class _ProfilePageState extends State<ProfilePage> {
   _buildButton(){
     return Container(
       height: 100.dh,
+   //   width: double.infinity,
       padding:  EdgeInsets.all(10.dw),
-      child: ElevatedButton(
-        style: ElevatedButton.styleFrom(
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(50.dw)
-          )
+      child:SliderButton(
+        width: double.infinity,
+        height: 90.dw,
+        buttonColor: AppColors.blue,
+
+
+        action: () {},
+
+        label: Text(
+      "Slide to day end",
+      style: TextStyle(
+          color: AppColors.black, fontWeight: FontWeight.w500, fontSize: 20.dw),
         ),
-          onPressed: (){},
-          child: Center(child: Text("Tap to end day",style: TextStyle(
-            fontWeight: FontWeight.bold,
-            fontSize: 18.dw
-          ),))),
+          alignLabel: const Alignment(0.2, 0),
+        icon: Icon(Icons.power_settings_new,size: 40.dw,color: AppColors.white,)
+
+
+      ),
     );
   }
 }

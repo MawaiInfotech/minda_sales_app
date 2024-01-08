@@ -97,6 +97,7 @@ class _NavigationPageState extends State<NavigationPage> {
       child: Scaffold(
         backgroundColor: Colors.grey.shade200,
         appBar:const AppTopBar() ,
+        drawer: _buildDrawer(),
         bottomNavigationBar: Container(
           //height: 90,
           color: AppColors.white,
@@ -148,5 +149,94 @@ class _NavigationPageState extends State<NavigationPage> {
           );
         }) ??
         false;
+  }
+
+  _buildDrawer(){
+    return Drawer(
+      child: ListView(
+        padding: const EdgeInsets.all(0),
+        children: [
+           DrawerHeader(
+            decoration: BoxDecoration(
+                gradient: LinearGradient(
+                    begin: Alignment.bottomLeft,
+                    end: Alignment.topRight,
+                    colors: [
+                      AppColors.blue,
+                      AppColors.orangeShade300
+                    ])
+            ), //BoxDecoration
+            child: Center(
+              child: UserAccountsDrawerHeader(
+                decoration: BoxDecoration(),
+                accountName: Text(
+                  "Pranav",
+                  style: TextStyle(fontSize: 18),
+                ),
+                accountEmail: Text("pranav@mawaimail.com"),
+                currentAccountPictureSize: Size.square(50),
+                currentAccountPicture: Image.asset("assets/images/boy.png") //circleAvatar
+              ),
+            ), //UserAccountDrawerHeader
+          ), //DrawerHeader
+          ListTile(
+            horizontalTitleGap: 0,
+            leading: Image.asset("assets/images/home.png",scale: 25,),
+            title: const Text(' Home '),
+            onTap: () {
+              Navigator.pop(context);
+            },
+          ),
+          ListTile(
+            horizontalTitleGap: 0,
+            leading: Image.asset("assets/images/catalogue.png",scale: 25.dw,),
+            title: const Text(' Catalogue '),
+            onTap: () {
+              Navigator.pop(context);
+            },
+          ),
+          ListTile(
+            horizontalTitleGap: 0,
+            leading: Image.asset("assets/images/product.png",scale: 25.dw,),
+            title: const Text(' Products '),
+            onTap: () {
+              Navigator.pop(context);
+            },
+          ),
+          ListTile(
+            horizontalTitleGap: 0,
+            leading:Image.asset("assets/images/contact.png",scale: 25.dw,),
+            title: const Text(' Contact Us '),
+            onTap: () {
+              Navigator.pop(context);
+            },
+          ),
+          ListTile(
+            horizontalTitleGap: 0,
+            leading: Image.asset("assets/images/disclaimer.png",scale: 25.dw,),
+            title: const Text(' Disclaimer '),
+            onTap: () {
+              Navigator.pop(context);
+            },
+          ),
+          ListTile(
+            horizontalTitleGap: 0,
+            leading: Image.asset("assets/images/privacy_policy.png",scale: 25.dw,),
+            title: const Text('Privacy Policy'),
+            onTap: () {
+              Navigator.pop(context);
+            },
+          ),
+          ListTile(
+            horizontalTitleGap: 0,
+            leading:Image.asset("assets/images/logout.png",scale: 25.dw,),
+            title: const Text('Logout'),
+            onTap: () {
+              Navigator.pop(context);
+            },
+          ),
+        ],
+      ),
+    );
   }
 }

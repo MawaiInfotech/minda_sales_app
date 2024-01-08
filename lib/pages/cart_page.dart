@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../routes/app_routes.dart';
 import '../themes/app_colors.dart';
 import '../utils/screen_size_config.dart';
 
@@ -18,6 +19,7 @@ class _CartPageState extends State<CartPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       bottomNavigationBar: _bottomNavContainer(),
+
       body: Column(
         children: [
           _buildHeadingMainText("My Cart"),
@@ -47,11 +49,17 @@ class _CartPageState extends State<CartPage> {
               AppColors.blue,
               AppColors.orangeShade300
             ])),
-        child: Padding(
-          padding: EdgeInsets.all(8.0.dw),
-          child: Text(title,
-            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20.dw),
-          ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(title,
+              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20.dw),
+            ),
+            IconButton(onPressed: (){
+              Navigator.pushNamed(context, AppRoutes.editOrderPage);
+            },
+            icon: Icon(Icons.edit,size: 20.dw,))
+          ],
         ),
       ),
     );
@@ -133,6 +141,15 @@ class _CartPageState extends State<CartPage> {
             padding:  EdgeInsets.only(bottom: 6.0.dw),
             child: Row(
               children: [
+                Expanded(flex:2,child: _buildTitleText("MOQ")),
+                Expanded(flex:4,child: _buildText("1 (per box)"))
+              ],
+            ),
+          ),
+          Padding(
+            padding:  EdgeInsets.only(bottom: 6.0.dw),
+            child: Row(
+              children: [
                 Expanded(flex:2,child: _buildTitleText("Billing Price")),
                 Expanded(flex:4,child: _buildText("INR 281.4+GST(per piece)"))
               ],
@@ -157,7 +174,7 @@ class _CartPageState extends State<CartPage> {
     return  Text(
       text,
       style: TextStyle(
-          fontSize: 13.dw,
+          fontSize: 11.dw,
           color: Colors.grey.shade700,
           fontWeight: FontWeight.w500),
     );
@@ -165,7 +182,7 @@ class _CartPageState extends State<CartPage> {
 
   _buildText(String text){
     return  Text(text,style: TextStyle(
-        fontSize: 13.dw,
+        fontSize: 11.dw,
         color: AppColors.black,
         fontWeight: FontWeight.w500),);
   }

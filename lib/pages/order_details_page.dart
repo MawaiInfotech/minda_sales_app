@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:minda_sales/utils/screen_size_config.dart';
 import 'package:minda_sales/widgets/app_top_bar.dart';
 
+import '../routes/app_routes.dart';
 import '../themes/app_colors.dart';
 
 class OrderDetailsPage extends StatefulWidget {
@@ -47,11 +48,25 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
               AppColors.blue,
               AppColors.orangeShade300
             ])),
-        child: Padding(
-          padding: EdgeInsets.all(8.0.dw),
-          child: Text(title,
-            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20.dw),
-          ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(title,
+              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20.dw),
+            ),
+            Row(
+              children: [
+                IconButton(onPressed: (){
+                  Navigator.pushNamed(context, AppRoutes.editOrderPage);
+                }, icon: const Icon(Icons.edit)),
+                IconButton(onPressed: (){
+                  setState(() {
+
+                  });
+                }, icon: const Icon(Icons.delete_forever))
+              ],
+            ),
+          ],
         ),
       ),
     );
@@ -146,17 +161,7 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: [
-                  IconButton(onPressed: (){}, icon: const Icon(Icons.edit)),
-                  IconButton(onPressed: (){
-                    setState(() {
 
-                    });
-                  }, icon: const Icon(Icons.delete_forever))
-                ],
-              ),
               Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.start,

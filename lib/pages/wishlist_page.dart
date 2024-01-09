@@ -96,7 +96,7 @@ class _WishlistPageState extends State<WishlistPage> {
             backgroundColor: AppColors.white,
             side: const BorderSide(color: AppColors.grey)
         ),
-        child:  Center(child: Text(" MOVE TO CART",style: TextStyle(color: AppColors.black,fontSize: 14.dw),)));
+        child:  Center(child: Text(" MOVE TO CART",style: TextStyle(color: AppColors.black,fontSize: 12.dw),)));
   }
 
   _buildRemoveButton(int index) {
@@ -110,6 +110,6 @@ class _WishlistPageState extends State<WishlistPage> {
             backgroundColor: AppColors.white,
             side: const BorderSide(color: AppColors.grey)
         ),
-        child:  Center(child: Text(" REMOVE FROM LIST",style: TextStyle(color: AppColors.black,fontSize: 14.dw),)));
+        child:  Center(child: Text(" REMOVE FROM LIST",style: TextStyle(color: AppColors.black,fontSize: 12.dw),)));
   }
 }

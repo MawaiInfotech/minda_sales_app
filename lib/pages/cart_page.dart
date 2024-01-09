@@ -49,17 +49,11 @@ class _CartPageState extends State<CartPage> {
               AppColors.blue,
               AppColors.orangeShade300
             ])),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(title,
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20.dw),
-            ),
-            IconButton(onPressed: (){
-              Navigator.pushNamed(context, AppRoutes.editOrderPage);
-            },
-            icon: Icon(Icons.edit,size: 20.dw,))
-          ],
+        child: Padding(
+          padding:  EdgeInsets.all(8.0.dw),
+          child: Text(title,
+            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20.dw),
+          ),
         ),
       ),
     );

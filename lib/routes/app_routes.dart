@@ -15,6 +15,7 @@ import 'package:minda_sales/pages/order_history_page.dart';
 import 'package:minda_sales/pages/product_page.dart';
 import 'package:minda_sales/pages/profile_page.dart';
 import 'package:minda_sales/pages/report_history_page.dart';
+import 'package:minda_sales/widgets/drawer_screen.dart';
 import '../pages/navigation_page.dart';
 import '../pages/login_page.dart';
 
@@ -38,6 +39,7 @@ class AppRoutes {
   static const reportHistoryPage = '/reportHistoryPage';
   static const profilePage = '/profilePage';
   static const editOrderPage = '/editOrderPage';
+  static const drawerScreen = '/drawerScreen';
 
 
   static Map<String, Widget Function(BuildContext)> getRoutes(BuildContext _) {
@@ -60,6 +62,7 @@ class AppRoutes {
       reportHistoryPage: (_) => const ReportHistoryPage(),
       profilePage: (_) => const ProfilePage(),
       editOrderPage: (_) => const EditOrderPage(),
+      drawerScreen: (_) => const DrawerScreen(),
     };
   }
 }

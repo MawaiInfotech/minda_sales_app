@@ -103,13 +103,13 @@ class _OrderHistoryPageState extends State<OrderHistoryPage> {
 
   _buildText(String title, Color color) {
     return Padding(
-      padding: EdgeInsets.all(8.0.dw),
+      padding: EdgeInsets.all(5.0.dw),
       child: Text(
         title,
         maxLines: 4,
         overflow: TextOverflow.ellipsis,
         style: TextStyle(
-            fontSize: 18.dw, fontWeight: FontWeight.w600, color: color),
+            fontSize: 15.dw, fontWeight: FontWeight.w600, color: color),
       ),
     );
   }
@@ -153,7 +153,7 @@ class _OrderHistoryPageState extends State<OrderHistoryPage> {
                 "Details",
                 style: TextStyle(
                     fontWeight: FontWeight.bold,
-                    fontSize: 18.dw,
+                    fontSize: 16.dw,
                     color: AppColors.black),
               ),
               Image.asset(

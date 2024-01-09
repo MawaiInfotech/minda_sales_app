@@ -1,5 +1,6 @@
 import 'package:curved_navigation_bar/curved_navigation_bar.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_zoom_drawer/flutter_zoom_drawer.dart';
 import 'package:minda_sales/pages/cart_page.dart';
 import 'package:minda_sales/pages/login_page.dart';
 import 'package:minda_sales/pages/order_details_page.dart';
@@ -96,8 +97,29 @@ class _NavigationPageState extends State<NavigationPage> {
       },
       child: Scaffold(
         backgroundColor: Colors.grey.shade200,
-        appBar:const AppTopBar() ,
-        drawer: _buildDrawer(),
+        appBar:AppBar(
+          backgroundColor: AppColors.lightGrey,
+          automaticallyImplyLeading: true,
+          iconTheme: const IconThemeData(color: AppColors.black),
+          centerTitle: true,
+          elevation: 0.dw,
+          toolbarHeight: 80.dw,
+          title: Image.asset(
+            "assets/images/mindaIcon.png",
+            scale: 6.dw,
+          ),
+          leading: IconButton(
+              onPressed: () {
+                if (ZoomDrawer.of(context)!.isOpen()) {
+                  ZoomDrawer.of(context)!.close();
+                } else {
+                  ZoomDrawer.of(context)!.open();
+                }
+              },
+              icon: const Icon(Icons.menu)),
+        ),
+
+
         bottomNavigationBar: Container(
           //height: 90,
           color: AppColors.white,
@@ -151,92 +173,5 @@ class _NavigationPageState extends State<NavigationPage> {
         false;
   }
 
-  _buildDrawer(){
-    return Drawer(
-      child: ListView(
-        padding: const EdgeInsets.all(0),
-        children: [
-           DrawerHeader(
-            decoration: BoxDecoration(
-                gradient: LinearGradient(
-                    begin: Alignment.bottomLeft,
-                    end: Alignment.topRight,
-                    colors: [
-                      AppColors.blue,
-                      AppColors.orangeShade300
-                    ])
-            ), //BoxDecoration
-            child: Center(
-              child: UserAccountsDrawerHeader(
-                decoration: BoxDecoration(),
-                accountName: Text(
-                  "Pranav",
-                  style: TextStyle(fontSize: 18),
-                ),
-                accountEmail: Text("pranav@mawaimail.com"),
-                currentAccountPictureSize: Size.square(50),
-                currentAccountPicture: Image.asset("assets/images/boy.png") //circleAvatar
-              ),
-            ), //UserAccountDrawerHeader
-          ), //DrawerHeader
-          ListTile(
-            horizontalTitleGap: 0,
-            leading: Image.asset("assets/images/home.png",scale: 25,),
-            title: const Text(' Home '),
-            onTap: () {
-              Navigator.pop(context);
-            },
-          ),
-          ListTile(
-            horizontalTitleGap: 0,
-            leading: Image.asset("assets/images/catalogue.png",scale: 25.dw,),
-            title: const Text(' Catalogue '),
-            onTap: () {
-              Navigator.pop(context);
-            },
-          ),
-          ListTile(
-            horizontalTitleGap: 0,
-            leading: Image.asset("assets/images/product.png",scale: 25.dw,),
-            title: const Text(' Products '),
-            onTap: () {
-              Navigator.pop(context);
-            },
-          ),
-          ListTile(
-            horizontalTitleGap: 0,
-            leading:Image.asset("assets/images/contact.png",scale: 25.dw,),
-            title: const Text(' Contact Us '),
-            onTap: () {
-              Navigator.pop(context);
-            },
-          ),
-          ListTile(
-            horizontalTitleGap: 0,
-            leading: Image.asset("assets/images/disclaimer.png",scale: 25.dw,),
-            title: const Text(' Disclaimer '),
-            onTap: () {
-              Navigator.pop(context);
-            },
-          ),
-          ListTile(
-            horizontalTitleGap: 0,
-            leading: Image.asset("assets/images/privacy_policy.png",scale: 25.dw,),
-            title: const Text('Privacy Policy'),
-            onTap: () {
-              Navigator.pop(context);
-            },
-          ),
-          ListTile(
-            horizontalTitleGap: 0,
-            leading:Image.asset("assets/images/logout.png",scale: 25.dw,),
-            title: const Text('Logout'),
-            onTap: () {
-              Navigator.pop(context);
-            },
-          ),
-        ],
-      ),
-    );
-  }
+
 }

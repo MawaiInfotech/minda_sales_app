@@ -87,7 +87,7 @@ class _EditOrderPageState extends State<EditOrderPage> {
       width: ScreenSizeConfig.getFullWidth,
       margin: EdgeInsets.all(10.dw),
       decoration:BoxDecoration(
-          borderRadius: BorderRadius.circular(10.dw),
+          borderRadius: BorderRadius.circular(5.dw),
           gradient: LinearGradient(
               begin: Alignment.bottomLeft,
               end: Alignment.topRight,
@@ -96,6 +96,7 @@ class _EditOrderPageState extends State<EditOrderPage> {
                 AppColors.orangeShade300
               ])),
       child: Card(
+        margin: EdgeInsets.all(1.5.dw),
         //  color: AppColors.grey.shade200,
         child: Padding(
           padding: EdgeInsets.symmetric(vertical: 10.dw, horizontal: 5.dw),

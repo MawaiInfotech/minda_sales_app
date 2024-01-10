@@ -1,6 +1,12 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:minda_sales/bloc/category_bloc.dart';
+import 'package:minda_sales/model/category_model.dart';
 import 'package:minda_sales/routes/app_routes.dart';
+import 'package:minda_sales/services/product_service.dart';
+import 'package:minda_sales/state/category_state.dart';
+import 'package:provider/provider.dart';
 
 import '../themes/app_colors.dart';
 import '../utils/screen_size_config.dart';
@@ -13,15 +19,45 @@ class ProductCategoryPage extends StatefulWidget {
 }
 
 class _ProductCategoryPageState extends State<ProductCategoryPage> {
+
+  late CategoryBloc categoryBloc;
+
+  @override
+  void initState() {
+    super.initState();
+    final productService = Provider.of<ProductService>(context, listen: false);
+    categoryBloc = CategoryBloc(productService);
+    categoryBloc.init();
+  }
+
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: _buildCard(),
-
+      body: _buildBody(),
     );
   }
 
-  _buildCard(){
+  _buildBody(){
+    return BlocConsumer<CategoryBloc, CategoryState>(
+      bloc: categoryBloc,
+      listener: (_, state){},
+      builder: (_, state){
+        return state.when(
+            loading: _buildLoading,
+            content: _buildContent,
+            success: _buildContent,
+            failed: (form, __) => _buildContent(form)
+        );
+      },
+    );
+  }
+
+  Widget _buildLoading(List<CategoryModel> categoryModel){
+    return const CircularProgressIndicator();
+  }
+
+  Widget _buildContent(List<CategoryModel> categoryModel){
     return SafeArea(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.start,
@@ -29,7 +65,7 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
         children: [
           _buildHeadingText("Category"),
           _buildSearchField(),
-          _buildGrid()
+          _buildGrid(categoryModel)
         ],
       ),);
   }
@@ -80,13 +116,13 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
     );
   }
 
-  _buildGrid(){
+  _buildGrid(List<CategoryModel> categoryModel){
     return Expanded(
       child: Padding(
         padding: EdgeInsets.all(10.0.dw),
         child: GridView.builder(
             shrinkWrap: true,
-            itemCount:10,
+            itemCount:categoryModel.length,
             gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: 2,
               mainAxisSpacing: 22.dw,
@@ -99,7 +135,9 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
                   Navigator.pushNamed(context, AppRoutes.productDetailPage);
                 },
                 child: Container(
-                  decoration:BoxDecoration(gradient: LinearGradient(
+                  decoration:BoxDecoration(
+                    borderRadius: BorderRadius.circular(10.dw),
+                      gradient: LinearGradient(
                       begin: Alignment.bottomLeft,
                       end: Alignment.topRight,
                       colors: [
@@ -110,18 +148,19 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
                     color: AppColors.white,
                     elevation: 20.dw,
                     shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(20.dw)),
+                        borderRadius: BorderRadius.circular(10.dw)),
                     child: Column(
                       children: [
                         Expanded(child: Center(child: Image.asset("assets/images/mindaIcon.png",fit: BoxFit.cover, scale: 8.dw,))),
                         Padding(
                           padding: EdgeInsets.all(10.0.dw),
-                          child: Text("Car Key Shells",
+                          child: Text(categoryModel[index].meaning,
                             maxLines: 2,
+                            textAlign: TextAlign.center,
                             style: TextStyle(
                                 fontWeight: FontWeight.bold,
                                 color: AppColors.black,
-                                fontSize: 16.dw),
+                                fontSize: 14.dw),
                           ),
                         ),
                       ],

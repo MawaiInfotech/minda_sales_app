@@ -64,7 +64,7 @@ class _OutstandingPageState extends State<OutstandingPage> {
       width: ScreenSizeConfig.getFullWidth,
       margin: EdgeInsets.all(10.dw),
       decoration:BoxDecoration(
-        borderRadius: BorderRadius.circular(10.dw),
+        borderRadius: BorderRadius.circular(5.dw),
           gradient: LinearGradient(
           begin: Alignment.bottomLeft,
           end: Alignment.topRight,
@@ -73,7 +73,7 @@ class _OutstandingPageState extends State<OutstandingPage> {
             AppColors.orangeShade300
           ])),
       child: Card(
-      //  color: AppColors.grey.shade200,
+        margin: EdgeInsets.all(1.5.dw),
         child: Padding(
           padding: EdgeInsets.symmetric(vertical: 10.dw, horizontal: 5.dw),
           child: Column(
@@ -202,7 +202,7 @@ class _OutstandingPageState extends State<OutstandingPage> {
     return  Text(
       text,
       style: TextStyle(
-          fontSize: 17.dw,
+          fontSize: 14.dw,
           color: Colors.grey.shade700,
           fontWeight: FontWeight.w500),
     );
@@ -210,7 +210,7 @@ class _OutstandingPageState extends State<OutstandingPage> {
 
   _buildText(String text){
     return  Text(text,style: TextStyle(
-        fontSize: 17.dw,
+        fontSize: 13.dw,
         color: AppColors.black,
         fontWeight: FontWeight.w500),);
   }

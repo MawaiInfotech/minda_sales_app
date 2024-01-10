@@ -52,7 +52,7 @@ class _LoginPageState extends State<LoginPage> {
               content: Text("Login Successfully"),
               duration: Duration(milliseconds: 500),
             ));
-            Navigator.popAndPushNamed(context, AppRoutes.loginOtpPage);
+            Navigator.popAndPushNamed(context, AppRoutes.drawerScreen);
           }
           final hasFailed =
           state.maybeWhen(failed: (_, __) => true, orElse: () => false);

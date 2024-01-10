@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:minda_sales/bloc/homepage_bloc.dart';
 import 'package:minda_sales/model/banner_model.dart';
 import 'package:minda_sales/model/dashboard_model.dart';
+import 'package:minda_sales/model/home_data_model.dart';
 import 'package:minda_sales/services/homepage_service.dart';
 import 'package:minda_sales/state/homepage_state.dart';
 import 'package:minda_sales/utils/screen_size_config.dart';
@@ -62,9 +63,8 @@ class _HomePageState extends State<HomePage> {
   }
 
   Widget _buildContent(DashboardModel dashboardModel){
-    return ListView(
-      shrinkWrap: true,
-      children: [_buildBanner(dashboardModel.banner_data), _buildTiles()],
+    return Column(
+      children: [_buildBanner(dashboardModel.banner_data), _buildTiles(dashboardModel.data)],
     );
   }
 
@@ -104,9 +104,53 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
+  _buildTiles(List<HomeDataModel> homeDataModel) {
+    return Expanded(
+      child: ListView.builder(
+        shrinkWrap: true,
+        itemCount: homeDataModel.length,
+          itemBuilder: (BuildContext context, int index){
+            return Padding(
+              padding: EdgeInsets.symmetric(vertical: 8.dw, horizontal: 30.dw),
+              child: Container(
+                decoration:BoxDecoration(
+                    gradient: LinearGradient(
+                        begin: Alignment.bottomLeft,
+                        end: Alignment.topRight,
+                        colors: [
+                          AppColors.blue,
+                          AppColors.orangeShade300
+                        ])),
+                child: ElevatedButton(
+                    onPressed: () {
+                      // if(number == 1){
+                      //   Navigator.pushNamed(context, AppRoutes.cataloguePage);
+                      // }
+                      // if(number == 2){
+                      //   Navigator.pushNamed(context, AppRoutes.complainHistoryPage);
+                      // }
+                      // if(number == 3){
+                      //   Navigator.pushNamed(context, AppRoutes.feedbackPage);
+                      // }
+                      // if(number == 4){
+                      //   Navigator.pushNamed(context, AppRoutes.newsletterPage);
+                      // }
+                    },
+                    style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.transparent,
+                        // elevation: 0,
+                        fixedSize: Size(600.dw, 50.dh)),
+                    child: Text(
+                      homeDataModel[index].role_name,
+                      style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16.dw),
+                    )),
+              ),
+            );
+          }),
+    );
 
-  _buildTiles() {
-    return Column(
+
+      Column(
       children: [
         _buildButtons("Catalogue",1),
         _buildButtons("Complain",2),
@@ -145,10 +189,11 @@ class _HomePageState extends State<HomePage> {
             },
             style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.transparent,
+               // elevation: 0,
                 fixedSize: Size(600.dw, 50.dh)),
             child: Text(
               title,
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18.dw),
+              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16.dw),
             )),
       ),
     );

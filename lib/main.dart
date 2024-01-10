@@ -4,6 +4,7 @@ import 'package:hive/hive.dart';
 import 'package:minda_sales/prefbox.dart';
 import 'package:minda_sales/services/homepage_service.dart';
 import 'package:minda_sales/services/login_service.dart';
+import 'package:minda_sales/services/product_service.dart';
 import 'package:provider/provider.dart';
 import 'app.dart';
 import 'package:path_provider/path_provider.dart' as path_provider;
@@ -25,6 +26,7 @@ Future<void> main() async {
   final myApp = MultiProvider(providers: [
     Provider<LoginService>(create: (_) => loginService),
     Provider<HomePageService>(create: (_) => HomePageService()),
+    Provider<ProductService>(create:(_) => ProductService())
 
   ],
     child:  MyApp(),

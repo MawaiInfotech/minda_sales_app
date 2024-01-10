@@ -71,9 +71,21 @@ class _CataloguePageState extends State<CataloguePage> {
       shrinkWrap: true,
       physics: const ScrollPhysics(),
       itemBuilder: (BuildContext context, int index) {
-       return Padding(
-          padding: EdgeInsets.symmetric(horizontal:10.dw),
+       return Container(
+         width: ScreenSizeConfig.getFullWidth,
+         margin: EdgeInsets.all(10.dw),
+
+         decoration:BoxDecoration(
+             borderRadius: BorderRadius.circular(5.dw),
+             gradient: LinearGradient(
+                 begin: Alignment.bottomLeft,
+                 end: Alignment.topRight,
+                 colors: [
+                   AppColors.blue,
+                   AppColors.orangeShade300
+                 ])),
           child: Card(
+            margin: EdgeInsets.all(1.5.dw),
             color: AppColors.grey.shade100,
             child: Padding(
               padding:  EdgeInsets.all(8.0.dw),

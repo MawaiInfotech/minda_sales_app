@@ -10,7 +10,7 @@ import 'package:http/http.dart' as http;
 class HomePageService {
 
   Future<DashboardModel?> getLeaveData() async {
-    final url = '${root}dashboard/home/'+ userCode;
+    final url = '${root}dashboard/home/$userCode';
     try {
       final response = await http.get(Uri.parse(url), headers: headers);
       final responseBody = json.decode(response.body);

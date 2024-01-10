@@ -64,7 +64,7 @@ class _CartPageState extends State<CartPage> {
       width: ScreenSizeConfig.getFullWidth,
       margin: EdgeInsets.all(10.dw),
       decoration:BoxDecoration(
-          borderRadius: BorderRadius.circular(10.dw),
+          borderRadius: BorderRadius.circular(5.dw),
           gradient: LinearGradient(
               begin: Alignment.bottomLeft,
               end: Alignment.topRight,
@@ -73,7 +73,7 @@ class _CartPageState extends State<CartPage> {
                 AppColors.orangeShade300
               ])),
       child: Card(
-        //  color: AppColors.grey.shade200,
+        margin: EdgeInsets.all(1.5.dw),
         child: Padding(
           padding: EdgeInsets.symmetric(vertical: 10.dw, horizontal: 5.dw),
           child: Column(
@@ -192,7 +192,7 @@ class _CartPageState extends State<CartPage> {
             backgroundColor: AppColors.white,
             side: const BorderSide(color: AppColors.grey)
         ),
-        child:  Center(child: Text(" REMOVE FROM LIST",style: TextStyle(color: AppColors.black,fontSize: 14.dw),)));
+        child:  Center(child: Text(" REMOVE FROM LIST",style: TextStyle(color: AppColors.black,fontSize: 13.dw),)));
   }
 
   _bottomNavContainer(){
@@ -214,7 +214,7 @@ class _CartPageState extends State<CartPage> {
 
               children: <TextSpan>[
                 TextSpan(text: "Disclaimer"
-                    ,style: TextStyle(fontWeight: FontWeight.bold,color: AppColors.red,fontSize: 13.dw)),
+                    ,style: TextStyle(fontWeight: FontWeight.bold,color: AppColors.red,fontSize: 12.dw)),
                 TextSpan(text: ' : Prices & the availability of products are subject to change at the time of Invoicing. Management reserves the right to accept and exicute any order.',
                     style: TextStyle(color: AppColors.red,fontSize: 12.dw),
                 ),

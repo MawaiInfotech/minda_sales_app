@@ -13,28 +13,7 @@ class ProductPage extends StatefulWidget {
 
 class _ProductPageState extends State<ProductPage> {
 
-  late int _count;
-
-  @override
-  void initState() {
-    // TODO: implement initState
-    super.initState();
-    _count = 0;
-  }
-
-  void onAdd() {
-    setState(() => _count += 1);
-  }
-
-  void onSubtract() {
-    if (_count > 0) {
-      setState(() => _count -= 1);
-    }
-  }
-
-  void refreshCount() {
-    setState(() => _count = 0);
-  }
+  TextEditingController quantityController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -110,8 +89,11 @@ class _ProductPageState extends State<ProductPage> {
 
   _buildCard(){
     return Container(
+      margin: EdgeInsets.all(5.dw),
       width: ScreenSizeConfig.getFullWidth,
-      decoration:BoxDecoration(gradient: LinearGradient(
+      decoration:BoxDecoration(
+        borderRadius: BorderRadius.circular(10.dw),
+          gradient: LinearGradient(
           begin: Alignment.bottomLeft,
           end: Alignment.topRight,
           colors: [
@@ -125,7 +107,7 @@ class _ProductPageState extends State<ProductPage> {
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
               Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   _buildImageRow(),
                   _buildProductDetailsColumn()
@@ -171,7 +153,10 @@ class _ProductPageState extends State<ProductPage> {
               SizedBox(
                 height: 10.dw,
               ),
-              _buildItemQuantityRow()
+              _buildItemQuantityRow(),
+              SizedBox(
+                height: 10.dh,
+              ),
             ],
           ),
         ));
@@ -179,7 +164,7 @@ class _ProductPageState extends State<ProductPage> {
 
   _buildHeadingText(String title){
     return Padding(padding: EdgeInsets.only(bottom: 10.dw),
-    child: Text(title, style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18.dw),),
+    child: Text(title, style: TextStyle(fontWeight: FontWeight.w500, fontSize: 16.dw),),
     );
   }
 
@@ -284,7 +269,7 @@ class _ProductPageState extends State<ProductPage> {
     return  Text(
       text,
       style: TextStyle(
-          fontSize: 17.dw,
+          fontSize: 15.dw,
           color: Colors.grey.shade700,
           fontWeight: FontWeight.w500),
     );
@@ -292,16 +277,39 @@ class _ProductPageState extends State<ProductPage> {
 
   _buildText(String text){
     return  Text(text,style: TextStyle(
-        fontSize: 17.dw,
+        fontSize: 14.dw,
         color: AppColors.black,
         fontWeight: FontWeight.w500),);
   }
 
   _buildItemQuantityRow() {
-    return Something(
-      _count,
-      onAdd: onAdd,
-      onSubtract: onSubtract,
+    return Row(
+      children: [
+        _buildTitleText("QTY : "),
+        SizedBox(width: 20.dw,),
+        _buildQtyTextField()
+      ],
+    );
+  }
+
+  _buildQtyTextField(){
+    return Expanded(
+      child: SizedBox(
+        height: 35.dw,
+        child: TextField(
+          controller: quantityController,
+          keyboardType: TextInputType.number,
+          decoration: InputDecoration(
+            hintText: "Enter quantity",
+            hintStyle: TextStyle(
+              fontSize: 15.dw
+            ),
+            enabledBorder: _border(),
+            focusedBorder: _border(),
+            contentPadding: EdgeInsets.all(10.dw)
+          ),
+        ),
+      ),
     );
   }
 
@@ -310,66 +318,4 @@ class _ProductPageState extends State<ProductPage> {
       borderSide: const BorderSide(color: AppColors.black));
 }
 
-class Something extends StatefulWidget {
-  final int count;
-  final VoidCallback onAdd, onSubtract;
-  const Something(
-      this.count, {
-        required this.onAdd,
-        required this.onSubtract,
-        super.key,
-      });
 
-  @override
-  State<Something> createState() => _SomethingState();
-}
-
-class _SomethingState extends State<Something> {
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-      children: [
-        InkWell(
-          onTap: widget.onSubtract,
-          child: Container(
-            padding: EdgeInsets.all(5.dw),
-            width: 60.dw,
-            decoration: BoxDecoration(
-                color: const Color(0xffdcdcdc),
-                borderRadius: BorderRadius.circular(5.dw)),
-            child: Icon(
-              Icons.remove,
-              size: 18.dw,
-            ),
-          ),
-        ),
-        SizedBox(
-          width: 6.dw,
-        ),
-        SizedBox(
-          width: 80.dw,
-          height: 35.dh,
-          child: Center(child: Text(widget.count.toString())),
-        ),
-        SizedBox(
-          width: 6.dw,
-        ),
-        InkWell(
-          onTap: widget.onAdd,
-          child: Container(
-            width: 60.dw,
-            padding: EdgeInsets.all(5.dw),
-            decoration: BoxDecoration(
-                color: const Color(0xffdcdcdc),
-                borderRadius: BorderRadius.circular(5.dw)),
-            child: Icon(
-              Icons.add,
-              size: 18.dw,
-            ),
-          ),
-        )
-      ],
-    );
-  }
-}

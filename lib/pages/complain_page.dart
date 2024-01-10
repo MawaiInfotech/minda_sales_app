@@ -228,19 +228,32 @@ class _ComplainPageState extends State<ComplainPage> {
   }
 
   _buildTextField() {
-    return Padding(
-      padding: EdgeInsets.all(8.0.dw),
-      child: TextField(
-        decoration: InputDecoration(
-          hintText: "Test",
-          fillColor: AppColors.white,
-          hintStyle: const TextStyle(color: AppColors.black),
-          filled: true,
+    return Container(
+      width: ScreenSizeConfig.getFullWidth,
+      margin: EdgeInsets.all(10.dw),
+      padding: EdgeInsets.all(1.5.dw),
+      decoration:BoxDecoration(
+          borderRadius: BorderRadius.circular(10.dw),
+          gradient: LinearGradient(
+              begin: Alignment.bottomLeft,
+              end: Alignment.topRight,
+              colors: [
+                AppColors.blue,
+                AppColors.orangeShade300
+              ])),
+      child: Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(10.dw),
+          color: AppColors.white
+        ),
+        child: TextField(
+          decoration: InputDecoration(
+            hintText: "Test",
+            hintStyle: const TextStyle(color: AppColors.black),
 
-          contentPadding: EdgeInsets.all(10.dw),
-          focusedBorder: _border(),
-          disabledBorder: _border(),
-          enabledBorder: _border(),
+            contentPadding: EdgeInsets.all(10.dw),
+            border: InputBorder.none
+          ),
         ),
       ),
     );
@@ -293,15 +306,30 @@ class _ComplainPageState extends State<ComplainPage> {
   }
 
   _buildDetailsTextField(){
-    return Padding(
-      padding:  EdgeInsets.all(10.0.dw),
-      child: TextField(
-        maxLines: 3,
-        decoration: InputDecoration(
-            hintText: "Type here.......",
-            enabledBorder:_border(),
-            focusedBorder: _border(),
-            contentPadding: EdgeInsets.all(10.dw)
+    return Container(
+      width: ScreenSizeConfig.getFullWidth,
+      margin: EdgeInsets.all(10.dw),
+      padding: EdgeInsets.all(1.5.dw),
+      decoration:BoxDecoration(
+          borderRadius: BorderRadius.circular(10.dw),
+          gradient: LinearGradient(
+              begin: Alignment.bottomLeft,
+              end: Alignment.topRight,
+              colors: [
+                AppColors.blue,
+                AppColors.orangeShade300
+              ])),
+      child: Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(10.dw),
+          color: AppColors.white
+        ),
+        child: TextField(
+          maxLines: 3,
+          decoration: InputDecoration(
+              hintText: "Type here.......",
+             border: InputBorder.none
+          ),
         ),
       ),
     );

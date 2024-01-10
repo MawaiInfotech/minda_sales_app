@@ -275,30 +275,61 @@ class _FeedbackPageState extends State<FeedbackPage> {
 
   _buildSearchName(){
     return Container(
-      height: 62.dw,
-
-      padding:  EdgeInsets.all(10.0.dw),
-      child: TextField(
-        decoration: InputDecoration(
-          hintText: "Search by name",
-          enabledBorder:_border(),
-          focusedBorder: _border(),
-          contentPadding: EdgeInsets.all(10.dw)
+      width: ScreenSizeConfig.getFullWidth,
+      margin: EdgeInsets.all(10.dw),
+      padding: EdgeInsets.all(1.5.dw),
+      decoration:BoxDecoration(
+          borderRadius: BorderRadius.circular(10.dw),
+          gradient: LinearGradient(
+              begin: Alignment.bottomLeft,
+              end: Alignment.topRight,
+              colors: [
+                AppColors.blue,
+                AppColors.orangeShade300
+              ])),
+      child: Container(
+        height: 50.dw,
+        decoration: BoxDecoration(
+          color: AppColors.white,
+          borderRadius: BorderRadius.circular(10.dw)
+        ),
+        child: TextField(
+          decoration: InputDecoration(
+            hintText: "Search by name",
+            border: InputBorder.none,
+            contentPadding: EdgeInsets.all(10.dw)
+          ),
         ),
       ),
     );
   }
 
   _buildDetailsTextField(){
-    return Padding(
-      padding:  EdgeInsets.all(10.0.dw),
-      child: TextField(
-        maxLines: 3,
-        decoration: InputDecoration(
-            hintText: "Type here.......",
-            enabledBorder:_border(),
-            focusedBorder: _border(),
-            contentPadding: EdgeInsets.all(10.dw)
+    return Container(
+      width: ScreenSizeConfig.getFullWidth,
+      margin: EdgeInsets.all(10.dw),
+      padding: EdgeInsets.all(1.5.dw),
+      decoration:BoxDecoration(
+          borderRadius: BorderRadius.circular(10.dw),
+          gradient: LinearGradient(
+              begin: Alignment.bottomLeft,
+              end: Alignment.topRight,
+              colors: [
+                AppColors.blue,
+                AppColors.orangeShade300
+              ])),
+      child: Container(
+        decoration: BoxDecoration(
+            color: AppColors.white,
+            borderRadius: BorderRadius.circular(10.dw)
+        ),
+        child: TextField(
+          maxLines: 3,
+          decoration: InputDecoration(
+              hintText: "Type here.......",
+              border: InputBorder.none,
+              contentPadding: EdgeInsets.all(10.dw)
+          ),
         ),
       ),
     );

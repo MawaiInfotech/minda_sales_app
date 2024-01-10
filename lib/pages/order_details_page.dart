@@ -48,25 +48,19 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
               AppColors.blue,
               AppColors.orangeShade300
             ])),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(title,
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20.dw),
-            ),
-            Row(
-              children: [
-                IconButton(onPressed: (){
-                  Navigator.pushNamed(context, AppRoutes.editOrderPage);
-                }, icon: const Icon(Icons.edit)),
-                IconButton(onPressed: (){
-                  setState(() {
-
-                  });
-                }, icon: const Icon(Icons.delete_forever))
-              ],
-            ),
-          ],
+        child: Padding(
+          padding:  EdgeInsets.symmetric(horizontal: 5.0.dw),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(title,
+                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20.dw),
+              ),
+              IconButton(onPressed: (){
+                Navigator.pushNamed(context, AppRoutes.editOrderPage);
+              }, icon: const Icon(Icons.edit)),
+            ],
+          ),
         ),
       ),
     );
@@ -152,9 +146,21 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
       shrinkWrap: true,
       physics: const ScrollPhysics(),
       itemBuilder: (BuildContext context, int index) {
-      return Padding(
-        padding: EdgeInsets.symmetric(vertical: 10.dw, horizontal: 10.dw),
+      return Container(
+        width: ScreenSizeConfig.getFullWidth,
+        margin: EdgeInsets.all(10.dw),
+
+        decoration:BoxDecoration(
+            borderRadius: BorderRadius.circular(5.dw),
+            gradient: LinearGradient(
+                begin: Alignment.bottomLeft,
+                end: Alignment.topRight,
+                colors: [
+                  AppColors.blue,
+                  AppColors.orangeShade300
+                ])),
         child: Card(
+          margin: EdgeInsets.all(1.5.dw),
           color: Colors.grey.shade100,
           elevation: 10.dw,
           child: Column(
@@ -191,13 +197,7 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       _buildHeadingText("Quantity"),
-                      Padding(
-                        padding: EdgeInsets.all(8.0.dw),
-                        child: Text(
-                          "500",
-                          style: TextStyle(fontSize: 18.dw, fontWeight: FontWeight.bold),
-                        ),
-                      ),
+                      _buildText("500")
                       //_buildText("₹${model.totalorderNetPrice}"),
                     ],
                   ),
@@ -224,7 +224,7 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
       child: Text(
         title,
         style: TextStyle(
-            fontSize: 16.dw,
+            fontSize: 13.dw,
             fontWeight: FontWeight.w500,
           fontFamily: "OpenSans-Bold",
             color: AppColors.blue,
@@ -236,10 +236,10 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
 
   _buildText(String title) {
     return Padding(
-      padding: EdgeInsets.all(8.0.dw),
+      padding: EdgeInsets.symmetric(horizontal: 8.0.dw,vertical: 4.dw),
       child: Text(
         title,
-        style: TextStyle(fontSize: 18.dw, fontWeight: FontWeight.bold),
+        style: TextStyle(fontSize: 12.dw, fontWeight: FontWeight.bold),
       ),
     );
   }
@@ -250,7 +250,7 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
       child: Text(
         title,
         style: TextStyle(
-            fontSize: 16.dw,
+            fontSize: 12.dw,
             fontWeight: FontWeight.w600,
             color: AppColors.grey),
       ),
@@ -264,13 +264,14 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Text("*Excluding GST",style: TextStyle(color: AppColors.red),),
+           Text("*Excluding GST",style: TextStyle(color: AppColors.red,fontSize: 12.dw),),
           RichText(
-            text:  const TextSpan(
+            text:   TextSpan(
 
               children: <TextSpan>[
-                TextSpan(text: "Disclaimer",style: TextStyle(fontWeight: FontWeight.bold,color: AppColors.red)),
-                TextSpan(text: ' : Prices & the availability of products aresubject to change at the time of Invoicing. Management reserves the right to accept and exicute any order.', style: TextStyle(color: AppColors.red)),
+                TextSpan(text: "Disclaimer",style: TextStyle(fontWeight: FontWeight.bold,color: AppColors.red,fontSize: 12.dw)),
+                TextSpan(text: ' : Prices & the availability of products aresubject to change at the time of Invoicing. Management reserves the right to accept and exicute any order.',
+                    style: TextStyle(color: AppColors.red,fontSize: 12.dw)),
 
               ],
             ),

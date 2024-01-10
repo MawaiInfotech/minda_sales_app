@@ -34,16 +34,18 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
   }
 
   _buildBody(){
-    return Column(
-     // mainAxisSize: MainAxisSize.min,
-      children: [
-        _buildHeadingText("Complain History"),
-        _buildSearchField(),
-        _buildUserTypeDropdown(),
-        _buildDateInputRow(),
-        _buildRadioButtonRow(),
-        const Expanded(child: Center(child: Text("No Data"))),
-      ],
+    return SingleChildScrollView(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          _buildHeadingText("Complain History"),
+          _buildSearchField(),
+          _buildUserTypeDropdown(),
+          _buildDateInputRow(),
+          _buildRadioButtonRow(),
+          // const Expanded(child: Center(child: Text("No Data"))),
+        ],
+      ),
     );
   }
 
@@ -67,24 +69,39 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
   }
 
   _buildSearchField() {
-    return Padding(
-      padding: EdgeInsets.all(8.0.dw),
-      child: TextField(
-        onChanged: (String){},
-        decoration: InputDecoration(
-          hintText: "Search Category",
-          fillColor: AppColors.white,
-          hintStyle: const TextStyle(color: AppColors.black),
-          filled: true,
-          prefixIcon: Icon(
-            Icons.search,
-            color: AppColors.black,
-            size: 20.dw,
+    return Container(
+      width: ScreenSizeConfig.getFullWidth,
+      margin: EdgeInsets.all(10.dw),
+      padding: EdgeInsets.all(1.5.dw),
+      decoration:BoxDecoration(
+          borderRadius: BorderRadius.circular(10.dw),
+          gradient: LinearGradient(
+              begin: Alignment.bottomLeft,
+              end: Alignment.topRight,
+              colors: [
+                AppColors.blue,
+                AppColors.orangeShade300
+              ])),
+      child: Container(
+        decoration: BoxDecoration(
+          color: AppColors.white,
+          borderRadius: BorderRadius.circular(10.dw)
+        ),
+        child: TextField(
+          onChanged: (String){},
+          decoration: InputDecoration(
+            hintText: "Search Category",
+           // fillColor: AppColors.white,
+            hintStyle: const TextStyle(color: AppColors.black),
+            filled: true,
+            prefixIcon: Icon(
+              Icons.search,
+              color: AppColors.black,
+              size: 20.dw,
+            ),
+            contentPadding: EdgeInsets.all(10.dw),
+          border: InputBorder.none
           ),
-          contentPadding: EdgeInsets.all(10.dw),
-          focusedBorder: _border(),
-          disabledBorder: _border(),
-          enabledBorder: _border(),
         ),
       ),
     );
@@ -153,84 +170,121 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
 
   _buildStartDateContainer(String hintText, TextEditingController controller){
     return  Expanded(
-      child: TextFormField(
-        cursorColor: AppColors.black,
-        controller: controller,
-        decoration: InputDecoration(
-            contentPadding: EdgeInsets.all(10.dw),
-            hintText: hintText,
-            fillColor: AppColors.white,
-            suffixIcon: const Icon(
-              Icons.calendar_month,
-            ),
-            filled: true,
-            border: _border(),
-            enabledBorder: _border(),
-            focusedBorder: _border()),
-            readOnly: true,
-        onTap: () async {
-          DateTime? pickedDate = await showDatePicker(
-            context: context, initialDate: DateTime.now(),
-            firstDate: DateTime(2000),
-            lastDate: DateTime
-                .now(), //DateTime.now() - not to allow to choose after today.
-          );
-          if (pickedDate != null) {
-            //  print(pickedDate);  pickedDate output format => 2021-03-10 00:00:00.000
-            String formattedDate =
-            DateFormat('yyyy-MM-dd').format(pickedDate);
-            //  print(formattedDate); //formatted date output using intl package =>  2021-03-16
+      child: Container(
+        width: ScreenSizeConfig.getFullWidth,
 
-            setState(() {
-              startDateInput.text =
-                  formattedDate; //set output date to TextField value.
-            });
-          } else {
-            // print("Date is not selected");
-          }
-        },
+        padding: EdgeInsets.all(1.5.dw),
+        decoration:BoxDecoration(
+            borderRadius: BorderRadius.circular(10.dw),
+            gradient: LinearGradient(
+                begin: Alignment.bottomLeft,
+                end: Alignment.topRight,
+                colors: [
+                  AppColors.blue,
+                  AppColors.orangeShade300
+                ])),
+        child: Container(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(10.dw),
+            color: AppColors.white
+          ),
+          child: TextFormField(
+            cursorColor: AppColors.black,
+            controller: controller,
+            decoration: InputDecoration(
+                contentPadding: EdgeInsets.all(10.dw),
+                hintText: hintText,
+                border: InputBorder.none,
+                suffixIcon: const Icon(
+                  Icons.calendar_month,
+                ),
+                filled: true,
+
+            ),
+                readOnly: true,
+            onTap: () async {
+              DateTime? pickedDate = await showDatePicker(
+                context: context, initialDate: DateTime.now(),
+                firstDate: DateTime(2000),
+                lastDate: DateTime
+                    .now(), //DateTime.now() - not to allow to choose after today.
+              );
+              if (pickedDate != null) {
+                //  print(pickedDate);  pickedDate output format => 2021-03-10 00:00:00.000
+                String formattedDate =
+                DateFormat('yyyy-MM-dd').format(pickedDate);
+                //  print(formattedDate); //formatted date output using intl package =>  2021-03-16
+
+                setState(() {
+                  startDateInput.text =
+                      formattedDate; //set output date to TextField value.
+                });
+              } else {
+                // print("Date is not selected");
+              }
+            },
+          ),
+        ),
       ),
     );
   }
 
   _buildEndDateContainer(String hintText, TextEditingController controller){
     return  Expanded(
-      child: TextFormField(
-        cursorColor: AppColors.black,
-        controller: controller,
-        decoration: InputDecoration(
-            contentPadding: EdgeInsets.all(10.dw),
-            hintText: hintText,
-            fillColor: AppColors.white,
-            suffixIcon: const Icon(
-              Icons.calendar_month,
-            ),
-            filled: true,
-            border: _border(),
-            enabledBorder: _border(),
-            focusedBorder: _border()),
-        readOnly: true,
-        onTap: () async {
-          DateTime? pickedDate = await showDatePicker(
-            context: context, initialDate: DateTime.now(),
-            firstDate: DateTime(2000),
-            lastDate: DateTime
-                .now(), //DateTime.now() - not to allow to choose after today.
-          );
-          if (pickedDate != null) {
-            //  print(pickedDate);  pickedDate output format => 2021-03-10 00:00:00.000
-            String formattedDate =
-            DateFormat('yyyy-MM-dd').format(pickedDate);
-            //  print(formattedDate); //formatted date output using intl package =>  2021-03-16
+      child: Container(
+        width: ScreenSizeConfig.getFullWidth,
 
-            setState(() {
-              endDateInput.text =
-                  formattedDate; //set output date to TextField value.
-            });
-          } else {
-            // print("Date is not selected");
-          }
-        },
+        padding: EdgeInsets.all(1.5.dw),
+        decoration:BoxDecoration(
+            borderRadius: BorderRadius.circular(10.dw),
+            gradient: LinearGradient(
+                begin: Alignment.bottomLeft,
+                end: Alignment.topRight,
+                colors: [
+                  AppColors.blue,
+                  AppColors.orangeShade300
+                ])),
+        child: Container(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(10.dw),
+            color: AppColors.white
+          ),
+          child: TextFormField(
+            cursorColor: AppColors.black,
+            controller: controller,
+            decoration: InputDecoration(
+                contentPadding: EdgeInsets.all(10.dw),
+                hintText: hintText,
+                border: InputBorder.none,
+                suffixIcon: const Icon(
+                  Icons.calendar_month,
+                ),
+                filled: true,
+               ),
+            readOnly: true,
+            onTap: () async {
+              DateTime? pickedDate = await showDatePicker(
+                context: context, initialDate: DateTime.now(),
+                firstDate: DateTime(2000),
+                lastDate: DateTime
+                    .now(), //DateTime.now() - not to allow to choose after today.
+              );
+              if (pickedDate != null) {
+                //  print(pickedDate);  pickedDate output format => 2021-03-10 00:00:00.000
+                String formattedDate =
+                DateFormat('yyyy-MM-dd').format(pickedDate);
+                //  print(formattedDate); //formatted date output using intl package =>  2021-03-16
+
+                setState(() {
+                  endDateInput.text =
+                      formattedDate; //set output date to TextField value.
+                });
+              } else {
+                // print("Date is not selected");
+              }
+            },
+          ),
+        ),
       ),
     );
   }

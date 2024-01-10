@@ -59,24 +59,36 @@ class _OrderHistoryPageState extends State<OrderHistoryPage> {
       itemBuilder: (BuildContext context, int index) {
         return Padding(
           padding: EdgeInsets.symmetric(vertical: 10.dw, horizontal: 10.dw),
-          child: Card(
-            color: AppColors.grey.shade200,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-               _buildStatusRow(),
-               _buildCardRow("Order id", "A247/32/3"),
-               _buildCardRow("Total Amount", "₹ 8300.00"),
-               _buildCardRow("Distributor", "Aman Lock House"),
-               _buildCardRow("Remark", "Test"),
-               _buildCardRow("Date", "01-Dec-2023"),
-                Divider(
-                  height: 5.dh,
-                  color: AppColors.black,
-                ),
-                _buildElevatedButton()
-              ],
+          child: Container(
+            decoration:BoxDecoration(
+              borderRadius: BorderRadius.circular(5.dw),
+                gradient: LinearGradient(
+                begin: Alignment.bottomLeft,
+                end: Alignment.topRight,
+                colors: [
+                  AppColors.blue,
+                  AppColors.orangeShade300
+                ])),
+            child: Card(
+              margin: EdgeInsets.all(1.5.dw),
+              color: AppColors.grey.shade200,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                 _buildStatusRow(),
+                 _buildCardRow("Order id", "A247/32/3"),
+                 _buildCardRow("Total Amount", "₹ 8300.00"),
+                 _buildCardRow("Distributor", "Aman Lock House"),
+                 _buildCardRow("Remark", "Test"),
+                 _buildCardRow("Date", "01-Dec-2023"),
+                  Divider(
+                    height: 5.dh,
+                    color: AppColors.black,
+                  ),
+                  _buildElevatedButton()
+                ],
+              ),
             ),
           ),
         );
@@ -89,7 +101,7 @@ class _OrderHistoryPageState extends State<OrderHistoryPage> {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         _buildText("Status", AppColors.black),
-        Image.asset("assets/images/dispatched.jpeg", scale: 10.dw,)
+        Image.asset("assets/images/dispatched.png", scale: 10.dw,)
       ],
     );
   }
@@ -109,7 +121,7 @@ class _OrderHistoryPageState extends State<OrderHistoryPage> {
         maxLines: 4,
         overflow: TextOverflow.ellipsis,
         style: TextStyle(
-            fontSize: 15.dw, fontWeight: FontWeight.w600, color: color),
+            fontSize: 14.dw, fontWeight: FontWeight.w600, color: color),
       ),
     );
   }

@@ -93,58 +93,86 @@ class _NewsletterPageState extends State<NewsletterPage> {
         children: [
           Expanded(
             child: Container(
-             // width: 160.dw,
-              height: 50.dh,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                border: Border.all(color: AppColors.grey,),
-                borderRadius: BorderRadius.circular(10.dw),
-              ),
-              child: DropdownButton<String>(
-                underline: Container(),
-                items: _monthList.map((e){
-                  return DropdownMenuItem<String>(
-                      value: e,
-                      child: Text(e)
-                  );
+              width: ScreenSizeConfig.getFullWidth,
+              margin: EdgeInsets.all(10.dw),
+              padding: EdgeInsets.all(1.dw),
+              decoration:BoxDecoration(
+                  borderRadius: BorderRadius.circular(10.dw),
+                  gradient: LinearGradient(
+                      begin: Alignment.bottomLeft,
+                      end: Alignment.topRight,
+                      colors: [
+                        AppColors.blue,
+                        AppColors.orangeShade300
+                      ])),
+              child: Container(
+               // width: 160.dw,
+                height: 50.dh,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(10.dw),
+                  color: AppColors.white
+                ),
+                child: DropdownButton<String>(
+                  underline: Container(),
+                  items: _monthList.map((e){
+                    return DropdownMenuItem<String>(
+                        value: e,
+                        child: Text(e)
+                    );
 
-                }).toList(),
-                value: selectedMonth,
-                onChanged: (val){
-                  setState(() {
-                    selectedMonthIndex  = _monthList.indexOf(val!);
-                    selectedMonth = val;
-                    print(selectedMonth);
-                  });
-                },
+                  }).toList(),
+                  value: selectedMonth,
+                  onChanged: (val){
+                    setState(() {
+                      selectedMonthIndex  = _monthList.indexOf(val!);
+                      selectedMonth = val;
+                      print(selectedMonth);
+                    });
+                  },
+                ),
               ),
             ),
           ),
           const SizedBox(width: 20),
           Expanded(
             child: Container(
-              height: 50.dh,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                border: Border.all(color: AppColors.grey),
-                borderRadius: BorderRadius.circular(10.dw)
-              ),
-              child: DropdownButton<String>(
-                underline: Container(),
-                items: _yearList.map((e){
-                  return DropdownMenuItem<String>(
-                      value: e,
-                      child:  Text(e)
-                  );
+              width: ScreenSizeConfig.getFullWidth,
+              margin: EdgeInsets.all(10.dw),
+              padding: EdgeInsets.all(1.dw),
+              decoration:BoxDecoration(
+                  borderRadius: BorderRadius.circular(10.dw),
+                  gradient: LinearGradient(
+                      begin: Alignment.bottomLeft,
+                      end: Alignment.topRight,
+                      colors: [
+                        AppColors.blue,
+                        AppColors.orangeShade300
+                      ])),
+              child: Container(
+                height: 50.dh,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(10.dw),
+                  color: AppColors.white
+                ),
+                child: DropdownButton<String>(
+                  underline: Container(),
+                  items: _yearList.map((e){
+                    return DropdownMenuItem<String>(
+                        value: e,
+                        child:  Text(e)
+                    );
 
-                }).toList(),
-                value: selectedYear,
-                onChanged: (val){
-                  setState(() {
-                    selectedYear = val!;
-                    print(selectedYear);
-                  });
-                },
+                  }).toList(),
+                  value: selectedYear,
+                  onChanged: (val){
+                    setState(() {
+                      selectedYear = val!;
+                      print(selectedYear);
+                    });
+                  },
+                ),
               ),
             ),
           ),
@@ -183,9 +211,21 @@ class _NewsletterPageState extends State<NewsletterPage> {
       shrinkWrap: true,
       physics: const ScrollPhysics(),
       itemBuilder: (BuildContext context, int index) {
-        return Padding(
-          padding: EdgeInsets.symmetric(horizontal:10.dw),
+        return Container(
+          width: ScreenSizeConfig.getFullWidth,
+          margin: EdgeInsets.all(10.dw),
+
+          decoration:BoxDecoration(
+              borderRadius: BorderRadius.circular(5.dw),
+              gradient: LinearGradient(
+                  begin: Alignment.bottomLeft,
+                  end: Alignment.topRight,
+                  colors: [
+                    AppColors.blue,
+                    AppColors.orangeShade300
+                  ])),
           child: Card(
+            margin: EdgeInsets.all(1.5.dw),
             color: AppColors.grey.shade100,
             child: Padding(
               padding:  EdgeInsets.all(8.0.dw),

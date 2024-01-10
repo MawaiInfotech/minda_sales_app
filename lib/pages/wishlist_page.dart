@@ -12,7 +12,7 @@ class WishlistPage extends StatefulWidget {
 
 class _WishlistPageState extends State<WishlistPage> {
 
-  List productName = ["Key1","Key2","Key3","Key4","Key5","key6"];
+  List productName = ["A15001FLZ","A15001FFZ","A15001FLM","A15001FLY","A15001FLW","A15001FLX"];
 
   @override
   Widget build(BuildContext context) {
@@ -64,29 +64,52 @@ class _WishlistPageState extends State<WishlistPage> {
       itemCount: productName.length, // total number of items
       itemBuilder: (context, index) {
         return Container(
-          decoration: BoxDecoration(
-            border: Border.all(color: AppColors.grey),
-            borderRadius: BorderRadius.circular(8.dw)
-          ),
-          padding: EdgeInsets.all(10.dw),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              _buildImage(),
-               Text(productName[index]),
-               const Text("₹ 5305.00",style: TextStyle(fontWeight: FontWeight.bold),),
-              _buildCartButton(),
-              _buildRemoveButton(index)
-            ],
+          width: ScreenSizeConfig.getFullWidth,
+          margin: EdgeInsets.all(10.dw),
+          padding: EdgeInsets.all(1.5.dw),
+          decoration:BoxDecoration(
+              borderRadius: BorderRadius.circular(10.dw),
+              gradient: LinearGradient(
+                  begin: Alignment.bottomLeft,
+                  end: Alignment.topRight,
+                  colors: [
+                    AppColors.blue,
+                    AppColors.orangeShade300
+                  ])),
+          child: Container(
+            decoration: BoxDecoration(
+           color: AppColors.white,
+              borderRadius: BorderRadius.circular(10.dw)
+            ),
+            padding: EdgeInsets.all(10.dw),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _buildImage(),
+                 Text(productName[index],style: TextStyle(fontSize: 14.dw,fontWeight: FontWeight.w500),),
+                  Text("YAMAHA",style: TextStyle(fontSize: 13.dw,fontWeight: FontWeight.w500),),
+                _buildText("INR 281.5+GST(per box)"),
+                _buildText("500(per box)"),
+                _buildRemoveButton(index)
+              ],
+            ),
           ),
         );
       },
     );
   }
 
+  _buildText(String title){
+    return Text(title,
+      style: TextStyle(
+          fontSize: 12.dw,
+          fontWeight: FontWeight.w500),
+    );
+  }
+
   _buildImage(){
-    return  SizedBox(height: 80.dw,child:  Image.asset("assets/images/mindaIcon.png",),);
+    return  SizedBox(height: 60.dw,child:  Image.asset("assets/images/mindaIcon.png",),);
   }
 
   _buildCartButton() {
@@ -96,7 +119,7 @@ class _WishlistPageState extends State<WishlistPage> {
             backgroundColor: AppColors.white,
             side: const BorderSide(color: AppColors.grey)
         ),
-        child:  Center(child: Text(" MOVE TO CART",style: TextStyle(color: AppColors.black,fontSize: 12.dw),)));
+        child:  Center(child: Text(" MOVE TO CART",style: TextStyle(color: AppColors.black,fontSize: 10.dw),)));
   }
 
   _buildRemoveButton(int index) {
@@ -110,6 +133,6 @@ class _WishlistPageState extends State<WishlistPage> {
             backgroundColor: AppColors.white,
             side: const BorderSide(color: AppColors.grey)
         ),
-        child:  Center(child: Text(" REMOVE FROM LIST",style: TextStyle(color: AppColors.black,fontSize: 12.dw),)));
+        child:  Center(child: Text(" REMOVE FROM LIST",style: TextStyle(color: AppColors.black,fontSize: 10.dw),)));
   }
 }

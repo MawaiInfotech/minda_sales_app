@@ -104,10 +104,11 @@ class _HomePageState extends State<HomePage> {
             },
             style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.transparent,
+               // elevation: 0,
                 fixedSize: Size(600.dw, 50.dh)),
             child: Text(
               title,
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18.dw),
+              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16.dw),
             )),
       ),
     );

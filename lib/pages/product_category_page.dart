@@ -99,7 +99,9 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
                   Navigator.pushNamed(context, AppRoutes.productDetailPage);
                 },
                 child: Container(
-                  decoration:BoxDecoration(gradient: LinearGradient(
+                  decoration:BoxDecoration(
+                    borderRadius: BorderRadius.circular(10.dw),
+                      gradient: LinearGradient(
                       begin: Alignment.bottomLeft,
                       end: Alignment.topRight,
                       colors: [
@@ -110,7 +112,7 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
                     color: AppColors.white,
                     elevation: 20.dw,
                     shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(20.dw)),
+                        borderRadius: BorderRadius.circular(10.dw)),
                     child: Column(
                       children: [
                         Expanded(child: Center(child: Image.asset("assets/images/mindaIcon.png",fit: BoxFit.cover, scale: 8.dw,))),
@@ -121,7 +123,7 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
                             style: TextStyle(
                                 fontWeight: FontWeight.bold,
                                 color: AppColors.black,
-                                fontSize: 16.dw),
+                                fontSize: 14.dw),
                           ),
                         ),
                       ],

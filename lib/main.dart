@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hive/hive.dart';
 import 'package:minda_sales/prefbox.dart';
+import 'package:minda_sales/services/homepage_service.dart';
 import 'package:minda_sales/services/login_service.dart';
 import 'package:provider/provider.dart';
 import 'app.dart';
@@ -21,7 +22,11 @@ Future<void> main() async {
   await Hive.openBox('userFrom');
 
   final loginService = LoginService();
-  final myApp = MultiProvider(providers: [Provider<LoginService>(create: (_) => loginService),],
+  final myApp = MultiProvider(providers: [
+    Provider<LoginService>(create: (_) => loginService),
+    Provider<HomePageService>(create: (_) => HomePageService()),
+
+  ],
     child:  MyApp(),
   );
   runApp(myApp);

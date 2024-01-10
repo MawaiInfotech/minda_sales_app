@@ -1,6 +1,7 @@
 import 'package:curved_navigation_bar/curved_navigation_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_zoom_drawer/flutter_zoom_drawer.dart';
+import 'package:minda_sales/bloc/homepage_bloc.dart';
 import 'package:minda_sales/pages/cart_page.dart';
 import 'package:minda_sales/pages/login_page.dart';
 import 'package:minda_sales/pages/order_details_page.dart';
@@ -12,6 +13,9 @@ import 'package:minda_sales/utils/screen_size_config.dart';
 import 'package:minda_sales/themes/app_colors.dart';
 import 'package:minda_sales/pages/homePage.dart';
 import 'package:minda_sales/widgets/app_top_bar.dart';
+import 'package:provider/provider.dart';
+
+import '../services/homepage_service.dart';
 
 class NavigationPage extends StatefulWidget {
   const NavigationPage({Key? key}) : super(key: key);
@@ -60,11 +64,16 @@ class _NavigationPageState extends State<NavigationPage> {
     const CartPage(),
   ];
 
+  late HomePageBloc homePageBloc;
+
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
     pageController = PageController(initialPage: pageIndex);
+    final homePageService = Provider.of<HomePageService>(context, listen: false);
+    homePageBloc = HomePageBloc(homePageService);
+    homePageBloc.init();
   }
 
   @override
@@ -87,7 +96,6 @@ class _NavigationPageState extends State<NavigationPage> {
   }
 
   final double xOffset = 230;
-
 
   @override
   Widget build(BuildContext context) {

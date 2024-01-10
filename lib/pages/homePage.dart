@@ -1,8 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:carousel_slider/carousel_slider.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:minda_sales/bloc/homepage_bloc.dart';
+import 'package:minda_sales/model/banner_model.dart';
+import 'package:minda_sales/model/dashboard_model.dart';
+import 'package:minda_sales/services/homepage_service.dart';
+import 'package:minda_sales/state/homepage_state.dart';
 import 'package:minda_sales/utils/screen_size_config.dart';
 import 'package:minda_sales/themes/app_colors.dart';
-
+import 'package:provider/provider.dart';
 import '../routes/app_routes.dart';
 
 class HomePage extends StatefulWidget {
@@ -13,21 +19,56 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
+
   final CarouselController carouselController = CarouselController();
 
   int currentIndex = 0;
+
+  late HomePageBloc homePageBloc;
+
+  @override
+  void initState() {
+    super.initState();
+    final homePageService = Provider.of<HomePageService>(context, listen: false);
+    homePageBloc = HomePageBloc(homePageService);
+    homePageBloc.init();
+  }
+
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
         backgroundColor: AppColors.lightGrey,
-        body: ListView(
-          shrinkWrap: true,
-          children: [_buildBanner(), _buildTiles()],
-        ));
+        body: _buildBody()
+    );
+  }
+  _buildBody(){
+    return BlocConsumer<HomePageBloc, HomepageState>(
+      bloc: homePageBloc,
+      listener: (_, state){},
+      builder: (_, state){
+        return state.when(
+            loading: _buildLoading,
+            content: _buildContent,
+            success: _buildContent,
+            failed: (form, __) => _buildContent(form)
+        );
+      },
+    );
   }
 
-  _buildBanner() {
+  Widget _buildLoading(DashboardModel dashboardModel){
+    return const CircularProgressIndicator();
+  }
+
+  Widget _buildContent(DashboardModel dashboardModel){
+    return ListView(
+      shrinkWrap: true,
+      children: [_buildBanner(dashboardModel.banner_data), _buildTiles()],
+    );
+  }
+
+  _buildBanner(List<BannerModel> banner) {
     return Padding(
       padding: EdgeInsets.all(8.0.dw),
       child: CarouselSlider.builder(
@@ -42,7 +83,7 @@ class _HomePageState extends State<HomePage> {
                 currentIndex = index;
               });
             }),
-        itemCount: 3,
+        itemCount: banner.length,
         itemBuilder: (BuildContext context, int index, int realIndex) {
           return Card(
             elevation: 5.dw,
@@ -50,8 +91,7 @@ class _HomePageState extends State<HomePage> {
               padding: EdgeInsets.all(5.0.dw),
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(10),
-                child: Image.asset(
-                  "assets/images/mindaIcon.png",
+                child: Image.network(banner[index].imagePath,
                   scale: 5.dw,
                   fit: BoxFit.scaleDown,
                   //width: double.infinity,
@@ -63,6 +103,7 @@ class _HomePageState extends State<HomePage> {
       ),
     );
   }
+
 
   _buildTiles() {
     return Column(

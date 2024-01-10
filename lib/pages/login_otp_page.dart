@@ -208,7 +208,6 @@ class _LoginOtpPageState extends State<LoginOtpPage> {
               listenForMultipleSmsOnAndroid: true,
               defaultPinTheme: defaultPinTheme,
               separatorBuilder: (index) =>  SizedBox(width: 8.dw),
-
               hapticFeedbackType: HapticFeedbackType.lightImpact,
               onCompleted: (pin) {
                 print('onCompleted: $pin');
@@ -257,7 +256,7 @@ class _LoginOtpPageState extends State<LoginOtpPage> {
       'user_id': loginService.getUserCode,
       'otp': pinController.text,
     };
-    await loginService.getLoginOTP(data);
+    await loginOTPBloc.loginOTP(data);
   }
 
 }

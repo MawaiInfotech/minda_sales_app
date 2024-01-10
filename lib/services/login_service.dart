@@ -28,7 +28,8 @@ class LoginService{
     try {
       final response = await http.post(Uri.parse(url), body: json.encode(data), headers: headers);
       final responseBody = json.decode(response.body);
-      if (responseBody["status"] == true) {
+      if (responseBody
+      ["status"] == true) {
         _loginModel = LoginModel.fromJson(responseBody["data"]);
         await prefsBox.put(kUserName, userCode);
         await prefsBox.put(kpassword, password);

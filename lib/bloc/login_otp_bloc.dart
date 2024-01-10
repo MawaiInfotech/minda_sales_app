@@ -8,7 +8,7 @@ class LoginOTPBloc extends Cubit<LoginOtpState>{
 
   LoginService loginService;
 
-  Future<void> applyLeave(Map<String, dynamic> data)async{
+  Future<void> loginOTP(Map<String, dynamic> data)async{
     try{
       emit(LoginOtpState.loading(state.loginOTPModel));
       final message = await loginService.getLoginOTP(data);

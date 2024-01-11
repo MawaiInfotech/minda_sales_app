@@ -24,16 +24,15 @@ class ProductCategoryPage extends StatefulWidget {
 }
 
 class _ProductCategoryPageState extends State<ProductCategoryPage> {
-
   late CategoryBloc categoryBloc;
 
   late SubCategoryBloc subCategoryBloc;
 
   late BuildContext mainContext;
 
- late String token;
+  late String token;
 
- var category;
+  var category;
 
   @override
   void initState() {
@@ -41,11 +40,10 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
     final productService = Provider.of<ProductService>(context, listen: false);
     final loginService = Provider.of<LoginService>(context, listen: false);
     token = loginService.getCurrentUser!.token!;
-    subCategoryBloc= SubCategoryBloc(productService);
+    subCategoryBloc = SubCategoryBloc(productService);
     categoryBloc = CategoryBloc(productService);
     categoryBloc.init();
   }
-
 
   @override
   Widget build(BuildContext context) {
@@ -54,53 +52,53 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
     );
   }
 
-  _buildBody(){
+  _buildBody() {
     return BlocConsumer<CategoryBloc, CategoryState>(
       bloc: categoryBloc,
-      listener: (_, state){},
-      builder: (_, state){
+      listener: (_, state) {},
+      builder: (_, state) {
         return state.when(
             loading: _buildLoading,
             content: _buildContent,
             success: _buildContent,
-            failed: (form, __) => _buildContent(form)
-        );
+            failed: (form, __) => _buildContent(form));
       },
     );
   }
 
-  Widget _buildLoading(List<CategoryModel> categoryModel){
+  Widget _buildLoading(List<CategoryModel> categoryModel) {
     return const CircularProgressIndicator();
   }
 
-  Widget _buildContent(List<CategoryModel> categoryModel){
+  Widget _buildContent(List<CategoryModel> categoryModel) {
+    final listNotifier = SearchableListNotifier(categoryModel);
     return SafeArea(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _buildHeadingText("Category"),
-          _buildSearchField(),
-          _buildGrid(categoryModel)
+          _buildSearchField(categoryModel,listNotifier),
+          _buildGrid(categoryModel,listNotifier)
         ],
-      ),);
+      ),
+    );
   }
 
-  _buildHeadingText(String title){
+  _buildHeadingText(String title) {
     return Padding(
       padding: EdgeInsets.symmetric(vertical: 8.dw, horizontal: 8.dw),
       child: Container(
         width: ScreenSizeConfig.getFullWidth,
-        decoration:BoxDecoration(gradient: LinearGradient(
+        decoration: BoxDecoration(
+            gradient: LinearGradient(
                 begin: Alignment.bottomLeft,
                 end: Alignment.topRight,
-                colors: [
-                  AppColors.blue,
-                  AppColors.orangeShade300
-                ])),
+                colors: [AppColors.blue, AppColors.orangeShade300])),
         child: Padding(
           padding: EdgeInsets.all(8.0.dw),
-          child: Text(title,
+          child: Text(
+            title,
             style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20.dw),
           ),
         ),
@@ -108,32 +106,27 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
     );
   }
 
-  _buildSearchField() {
+  _buildSearchField(List<CategoryModel> model, SearchableListNotifier listNotifier) {
     return Container(
       width: ScreenSizeConfig.getFullWidth,
       margin: EdgeInsets.all(10.dw),
       padding: EdgeInsets.all(1.5.dw),
-      decoration:BoxDecoration(
+      decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(10.dw),
           gradient: LinearGradient(
               begin: Alignment.bottomLeft,
               end: Alignment.topRight,
-              colors: [
-                AppColors.blue,
-                AppColors.orangeShade300
-              ])),
+              colors: [AppColors.blue, AppColors.orangeShade300])),
       child: Container(
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(10.dw),
-          color: AppColors.white
-        ),
+            borderRadius: BorderRadius.circular(10.dw), color: AppColors.white),
         child: TextField(
           style: TextStyle(fontSize: 14.dw),
-          onChanged: (String){},
+          onChanged: listNotifier.filterBasedOn,
           decoration: InputDecoration(
             hintText: "Search Category",
             border: InputBorder.none,
-            hintStyle:  TextStyle(fontSize: 14.dw),
+            hintStyle: TextStyle(fontSize: 14.dw),
             prefixIcon: Icon(
               Icons.search,
               color: AppColors.black,
@@ -145,67 +138,80 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
     );
   }
 
-  _buildGrid(List<CategoryModel> categoryModel){
+  _buildGrid(List<CategoryModel> categoryModel,SearchableListNotifier listNotifier) {
     return Expanded(
       child: Padding(
         padding: EdgeInsets.all(10.0.dw),
-        child: GridView.builder(
-            shrinkWrap: true,
-            itemCount:categoryModel.length,
-            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 2,
-              mainAxisSpacing: 22.dw,
-              childAspectRatio: 7.dh/8.dw,
-              crossAxisSpacing: 20.dw,
-            ),
-            itemBuilder: (BuildContext context, int index) {
-              return InkWell(
-                onTap: () {
-                  category = categoryModel[index].meaning;
-                  subCategoryBloc.init(token,categoryModel[index].controlCode);
-                  _buildShowDialog(context);
-                  //Navigator.pushNamed(context, AppRoutes.productDetailPage);
-                },
-                child: Container(
-                  decoration:BoxDecoration(
-                    borderRadius: BorderRadius.circular(10.dw),
-                      gradient: LinearGradient(
-                      begin: Alignment.bottomLeft,
-                      end: Alignment.topRight,
-                      colors: [
-                        AppColors.blue,
-                        AppColors.orangeShade300
-                      ])),
-                  child: Card(
-                    margin: EdgeInsets.all(2.dw),
-                    color: AppColors.white,
-                    elevation: 20.dw,
-                    shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10.dw)),
-                    child: Column(
-                      children: [
-                        Expanded(child: Center(child: Image.network(categoryModel[index].image,fit: BoxFit.cover, scale: 8.dw,))),
-                        Padding(
-                          padding: EdgeInsets.all(10.0.dw),
-                          child: Text(categoryModel[index].meaning,
-                            maxLines: 2,
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                                fontWeight: FontWeight.bold,
-                                color: AppColors.black,
-                                fontSize: 14.dw),
+        child: ValueListenableBuilder<List<CategoryModel>>(
+            valueListenable: listNotifier,
+            builder: (context, list, widget) {
+              return GridView.builder(
+                  shrinkWrap: true,
+                  itemCount: list.length,
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                    mainAxisSpacing: 22.dw,
+                    childAspectRatio: 7.dh / 8.dw,
+                    crossAxisSpacing: 20.dw,
+                  ),
+                  itemBuilder: (BuildContext context, int index) {
+                    return InkWell(
+                      onTap: () {
+                        category = list[index].meaning;
+                        subCategoryBloc.init(
+                            token, list[index].controlCode);
+                        _buildShowDialog(context);
+                        //Navigator.pushNamed(context, AppRoutes.productDetailPage);
+                      },
+                      child: Container(
+                        decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(10.dw),
+                            gradient: LinearGradient(
+                                begin: Alignment.bottomLeft,
+                                end: Alignment.topRight,
+                                colors: [
+                                  AppColors.blue,
+                                  AppColors.orangeShade300
+                                ])),
+                        child: Card(
+                          margin: EdgeInsets.all(2.dw),
+                          color: AppColors.white,
+                          elevation: 20.dw,
+                          shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(10.dw)),
+                          child: Column(
+                            children: [
+                              Expanded(
+                                  child: Center(
+                                      child: Image.network(
+                                list[index].image,
+                                fit: BoxFit.cover,
+                                scale: 8.dw,
+                              ))),
+                              Padding(
+                                padding: EdgeInsets.all(10.0.dw),
+                                child: Text(
+                                  list[index].meaning,
+                                  maxLines: 2,
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      color: AppColors.black,
+                                      fontSize: 14.dw),
+                                ),
+                              ),
+                            ],
                           ),
                         ),
-                      ],
-                    ),
-                  ),
-                ),
-              );
-            }),),
+                      ),
+                    );
+                  });
+            }),
+      ),
     );
   }
 
-  _buildShowDialog(BuildContext oldContext){
+  _buildShowDialog(BuildContext oldContext) {
     setState(() {
       mainContext = oldContext;
     });
@@ -213,14 +219,13 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
         context: context,
         builder: (context) {
           return StatefulBuilder(
-              builder:(BuildContext oldContext, StateSetter setState){
-                return _buildSubProductBody();
-              });
-        }
-    );
+              builder: (BuildContext oldContext, StateSetter setState) {
+            return _buildSubProductBody();
+          });
+        });
   }
 
-  _buildSubProductBody(){
+  _buildSubProductBody() {
     return BlocConsumer<SubCategoryBloc, SubCategoryState>(
       bloc: subCategoryBloc,
       listener: (_, state) {},
@@ -235,18 +240,19 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
   }
 
   Widget _buildSubContentLoading(List<SubCategoryModel> model) {
-    return const Center(child:  CircularProgressIndicator());
+    return const Center(child: CircularProgressIndicator());
   }
 
- Widget _buildSubProductContent(List<SubCategoryModel> model){
+  Widget _buildSubProductContent(List<SubCategoryModel> model) {
     return AlertDialog(
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(10))),
+      shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.all(Radius.circular(10))),
       title: const Text(
         "Select the product",
       ),
       content: SizedBox(
           width: ScreenSizeConfig.getFullWidth,
-          child:ListView.builder(
+          child: ListView.builder(
               itemCount: model.length,
               shrinkWrap: true,
               itemBuilder: (context, index) {
@@ -255,10 +261,15 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
                   children: [
                     InkWell(
                       onTap: () {
-
                         Navigator.pop(context);
                         // Navigator.pushNamed(context, AppRoutes.productDetailPage);
-                        Navigator.push(mainContext, MaterialPageRoute(builder: (oldContext) => ProductPage(category,  model[index].meaning,)));
+                        Navigator.push(
+                            mainContext,
+                            MaterialPageRoute(
+                                builder: (oldContext) => ProductPage(
+                                      category,
+                                      model[index].meaning,
+                                    )));
                       },
                       child: Container(
                         width: double.infinity,
@@ -276,12 +287,31 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
                     )
                   ],
                 );
-              })
-      ),
+              })),
     );
   }
 
   _border() => OutlineInputBorder(
       borderRadius: BorderRadius.circular(10.dh),
       borderSide: const BorderSide(color: AppColors.black));
+}
+
+class SearchableListNotifier extends ValueNotifier<List<CategoryModel>> {
+  SearchableListNotifier(super.value) {
+    initialValue = value;
+    // print("INITIAL VALUE WAS $value");
+  }
+
+  late List<CategoryModel> initialValue;
+
+  void filterBasedOn(String query) {
+    if (query.isEmpty) {
+      value = initialValue;
+    } else {
+      value = initialValue
+          .where((e) => e.meaning.toLowerCase().startsWith(query))
+          .toList();
+    }
+    notifyListeners();
+  }
 }

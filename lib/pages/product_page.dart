@@ -12,7 +12,7 @@ import '../services/login_service.dart';
 import '../themes/app_colors.dart';
 
 class ProductPage extends StatefulWidget {
-   ProductPage( this.category,  this.subCategory,{super.key} );
+  ProductPage(this.category, this.subCategory, {super.key});
 
   String category;
   String subCategory;
@@ -22,15 +22,51 @@ class ProductPage extends StatefulWidget {
 }
 
 class _ProductPageState extends State<ProductPage> {
-
-
   final List<TextEditingController> _controllers = [];
 
-  List productCode = ["T765111","T765112","T765113","T765114","T765115","T765116"];
+  List productCode = [
+    "T765111",
+    "T765112",
+    "T765113",
+    "T765114",
+    "T765115",
+    "T765116"
+  ];
 
-  List category = ["All","2 Wheeler","3 Wheeler", "4 Wheeler",];
+  List category = [
+    "All",
+    "2 Wheeler",
+    "3 Wheeler",
+    "4 Wheeler",
+  ];
 
-  List _list = [true, false, false, false];
+  List<Map> buttonList = [
+    {
+      'label': 'button1',
+      'active': true,
+    },
+    {
+      'label': 'button2',
+      'active': false,
+    },
+    {
+      'label': 'button3',
+      'active': false,
+    },
+    {
+      'label': 'button4',
+      'active': false,
+    },
+  ];
+
+  void onPressed(Map button) {
+    setState(() {
+      for (var element in buttonList) {
+        element['active'] = false;
+      }
+      button['active'] = true;
+    });
+  }
 
   late ProductListBloc productListBloc;
 
@@ -42,77 +78,77 @@ class _ProductPageState extends State<ProductPage> {
   @override
   void initState() {
     super.initState();
-     productService = Provider.of<ProductService>(context, listen: false);
+    productService = Provider.of<ProductService>(context, listen: false);
     final loginService = Provider.of<LoginService>(context, listen: false);
     token = loginService.getCurrentUser!.token!;
     userId = loginService.getCurrentUser!.userId!;
     productListBloc = ProductListBloc(productService);
-    productListBloc.init(token, userId, widget.category, widget.subCategory, "");
+    productListBloc.init(
+        token, userId, widget.category, widget.subCategory, "");
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: const AppTopBar(),
-      body: _buildBody()
-    );
+    return Scaffold(appBar: const AppTopBar(), body: _buildBody());
   }
 
-  _buildBody(){
+  _buildBody() {
     return BlocConsumer<ProductListBloc, ProductListState>(
       bloc: productListBloc,
-      listener: (_, state){},
-      builder: (_, state){
+      listener: (_, state) {},
+      builder: (_, state) {
         return state.when(
             loading: _buildLoading,
             content: _buildContent,
             success: _buildContent,
-            failed: (form, __) => _buildContent(form)
-        );
+            failed: (form, __) => _buildContent(form));
       },
     );
   }
 
-  Widget _buildLoading(List<ProductListModel> categoryModel){
+  Widget _buildLoading(List<ProductListModel> categoryModel) {
     return const Center(child: CircularProgressIndicator());
   }
 
-  Widget _buildContent(List<ProductListModel> model){
+  Widget _buildContent(List<ProductListModel> model) {
+    final listNotifier = SearchableListNotifier(model);
     return Column(
       children: [
-        _buildBoldHeadingText("Category"),
+        _buildBoldHeadingText("Products"),
         _buildCategoryButton(),
-        _buildSearchField(),
+        _buildSearchField(model,listNotifier),
         Expanded(
-          child: ListView.builder(
-            itemCount: model.length,
-            shrinkWrap: true,
-            itemBuilder: (BuildContext context, int index) {
-              _controllers.add(TextEditingController());
-              return _buildCard(model, index);
-            },
-
-          ),
+          child: ValueListenableBuilder<List<ProductListModel>>(
+              valueListenable: listNotifier,
+              builder: (context, list, widget) {
+                return ListView.builder(
+                  itemCount: list.length,
+                  shrinkWrap: true,
+                  itemBuilder: (BuildContext context, int index) {
+                    _controllers.add(TextEditingController());
+                    return _buildCard(list, index);
+                  },
+                );
+              }),
         ),
       ],
     );
   }
 
-  _buildBoldHeadingText(String title){
+  _buildBoldHeadingText(String title) {
     return Padding(
       padding: EdgeInsets.symmetric(vertical: 8.dw, horizontal: 8.dw),
       child: Container(
         width: ScreenSizeConfig.getFullWidth,
-        decoration:BoxDecoration(gradient: LinearGradient(
-            begin: Alignment.bottomLeft,
-            end: Alignment.topRight,
-            colors: [
-              AppColors.blue,
-              AppColors.orangeShade300
-            ])),
+        decoration: BoxDecoration(
+            gradient: LinearGradient(
+                begin: Alignment.bottomLeft,
+                end: Alignment.topRight,
+                colors: [AppColors.blue, AppColors.orangeShade300])),
         child: Padding(
           padding: EdgeInsets.all(8.0.dw),
-          child: Text(title,
+          child: Text(
+            title,
             style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20.dw),
           ),
         ),
@@ -120,7 +156,7 @@ class _ProductPageState extends State<ProductPage> {
     );
   }
 
-  _buildCategoryButton(){
+  _buildCategoryButton() {
     return SizedBox(
       height: 60.dw,
       child: ListView.builder(
@@ -129,51 +165,51 @@ class _ProductPageState extends State<ProductPage> {
         shrinkWrap: true,
         itemBuilder: (BuildContext context, int index) {
           return Padding(
-            padding:  EdgeInsets.symmetric(vertical: 10.0.dw,horizontal: 5.dw),
+            padding: EdgeInsets.symmetric(vertical: 10.0.dw, horizontal: 5.dw),
             child: ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: _list[index]? AppColors.blue: Colors.grey,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(30.dw),
-                )
-              ),
-                onPressed: (){
-                setState(() {
-                  _list[index] = !_list[index];
-                });
-                if(index == 0) {
-                  productListBloc.init(token, userId, widget.category, widget.subCategory, "");
-                }
-                if(index == 1) {
-                  productListBloc.init(token, userId, widget.category, widget.subCategory, "2WHEELER");
-                }
-                if(index == 2) {
-                  productListBloc.init(token, userId, widget.category, widget.subCategory, "3WHEELER");
-                }
-                if(index == 3) {
-                  productListBloc.init(token, userId, widget.category, widget.subCategory, "4WHEELER");
-                }
+                style: ElevatedButton.styleFrom(
+                    backgroundColor: buttonList[index]['active']
+                        ? AppColors.blue
+                        : Colors.grey,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(30.dw),
+                    )),
+                onPressed: () {
+                  onPressed(buttonList[index]);
+                  if (index == 0) {
+                    productListBloc.init(
+                        token, userId, widget.category, widget.subCategory, "");
+                  }
+                  if (index == 1) {
+                    productListBloc.init(token, userId, widget.category,
+                        widget.subCategory, "2WHEELER");
+                  }
+                  if (index == 2) {
+                    productListBloc.init(token, userId, widget.category,
+                        widget.subCategory, "3WHEELER");
+                  }
+                  if (index == 3) {
+                    productListBloc.init(token, userId, widget.category,
+                        widget.subCategory, "4WHEELER");
+                  }
                 },
-                child: Text(category[index])
-            ),
+                child: Text(category[index])),
           );
         },
-
       ),
     );
   }
 
-
-  _buildSearchField() {
+  _buildSearchField(List<ProductListModel> model, SearchableListNotifier listNotifier) {
     return Padding(
       padding: EdgeInsets.all(8.0.dw),
       child: TextField(
         style: TextStyle(fontSize: 14.dw),
-        onChanged: (String){},
+        onChanged: listNotifier.filterBasedOn,
         decoration: InputDecoration(
           hintText: "Search Product",
           fillColor: AppColors.white,
-          hintStyle:  TextStyle(fontSize: 14.dw),
+          hintStyle: TextStyle(fontSize: 14.dw),
           filled: true,
           prefixIcon: Icon(
             Icons.search,
@@ -189,25 +225,20 @@ class _ProductPageState extends State<ProductPage> {
     );
   }
 
-  _buildCard(List<ProductListModel> model, int index){
+  _buildCard(List<ProductListModel> model, int index) {
     return Container(
       padding: EdgeInsets.all(1.5.dw),
       margin: EdgeInsets.all(10.dw),
       width: ScreenSizeConfig.getFullWidth,
-      decoration:BoxDecoration(
-        borderRadius: BorderRadius.circular(5.dw),
+      decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(5.dw),
           gradient: LinearGradient(
-          begin: Alignment.bottomLeft,
-          end: Alignment.topRight,
-          colors: [
-            AppColors.blue,
-            AppColors.orangeShade300
-          ])),
+              begin: Alignment.bottomLeft,
+              end: Alignment.topRight,
+              colors: [AppColors.blue, AppColors.orangeShade300])),
       child: Container(
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(5.dw),
-          color: AppColors.white
-        ),
+            borderRadius: BorderRadius.circular(5.dw), color: AppColors.white),
         child: Card(
           child: Padding(
             padding: EdgeInsets.symmetric(vertical: 10.dw, horizontal: 5.dw),
@@ -217,8 +248,8 @@ class _ProductPageState extends State<ProductPage> {
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    _buildImageRow(model,index),
-                    _buildProductDetailsColumn(model,index)
+                    _buildImageRow(model, index),
+                    _buildProductDetailsColumn(model, index)
                   ],
                 ),
                 _buildCartButtonRow(index),
@@ -230,12 +261,12 @@ class _ProductPageState extends State<ProductPage> {
     );
   }
 
-  _buildImageRow(List<ProductListModel> model,int index) {
+  _buildImageRow(List<ProductListModel> model, int index) {
     return SizedBox(
       width: 170.dw,
       height: 100.dw,
       child: Image.network(
-        model[index].image ,
+        model[index].image,
         alignment: Alignment.center,
         fit: BoxFit.scaleDown,
         //   height: 200.dw,
@@ -243,7 +274,7 @@ class _ProductPageState extends State<ProductPage> {
     );
   }
 
-  _buildProductDetailsColumn(List<ProductListModel> model,int index) {
+  _buildProductDetailsColumn(List<ProductListModel> model, int index) {
     return Expanded(
         flex: 3,
         child: Padding(
@@ -253,33 +284,46 @@ class _ProductPageState extends State<ProductPage> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               _buildPartNumberRow(model, index),
-              SizedBox(height: 10.dh,),
+              SizedBox(
+                height: 10.dh,
+              ),
               _buildDescriptionRow(model, index),
-              SizedBox(height: 10.dh,),
+              SizedBox(
+                height: 10.dh,
+              ),
               // _buildMoqRow(model,index),
               // SizedBox(height: 10.dw,),
-              _buildPriceRow(model,index),
-              SizedBox(height: 10.dw,),
+              _buildPriceRow(model, index),
+              SizedBox(
+                height: 10.dw,
+              ),
               _buildItemQuantityRow(index),
-              SizedBox(height: 10.dh,),
+              SizedBox(
+                height: 10.dh,
+              ),
             ],
           ),
         ));
   }
 
-  _buildHeadingText(String title){
-    return Padding(padding: EdgeInsets.only(bottom: 10.dw),
-    child: Text(title, style: TextStyle(fontWeight: FontWeight.w500, fontSize: 16.dw),),
+  _buildHeadingText(String title) {
+    return Padding(
+      padding: EdgeInsets.only(bottom: 10.dw),
+      child: Text(
+        title,
+        style: TextStyle(fontWeight: FontWeight.w500, fontSize: 16.dw),
+      ),
     );
   }
-
 
   _buildCartButtonRow(int index) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       children: [
         _buildWishlistButton(),
-        SizedBox(width: 10.dw,),
+        SizedBox(
+          width: 10.dw,
+        ),
         _buildAddToCartButton(index)
       ],
     );
@@ -290,14 +334,20 @@ class _ProductPageState extends State<ProductPage> {
       child: ElevatedButton(
           onPressed: () {},
           style: ElevatedButton.styleFrom(
-            backgroundColor: AppColors.white,
-            side: const BorderSide(color: AppColors.grey)
-          ),
-          child:  Row(
+              backgroundColor: AppColors.white,
+              side: const BorderSide(color: AppColors.grey)),
+          child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(Icons.favorite_border,color: AppColors.black,size: 20.dw,),
-              Text(" WISHLIST",style: TextStyle(color: AppColors.black,fontSize: 14.dw),),
+              Icon(
+                Icons.favorite_border,
+                color: AppColors.black,
+                size: 20.dw,
+              ),
+              Text(
+                " WISHLIST",
+                style: TextStyle(color: AppColors.black, fontSize: 14.dw),
+              ),
             ],
           )),
     );
@@ -307,8 +357,8 @@ class _ProductPageState extends State<ProductPage> {
     return Expanded(
       child: ElevatedButton(
           onPressed: () {
-          print(_controllers[index].text);
-          print(productCode[index]);
+            print(_controllers[index].text);
+            print(productCode[index]);
           },
           style: ElevatedButton.styleFrom(backgroundColor: Colors.orange),
           child: const Text("Add To Cart")),
@@ -317,7 +367,7 @@ class _ProductPageState extends State<ProductPage> {
 
   _buildPartNumberRow(List<ProductListModel> model, int index) {
     return Padding(
-      padding:  EdgeInsets.only(right: 20.0.dw),
+      padding: EdgeInsets.only(right: 20.0.dw),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
@@ -370,8 +420,8 @@ class _ProductPageState extends State<ProductPage> {
     );
   }
 
-  _buildTitleText(String text){
-    return  Text(
+  _buildTitleText(String text) {
+    return Text(
       text,
       style: TextStyle(
           fontSize: 13.dw,
@@ -380,24 +430,27 @@ class _ProductPageState extends State<ProductPage> {
     );
   }
 
-  _buildText(String text){
-    return  Text(text,style: TextStyle(
-        fontSize: 14.dw,
-        color: AppColors.black,
-        fontWeight: FontWeight.w500),);
+  _buildText(String text) {
+    return Text(
+      text,
+      style: TextStyle(
+          fontSize: 14.dw, color: AppColors.black, fontWeight: FontWeight.w500),
+    );
   }
 
   _buildItemQuantityRow(int index) {
     return Row(
       children: [
         _buildTitleText("QTY : "),
-        SizedBox(width: 20.dw,),
+        SizedBox(
+          width: 20.dw,
+        ),
         _buildQtyTextField(index)
       ],
     );
   }
 
-  _buildQtyTextField(int index){
+  _buildQtyTextField(int index) {
     return Expanded(
       child: SizedBox(
         height: 35.dw,
@@ -406,14 +459,11 @@ class _ProductPageState extends State<ProductPage> {
           controller: _controllers[index],
           keyboardType: TextInputType.number,
           decoration: InputDecoration(
-            hintText: "Enter quantity",
-            hintStyle: TextStyle(
-              fontSize: 14.dw
-            ),
-            enabledBorder: _border(),
-            focusedBorder: _border(),
-            contentPadding: EdgeInsets.symmetric(horizontal:10.dw)
-          ),
+              hintText: "Enter quantity",
+              hintStyle: TextStyle(fontSize: 14.dw),
+              enabledBorder: _border(),
+              focusedBorder: _border(),
+              contentPadding: EdgeInsets.symmetric(horizontal: 10.dw)),
         ),
       ),
     );
@@ -424,4 +474,23 @@ class _ProductPageState extends State<ProductPage> {
       borderSide: const BorderSide(color: AppColors.black));
 }
 
+class SearchableListNotifier extends ValueNotifier<List<ProductListModel>> {
+  SearchableListNotifier(super.value) {
+    initialValue = value;
+    // print("INITIAL VALUE WAS $value");
+  }
 
+  late List<ProductListModel> initialValue;
+
+  void filterBasedOn(String query) {
+    if (query.isEmpty) {
+      value = initialValue;
+    } else {
+      value = initialValue
+          .where((e) => e.partNo.toLowerCase().startsWith(query)
+          || e.description.toLowerCase().startsWith(query))
+          .toList();
+    }
+    notifyListeners();
+  }
+}

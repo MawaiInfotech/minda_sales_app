@@ -17,6 +17,4 @@ class CategoryBloc extends Cubit<CategoryState>{
       emit(CategoryState.failed(state.categoryModel,  error.message));
     }
   }
-
-
 }

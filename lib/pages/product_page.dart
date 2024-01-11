@@ -1,11 +1,21 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
+import 'package:minda_sales/bloc/product_list_bloc.dart';
+import 'package:minda_sales/services/product_service.dart';
+import 'package:minda_sales/state/product_list_state.dart';
 import 'package:minda_sales/utils/screen_size_config.dart';
 import 'package:minda_sales/widgets/app_top_bar.dart';
+import 'package:provider/provider.dart';
+import '../model/product_list_model.dart';
+import '../services/login_service.dart';
 import '../themes/app_colors.dart';
 
 class ProductPage extends StatefulWidget {
-  const ProductPage({super.key});
+   ProductPage( this.category,  this.subCategory,{super.key} );
+
+  String category;
+  String subCategory;
 
   @override
   State<ProductPage> createState() => _ProductPageState();
@@ -22,28 +32,69 @@ class _ProductPageState extends State<ProductPage> {
 
   List _list = [true, false, false, false];
 
+  late ProductListBloc productListBloc;
+
+  late ProductService productService;
+
+  var token;
+  var userId;
+
+  @override
+  void initState() {
+    super.initState();
+     productService = Provider.of<ProductService>(context, listen: false);
+    final loginService = Provider.of<LoginService>(context, listen: false);
+    token = loginService.getCurrentUser!.token!;
+    userId = loginService.getCurrentUser!.userId!;
+    productListBloc = ProductListBloc(productService);
+    productListBloc.init(token, userId, widget.category, widget.subCategory, "");
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: const AppTopBar(),
-      body: Column(
-        children: [
-          _buildBoldHeadingText("Category"),
-          _buildCategoryButton(),
-          _buildSearchField(),
-          Expanded(
-            child: ListView.builder(
-              itemCount: productCode.length,
-              shrinkWrap: true,
-              itemBuilder: (BuildContext context, int index) {
-                _controllers.add(TextEditingController());
-                return _buildCard(index);
+      body: _buildBody()
+    );
+  }
+
+  _buildBody(){
+    return BlocConsumer<ProductListBloc, ProductListState>(
+      bloc: productListBloc,
+      listener: (_, state){},
+      builder: (_, state){
+        return state.when(
+            loading: _buildLoading,
+            content: _buildContent,
+            success: _buildContent,
+            failed: (form, __) => _buildContent(form)
+        );
+      },
+    );
+  }
+
+  Widget _buildLoading(List<ProductListModel> categoryModel){
+    return const Center(child: CircularProgressIndicator());
+  }
+
+  Widget _buildContent(List<ProductListModel> model){
+    return Column(
+      children: [
+        _buildBoldHeadingText("Category"),
+        _buildCategoryButton(),
+        _buildSearchField(),
+        Expanded(
+          child: ListView.builder(
+            itemCount: model.length,
+            shrinkWrap: true,
+            itemBuilder: (BuildContext context, int index) {
+              _controllers.add(TextEditingController());
+              return _buildCard(model, index);
             },
 
-            ),
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 
@@ -90,6 +141,18 @@ class _ProductPageState extends State<ProductPage> {
                 setState(() {
                   _list[index] = !_list[index];
                 });
+                if(index == 0) {
+                  productListBloc.init(token, userId, widget.category, widget.subCategory, "");
+                }
+                if(index == 1) {
+                  productListBloc.init(token, userId, widget.category, widget.subCategory, "2WHEELER");
+                }
+                if(index == 2) {
+                  productListBloc.init(token, userId, widget.category, widget.subCategory, "3WHEELER");
+                }
+                if(index == 3) {
+                  productListBloc.init(token, userId, widget.category, widget.subCategory, "4WHEELER");
+                }
                 },
                 child: Text(category[index])
             ),
@@ -126,7 +189,7 @@ class _ProductPageState extends State<ProductPage> {
     );
   }
 
-  _buildCard(int index){
+  _buildCard(List<ProductListModel> model, int index){
     return Container(
       padding: EdgeInsets.all(1.5.dw),
       margin: EdgeInsets.all(10.dw),
@@ -154,8 +217,8 @@ class _ProductPageState extends State<ProductPage> {
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    _buildImageRow(),
-                    _buildProductDetailsColumn(index)
+                    _buildImageRow(model,index),
+                    _buildProductDetailsColumn(model,index)
                   ],
                 ),
                 _buildCartButtonRow(index),
@@ -167,12 +230,12 @@ class _ProductPageState extends State<ProductPage> {
     );
   }
 
-  _buildImageRow() {
+  _buildImageRow(List<ProductListModel> model,int index) {
     return SizedBox(
       width: 170.dw,
       height: 100.dw,
-      child: Image.asset(
-        "assets/images/mindaIcon.png",
+      child: Image.network(
+        model[index].image ,
         alignment: Alignment.center,
         fit: BoxFit.scaleDown,
         //   height: 200.dw,
@@ -180,7 +243,7 @@ class _ProductPageState extends State<ProductPage> {
     );
   }
 
-  _buildProductDetailsColumn(int index) {
+  _buildProductDetailsColumn(List<ProductListModel> model,int index) {
     return Expanded(
         flex: 3,
         child: Padding(
@@ -189,11 +252,13 @@ class _ProductPageState extends State<ProductPage> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _buildHeadingText(productCode[index]),
-              _buildHeadingText("Product Name",),
-              _buildMRPDiscountRow(),
+              _buildPartNumberRow(model, index),
               SizedBox(height: 10.dh,),
-              _buildPriceQuantityRow(),
+              _buildDescriptionRow(model, index),
+              SizedBox(height: 10.dh,),
+              // _buildMoqRow(model,index),
+              // SizedBox(height: 10.dw,),
+              _buildPriceRow(model,index),
               SizedBox(height: 10.dw,),
               _buildItemQuantityRow(index),
               SizedBox(height: 10.dh,),
@@ -250,59 +315,57 @@ class _ProductPageState extends State<ProductPage> {
     );
   }
 
-  _buildMRPDiscountRow() {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+  _buildPartNumberRow(List<ProductListModel> model, int index) {
+    return Padding(
+      padding:  EdgeInsets.only(right: 20.0.dw),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _buildTitleText("Part Number"),
+              _buildText(model[index].partNo)
+            ],
+          ),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _buildTitleText("MOQ"),
+              _buildText(model[index].moq),
+            ],
+          )
+        ],
+      ),
+    );
+  }
+
+  _buildDescriptionRow(List<ProductListModel> model, int index) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _buildTitleText("MRP"),
-            _buildText(NumberFormat.currency(
-              symbol: '₹ ',
-              locale: "HI",
-              decimalDigits: 2,
-            ).format(1234)),
-          ],
-        ),
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _buildTitleText("Discount"),
-            _buildText(NumberFormat.currency(
-              symbol: '₹ ',
-              locale: "HI",
-              decimalDigits: 2,
-            ).format(20)),
-          ],
-        ),
+        _buildTitleText("Description"),
+        _buildText(model[index].description)
       ],
     );
   }
 
-  _buildPriceQuantityRow() {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+  _buildMoqRow(List<ProductListModel> model, int index) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _buildTitleText("Price"),
-            _buildText(NumberFormat.currency(
-              symbol: '₹ ',
-              locale: "HI",
-              decimalDigits: 2,
-            ).format(12304)),
+        _buildTitleText("MOQ"),
+        _buildText(model[index].moq),
+      ],
+    );
+  }
 
-          ],
-        ),
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _buildTitleText("Pack QTY"),
-            _buildText("10"),
-          ],
-        ),
+  _buildPriceRow(List<ProductListModel> model, int index) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _buildTitleText("Billing Price"),
+        _buildText("INR ${model[index].moq} + GST(per piece)"),
       ],
     );
   }
@@ -319,7 +382,7 @@ class _ProductPageState extends State<ProductPage> {
 
   _buildText(String text){
     return  Text(text,style: TextStyle(
-        fontSize: 13.dw,
+        fontSize: 14.dw,
         color: AppColors.black,
         fontWeight: FontWeight.w500),);
   }

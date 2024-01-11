@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'package:minda_sales/model/category_model.dart';
 import 'package:minda_sales/model/dashboard_model.dart';
+import 'package:minda_sales/model/product_list_model.dart';
 import 'package:minda_sales/model/sub_category_model.dart';
 import 'package:minda_sales/prefbox.dart';
 import '../error/api_error.dart';
@@ -38,6 +39,28 @@ class ProductService {
       if (responseBody['status'] == true) {
         final itemList = responseBody['data'] as List;
         return itemList.map((e) => SubCategoryModel.fromJson(e)).toList();
+      }
+    } catch (e) {
+      _handleError(e);
+    }
+    return [];
+  }
+
+  Future<List<ProductListModel>> getProductListData(String token, String userId,String category,String subCategory, String segment) async {
+    const url = '${root}product/get';
+    final body = {
+      "token" : token,
+      "user_id" : userId,
+      "category" : category,
+      "subcategory": subCategory,
+      "segment": segment
+    };
+    try {
+      final response = await http.post(Uri.parse(url), headers: headers, body: json.encode(body));
+      final responseBody = json.decode(response.body);
+      if (responseBody['status'] == true) {
+        final itemList = responseBody['data'] as List;
+        return itemList.map((e) => ProductListModel.fromJson(e)).toList();
       }
     } catch (e) {
       _handleError(e);

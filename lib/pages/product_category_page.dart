@@ -5,6 +5,7 @@ import 'package:minda_sales/bloc/category_bloc.dart';
 import 'package:minda_sales/bloc/sub_category_bloc.dart';
 import 'package:minda_sales/model/category_model.dart';
 import 'package:minda_sales/model/sub_category_model.dart';
+import 'package:minda_sales/pages/product_page.dart';
 import 'package:minda_sales/routes/app_routes.dart';
 import 'package:minda_sales/services/login_service.dart';
 import 'package:minda_sales/services/product_service.dart';
@@ -31,6 +32,8 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
   late BuildContext mainContext;
 
  late String token;
+
+ var category;
 
   @override
   void initState() {
@@ -158,6 +161,7 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
             itemBuilder: (BuildContext context, int index) {
               return InkWell(
                 onTap: () {
+                  category = categoryModel[index].meaning;
                   subCategoryBloc.init(token,categoryModel[index].controlCode);
                   _buildShowDialog(context);
                   //Navigator.pushNamed(context, AppRoutes.productDetailPage);
@@ -253,10 +257,11 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
                       onTap: () {
 
                         Navigator.pop(context);
-                        Navigator.pushNamed(context, AppRoutes.productDetailPage);
-                       // Navigator.push(mainContext, MaterialPageRoute(builder: (oldContext) => ProductDetailsPage(model[index].productGroup)));
+                        // Navigator.pushNamed(context, AppRoutes.productDetailPage);
+                        Navigator.push(mainContext, MaterialPageRoute(builder: (oldContext) => ProductPage(category,  model[index].meaning,)));
                       },
-                      child: Padding(
+                      child: Container(
+                        width: double.infinity,
                         padding: EdgeInsets.all(8.0.dw),
                         child: Text(model[index].meaning),
                       ),

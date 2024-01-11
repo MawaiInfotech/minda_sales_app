@@ -24,7 +24,6 @@ class AppRoutes {
   static const loginPage = '/login_page';
   static const homePage = '/home_page';
   static const navigationPage = '/navigationPage';
-  static const productDetailPage = '/productDetailPage';
   static const splashScreenPage = '/splashScreenPage';
   static const forgetPasswordPage = '/forgetPasswordPage';
   static const loginOtpPage = '/loginOtpPage';
@@ -47,7 +46,6 @@ class AppRoutes {
       loginPage: (_) => const LoginPage(),
       homePage: (_) => const HomePage(),
       navigationPage: (_) => const NavigationPage(),
-      productDetailPage: (_) => const ProductPage(),
       splashScreenPage: (_) => const SplashScreen(),
       forgetPasswordPage: (_) => const ForgetPasswordPage(),
       loginOtpPage: (_) => const LoginOtpPage(),

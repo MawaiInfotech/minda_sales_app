@@ -201,25 +201,33 @@ class _ProductPageState extends State<ProductPage> {
   }
 
   _buildSearchField(List<ProductListModel> model, SearchableListNotifier listNotifier) {
-    return Padding(
-      padding: EdgeInsets.all(8.0.dw),
-      child: TextField(
-        style: TextStyle(fontSize: 14.dw),
-        onChanged: listNotifier.filterBasedOn,
-        decoration: InputDecoration(
-          hintText: "Search Product",
-          fillColor: AppColors.white,
-          hintStyle: TextStyle(fontSize: 14.dw),
-          filled: true,
-          prefixIcon: Icon(
-            Icons.search,
-            color: AppColors.black,
-            size: 20.dw,
+    return Container(
+      width: ScreenSizeConfig.getFullWidth,
+      margin: EdgeInsets.all(10.dw),
+      padding: EdgeInsets.all(1.5.dw),
+      decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(10.dw),
+          gradient: LinearGradient(
+              begin: Alignment.bottomLeft,
+              end: Alignment.topRight,
+              colors: [AppColors.blue, AppColors.orangeShade300])),
+      child: Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(10.dw),
+          color: AppColors.white
+        ),
+        child: TextField(
+          style: TextStyle(fontSize: 14.dw),
+          onChanged: listNotifier.filterBasedOn,
+          decoration: InputDecoration(
+            hintText: "Search Product",
+            hintStyle: TextStyle(fontSize: 14.dw),
+            prefixIcon: Icon(
+              Icons.search,
+              color: AppColors.black,
+              size: 20.dw,
+            ),
           ),
-          contentPadding: EdgeInsets.all(10.dw),
-          focusedBorder: _border(),
-          disabledBorder: _border(),
-          enabledBorder: _border(),
         ),
       ),
     );

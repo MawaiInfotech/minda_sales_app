@@ -59,7 +59,7 @@ class _HomePageState extends State<HomePage> {
   }
 
   Widget _buildLoading(DashboardModel dashboardModel){
-    return const CircularProgressIndicator();
+    return const Center(child: CircularProgressIndicator());
   }
 
   Widget _buildContent(DashboardModel dashboardModel){

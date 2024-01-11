@@ -108,17 +108,19 @@ class _NewsletterPageState extends State<NewsletterPage> {
               child: Container(
                // width: 160.dw,
                 height: 50.dh,
+                padding: EdgeInsets.symmetric(horizontal: 10.dw),
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(10.dw),
                   color: AppColors.white
                 ),
                 child: DropdownButton<String>(
+                  isExpanded: true,
                   underline: Container(),
                   items: _monthList.map((e){
                     return DropdownMenuItem<String>(
                         value: e,
-                        child: Text(e)
+                        child: Text(e,style: TextStyle(fontSize: 14.dw),)
                     );
 
                   }).toList(),
@@ -134,7 +136,7 @@ class _NewsletterPageState extends State<NewsletterPage> {
               ),
             ),
           ),
-          const SizedBox(width: 20),
+           SizedBox(width: 10.dw),
           Expanded(
             child: Container(
               width: ScreenSizeConfig.getFullWidth,
@@ -151,17 +153,19 @@ class _NewsletterPageState extends State<NewsletterPage> {
                       ])),
               child: Container(
                 height: 50.dh,
+                padding: EdgeInsets.symmetric(horizontal: 10.dw),
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(10.dw),
                   color: AppColors.white
                 ),
                 child: DropdownButton<String>(
+                  isExpanded: true,
                   underline: Container(),
                   items: _yearList.map((e){
                     return DropdownMenuItem<String>(
                         value: e,
-                        child:  Text(e)
+                        child:  Text(e,style: TextStyle(fontSize: 14.dw),)
                     );
 
                   }).toList(),
@@ -235,10 +239,10 @@ class _NewsletterPageState extends State<NewsletterPage> {
                   Expanded(
                     child: Padding(
                       padding:  EdgeInsets.only(left: 8.0.dw),
-                      child: Text(name[index],style: const TextStyle(color: AppColors.black,),),
+                      child: Text(name[index],style:  TextStyle(color: AppColors.black,fontSize: 13.dw),),
                     ),
                   ),
-                  Image.asset("assets/images/download.png",scale: 15,)
+                  Image.asset("assets/images/download.png",scale: 17,)
                 ],
               ),
             ),

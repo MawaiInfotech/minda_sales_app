@@ -192,7 +192,7 @@ class _CartPageState extends State<CartPage> {
             backgroundColor: AppColors.white,
             side: const BorderSide(color: AppColors.grey)
         ),
-        child:  Center(child: Text(" REMOVE FROM LIST",style: TextStyle(color: AppColors.black,fontSize: 13.dw),)));
+        child:  Center(child: Text(" REMOVE FROM LIST",style: TextStyle(color: AppColors.black,fontSize: 12.dw),)));
   }
 
   _bottomNavContainer(){

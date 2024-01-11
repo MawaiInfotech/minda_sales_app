@@ -247,11 +247,14 @@ class _ComplainPageState extends State<ComplainPage> {
           color: AppColors.white
         ),
         child: TextField(
+          style: TextStyle(
+            fontSize: 14.dw
+          ),
           decoration: InputDecoration(
             hintText: "Test",
-            hintStyle: const TextStyle(color: AppColors.black),
+            hintStyle:  TextStyle(fontSize: 14.dw),
 
-            contentPadding: EdgeInsets.all(10.dw),
+            contentPadding: EdgeInsets.symmetric(horizontal:10.dw),
             border: InputBorder.none
           ),
         ),
@@ -289,7 +292,7 @@ class _ComplainPageState extends State<ComplainPage> {
           items: type.map((e){
             return DropdownMenuItem<String>(
                 value: e,
-                child: Text(e)
+                child: Text(e,style: TextStyle(fontSize: 14.dw),)
             );
 
           }).toList(),
@@ -324,11 +327,15 @@ class _ComplainPageState extends State<ComplainPage> {
           borderRadius: BorderRadius.circular(10.dw),
           color: AppColors.white
         ),
-        child: TextField(
+        child:  TextField(
           maxLines: 3,
           decoration: InputDecoration(
               hintText: "Type here.......",
-             border: InputBorder.none
+             hintStyle: TextStyle(
+               fontSize: 14.dw
+             ),
+             border: InputBorder.none,
+            contentPadding: EdgeInsets.all(10.dw)
           ),
         ),
       ),

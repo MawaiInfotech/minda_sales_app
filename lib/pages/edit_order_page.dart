@@ -15,33 +15,13 @@ class _EditOrderPageState extends State<EditOrderPage> {
 
   List partNumber = <String>["CO1557PKA","CO1557PKB","CO1557PKC","CO1557PKD","CO1557PKE",];
 
-  late int _count;
+  final List<TextEditingController> _controllers = [];
 
-  @override
-  void initState() {
-    // TODO: implement initState
-    super.initState();
-    _count = 2;
-  }
-
-  void onAdd() {
-    setState(() => _count += 1);
-  }
-
-  void onSubtract() {
-    if (_count > 0) {
-      setState(() => _count -= 1);
-    }
-  }
-
-  void refreshCount() {
-    setState(() => _count = 0);
-  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppTopBar(),
+      appBar: const AppTopBar(),
       bottomNavigationBar: _bottomNavContainer(),
       body: Column(
         children: [
@@ -51,6 +31,7 @@ class _EditOrderPageState extends State<EditOrderPage> {
               shrinkWrap: true,
               itemCount: partNumber.length,
               itemBuilder: (BuildContext context, int index) {
+                _controllers.add(TextEditingController());
                 return _buildProductDetailsCard(index);
               },
 
@@ -178,7 +159,7 @@ class _EditOrderPageState extends State<EditOrderPage> {
             child: Row(
               children: [
                 Expanded(flex:2,child: _buildTitleText("Set Qty")),
-                Expanded(flex:4,child: _buildItemQuantityRow())
+                Expanded(flex:4,child: _buildQtyTextField(index))
               ],
             ),
           ),
@@ -228,13 +209,7 @@ class _EditOrderPageState extends State<EditOrderPage> {
         child:  Center(child: Text(" REMOVE FROM LIST",style: TextStyle(color: AppColors.black,fontSize: 14.dw),)));
   }
 
-  _buildItemQuantityRow() {
-    return Something(
-      _count,
-      onAdd: onAdd,
-      onSubtract: onSubtract,
-    );
-  }
+
 
   _bottomNavContainer(){
     return Container(
@@ -270,60 +245,29 @@ class _EditOrderPageState extends State<EditOrderPage> {
       ),
     );
   }
-}
 
-class Something extends StatefulWidget {
-  final int count;
-  final VoidCallback onAdd, onSubtract;
-  const Something(
-      this.count, {
-        required this.onAdd,
-        required this.onSubtract,
-        super.key,
-      });
-
-  @override
-  State<Something> createState() => _SomethingState();
-}
-
-class _SomethingState extends State<Something> {
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.start,
-      children: [
-        InkWell(
-          onTap: widget.onSubtract,
-          child: Container(
-            padding: EdgeInsets.all(5.dw),
-            width: 30.dw,
-            decoration: const BoxDecoration(
-                color: Color(0xffdcdcdc),
-               shape: BoxShape.circle),
-            child: Icon(
-              Icons.remove,
-              size: 18.dw,
+  _buildQtyTextField(int index){
+    return SizedBox(
+      height: 35.dw,
+      child: TextField(
+        style: TextStyle(fontSize: 12.dw),
+        controller: _controllers[index],
+        keyboardType: TextInputType.number,
+        decoration: InputDecoration(
+            hintText: "Enter quantity",
+            hintStyle: TextStyle(
+                fontSize: 12.dw
             ),
-          ),
+            enabledBorder: _border(),
+            focusedBorder: _border(),
+            contentPadding: EdgeInsets.symmetric(horizontal:10.dw)
         ),
-        SizedBox(width: 20.dw,),
-        Center(child: Text(widget.count.toString(),style: TextStyle(fontSize: 14.dw),)),
-       SizedBox(width: 20.dw,),
-        InkWell(
-          onTap: widget.onAdd,
-          child: Container(
-            width: 30.dw,
-            padding: EdgeInsets.all(5.dw),
-            decoration: const BoxDecoration(
-                color: Color(0xffdcdcdc),
-               shape: BoxShape.circle),
-            child: Icon(
-              Icons.add,
-              size: 18.dw,
-            ),
-          ),
-        )
-      ],
+      ),
     );
   }
+
+  _border() => OutlineInputBorder(
+      borderRadius: BorderRadius.circular(5.dh),
+      borderSide: const BorderSide(color: AppColors.black));
+
 }

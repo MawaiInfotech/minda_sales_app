@@ -20,10 +20,12 @@ CategoryModel _$CategoryModelFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$CategoryModel {
-  @JsonKey(name: "control_code")
+  @JsonKey(name: "cate_cd")
   String get controlCode => throw _privateConstructorUsedError;
-  @JsonKey(name: "meaning")
+  @JsonKey(name: "cate_desc")
   String get meaning => throw _privateConstructorUsedError;
+  @JsonKey(name: "img")
+  String get image => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -38,8 +40,9 @@ abstract class $CategoryModelCopyWith<$Res> {
       _$CategoryModelCopyWithImpl<$Res, CategoryModel>;
   @useResult
   $Res call(
-      {@JsonKey(name: "control_code") String controlCode,
-      @JsonKey(name: "meaning") String meaning});
+      {@JsonKey(name: "cate_cd") String controlCode,
+      @JsonKey(name: "cate_desc") String meaning,
+      @JsonKey(name: "img") String image});
 }
 
 /// @nodoc
@@ -57,6 +60,7 @@ class _$CategoryModelCopyWithImpl<$Res, $Val extends CategoryModel>
   $Res call({
     Object? controlCode = null,
     Object? meaning = null,
+    Object? image = null,
   }) {
     return _then(_value.copyWith(
       controlCode: null == controlCode
@@ -66,6 +70,10 @@ class _$CategoryModelCopyWithImpl<$Res, $Val extends CategoryModel>
       meaning: null == meaning
           ? _value.meaning
           : meaning // ignore: cast_nullable_to_non_nullable
+              as String,
+      image: null == image
+          ? _value.image
+          : image // ignore: cast_nullable_to_non_nullable
               as String,
     ) as $Val);
   }
@@ -80,8 +88,9 @@ abstract class _$$CategoryModelImplCopyWith<$Res>
   @override
   @useResult
   $Res call(
-      {@JsonKey(name: "control_code") String controlCode,
-      @JsonKey(name: "meaning") String meaning});
+      {@JsonKey(name: "cate_cd") String controlCode,
+      @JsonKey(name: "cate_desc") String meaning,
+      @JsonKey(name: "img") String image});
 }
 
 /// @nodoc
@@ -97,6 +106,7 @@ class __$$CategoryModelImplCopyWithImpl<$Res>
   $Res call({
     Object? controlCode = null,
     Object? meaning = null,
+    Object? image = null,
   }) {
     return _then(_$CategoryModelImpl(
       controlCode: null == controlCode
@@ -107,6 +117,10 @@ class __$$CategoryModelImplCopyWithImpl<$Res>
           ? _value.meaning
           : meaning // ignore: cast_nullable_to_non_nullable
               as String,
+      image: null == image
+          ? _value.image
+          : image // ignore: cast_nullable_to_non_nullable
+              as String,
     ));
   }
 }
@@ -115,22 +129,26 @@ class __$$CategoryModelImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$CategoryModelImpl implements _CategoryModel {
   const _$CategoryModelImpl(
-      {@JsonKey(name: "control_code") this.controlCode = "",
-      @JsonKey(name: "meaning") this.meaning = ""});
+      {@JsonKey(name: "cate_cd") this.controlCode = "",
+      @JsonKey(name: "cate_desc") this.meaning = "",
+      @JsonKey(name: "img") this.image = ""});
 
   factory _$CategoryModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$CategoryModelImplFromJson(json);
 
   @override
-  @JsonKey(name: "control_code")
+  @JsonKey(name: "cate_cd")
   final String controlCode;
   @override
-  @JsonKey(name: "meaning")
+  @JsonKey(name: "cate_desc")
   final String meaning;
+  @override
+  @JsonKey(name: "img")
+  final String image;
 
   @override
   String toString() {
-    return 'CategoryModel(controlCode: $controlCode, meaning: $meaning)';
+    return 'CategoryModel(controlCode: $controlCode, meaning: $meaning, image: $image)';
   }
 
   @override
@@ -140,12 +158,13 @@ class _$CategoryModelImpl implements _CategoryModel {
             other is _$CategoryModelImpl &&
             (identical(other.controlCode, controlCode) ||
                 other.controlCode == controlCode) &&
-            (identical(other.meaning, meaning) || other.meaning == meaning));
+            (identical(other.meaning, meaning) || other.meaning == meaning) &&
+            (identical(other.image, image) || other.image == image));
   }
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode => Object.hash(runtimeType, controlCode, meaning);
+  int get hashCode => Object.hash(runtimeType, controlCode, meaning, image);
 
   @JsonKey(ignore: true)
   @override
@@ -163,18 +182,22 @@ class _$CategoryModelImpl implements _CategoryModel {
 
 abstract class _CategoryModel implements CategoryModel {
   const factory _CategoryModel(
-      {@JsonKey(name: "control_code") final String controlCode,
-      @JsonKey(name: "meaning") final String meaning}) = _$CategoryModelImpl;
+      {@JsonKey(name: "cate_cd") final String controlCode,
+      @JsonKey(name: "cate_desc") final String meaning,
+      @JsonKey(name: "img") final String image}) = _$CategoryModelImpl;
 
   factory _CategoryModel.fromJson(Map<String, dynamic> json) =
       _$CategoryModelImpl.fromJson;
 
   @override
-  @JsonKey(name: "control_code")
+  @JsonKey(name: "cate_cd")
   String get controlCode;
   @override
-  @JsonKey(name: "meaning")
+  @JsonKey(name: "cate_desc")
   String get meaning;
+  @override
+  @JsonKey(name: "img")
+  String get image;
   @override
   @JsonKey(ignore: true)
   _$$CategoryModelImplCopyWith<_$CategoryModelImpl> get copyWith =>

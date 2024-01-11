@@ -36,13 +36,14 @@ class LoginModelAdapter extends TypeAdapter<LoginModel> {
       status: fields[16] as String?,
       id: fields[17] as int?,
       genrateOn: fields[18] as String?,
+      token: fields[19] as String?,
     );
   }
 
   @override
   void write(BinaryWriter writer, LoginModel obj) {
     writer
-      ..writeByte(19)
+      ..writeByte(20)
       ..writeByte(0)
       ..write(obj.userId)
       ..writeByte(1)
@@ -80,7 +81,9 @@ class LoginModelAdapter extends TypeAdapter<LoginModel> {
       ..writeByte(17)
       ..write(obj.id)
       ..writeByte(18)
-      ..write(obj.genrateOn);
+      ..write(obj.genrateOn)
+      ..writeByte(19)
+      ..write(obj.token);
   }
 
   @override
@@ -118,6 +121,7 @@ LoginModel _$LoginModelFromJson(Map<String, dynamic> json) => LoginModel(
       status: json['status'] as String?,
       id: json['id'] as int?,
       genrateOn: json['gen_on'] as String?,
+      token: json['token'] as String?,
     );
 
 Map<String, dynamic> _$LoginModelToJson(LoginModel instance) {
@@ -148,5 +152,6 @@ Map<String, dynamic> _$LoginModelToJson(LoginModel instance) {
   writeNotNull('status', instance.status);
   writeNotNull('id', instance.id);
   writeNotNull('gen_on', instance.genrateOn);
+  writeNotNull('token', instance.token);
   return val;
 }

@@ -95,7 +95,7 @@ class _CataloguePageState extends State<CataloguePage> {
                   Expanded(
                     child: Padding(
                       padding:  EdgeInsets.only(left: 8.0.dw),
-                      child: Text(name[index],style: const TextStyle(color: AppColors.black,),),
+                      child: Text(name[index],style:  TextStyle(color: AppColors.black,fontSize: 13.dw),),
                     ),
                   ),
                   Image.asset("assets/images/download.png",scale: 15,)

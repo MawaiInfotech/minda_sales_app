@@ -88,18 +88,17 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
           borderRadius: BorderRadius.circular(10.dw)
         ),
         child: TextField(
+          style: TextStyle(fontSize: 14.dw),
           onChanged: (String){},
           decoration: InputDecoration(
             hintText: "Search Category",
-           // fillColor: AppColors.white,
-            hintStyle: const TextStyle(color: AppColors.black),
+            hintStyle:  TextStyle(fontSize: 14.dw),
             filled: true,
             prefixIcon: Icon(
               Icons.search,
               color: AppColors.black,
               size: 20.dw,
             ),
-            contentPadding: EdgeInsets.all(10.dw),
           border: InputBorder.none
           ),
         ),
@@ -137,7 +136,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
           items: userType.map((e){
             return DropdownMenuItem<String>(
                 value: e,
-                child: Text(e)
+                child: Text(e,style: TextStyle(fontSize: 14.dw),)
             );
 
           }).toList(),
@@ -191,15 +190,19 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
           child: TextFormField(
             cursorColor: AppColors.black,
             controller: controller,
+            style: TextStyle(fontSize: 14.dw),
             decoration: InputDecoration(
-                contentPadding: EdgeInsets.all(10.dw),
+               // contentPadding: EdgeInsets.all(8.dw),
                 hintText: hintText,
+                hintStyle: TextStyle(
+                  fontSize: 14.dw
+                ),
                 border: InputBorder.none,
-                suffixIcon: const Icon(
+                suffixIcon:  Icon(
                   Icons.calendar_month,
+                  size: 22.dw,
                 ),
                 filled: true,
-
             ),
                 readOnly: true,
             onTap: () async {
@@ -252,12 +255,19 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
           child: TextFormField(
             cursorColor: AppColors.black,
             controller: controller,
+            style: TextStyle(
+              fontSize: 14.dw
+            ),
             decoration: InputDecoration(
-                contentPadding: EdgeInsets.all(10.dw),
+
                 hintText: hintText,
+              hintStyle: TextStyle(
+                  fontSize: 14.dw
+              ),
                 border: InputBorder.none,
-                suffixIcon: const Icon(
+                suffixIcon:  Icon(
                   Icons.calendar_month,
+                  size: 22.dw,
                 ),
                 filled: true,
                ),

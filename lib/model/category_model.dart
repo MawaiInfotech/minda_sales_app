@@ -6,8 +6,9 @@ part 'category_model.freezed.dart';
 @freezed
 class CategoryModel with _$CategoryModel{
   const factory CategoryModel({
-    @JsonKey(name: "control_code") @Default("") String controlCode,
-    @JsonKey(name: "meaning") @Default("") String meaning,
+    @JsonKey(name: "cate_cd") @Default("") String controlCode,
+    @JsonKey(name: "cate_desc") @Default("") String meaning,
+    @JsonKey(name: "img") @Default("") String image,
   }) = _CategoryModel;
 
   factory CategoryModel.fromJson(Map<String, dynamic> json) => _$CategoryModelFromJson(json);

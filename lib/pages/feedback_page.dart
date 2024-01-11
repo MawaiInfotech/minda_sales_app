@@ -257,7 +257,7 @@ class _FeedbackPageState extends State<FeedbackPage> {
         items: userType.map((e){
           return DropdownMenuItem<String>(
               value: e,
-              child: Text(e)
+              child: Text(e,style: TextStyle(fontSize: 14.dw),)
           );
 
         }).toList(),
@@ -294,10 +294,16 @@ class _FeedbackPageState extends State<FeedbackPage> {
           borderRadius: BorderRadius.circular(10.dw)
         ),
         child: TextField(
+          style: TextStyle(
+            fontSize: 14.dw
+          ),
           decoration: InputDecoration(
             hintText: "Search by name",
+              hintStyle: TextStyle(
+              fontSize: 14.dw
+          ),
             border: InputBorder.none,
-            contentPadding: EdgeInsets.all(10.dw)
+            contentPadding: EdgeInsets.symmetric(horizontal:10.dw)
           ),
         ),
       ),
@@ -327,6 +333,9 @@ class _FeedbackPageState extends State<FeedbackPage> {
           maxLines: 3,
           decoration: InputDecoration(
               hintText: "Type here.......",
+              hintStyle: TextStyle(
+                fontSize: 14.dw
+              ),
               border: InputBorder.none,
               contentPadding: EdgeInsets.all(10.dw)
           ),

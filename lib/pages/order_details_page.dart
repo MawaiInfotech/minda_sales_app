@@ -13,6 +13,9 @@ class OrderDetailsPage extends StatefulWidget {
 }
 
 class _OrderDetailsPageState extends State<OrderDetailsPage> {
+
+
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -162,7 +165,7 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
         child: Card(
           margin: EdgeInsets.all(1.5.dw),
           color: Colors.grey.shade100,
-          elevation: 10.dw,
+          elevation: 5.dw,
           child: Column(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             crossAxisAlignment: CrossAxisAlignment.start,

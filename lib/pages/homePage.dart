@@ -123,9 +123,9 @@ class _HomePageState extends State<HomePage> {
                         ])),
                 child: ElevatedButton(
                     onPressed: () {
-                      // if(number == 1){
-                      //   Navigator.pushNamed(context, AppRoutes.cataloguePage);
-                      // }
+                      if(homeDataModel[index].fileName == "Catalogue Master"){
+                        Navigator.pushNamed(context, AppRoutes.cataloguePage);
+                      }
                       // if(number == 2){
                       //   Navigator.pushNamed(context, AppRoutes.complainHistoryPage);
                       // }
@@ -141,7 +141,7 @@ class _HomePageState extends State<HomePage> {
                         // elevation: 0,
                         fixedSize: Size(600.dw, 50.dh)),
                     child: Text(
-                      homeDataModel[index].role_name,
+                      homeDataModel[index].fileName,
                       style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16.dw),
                     )),
               ),

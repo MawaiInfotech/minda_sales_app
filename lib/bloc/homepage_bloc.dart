@@ -12,7 +12,7 @@ class HomePageBloc extends Cubit<HomepageState>{
   void init()async{
     emit(HomepageState.loading(state.dashboardModel));
     try{
-      final homePageDetails = await homePageService.getLeaveData();
+      final homePageDetails = await homePageService.getHomePageData();
       emit(HomepageState.content(homePageDetails!));
     }on ApiError catch(error){
       emit(HomepageState.failed(state.dashboardModel,  error.message));

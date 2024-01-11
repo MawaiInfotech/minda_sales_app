@@ -22,8 +22,8 @@ HomeDataModel _$HomeDataModelFromJson(Map<String, dynamic> json) {
 mixin _$HomeDataModel {
   @JsonKey(name: "file_id")
   String get file_id => throw _privateConstructorUsedError;
-  @JsonKey(name: "role_name")
-  String get role_name => throw _privateConstructorUsedError;
+  @JsonKey(name: "file_sname")
+  String get fileName => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -39,7 +39,7 @@ abstract class $HomeDataModelCopyWith<$Res> {
   @useResult
   $Res call(
       {@JsonKey(name: "file_id") String file_id,
-      @JsonKey(name: "role_name") String role_name});
+      @JsonKey(name: "file_sname") String fileName});
 }
 
 /// @nodoc
@@ -56,16 +56,16 @@ class _$HomeDataModelCopyWithImpl<$Res, $Val extends HomeDataModel>
   @override
   $Res call({
     Object? file_id = null,
-    Object? role_name = null,
+    Object? fileName = null,
   }) {
     return _then(_value.copyWith(
       file_id: null == file_id
           ? _value.file_id
           : file_id // ignore: cast_nullable_to_non_nullable
               as String,
-      role_name: null == role_name
-          ? _value.role_name
-          : role_name // ignore: cast_nullable_to_non_nullable
+      fileName: null == fileName
+          ? _value.fileName
+          : fileName // ignore: cast_nullable_to_non_nullable
               as String,
     ) as $Val);
   }
@@ -81,7 +81,7 @@ abstract class _$$HomeDataModelImplCopyWith<$Res>
   @useResult
   $Res call(
       {@JsonKey(name: "file_id") String file_id,
-      @JsonKey(name: "role_name") String role_name});
+      @JsonKey(name: "file_sname") String fileName});
 }
 
 /// @nodoc
@@ -96,16 +96,16 @@ class __$$HomeDataModelImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? file_id = null,
-    Object? role_name = null,
+    Object? fileName = null,
   }) {
     return _then(_$HomeDataModelImpl(
       file_id: null == file_id
           ? _value.file_id
           : file_id // ignore: cast_nullable_to_non_nullable
               as String,
-      role_name: null == role_name
-          ? _value.role_name
-          : role_name // ignore: cast_nullable_to_non_nullable
+      fileName: null == fileName
+          ? _value.fileName
+          : fileName // ignore: cast_nullable_to_non_nullable
               as String,
     ));
   }
@@ -116,7 +116,7 @@ class __$$HomeDataModelImplCopyWithImpl<$Res>
 class _$HomeDataModelImpl implements _HomeDataModel {
   const _$HomeDataModelImpl(
       {@JsonKey(name: "file_id") this.file_id = "",
-      @JsonKey(name: "role_name") this.role_name = ""});
+      @JsonKey(name: "file_sname") this.fileName = ""});
 
   factory _$HomeDataModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$HomeDataModelImplFromJson(json);
@@ -125,12 +125,12 @@ class _$HomeDataModelImpl implements _HomeDataModel {
   @JsonKey(name: "file_id")
   final String file_id;
   @override
-  @JsonKey(name: "role_name")
-  final String role_name;
+  @JsonKey(name: "file_sname")
+  final String fileName;
 
   @override
   String toString() {
-    return 'HomeDataModel(file_id: $file_id, role_name: $role_name)';
+    return 'HomeDataModel(file_id: $file_id, fileName: $fileName)';
   }
 
   @override
@@ -139,13 +139,13 @@ class _$HomeDataModelImpl implements _HomeDataModel {
         (other.runtimeType == runtimeType &&
             other is _$HomeDataModelImpl &&
             (identical(other.file_id, file_id) || other.file_id == file_id) &&
-            (identical(other.role_name, role_name) ||
-                other.role_name == role_name));
+            (identical(other.fileName, fileName) ||
+                other.fileName == fileName));
   }
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode => Object.hash(runtimeType, file_id, role_name);
+  int get hashCode => Object.hash(runtimeType, file_id, fileName);
 
   @JsonKey(ignore: true)
   @override
@@ -164,7 +164,7 @@ class _$HomeDataModelImpl implements _HomeDataModel {
 abstract class _HomeDataModel implements HomeDataModel {
   const factory _HomeDataModel(
           {@JsonKey(name: "file_id") final String file_id,
-          @JsonKey(name: "role_name") final String role_name}) =
+          @JsonKey(name: "file_sname") final String fileName}) =
       _$HomeDataModelImpl;
 
   factory _HomeDataModel.fromJson(Map<String, dynamic> json) =
@@ -174,8 +174,8 @@ abstract class _HomeDataModel implements HomeDataModel {
   @JsonKey(name: "file_id")
   String get file_id;
   @override
-  @JsonKey(name: "role_name")
-  String get role_name;
+  @JsonKey(name: "file_sname")
+  String get fileName;
   @override
   @JsonKey(ignore: true)
   _$$HomeDataModelImplCopyWith<_$HomeDataModelImpl> get copyWith =>

@@ -1,6 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:minda_sales/bloc/catalogue_bloc.dart';
+import 'package:minda_sales/model/catalogue_model.dart';
+import 'package:minda_sales/services/homepage_service.dart';
+import 'package:minda_sales/state/catalogue_state.dart';
 import 'package:minda_sales/widgets/app_top_bar.dart';
-
+import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../themes/app_colors.dart';
 import '../utils/screen_size_config.dart';
 
@@ -12,7 +18,6 @@ class CataloguePage extends StatefulWidget {
 }
 
 class _CataloguePageState extends State<CataloguePage> {
-
   List name = [
     "AIR 4 REMOTE RANGE",
     "ART KEYS COLLECTION PART 1",
@@ -26,38 +31,67 @@ class _CataloguePageState extends State<CataloguePage> {
     "FLASH 008"
   ];
 
+  late CatalogueBloc catalogueBloc;
+
+  @override
+  void initState() {
+    super.initState();
+    final homePageService =
+        Provider.of<HomePageService>(context, listen: false);
+    catalogueBloc = CatalogueBloc(homePageService);
+    catalogueBloc.init();
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: const AppTopBar(),
-      body: SingleChildScrollView(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.start,
-            crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _buildHeadingText("Catalogue"),
-            _buildCatalogueList()
-          ],
-        ),
+    return Scaffold(appBar: const AppTopBar(), body: _buildBody());
+  }
+
+  _buildBody() {
+    return BlocConsumer<CatalogueBloc, CatalogueState>(
+      bloc: catalogueBloc,
+      listener: (_, state) {},
+      builder: (_, state) {
+        return state.when(
+            loading: _buildLoading,
+            content: _buildContent,
+            success: _buildContent,
+            failed: (form, __) => _buildContent(form));
+      },
+    );
+  }
+
+  Widget _buildLoading(List<CatalogueModel> catalogueModel) {
+    return const CircularProgressIndicator();
+  }
+
+  Widget _buildContent(List<CatalogueModel> catalogueModel) {
+    return SingleChildScrollView(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _buildHeadingText("Catalogue"),
+          _buildCatalogueList(catalogueModel)
+        ],
       ),
     );
   }
 
-  _buildHeadingText(String title){
+  _buildHeadingText(String title) {
     return Padding(
       padding: EdgeInsets.symmetric(vertical: 8.dw, horizontal: 8.dw),
       child: Container(
         width: ScreenSizeConfig.getFullWidth,
-        decoration:BoxDecoration(gradient: LinearGradient(
-            begin: Alignment.bottomLeft,
-            end: Alignment.topRight,
-            colors: [
-              AppColors.blue,
-              AppColors.orangeShade300
-            ])),
+        decoration: BoxDecoration(
+            gradient: LinearGradient(
+                begin: Alignment.bottomLeft,
+                end: Alignment.topRight,
+                colors: [AppColors.blue, AppColors.orangeShade300])),
         child: Padding(
           padding: EdgeInsets.all(8.0.dw),
-          child: Text(title,
+          child: Text(
+            title,
             style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20.dw),
           ),
         ),
@@ -65,50 +99,66 @@ class _CataloguePageState extends State<CataloguePage> {
     );
   }
 
-  _buildCatalogueList(){
+  _buildCatalogueList(List<CatalogueModel> catalogueModel) {
     return ListView.builder(
-      itemCount: name.length,
+      itemCount: catalogueModel.length,
       shrinkWrap: true,
       physics: const ScrollPhysics(),
       itemBuilder: (BuildContext context, int index) {
-       return Container(
-         width: ScreenSizeConfig.getFullWidth,
-         margin: EdgeInsets.all(10.dw),
-
-         decoration:BoxDecoration(
-             borderRadius: BorderRadius.circular(5.dw),
-             gradient: LinearGradient(
-                 begin: Alignment.bottomLeft,
-                 end: Alignment.topRight,
-                 colors: [
-                   AppColors.blue,
-                   AppColors.orangeShade300
-                 ])),
+        return Container(
+          width: ScreenSizeConfig.getFullWidth,
+          margin: EdgeInsets.all(10.dw),
+          decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(5.dw),
+              gradient: LinearGradient(
+                  begin: Alignment.bottomLeft,
+                  end: Alignment.topRight,
+                  colors: [AppColors.blue, AppColors.orangeShade300])),
           child: Card(
             margin: EdgeInsets.all(1.5.dw),
             color: AppColors.grey.shade100,
             child: Padding(
-              padding:  EdgeInsets.all(8.0.dw),
+              padding: EdgeInsets.all(8.0.dw),
               child: Row(
                 children: [
-                  _buildImage(),
+                  Image.network(
+                    catalogueModel[index].imagePath,
+                    height: 50.dw,
+                    width: 50.dw,
+                  ),
                   Expanded(
                     child: Padding(
-                      padding:  EdgeInsets.only(left: 8.0.dw),
-                      child: Text(name[index],style:  TextStyle(color: AppColors.black,fontSize: 13.dw),),
+                      padding: EdgeInsets.only(left: 8.0.dw),
+                      child: Text(
+                        catalogueModel[index].name,
+                        style:
+                            TextStyle(color: AppColors.black, fontSize: 13.dw),
+                      ),
                     ),
                   ),
-                  Image.asset("assets/images/download.png",scale: 15,)
+                  ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                        backgroundColor: AppColors.blue,
+                        fixedSize: Size(30.dw, 30.dh)),
+                    onPressed: () async {
+                      final url = catalogueModel[index].pdfPath;
+                      if (await canLaunchUrl(Uri.parse(url))) {
+                        await launch(url);
+                      } else {
+                        throw 'Could not launch $url';
+                      }
+                    },
+                    child: Image.asset(
+                      "assets/images/download.png",
+                      scale: 20.dw,
+                    ),
+                  )
                 ],
               ),
             ),
           ),
         );
-      },);
+      },
+    );
   }
-
-  _buildImage(){
-    return Image.asset("assets/images/mindaIcon.png",height: 50.dw,width: 50.dw,);
-  }
-
 }

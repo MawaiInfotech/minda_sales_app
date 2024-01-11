@@ -7,7 +7,7 @@ part 'home_data_model.freezed.dart';
 class HomeDataModel with _$HomeDataModel{
   const factory HomeDataModel({
     @JsonKey(name: "file_id") @Default("") String file_id,
-    @JsonKey(name: "role_name") @Default("") String role_name,
+    @JsonKey(name: "file_sname") @Default("") String fileName,
   }) = _HomeDataModel;
 
   factory HomeDataModel.fromJson(Map<String, dynamic> json) => _$HomeDataModelFromJson(json);

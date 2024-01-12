@@ -33,6 +33,7 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
   late String token;
 
   var category;
+  var userId;
 
   @override
   void initState() {
@@ -40,6 +41,7 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
     final productService = Provider.of<ProductService>(context, listen: false);
     final loginService = Provider.of<LoginService>(context, listen: false);
     token = loginService.getCurrentUser!.token!;
+    userId = loginService.getCurrentUser!.userId!;
     subCategoryBloc = SubCategoryBloc(productService);
     categoryBloc = CategoryBloc(productService);
     categoryBloc.init();
@@ -67,7 +69,7 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
   }
 
   Widget _buildLoading(List<CategoryModel> categoryModel) {
-    return const CircularProgressIndicator();
+    return const Center(child: CircularProgressIndicator());
   }
 
   Widget _buildContent(List<CategoryModel> categoryModel) {
@@ -159,7 +161,7 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
                       onTap: () {
                         category = list[index].meaning;
                         subCategoryBloc.init(
-                            token, list[index].controlCode);
+                            token,userId ,list[index].controlCode);
                         _buildShowDialog(context);
                         //Navigator.pushNamed(context, AppRoutes.productDetailPage);
                       },
@@ -246,7 +248,8 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
   Widget _buildSubProductContent(List<SubCategoryModel> model) {
     return AlertDialog(
       shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.all(Radius.circular(10))),
+          borderRadius: BorderRadius.all(Radius.circular(10)),
+      ),
       title: const Text(
         "Select the product",
       ),
@@ -274,7 +277,10 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
                       child: Container(
                         width: double.infinity,
                         padding: EdgeInsets.all(8.0.dw),
-                        child: Text(model[index].meaning),
+                      //  color: index % 2 == 0 ? Colors.blue.shade50 : AppColors.white,
+                        child: Text(model[index].meaning,style: TextStyle(
+                          fontSize: 15.dw
+                        ),),
                       ),
                     ),
                     Padding(
@@ -290,10 +296,6 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
               })),
     );
   }
-
-  _border() => OutlineInputBorder(
-      borderRadius: BorderRadius.circular(10.dh),
-      borderSide: const BorderSide(color: AppColors.black));
 }
 
 class SearchableListNotifier extends ValueNotifier<List<CategoryModel>> {

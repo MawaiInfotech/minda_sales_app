@@ -1,0 +1,94 @@
+import 'package:flutter/material.dart';
+import 'package:minda_sales/widgets/app_top_bar.dart';
+
+import '../themes/app_colors.dart';
+import '../utils/screen_size_config.dart';
+
+class DisclaimerPage extends StatefulWidget {
+  const DisclaimerPage({super.key});
+
+  @override
+  State<DisclaimerPage> createState() => _DisclaimerPageState();
+}
+
+class _DisclaimerPageState extends State<DisclaimerPage> {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppTopBar(),
+      body: _buildBody(),
+    );
+  }
+
+  _buildBody(){
+    return SingleChildScrollView(
+      child: Column(
+        children: [
+          _buildBoldHeadingText("Disclaimer"),
+          _buildImage(),
+          SizedBox(height:20.dw),
+          _buildDisclaimerColumn()
+        ],
+      ),
+    );
+  }
+
+  _buildBoldHeadingText(String title) {
+    return Padding(
+      padding: EdgeInsets.symmetric(vertical: 8.dw,),
+      child: Container(
+        width: ScreenSizeConfig.getFullWidth,
+        decoration: BoxDecoration(
+            gradient: LinearGradient(
+                begin: Alignment.bottomLeft,
+                end: Alignment.topRight,
+                colors: [AppColors.blue, AppColors.orangeShade300])),
+        child: Padding(
+          padding: EdgeInsets.all(8.0.dw),
+          child: Text(
+            title,
+            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20.dw),
+          ),
+        ),
+      ),
+    );
+  }
+
+  _buildImage(){
+    return SizedBox(
+      width: double.infinity,
+      height: 160.dh,
+      child: Center(child: Image.asset("assets/images/warning.png",scale: 3,)),
+    );
+  }
+
+  _buildDisclaimerColumn(){
+    return Padding(
+      padding:  EdgeInsets.all(10.0.dw),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        //mainAxisSize: MainAxisSize.min,
+        children: [
+          Text("Disclaimer",style: TextStyle(fontSize: 20.dw),),
+          const Divider(),
+          _buildDiscPointRow("1. ", "You use any aspect of the service is your own risk."),
+          _buildDiscPointRow("2. ", "Testimonial disclaimer is a statement that informs readers that the experience they’ll have when using your products or services may differ from."),
+          _buildDiscPointRow("3. ", "Your attorney advertising cannot contain false or misleading information that would deceive clients. Advertising must be based in fact, and shouldn’t promise specific results or make claims that would lead a client to have unreasonable expectations concerning a case’s outcome."),
+          _buildDiscPointRow("4. ", "You use any aspect of the service is your own risk."),
+          _buildDiscPointRow("5. ", "Testimonial disclaimer is a statement that informs readers that the experience they’ll have when using your products or services may differ from."),
+        ],
+      ),
+    );
+  }
+
+  _buildDiscPointRow(String number, String text){
+    return   Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(number,style: const TextStyle(fontWeight: FontWeight.bold),),
+        Flexible(child: Text(text)),
+      ],
+    );
+  }
+}
+

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:hive/hive.dart';
 import 'package:minda_sales/routes/app_routes.dart';
 import 'package:minda_sales/themes/app_colors.dart';
 import 'package:minda_sales/utils/screen_size_config.dart';
@@ -216,12 +215,14 @@ class _LoginPageState extends State<LoginPage> {
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight),
                     borderRadius: BorderRadius.circular(60.dw),
-                    boxShadow: [BoxShadow(
+                    boxShadow: [
+                      BoxShadow(
                             color: AppColors.black.withOpacity(.3),
                             spreadRadius: 1.5.dw,
                             blurRadius: 10.dw,
                           //  offset: const Offset(1, 2)
-                              )]
+                              ),
+                    ]
                 ),
                 child: IconButton(
                   onPressed: () {
@@ -277,13 +278,13 @@ class _LoginPageState extends State<LoginPage> {
           ),
          // buildTextField(Icons.lock_outline, '********', true,passwordController),
           _buildRememberRow(form),
-          buildLoginButon()
+          buildLoginButton()
         ],
       ),
     );
   }
 
-  buildLoginButon() {
+  buildLoginButton() {
     return Center(
       child: Container(
           height: 70.dw,

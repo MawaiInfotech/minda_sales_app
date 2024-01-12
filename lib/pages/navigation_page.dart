@@ -15,6 +15,7 @@ import 'package:minda_sales/pages/homePage.dart';
 import 'package:minda_sales/widgets/app_top_bar.dart';
 import 'package:provider/provider.dart';
 
+import '../routes/app_routes.dart';
 import '../services/homepage_service.dart';
 
 class NavigationPage extends StatefulWidget {
@@ -125,6 +126,13 @@ class _NavigationPageState extends State<NavigationPage> {
                 }
               },
               icon: const Icon(Icons.menu)),
+          actions: [
+            InkWell(
+              onTap: (){
+                Navigator.pushNamed(context, AppRoutes.checkInCheckoutPage);
+              },
+                child: Image.asset("assets/images/location.png",scale: 18.dw,))
+          ],
         ),
 
 

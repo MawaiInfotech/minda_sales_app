@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
+import 'package:minda_sales/bloc/add_to_cart_bloc.dart';
 import 'package:minda_sales/bloc/product_list_bloc.dart';
 import 'package:minda_sales/services/product_service.dart';
+import 'package:minda_sales/state/add_to_cart_state.dart';
 import 'package:minda_sales/state/product_list_state.dart';
 import 'package:minda_sales/utils/screen_size_config.dart';
 import 'package:minda_sales/widgets/app_top_bar.dart';
@@ -24,20 +26,17 @@ class ProductPage extends StatefulWidget {
 class _ProductPageState extends State<ProductPage> {
   final List<TextEditingController> _controllers = [];
 
-  List productCode = [
-    "T765111",
-    "T765112",
-    "T765113",
-    "T765114",
-    "T765115",
-    "T765116"
-  ];
+  final scaffoldKey = GlobalKey<ScaffoldState>();
+
 
   List category = [
     "All",
     "2 Wheeler",
     "3 Wheeler",
     "4 Wheeler",
+    "DOMESTIC",
+    "HCV LCV",
+    "EXCAVATORS",
   ];
 
   List<Map> buttonList = [
@@ -57,6 +56,18 @@ class _ProductPageState extends State<ProductPage> {
       'label': 'button4',
       'active': false,
     },
+    {
+      'label': 'button5',
+      'active': false,
+    },
+    {
+      'label': 'button6',
+      'active': false,
+    },
+    {
+      'label': 'button7',
+      'active': false,
+    },
   ];
 
   void onPressed(Map button) {
@@ -72,6 +83,8 @@ class _ProductPageState extends State<ProductPage> {
 
   late ProductService productService;
 
+  late AddToCartBloc addToCartBloc;
+
   var token;
   var userId;
 
@@ -83,6 +96,7 @@ class _ProductPageState extends State<ProductPage> {
     token = loginService.getCurrentUser!.token!;
     userId = loginService.getCurrentUser!.userId!;
     productListBloc = ProductListBloc(productService);
+    addToCartBloc = AddToCartBloc(productService);
     productListBloc.init(
         token, userId, widget.category, widget.subCategory, "");
   }
@@ -192,6 +206,18 @@ class _ProductPageState extends State<ProductPage> {
                     productListBloc.init(token, userId, widget.category,
                         widget.subCategory, "4WHEELER");
                   }
+                  if (index == 4) {
+                    productListBloc.init(token, userId, widget.category,
+                        widget.subCategory, "DOMESTIC");
+                  }
+                  if (index == 5) {
+                    productListBloc.init(token, userId, widget.category,
+                        widget.subCategory, "HCV LCV");
+                  }
+                  if (index == 6) {
+                    productListBloc.init(token, userId, widget.category,
+                        widget.subCategory, "EXCAVATORS");
+                  }
                 },
                 child: Text(category[index])),
           );
@@ -201,25 +227,33 @@ class _ProductPageState extends State<ProductPage> {
   }
 
   _buildSearchField(List<ProductListModel> model, SearchableListNotifier listNotifier) {
-    return Padding(
-      padding: EdgeInsets.all(8.0.dw),
-      child: TextField(
-        style: TextStyle(fontSize: 14.dw),
-        onChanged: listNotifier.filterBasedOn,
-        decoration: InputDecoration(
-          hintText: "Search Product",
-          fillColor: AppColors.white,
-          hintStyle: TextStyle(fontSize: 14.dw),
-          filled: true,
-          prefixIcon: Icon(
-            Icons.search,
-            color: AppColors.black,
-            size: 20.dw,
+    return Container(
+      width: ScreenSizeConfig.getFullWidth,
+      margin: EdgeInsets.all(10.dw),
+      padding: EdgeInsets.all(1.5.dw),
+      decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(10.dw),
+          gradient: LinearGradient(
+              begin: Alignment.bottomLeft,
+              end: Alignment.topRight,
+              colors: [AppColors.blue, AppColors.orangeShade300])),
+      child: Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(10.dw),
+          color: AppColors.white
+        ),
+        child: TextField(
+          style: TextStyle(fontSize: 14.dw),
+          onChanged: listNotifier.filterBasedOn,
+          decoration: InputDecoration(
+            hintText: "Search Product",
+            hintStyle: TextStyle(fontSize: 14.dw),
+            prefixIcon: Icon(
+              Icons.search,
+              color: AppColors.black,
+              size: 20.dw,
+            ),
           ),
-          contentPadding: EdgeInsets.all(10.dw),
-          focusedBorder: _border(),
-          disabledBorder: _border(),
-          enabledBorder: _border(),
         ),
       ),
     );
@@ -252,7 +286,7 @@ class _ProductPageState extends State<ProductPage> {
                     _buildProductDetailsColumn(model, index)
                   ],
                 ),
-                _buildCartButtonRow(index),
+                _buildCartButtonRow(model,index),
               ],
             ),
           ),
@@ -316,7 +350,7 @@ class _ProductPageState extends State<ProductPage> {
     );
   }
 
-  _buildCartButtonRow(int index) {
+  _buildCartButtonRow(List<ProductListModel> model,int index) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       children: [
@@ -324,7 +358,7 @@ class _ProductPageState extends State<ProductPage> {
         SizedBox(
           width: 10.dw,
         ),
-        _buildAddToCartButton(index)
+        _buildAddToCartButton(model,index)
       ],
     );
   }
@@ -353,16 +387,42 @@ class _ProductPageState extends State<ProductPage> {
     );
   }
 
-  _buildAddToCartButton(int index) {
-    return Expanded(
-      child: ElevatedButton(
-          onPressed: () {
-            print(_controllers[index].text);
-            print(productCode[index]);
-          },
-          style: ElevatedButton.styleFrom(backgroundColor: Colors.orange),
-          child: const Text("Add To Cart")),
-    );
+  _buildAddToCartButton(List<ProductListModel> model,int index){
+      return Expanded(
+        child: ElevatedButton(
+            onPressed: ()  {
+              _applyAddToCart(model,index);
+
+            },
+            style: ElevatedButton.styleFrom(backgroundColor: Colors.orange),
+            child: const Text("Add To Cart")),
+      );
+  }
+
+  _applyAddToCart(List<ProductListModel> model,int index) async {
+    final data = {
+      "token": token,
+      "user_id": userId,
+      "product_code": model[index].partNo,
+      "description": model[index].description,
+      "quantity":_controllers[index].text,
+      "rate": model[index].mainPrice,
+      "moq": model[index].moq
+    };
+    print(data);
+    await addToCartBloc.init(data);
+    _controllers[index].clear();
+    final state= addToCartBloc.state;
+    state.maybeWhen(
+        success: (model, message){
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message!, style: const TextStyle(color: Colors.white),)));
+        },
+        failed: (model, message){
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
+        },
+        orElse: (){
+
+        });
   }
 
   _buildPartNumberRow(List<ProductListModel> model, int index) {

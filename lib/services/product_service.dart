@@ -27,10 +27,11 @@ class ProductService {
     return [];
   }
 
-  Future<List<SubCategoryModel>> getSubCategoryData(String token, String catCode) async {
+  Future<List<SubCategoryModel>> getSubCategoryData(String token,String userId, String catCode) async {
     const url = '${root}product/subcategory';
     final body = {
       "token" : token,
+      "user_id" : userId,
       "cate_cd" : catCode
     };
     try {
@@ -66,6 +67,28 @@ class ProductService {
       _handleError(e);
     }
     return [];
+  }
+
+  Future<String?> addToCart(Map<String, dynamic> data)async{
+    const url = "${root}product/cart";
+    final body = data;
+    // print(body);
+    final response = await http.post(Uri.parse(url),body: json.encode(body), headers: headers);
+    try{
+      final responseBody = json.decode(response.body);
+      if(responseBody["status"] == true){
+
+        return responseBody["message"];
+      }else{
+        throw ApiError.fromResponse(responseBody["message"]);
+      }
+    }catch(e){
+      print(e);
+      _handleError(e);
+    }
+    return null;
+    // return const ApplyBiddingModel();
+
   }
 
   _handleError(var e) {

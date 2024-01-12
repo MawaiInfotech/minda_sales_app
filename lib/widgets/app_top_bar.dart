@@ -18,6 +18,9 @@ class AppTopBar extends StatelessWidget implements PreferredSizeWidget {
         "assets/images/mindaIcon.png",
         scale: 6.dw,
       ),
+      // actions: [
+      //   IconButton(onPressed: (){}, icon: Icon(Icons.location_on,size: 25.dw,))
+      // ],
     );
   }
 

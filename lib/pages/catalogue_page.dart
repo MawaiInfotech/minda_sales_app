@@ -18,18 +18,7 @@ class CataloguePage extends StatefulWidget {
 }
 
 class _CataloguePageState extends State<CataloguePage> {
-  List name = [
-    "AIR 4 REMOTE RANGE",
-    "ART KEYS COLLECTION PART 1",
-    "BLADE RANGE(Vol.1.1)",
-    "CAR KEY SHELL",
-    "CHIPOLO",
-    "DELTA FO",
-    "DUO",
-    "DUO LITE",
-    "FAST COPY PLUS",
-    "FLASH 008"
-  ];
+
 
   late CatalogueBloc catalogueBloc;
 
@@ -145,14 +134,14 @@ class _CataloguePageState extends State<CataloguePage> {
                       if (await canLaunchUrl(Uri.parse(url))) {
                         await launch(url);
                       } else {
-                        throw 'Could not launch $url';
+                        throw 'Could not launch : $url';
                       }
                     },
                     child: Image.asset(
                       "assets/images/download.png",
                       scale: 20.dw,
                     ),
-                  )
+                  ),
                 ],
               ),
             ),

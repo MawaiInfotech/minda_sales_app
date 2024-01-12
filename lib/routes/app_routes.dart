@@ -14,6 +14,7 @@ import 'package:minda_sales/pages/login_otp_page.dart';
 import 'package:minda_sales/pages/newsletter_page.dart';
 import 'package:minda_sales/pages/order_details_page.dart';
 import 'package:minda_sales/pages/order_history_page.dart';
+import 'package:minda_sales/pages/privacy_policy_page.dart';
 import 'package:minda_sales/pages/product_page.dart';
 import 'package:minda_sales/pages/profile_page.dart';
 import 'package:minda_sales/pages/report_history_page.dart';
@@ -43,6 +44,7 @@ class AppRoutes {
   static const drawerScreen = '/drawerScreen';
   static const contactUsScreen = '/contactUsScreen';
   static const disclaimerPage = '/disclaimerPage';
+  static const privacyPolicyPage = '/privacyPolicyPage';
 
 
   static Map<String, Widget Function(BuildContext)> getRoutes(BuildContext _) {
@@ -67,6 +69,7 @@ class AppRoutes {
       drawerScreen: (_) => const DrawerScreen(),
       contactUsScreen: (_) => const ContactUsPage(),
       disclaimerPage: (_) => const DisclaimerPage(),
+      privacyPolicyPage: (_) => const PrivacyPolicyPage(),
     };
   }
 }

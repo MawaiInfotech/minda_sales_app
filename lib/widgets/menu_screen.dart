@@ -45,7 +45,7 @@ class _MenuScreenState extends State<MenuScreen> {
     return Text("Minda Silca Engineering Pvt. Ltd.",
       style: TextStyle(
           fontSize: 18.dw,
-          color: Colors.blue
+          color: AppColors.blue
       ),textAlign: TextAlign.center,);
   }
 

@@ -1,6 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:minda_sales/bloc/cart_bloc.dart';
+import 'package:minda_sales/model/cart_model.dart';
+import 'package:minda_sales/services/product_service.dart';
+import 'package:minda_sales/state/cart_state.dart';
+import 'package:provider/provider.dart';
 
 import '../routes/app_routes.dart';
+import '../services/login_service.dart';
 import '../themes/app_colors.dart';
 import '../utils/screen_size_config.dart';
 
@@ -13,28 +20,68 @@ class CartPage extends StatefulWidget {
 
 class _CartPageState extends State<CartPage> {
 
-  List partNumber = <String>["CO1557PKA","CO1557PKB","CO1557PKC","CO1557PKD","CO1557PKE",];
+ // List partNumber = <String>["CO1557PKA","CO1557PKB","CO1557PKC","CO1557PKD","CO1557PKE",];
+
+  late ProductService productService;
+
+  late CartBloc cartBloc;
+
+  var token;
+  var userId;
+
+  @override
+  void initState() {
+    super.initState();
+    productService = Provider.of<ProductService>(context, listen: false);
+    final loginService = Provider.of<LoginService>(context, listen: false);
+    token = loginService.getCurrentUser!.token!;
+    userId = loginService.getCurrentUser!.userId!;
+    cartBloc = CartBloc(productService);
+    cartBloc.init(token, userId);
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       bottomNavigationBar: _bottomNavContainer(),
 
-      body: Column(
-        children: [
-          _buildHeadingMainText("My Cart"),
-          Expanded(
-            child: ListView.builder(
-              shrinkWrap: true,
-              itemCount: partNumber.length,
-              itemBuilder: (BuildContext context, int index) {
-                return _buildProductDetailsCard(index);
-              },
-
-            ),
-          ),
-      ],),
+      body: _buildBody()
     );
+  }
+
+  _buildBody() {
+    return BlocConsumer<CartBloc, CartState>(
+      bloc: cartBloc,
+      listener: (_, state) {},
+      builder: (_, state) {
+        return state.when(
+            loading: _buildLoading,
+            content: _buildContent,
+            success: _buildContent,
+            failed: (form, __) => _buildContent(form));
+      },
+    );
+  }
+
+  Widget _buildLoading(List<CartModel> model) {
+    return const Center(child: CircularProgressIndicator());
+  }
+
+  Widget _buildContent(List<CartModel> model){
+    return Column(
+      children: [
+        _buildHeadingMainText("My Cart"),
+        Expanded(
+          child: ListView.builder(
+            shrinkWrap: true,
+            itemCount: model.length,
+            itemBuilder: (BuildContext context, int index) {
+              return _buildProductDetailsCard(model,index);
+            },
+
+          ),
+        ),
+      ],);
   }
 
   _buildHeadingMainText(String title){
@@ -59,7 +106,7 @@ class _CartPageState extends State<CartPage> {
     );
   }
 
-  _buildProductDetailsCard(int index){
+  _buildProductDetailsCard(List<CartModel> model,int index){
     return  Container(
       width: ScreenSizeConfig.getFullWidth,
       margin: EdgeInsets.all(10.dw),
@@ -85,7 +132,7 @@ class _CartPageState extends State<CartPage> {
                 children: [
                   _buildImageRow(),
                   SizedBox(width: 20.dw,),
-                  _buildDetailsColumn(index)
+                  _buildDetailsColumn(model,index)
                 ],
               ),
             ],
@@ -108,7 +155,7 @@ class _CartPageState extends State<CartPage> {
     );
   }
 
-  _buildDetailsColumn(int index){
+  _buildDetailsColumn(List<CartModel> model, int index){
     return Expanded(
       child: Column(
         children: [
@@ -116,8 +163,8 @@ class _CartPageState extends State<CartPage> {
             padding:  EdgeInsets.only(bottom: 6.0.dw),
             child: Row(
               children: [
-                Expanded(flex:2,child: _buildTitleText("Part No")),
-                Expanded(flex:4,child: _buildText(partNumber[index]))
+                Expanded(flex:2,child: _buildTitleText("Cart No")),
+                Expanded(flex:4,child: _buildText(model[index].cartNo.toString()))
 
               ],
             ),
@@ -127,7 +174,7 @@ class _CartPageState extends State<CartPage> {
             child: Row(
               children: [
                 Expanded(flex:2,child: _buildTitleText("Desc")),
-                Expanded(flex:4,child: _buildText("TRAN SOKYMAT T5"))
+                Expanded(flex:4,child: _buildText(model[index].description))
               ],
             ),
           ),
@@ -145,7 +192,7 @@ class _CartPageState extends State<CartPage> {
             child: Row(
               children: [
                 Expanded(flex:2,child: _buildTitleText("Billing Price")),
-                Expanded(flex:4,child: _buildText("INR 281.4+GST(per piece)"))
+                Expanded(flex:4,child: _buildText("INR ${model[index].ammount} + GST(per piece)"))
               ],
             ),
           ),
@@ -154,7 +201,7 @@ class _CartPageState extends State<CartPage> {
             child: Row(
               children: [
                 Expanded(flex:2,child: _buildTitleText("Piece")),
-                Expanded(flex:4,child: _buildText("10"))
+                Expanded(flex:4,child: _buildText(model[index].orderQty))
               ],
             ),
           ),
@@ -185,7 +232,7 @@ class _CartPageState extends State<CartPage> {
     return ElevatedButton(
         onPressed: () {
           setState(() {
-            partNumber.removeAt(index);
+         //   partNumber.removeAt(index);
           });
         },
         style: ElevatedButton.styleFrom(

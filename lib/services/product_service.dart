@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'package:minda_sales/model/cart_model.dart';
 import 'package:minda_sales/model/category_model.dart';
 import 'package:minda_sales/model/dashboard_model.dart';
 import 'package:minda_sales/model/product_list_model.dart';
@@ -89,6 +90,25 @@ class ProductService {
     return null;
     // return const ApplyBiddingModel();
 
+  }
+
+  Future<List<CartModel>> getCartList(String token,String userId) async {
+    const url = '${root}product/cartview';
+    final body = {
+      "token" : token,
+      "user_id" : userId
+    };
+    try {
+      final response = await http.post(Uri.parse(url), headers: headers, body: json.encode(body));
+      final responseBody = json.decode(response.body);
+      if (responseBody['status'] == true) {
+        final itemList = responseBody['data'] as List;
+        return itemList.map((e) => CartModel.fromJson(e)).toList();
+      }
+    } catch (e) {
+      _handleError(e);
+    }
+    return [];
   }
 
   _handleError(var e) {

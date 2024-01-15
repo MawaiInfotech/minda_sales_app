@@ -1,0 +1,455 @@
+// coverage:ignore-file
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint
+// ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
+
+part of 'cart_model.dart';
+
+// **************************************************************************
+// FreezedGenerator
+// **************************************************************************
+
+T _$identity<T>(T value) => value;
+
+final _privateConstructorUsedError = UnsupportedError(
+    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#custom-getters-and-methods');
+
+CartModel _$CartModelFromJson(Map<String, dynamic> json) {
+  return _CartModel.fromJson(json);
+}
+
+/// @nodoc
+mixin _$CartModel {
+  @JsonKey(name: "cart_no")
+  int get cartNo => throw _privateConstructorUsedError;
+  @JsonKey(name: "product_code")
+  String get productCode => throw _privateConstructorUsedError;
+  @JsonKey(name: "description")
+  String get description => throw _privateConstructorUsedError;
+  @JsonKey(name: "quantity")
+  String get quantity => throw _privateConstructorUsedError;
+  @JsonKey(name: "rate")
+  String get rate => throw _privateConstructorUsedError;
+  @JsonKey(name: "ammount")
+  String get ammount => throw _privateConstructorUsedError;
+  @JsonKey(name: "order_qty")
+  String get orderQty => throw _privateConstructorUsedError;
+  @JsonKey(name: "cust_code")
+  String get custCode => throw _privateConstructorUsedError;
+  @JsonKey(name: "net_rate")
+  String get netRate => throw _privateConstructorUsedError;
+  @JsonKey(name: "order_dt")
+  String get orderDate => throw _privateConstructorUsedError;
+  @JsonKey(name: "lead_time")
+  String get leadTime => throw _privateConstructorUsedError;
+  @JsonKey(name: "emp_cd")
+  String get empCode => throw _privateConstructorUsedError;
+  @JsonKey(name: "cart_date")
+  String get cartDate => throw _privateConstructorUsedError;
+
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  @JsonKey(ignore: true)
+  $CartModelCopyWith<CartModel> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $CartModelCopyWith<$Res> {
+  factory $CartModelCopyWith(CartModel value, $Res Function(CartModel) then) =
+      _$CartModelCopyWithImpl<$Res, CartModel>;
+  @useResult
+  $Res call(
+      {@JsonKey(name: "cart_no") int cartNo,
+      @JsonKey(name: "product_code") String productCode,
+      @JsonKey(name: "description") String description,
+      @JsonKey(name: "quantity") String quantity,
+      @JsonKey(name: "rate") String rate,
+      @JsonKey(name: "ammount") String ammount,
+      @JsonKey(name: "order_qty") String orderQty,
+      @JsonKey(name: "cust_code") String custCode,
+      @JsonKey(name: "net_rate") String netRate,
+      @JsonKey(name: "order_dt") String orderDate,
+      @JsonKey(name: "lead_time") String leadTime,
+      @JsonKey(name: "emp_cd") String empCode,
+      @JsonKey(name: "cart_date") String cartDate});
+}
+
+/// @nodoc
+class _$CartModelCopyWithImpl<$Res, $Val extends CartModel>
+    implements $CartModelCopyWith<$Res> {
+  _$CartModelCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? cartNo = null,
+    Object? productCode = null,
+    Object? description = null,
+    Object? quantity = null,
+    Object? rate = null,
+    Object? ammount = null,
+    Object? orderQty = null,
+    Object? custCode = null,
+    Object? netRate = null,
+    Object? orderDate = null,
+    Object? leadTime = null,
+    Object? empCode = null,
+    Object? cartDate = null,
+  }) {
+    return _then(_value.copyWith(
+      cartNo: null == cartNo
+          ? _value.cartNo
+          : cartNo // ignore: cast_nullable_to_non_nullable
+              as int,
+      productCode: null == productCode
+          ? _value.productCode
+          : productCode // ignore: cast_nullable_to_non_nullable
+              as String,
+      description: null == description
+          ? _value.description
+          : description // ignore: cast_nullable_to_non_nullable
+              as String,
+      quantity: null == quantity
+          ? _value.quantity
+          : quantity // ignore: cast_nullable_to_non_nullable
+              as String,
+      rate: null == rate
+          ? _value.rate
+          : rate // ignore: cast_nullable_to_non_nullable
+              as String,
+      ammount: null == ammount
+          ? _value.ammount
+          : ammount // ignore: cast_nullable_to_non_nullable
+              as String,
+      orderQty: null == orderQty
+          ? _value.orderQty
+          : orderQty // ignore: cast_nullable_to_non_nullable
+              as String,
+      custCode: null == custCode
+          ? _value.custCode
+          : custCode // ignore: cast_nullable_to_non_nullable
+              as String,
+      netRate: null == netRate
+          ? _value.netRate
+          : netRate // ignore: cast_nullable_to_non_nullable
+              as String,
+      orderDate: null == orderDate
+          ? _value.orderDate
+          : orderDate // ignore: cast_nullable_to_non_nullable
+              as String,
+      leadTime: null == leadTime
+          ? _value.leadTime
+          : leadTime // ignore: cast_nullable_to_non_nullable
+              as String,
+      empCode: null == empCode
+          ? _value.empCode
+          : empCode // ignore: cast_nullable_to_non_nullable
+              as String,
+      cartDate: null == cartDate
+          ? _value.cartDate
+          : cartDate // ignore: cast_nullable_to_non_nullable
+              as String,
+    ) as $Val);
+  }
+}
+
+/// @nodoc
+abstract class _$$CartModelImplCopyWith<$Res>
+    implements $CartModelCopyWith<$Res> {
+  factory _$$CartModelImplCopyWith(
+          _$CartModelImpl value, $Res Function(_$CartModelImpl) then) =
+      __$$CartModelImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call(
+      {@JsonKey(name: "cart_no") int cartNo,
+      @JsonKey(name: "product_code") String productCode,
+      @JsonKey(name: "description") String description,
+      @JsonKey(name: "quantity") String quantity,
+      @JsonKey(name: "rate") String rate,
+      @JsonKey(name: "ammount") String ammount,
+      @JsonKey(name: "order_qty") String orderQty,
+      @JsonKey(name: "cust_code") String custCode,
+      @JsonKey(name: "net_rate") String netRate,
+      @JsonKey(name: "order_dt") String orderDate,
+      @JsonKey(name: "lead_time") String leadTime,
+      @JsonKey(name: "emp_cd") String empCode,
+      @JsonKey(name: "cart_date") String cartDate});
+}
+
+/// @nodoc
+class __$$CartModelImplCopyWithImpl<$Res>
+    extends _$CartModelCopyWithImpl<$Res, _$CartModelImpl>
+    implements _$$CartModelImplCopyWith<$Res> {
+  __$$CartModelImplCopyWithImpl(
+      _$CartModelImpl _value, $Res Function(_$CartModelImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? cartNo = null,
+    Object? productCode = null,
+    Object? description = null,
+    Object? quantity = null,
+    Object? rate = null,
+    Object? ammount = null,
+    Object? orderQty = null,
+    Object? custCode = null,
+    Object? netRate = null,
+    Object? orderDate = null,
+    Object? leadTime = null,
+    Object? empCode = null,
+    Object? cartDate = null,
+  }) {
+    return _then(_$CartModelImpl(
+      cartNo: null == cartNo
+          ? _value.cartNo
+          : cartNo // ignore: cast_nullable_to_non_nullable
+              as int,
+      productCode: null == productCode
+          ? _value.productCode
+          : productCode // ignore: cast_nullable_to_non_nullable
+              as String,
+      description: null == description
+          ? _value.description
+          : description // ignore: cast_nullable_to_non_nullable
+              as String,
+      quantity: null == quantity
+          ? _value.quantity
+          : quantity // ignore: cast_nullable_to_non_nullable
+              as String,
+      rate: null == rate
+          ? _value.rate
+          : rate // ignore: cast_nullable_to_non_nullable
+              as String,
+      ammount: null == ammount
+          ? _value.ammount
+          : ammount // ignore: cast_nullable_to_non_nullable
+              as String,
+      orderQty: null == orderQty
+          ? _value.orderQty
+          : orderQty // ignore: cast_nullable_to_non_nullable
+              as String,
+      custCode: null == custCode
+          ? _value.custCode
+          : custCode // ignore: cast_nullable_to_non_nullable
+              as String,
+      netRate: null == netRate
+          ? _value.netRate
+          : netRate // ignore: cast_nullable_to_non_nullable
+              as String,
+      orderDate: null == orderDate
+          ? _value.orderDate
+          : orderDate // ignore: cast_nullable_to_non_nullable
+              as String,
+      leadTime: null == leadTime
+          ? _value.leadTime
+          : leadTime // ignore: cast_nullable_to_non_nullable
+              as String,
+      empCode: null == empCode
+          ? _value.empCode
+          : empCode // ignore: cast_nullable_to_non_nullable
+              as String,
+      cartDate: null == cartDate
+          ? _value.cartDate
+          : cartDate // ignore: cast_nullable_to_non_nullable
+              as String,
+    ));
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$CartModelImpl implements _CartModel {
+  const _$CartModelImpl(
+      {@JsonKey(name: "cart_no") this.cartNo = 0,
+      @JsonKey(name: "product_code") this.productCode = "",
+      @JsonKey(name: "description") this.description = "",
+      @JsonKey(name: "quantity") this.quantity = "",
+      @JsonKey(name: "rate") this.rate = "",
+      @JsonKey(name: "ammount") this.ammount = "",
+      @JsonKey(name: "order_qty") this.orderQty = "",
+      @JsonKey(name: "cust_code") this.custCode = "",
+      @JsonKey(name: "net_rate") this.netRate = "",
+      @JsonKey(name: "order_dt") this.orderDate = "",
+      @JsonKey(name: "lead_time") this.leadTime = "",
+      @JsonKey(name: "emp_cd") this.empCode = "",
+      @JsonKey(name: "cart_date") this.cartDate = ""});
+
+  factory _$CartModelImpl.fromJson(Map<String, dynamic> json) =>
+      _$$CartModelImplFromJson(json);
+
+  @override
+  @JsonKey(name: "cart_no")
+  final int cartNo;
+  @override
+  @JsonKey(name: "product_code")
+  final String productCode;
+  @override
+  @JsonKey(name: "description")
+  final String description;
+  @override
+  @JsonKey(name: "quantity")
+  final String quantity;
+  @override
+  @JsonKey(name: "rate")
+  final String rate;
+  @override
+  @JsonKey(name: "ammount")
+  final String ammount;
+  @override
+  @JsonKey(name: "order_qty")
+  final String orderQty;
+  @override
+  @JsonKey(name: "cust_code")
+  final String custCode;
+  @override
+  @JsonKey(name: "net_rate")
+  final String netRate;
+  @override
+  @JsonKey(name: "order_dt")
+  final String orderDate;
+  @override
+  @JsonKey(name: "lead_time")
+  final String leadTime;
+  @override
+  @JsonKey(name: "emp_cd")
+  final String empCode;
+  @override
+  @JsonKey(name: "cart_date")
+  final String cartDate;
+
+  @override
+  String toString() {
+    return 'CartModel(cartNo: $cartNo, productCode: $productCode, description: $description, quantity: $quantity, rate: $rate, ammount: $ammount, orderQty: $orderQty, custCode: $custCode, netRate: $netRate, orderDate: $orderDate, leadTime: $leadTime, empCode: $empCode, cartDate: $cartDate)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$CartModelImpl &&
+            (identical(other.cartNo, cartNo) || other.cartNo == cartNo) &&
+            (identical(other.productCode, productCode) ||
+                other.productCode == productCode) &&
+            (identical(other.description, description) ||
+                other.description == description) &&
+            (identical(other.quantity, quantity) ||
+                other.quantity == quantity) &&
+            (identical(other.rate, rate) || other.rate == rate) &&
+            (identical(other.ammount, ammount) || other.ammount == ammount) &&
+            (identical(other.orderQty, orderQty) ||
+                other.orderQty == orderQty) &&
+            (identical(other.custCode, custCode) ||
+                other.custCode == custCode) &&
+            (identical(other.netRate, netRate) || other.netRate == netRate) &&
+            (identical(other.orderDate, orderDate) ||
+                other.orderDate == orderDate) &&
+            (identical(other.leadTime, leadTime) ||
+                other.leadTime == leadTime) &&
+            (identical(other.empCode, empCode) || other.empCode == empCode) &&
+            (identical(other.cartDate, cartDate) ||
+                other.cartDate == cartDate));
+  }
+
+  @JsonKey(ignore: true)
+  @override
+  int get hashCode => Object.hash(
+      runtimeType,
+      cartNo,
+      productCode,
+      description,
+      quantity,
+      rate,
+      ammount,
+      orderQty,
+      custCode,
+      netRate,
+      orderDate,
+      leadTime,
+      empCode,
+      cartDate);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$CartModelImplCopyWith<_$CartModelImpl> get copyWith =>
+      __$$CartModelImplCopyWithImpl<_$CartModelImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$CartModelImplToJson(
+      this,
+    );
+  }
+}
+
+abstract class _CartModel implements CartModel {
+  const factory _CartModel(
+      {@JsonKey(name: "cart_no") final int cartNo,
+      @JsonKey(name: "product_code") final String productCode,
+      @JsonKey(name: "description") final String description,
+      @JsonKey(name: "quantity") final String quantity,
+      @JsonKey(name: "rate") final String rate,
+      @JsonKey(name: "ammount") final String ammount,
+      @JsonKey(name: "order_qty") final String orderQty,
+      @JsonKey(name: "cust_code") final String custCode,
+      @JsonKey(name: "net_rate") final String netRate,
+      @JsonKey(name: "order_dt") final String orderDate,
+      @JsonKey(name: "lead_time") final String leadTime,
+      @JsonKey(name: "emp_cd") final String empCode,
+      @JsonKey(name: "cart_date") final String cartDate}) = _$CartModelImpl;
+
+  factory _CartModel.fromJson(Map<String, dynamic> json) =
+      _$CartModelImpl.fromJson;
+
+  @override
+  @JsonKey(name: "cart_no")
+  int get cartNo;
+  @override
+  @JsonKey(name: "product_code")
+  String get productCode;
+  @override
+  @JsonKey(name: "description")
+  String get description;
+  @override
+  @JsonKey(name: "quantity")
+  String get quantity;
+  @override
+  @JsonKey(name: "rate")
+  String get rate;
+  @override
+  @JsonKey(name: "ammount")
+  String get ammount;
+  @override
+  @JsonKey(name: "order_qty")
+  String get orderQty;
+  @override
+  @JsonKey(name: "cust_code")
+  String get custCode;
+  @override
+  @JsonKey(name: "net_rate")
+  String get netRate;
+  @override
+  @JsonKey(name: "order_dt")
+  String get orderDate;
+  @override
+  @JsonKey(name: "lead_time")
+  String get leadTime;
+  @override
+  @JsonKey(name: "emp_cd")
+  String get empCode;
+  @override
+  @JsonKey(name: "cart_date")
+  String get cartDate;
+  @override
+  @JsonKey(ignore: true)
+  _$$CartModelImplCopyWith<_$CartModelImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}

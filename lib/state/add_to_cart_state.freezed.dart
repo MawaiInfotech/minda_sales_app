@@ -1,0 +1,760 @@
+// coverage:ignore-file
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint
+// ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
+
+part of 'add_to_cart_state.dart';
+
+// **************************************************************************
+// FreezedGenerator
+// **************************************************************************
+
+T _$identity<T>(T value) => value;
+
+final _privateConstructorUsedError = UnsupportedError(
+    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#custom-getters-and-methods');
+
+/// @nodoc
+mixin _$AddToCartState {
+  AddToCartModel get addToCartModel => throw _privateConstructorUsedError;
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function(AddToCartModel addToCartModel) loading,
+    required TResult Function(AddToCartModel addToCartModel) content,
+    required TResult Function(AddToCartModel addToCartModel, String? message)
+        success,
+    required TResult Function(AddToCartModel addToCartModel, String message)
+        failed,
+  }) =>
+      throw _privateConstructorUsedError;
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function(AddToCartModel addToCartModel)? loading,
+    TResult? Function(AddToCartModel addToCartModel)? content,
+    TResult? Function(AddToCartModel addToCartModel, String? message)? success,
+    TResult? Function(AddToCartModel addToCartModel, String message)? failed,
+  }) =>
+      throw _privateConstructorUsedError;
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function(AddToCartModel addToCartModel)? loading,
+    TResult Function(AddToCartModel addToCartModel)? content,
+    TResult Function(AddToCartModel addToCartModel, String? message)? success,
+    TResult Function(AddToCartModel addToCartModel, String message)? failed,
+    required TResult orElse(),
+  }) =>
+      throw _privateConstructorUsedError;
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_Loading value) loading,
+    required TResult Function(_Content value) content,
+    required TResult Function(_Success value) success,
+    required TResult Function(_Failed value) failed,
+  }) =>
+      throw _privateConstructorUsedError;
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_Loading value)? loading,
+    TResult? Function(_Content value)? content,
+    TResult? Function(_Success value)? success,
+    TResult? Function(_Failed value)? failed,
+  }) =>
+      throw _privateConstructorUsedError;
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_Loading value)? loading,
+    TResult Function(_Content value)? content,
+    TResult Function(_Success value)? success,
+    TResult Function(_Failed value)? failed,
+    required TResult orElse(),
+  }) =>
+      throw _privateConstructorUsedError;
+
+  @JsonKey(ignore: true)
+  $AddToCartStateCopyWith<AddToCartState> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $AddToCartStateCopyWith<$Res> {
+  factory $AddToCartStateCopyWith(
+          AddToCartState value, $Res Function(AddToCartState) then) =
+      _$AddToCartStateCopyWithImpl<$Res, AddToCartState>;
+  @useResult
+  $Res call({AddToCartModel addToCartModel});
+
+  $AddToCartModelCopyWith<$Res> get addToCartModel;
+}
+
+/// @nodoc
+class _$AddToCartStateCopyWithImpl<$Res, $Val extends AddToCartState>
+    implements $AddToCartStateCopyWith<$Res> {
+  _$AddToCartStateCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? addToCartModel = null,
+  }) {
+    return _then(_value.copyWith(
+      addToCartModel: null == addToCartModel
+          ? _value.addToCartModel
+          : addToCartModel // ignore: cast_nullable_to_non_nullable
+              as AddToCartModel,
+    ) as $Val);
+  }
+
+  @override
+  @pragma('vm:prefer-inline')
+  $AddToCartModelCopyWith<$Res> get addToCartModel {
+    return $AddToCartModelCopyWith<$Res>(_value.addToCartModel, (value) {
+      return _then(_value.copyWith(addToCartModel: value) as $Val);
+    });
+  }
+}
+
+/// @nodoc
+abstract class _$$LoadingImplCopyWith<$Res>
+    implements $AddToCartStateCopyWith<$Res> {
+  factory _$$LoadingImplCopyWith(
+          _$LoadingImpl value, $Res Function(_$LoadingImpl) then) =
+      __$$LoadingImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({AddToCartModel addToCartModel});
+
+  @override
+  $AddToCartModelCopyWith<$Res> get addToCartModel;
+}
+
+/// @nodoc
+class __$$LoadingImplCopyWithImpl<$Res>
+    extends _$AddToCartStateCopyWithImpl<$Res, _$LoadingImpl>
+    implements _$$LoadingImplCopyWith<$Res> {
+  __$$LoadingImplCopyWithImpl(
+      _$LoadingImpl _value, $Res Function(_$LoadingImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? addToCartModel = null,
+  }) {
+    return _then(_$LoadingImpl(
+      null == addToCartModel
+          ? _value.addToCartModel
+          : addToCartModel // ignore: cast_nullable_to_non_nullable
+              as AddToCartModel,
+    ));
+  }
+}
+
+/// @nodoc
+
+class _$LoadingImpl implements _Loading {
+  const _$LoadingImpl(this.addToCartModel);
+
+  @override
+  final AddToCartModel addToCartModel;
+
+  @override
+  String toString() {
+    return 'AddToCartState.loading(addToCartModel: $addToCartModel)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$LoadingImpl &&
+            (identical(other.addToCartModel, addToCartModel) ||
+                other.addToCartModel == addToCartModel));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, addToCartModel);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$LoadingImplCopyWith<_$LoadingImpl> get copyWith =>
+      __$$LoadingImplCopyWithImpl<_$LoadingImpl>(this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function(AddToCartModel addToCartModel) loading,
+    required TResult Function(AddToCartModel addToCartModel) content,
+    required TResult Function(AddToCartModel addToCartModel, String? message)
+        success,
+    required TResult Function(AddToCartModel addToCartModel, String message)
+        failed,
+  }) {
+    return loading(addToCartModel);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function(AddToCartModel addToCartModel)? loading,
+    TResult? Function(AddToCartModel addToCartModel)? content,
+    TResult? Function(AddToCartModel addToCartModel, String? message)? success,
+    TResult? Function(AddToCartModel addToCartModel, String message)? failed,
+  }) {
+    return loading?.call(addToCartModel);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function(AddToCartModel addToCartModel)? loading,
+    TResult Function(AddToCartModel addToCartModel)? content,
+    TResult Function(AddToCartModel addToCartModel, String? message)? success,
+    TResult Function(AddToCartModel addToCartModel, String message)? failed,
+    required TResult orElse(),
+  }) {
+    if (loading != null) {
+      return loading(addToCartModel);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_Loading value) loading,
+    required TResult Function(_Content value) content,
+    required TResult Function(_Success value) success,
+    required TResult Function(_Failed value) failed,
+  }) {
+    return loading(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_Loading value)? loading,
+    TResult? Function(_Content value)? content,
+    TResult? Function(_Success value)? success,
+    TResult? Function(_Failed value)? failed,
+  }) {
+    return loading?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_Loading value)? loading,
+    TResult Function(_Content value)? content,
+    TResult Function(_Success value)? success,
+    TResult Function(_Failed value)? failed,
+    required TResult orElse(),
+  }) {
+    if (loading != null) {
+      return loading(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class _Loading implements AddToCartState {
+  const factory _Loading(final AddToCartModel addToCartModel) = _$LoadingImpl;
+
+  @override
+  AddToCartModel get addToCartModel;
+  @override
+  @JsonKey(ignore: true)
+  _$$LoadingImplCopyWith<_$LoadingImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$ContentImplCopyWith<$Res>
+    implements $AddToCartStateCopyWith<$Res> {
+  factory _$$ContentImplCopyWith(
+          _$ContentImpl value, $Res Function(_$ContentImpl) then) =
+      __$$ContentImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({AddToCartModel addToCartModel});
+
+  @override
+  $AddToCartModelCopyWith<$Res> get addToCartModel;
+}
+
+/// @nodoc
+class __$$ContentImplCopyWithImpl<$Res>
+    extends _$AddToCartStateCopyWithImpl<$Res, _$ContentImpl>
+    implements _$$ContentImplCopyWith<$Res> {
+  __$$ContentImplCopyWithImpl(
+      _$ContentImpl _value, $Res Function(_$ContentImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? addToCartModel = null,
+  }) {
+    return _then(_$ContentImpl(
+      null == addToCartModel
+          ? _value.addToCartModel
+          : addToCartModel // ignore: cast_nullable_to_non_nullable
+              as AddToCartModel,
+    ));
+  }
+}
+
+/// @nodoc
+
+class _$ContentImpl implements _Content {
+  const _$ContentImpl(this.addToCartModel);
+
+  @override
+  final AddToCartModel addToCartModel;
+
+  @override
+  String toString() {
+    return 'AddToCartState.content(addToCartModel: $addToCartModel)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ContentImpl &&
+            (identical(other.addToCartModel, addToCartModel) ||
+                other.addToCartModel == addToCartModel));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, addToCartModel);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ContentImplCopyWith<_$ContentImpl> get copyWith =>
+      __$$ContentImplCopyWithImpl<_$ContentImpl>(this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function(AddToCartModel addToCartModel) loading,
+    required TResult Function(AddToCartModel addToCartModel) content,
+    required TResult Function(AddToCartModel addToCartModel, String? message)
+        success,
+    required TResult Function(AddToCartModel addToCartModel, String message)
+        failed,
+  }) {
+    return content(addToCartModel);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function(AddToCartModel addToCartModel)? loading,
+    TResult? Function(AddToCartModel addToCartModel)? content,
+    TResult? Function(AddToCartModel addToCartModel, String? message)? success,
+    TResult? Function(AddToCartModel addToCartModel, String message)? failed,
+  }) {
+    return content?.call(addToCartModel);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function(AddToCartModel addToCartModel)? loading,
+    TResult Function(AddToCartModel addToCartModel)? content,
+    TResult Function(AddToCartModel addToCartModel, String? message)? success,
+    TResult Function(AddToCartModel addToCartModel, String message)? failed,
+    required TResult orElse(),
+  }) {
+    if (content != null) {
+      return content(addToCartModel);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_Loading value) loading,
+    required TResult Function(_Content value) content,
+    required TResult Function(_Success value) success,
+    required TResult Function(_Failed value) failed,
+  }) {
+    return content(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_Loading value)? loading,
+    TResult? Function(_Content value)? content,
+    TResult? Function(_Success value)? success,
+    TResult? Function(_Failed value)? failed,
+  }) {
+    return content?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_Loading value)? loading,
+    TResult Function(_Content value)? content,
+    TResult Function(_Success value)? success,
+    TResult Function(_Failed value)? failed,
+    required TResult orElse(),
+  }) {
+    if (content != null) {
+      return content(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class _Content implements AddToCartState {
+  const factory _Content(final AddToCartModel addToCartModel) = _$ContentImpl;
+
+  @override
+  AddToCartModel get addToCartModel;
+  @override
+  @JsonKey(ignore: true)
+  _$$ContentImplCopyWith<_$ContentImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$SuccessImplCopyWith<$Res>
+    implements $AddToCartStateCopyWith<$Res> {
+  factory _$$SuccessImplCopyWith(
+          _$SuccessImpl value, $Res Function(_$SuccessImpl) then) =
+      __$$SuccessImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({AddToCartModel addToCartModel, String? message});
+
+  @override
+  $AddToCartModelCopyWith<$Res> get addToCartModel;
+}
+
+/// @nodoc
+class __$$SuccessImplCopyWithImpl<$Res>
+    extends _$AddToCartStateCopyWithImpl<$Res, _$SuccessImpl>
+    implements _$$SuccessImplCopyWith<$Res> {
+  __$$SuccessImplCopyWithImpl(
+      _$SuccessImpl _value, $Res Function(_$SuccessImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? addToCartModel = null,
+    Object? message = freezed,
+  }) {
+    return _then(_$SuccessImpl(
+      null == addToCartModel
+          ? _value.addToCartModel
+          : addToCartModel // ignore: cast_nullable_to_non_nullable
+              as AddToCartModel,
+      freezed == message
+          ? _value.message
+          : message // ignore: cast_nullable_to_non_nullable
+              as String?,
+    ));
+  }
+}
+
+/// @nodoc
+
+class _$SuccessImpl implements _Success {
+  const _$SuccessImpl(this.addToCartModel, this.message);
+
+  @override
+  final AddToCartModel addToCartModel;
+  @override
+  final String? message;
+
+  @override
+  String toString() {
+    return 'AddToCartState.success(addToCartModel: $addToCartModel, message: $message)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$SuccessImpl &&
+            (identical(other.addToCartModel, addToCartModel) ||
+                other.addToCartModel == addToCartModel) &&
+            (identical(other.message, message) || other.message == message));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, addToCartModel, message);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$SuccessImplCopyWith<_$SuccessImpl> get copyWith =>
+      __$$SuccessImplCopyWithImpl<_$SuccessImpl>(this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function(AddToCartModel addToCartModel) loading,
+    required TResult Function(AddToCartModel addToCartModel) content,
+    required TResult Function(AddToCartModel addToCartModel, String? message)
+        success,
+    required TResult Function(AddToCartModel addToCartModel, String message)
+        failed,
+  }) {
+    return success(addToCartModel, message);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function(AddToCartModel addToCartModel)? loading,
+    TResult? Function(AddToCartModel addToCartModel)? content,
+    TResult? Function(AddToCartModel addToCartModel, String? message)? success,
+    TResult? Function(AddToCartModel addToCartModel, String message)? failed,
+  }) {
+    return success?.call(addToCartModel, message);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function(AddToCartModel addToCartModel)? loading,
+    TResult Function(AddToCartModel addToCartModel)? content,
+    TResult Function(AddToCartModel addToCartModel, String? message)? success,
+    TResult Function(AddToCartModel addToCartModel, String message)? failed,
+    required TResult orElse(),
+  }) {
+    if (success != null) {
+      return success(addToCartModel, message);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_Loading value) loading,
+    required TResult Function(_Content value) content,
+    required TResult Function(_Success value) success,
+    required TResult Function(_Failed value) failed,
+  }) {
+    return success(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_Loading value)? loading,
+    TResult? Function(_Content value)? content,
+    TResult? Function(_Success value)? success,
+    TResult? Function(_Failed value)? failed,
+  }) {
+    return success?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_Loading value)? loading,
+    TResult Function(_Content value)? content,
+    TResult Function(_Success value)? success,
+    TResult Function(_Failed value)? failed,
+    required TResult orElse(),
+  }) {
+    if (success != null) {
+      return success(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class _Success implements AddToCartState {
+  const factory _Success(
+          final AddToCartModel addToCartModel, final String? message) =
+      _$SuccessImpl;
+
+  @override
+  AddToCartModel get addToCartModel;
+  String? get message;
+  @override
+  @JsonKey(ignore: true)
+  _$$SuccessImplCopyWith<_$SuccessImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$FailedImplCopyWith<$Res>
+    implements $AddToCartStateCopyWith<$Res> {
+  factory _$$FailedImplCopyWith(
+          _$FailedImpl value, $Res Function(_$FailedImpl) then) =
+      __$$FailedImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({AddToCartModel addToCartModel, String message});
+
+  @override
+  $AddToCartModelCopyWith<$Res> get addToCartModel;
+}
+
+/// @nodoc
+class __$$FailedImplCopyWithImpl<$Res>
+    extends _$AddToCartStateCopyWithImpl<$Res, _$FailedImpl>
+    implements _$$FailedImplCopyWith<$Res> {
+  __$$FailedImplCopyWithImpl(
+      _$FailedImpl _value, $Res Function(_$FailedImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? addToCartModel = null,
+    Object? message = null,
+  }) {
+    return _then(_$FailedImpl(
+      null == addToCartModel
+          ? _value.addToCartModel
+          : addToCartModel // ignore: cast_nullable_to_non_nullable
+              as AddToCartModel,
+      null == message
+          ? _value.message
+          : message // ignore: cast_nullable_to_non_nullable
+              as String,
+    ));
+  }
+}
+
+/// @nodoc
+
+class _$FailedImpl implements _Failed {
+  const _$FailedImpl(this.addToCartModel, this.message);
+
+  @override
+  final AddToCartModel addToCartModel;
+  @override
+  final String message;
+
+  @override
+  String toString() {
+    return 'AddToCartState.failed(addToCartModel: $addToCartModel, message: $message)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$FailedImpl &&
+            (identical(other.addToCartModel, addToCartModel) ||
+                other.addToCartModel == addToCartModel) &&
+            (identical(other.message, message) || other.message == message));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, addToCartModel, message);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$FailedImplCopyWith<_$FailedImpl> get copyWith =>
+      __$$FailedImplCopyWithImpl<_$FailedImpl>(this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function(AddToCartModel addToCartModel) loading,
+    required TResult Function(AddToCartModel addToCartModel) content,
+    required TResult Function(AddToCartModel addToCartModel, String? message)
+        success,
+    required TResult Function(AddToCartModel addToCartModel, String message)
+        failed,
+  }) {
+    return failed(addToCartModel, message);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function(AddToCartModel addToCartModel)? loading,
+    TResult? Function(AddToCartModel addToCartModel)? content,
+    TResult? Function(AddToCartModel addToCartModel, String? message)? success,
+    TResult? Function(AddToCartModel addToCartModel, String message)? failed,
+  }) {
+    return failed?.call(addToCartModel, message);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function(AddToCartModel addToCartModel)? loading,
+    TResult Function(AddToCartModel addToCartModel)? content,
+    TResult Function(AddToCartModel addToCartModel, String? message)? success,
+    TResult Function(AddToCartModel addToCartModel, String message)? failed,
+    required TResult orElse(),
+  }) {
+    if (failed != null) {
+      return failed(addToCartModel, message);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_Loading value) loading,
+    required TResult Function(_Content value) content,
+    required TResult Function(_Success value) success,
+    required TResult Function(_Failed value) failed,
+  }) {
+    return failed(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_Loading value)? loading,
+    TResult? Function(_Content value)? content,
+    TResult? Function(_Success value)? success,
+    TResult? Function(_Failed value)? failed,
+  }) {
+    return failed?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_Loading value)? loading,
+    TResult Function(_Content value)? content,
+    TResult Function(_Success value)? success,
+    TResult Function(_Failed value)? failed,
+    required TResult orElse(),
+  }) {
+    if (failed != null) {
+      return failed(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class _Failed implements AddToCartState {
+  const factory _Failed(
+      final AddToCartModel addToCartModel, final String message) = _$FailedImpl;
+
+  @override
+  AddToCartModel get addToCartModel;
+  String get message;
+  @override
+  @JsonKey(ignore: true)
+  _$$FailedImplCopyWith<_$FailedImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}

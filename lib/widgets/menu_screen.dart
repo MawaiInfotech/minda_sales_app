@@ -37,7 +37,7 @@ class _MenuScreenState extends State<MenuScreen> {
   _buildHeaderImage(){
     return  SizedBox(
       height: 180.dh,
-      child: Image.asset("assets/images/boy.png",scale: 6,),
+      child: Image.asset("assets/images/silcaman.jpg",scale: 6,),
     );
   }
 

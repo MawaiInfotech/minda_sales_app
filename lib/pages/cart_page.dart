@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:minda_sales/bloc/cart_bloc.dart';
+import 'package:minda_sales/bloc/remove_cart_item_bloc.dart';
 import 'package:minda_sales/model/cart_model.dart';
 import 'package:minda_sales/services/product_service.dart';
 import 'package:minda_sales/state/cart_state.dart';
@@ -26,6 +27,8 @@ class _CartPageState extends State<CartPage> {
 
   late CartBloc cartBloc;
 
+  late RemoveCartItemBloc removeCartItemBloc;
+
   var token;
   var userId;
 
@@ -38,6 +41,7 @@ class _CartPageState extends State<CartPage> {
     userId = loginService.getCurrentUser!.userId!;
     cartBloc = CartBloc(productService);
     cartBloc.init(token, userId);
+    removeCartItemBloc = RemoveCartItemBloc(productService);
   }
 
   @override
@@ -145,9 +149,9 @@ class _CartPageState extends State<CartPage> {
   _buildImageRow() {
     return SizedBox(
       width: 100.dw,
-      height: 100.dw,
+      height: 120.dw,
       child: Image.asset(
-        "assets/images/mindaIcon.png",
+        "assets/images/silcaman.jpg",
         alignment: Alignment.center,
         fit: BoxFit.scaleDown,
         //   height: 200.dw,
@@ -183,7 +187,7 @@ class _CartPageState extends State<CartPage> {
             child: Row(
               children: [
                 Expanded(flex:2,child: _buildTitleText("MOQ")),
-                Expanded(flex:4,child: _buildText("1 (per box)"))
+                Expanded(flex:4,child: _buildText("${model[index].quantity} (per box)"))
               ],
             ),
           ),
@@ -205,7 +209,7 @@ class _CartPageState extends State<CartPage> {
               ],
             ),
           ),
-          _buildRemoveButton(index)
+          _buildRemoveButton(model, index)
         ],
       ),
     );
@@ -228,11 +232,11 @@ class _CartPageState extends State<CartPage> {
         fontWeight: FontWeight.w500),);
   }
 
-  _buildRemoveButton(int index) {
+  _buildRemoveButton(List<CartModel> model, int index) {
     return ElevatedButton(
         onPressed: () {
           setState(() {
-         //   partNumber.removeAt(index);
+            _removeItem(model, index);
           });
         },
         style: ElevatedButton.styleFrom(
@@ -240,6 +244,22 @@ class _CartPageState extends State<CartPage> {
             side: const BorderSide(color: AppColors.grey)
         ),
         child:  Center(child: Text(" REMOVE FROM LIST",style: TextStyle(color: AppColors.black,fontSize: 12.dw),)));
+  }
+
+  _removeItem(List<CartModel> model, int index) async {
+    await removeCartItemBloc.init(token, userId, model[index].cartNo.toString());
+    final state= removeCartItemBloc.state;
+    state.maybeWhen(
+        success: (model, message){
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message!, style: const TextStyle(color: Colors.white),)));
+        },
+        failed: (model, message){
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
+        },
+        orElse: (){
+
+        });
+    cartBloc.init(token, userId);
   }
 
   _bottomNavContainer(){

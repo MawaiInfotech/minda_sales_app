@@ -111,6 +111,32 @@ class ProductService {
     return [];
   }
 
+  Future<String?> removeCartItem(String token, String userId, String cartId)async{
+    const url = "${root}product/cartremove";
+    final body = {
+      "token" : token,
+      "user_id" : userId,
+      "cart_id" : cartId
+    };
+    // print(body);
+    final response = await http.post(Uri.parse(url),body: json.encode(body), headers: headers);
+    try{
+      final responseBody = json.decode(response.body);
+      if(responseBody["status"] == true){
+
+        return responseBody["message"];
+      }else{
+        throw ApiError.fromResponse(responseBody["message"]);
+      }
+    }catch(e){
+      print(e);
+      _handleError(e);
+    }
+    return null;
+    // return const ApplyBiddingModel();
+
+  }
+
   _handleError(var e) {
     if (e is String) throw e;
     if (e is SocketException) throw ApiError.internet();

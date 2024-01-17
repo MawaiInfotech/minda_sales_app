@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:minda_sales/model/cart_list_model.dart';
 
 part 'cart_model.g.dart';
 part 'cart_model.freezed.dart';
@@ -6,19 +7,8 @@ part 'cart_model.freezed.dart';
 @freezed
 class CartModel with _$CartModel{
   const factory CartModel({
-    @JsonKey(name: "cart_no") @Default(0) int cartNo,
-    @JsonKey(name: "product_code") @Default("") String productCode,
-    @JsonKey(name: "description") @Default("") String description,
-    @JsonKey(name: "quantity") @Default("") String quantity,
-    @JsonKey(name: "rate") @Default("") String rate,
-    @JsonKey(name: "ammount") @Default("") String ammount,
-    @JsonKey(name: "order_qty") @Default("") String orderQty,
-    @JsonKey(name: "cust_code") @Default("") String custCode,
-    @JsonKey(name: "net_rate") @Default("") String netRate,
-    @JsonKey(name: "order_dt") @Default("") String orderDate,
-    @JsonKey(name: "lead_time") @Default("") String leadTime,
-    @JsonKey(name: "emp_cd") @Default("") String empCode,
-    @JsonKey(name: "cart_date") @Default("") String cartDate,
+    @JsonKey(name: "totalAmount") @Default("") String totalAmount,
+    @Default(<CartListModel> []) List<CartListModel> data,
   }) = _CartModel;
 
   factory CartModel.fromJson(Map<String, dynamic> json) => _$CartModelFromJson(json);

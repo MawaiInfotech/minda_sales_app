@@ -16,30 +16,29 @@ final _privateConstructorUsedError = UnsupportedError(
 
 /// @nodoc
 mixin _$CartState {
-  List<CartModel> get cartModel => throw _privateConstructorUsedError;
+  CartModel get cartModel => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function(List<CartModel> cartModel) loading,
-    required TResult Function(List<CartModel> cartModel) content,
-    required TResult Function(List<CartModel> cartModel) success,
-    required TResult Function(List<CartModel> cartModel, dynamic message)
-        failed,
+    required TResult Function(CartModel cartModel) loading,
+    required TResult Function(CartModel cartModel) content,
+    required TResult Function(CartModel cartModel) success,
+    required TResult Function(CartModel cartModel, dynamic message) failed,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(List<CartModel> cartModel)? loading,
-    TResult? Function(List<CartModel> cartModel)? content,
-    TResult? Function(List<CartModel> cartModel)? success,
-    TResult? Function(List<CartModel> cartModel, dynamic message)? failed,
+    TResult? Function(CartModel cartModel)? loading,
+    TResult? Function(CartModel cartModel)? content,
+    TResult? Function(CartModel cartModel)? success,
+    TResult? Function(CartModel cartModel, dynamic message)? failed,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function(List<CartModel> cartModel)? loading,
-    TResult Function(List<CartModel> cartModel)? content,
-    TResult Function(List<CartModel> cartModel)? success,
-    TResult Function(List<CartModel> cartModel, dynamic message)? failed,
+    TResult Function(CartModel cartModel)? loading,
+    TResult Function(CartModel cartModel)? content,
+    TResult Function(CartModel cartModel)? success,
+    TResult Function(CartModel cartModel, dynamic message)? failed,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -79,7 +78,9 @@ abstract class $CartStateCopyWith<$Res> {
   factory $CartStateCopyWith(CartState value, $Res Function(CartState) then) =
       _$CartStateCopyWithImpl<$Res, CartState>;
   @useResult
-  $Res call({List<CartModel> cartModel});
+  $Res call({CartModel cartModel});
+
+  $CartModelCopyWith<$Res> get cartModel;
 }
 
 /// @nodoc
@@ -101,8 +102,16 @@ class _$CartStateCopyWithImpl<$Res, $Val extends CartState>
       cartModel: null == cartModel
           ? _value.cartModel
           : cartModel // ignore: cast_nullable_to_non_nullable
-              as List<CartModel>,
+              as CartModel,
     ) as $Val);
+  }
+
+  @override
+  @pragma('vm:prefer-inline')
+  $CartModelCopyWith<$Res> get cartModel {
+    return $CartModelCopyWith<$Res>(_value.cartModel, (value) {
+      return _then(_value.copyWith(cartModel: value) as $Val);
+    });
   }
 }
 
@@ -114,7 +123,10 @@ abstract class _$$LoadingImplCopyWith<$Res>
       __$$LoadingImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({List<CartModel> cartModel});
+  $Res call({CartModel cartModel});
+
+  @override
+  $CartModelCopyWith<$Res> get cartModel;
 }
 
 /// @nodoc
@@ -132,9 +144,9 @@ class __$$LoadingImplCopyWithImpl<$Res>
   }) {
     return _then(_$LoadingImpl(
       null == cartModel
-          ? _value._cartModel
+          ? _value.cartModel
           : cartModel // ignore: cast_nullable_to_non_nullable
-              as List<CartModel>,
+              as CartModel,
     ));
   }
 }
@@ -142,15 +154,10 @@ class __$$LoadingImplCopyWithImpl<$Res>
 /// @nodoc
 
 class _$LoadingImpl implements _Loading {
-  const _$LoadingImpl(final List<CartModel> cartModel) : _cartModel = cartModel;
+  const _$LoadingImpl(this.cartModel);
 
-  final List<CartModel> _cartModel;
   @override
-  List<CartModel> get cartModel {
-    if (_cartModel is EqualUnmodifiableListView) return _cartModel;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_cartModel);
-  }
+  final CartModel cartModel;
 
   @override
   String toString() {
@@ -162,13 +169,12 @@ class _$LoadingImpl implements _Loading {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$LoadingImpl &&
-            const DeepCollectionEquality()
-                .equals(other._cartModel, _cartModel));
+            (identical(other.cartModel, cartModel) ||
+                other.cartModel == cartModel));
   }
 
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, const DeepCollectionEquality().hash(_cartModel));
+  int get hashCode => Object.hash(runtimeType, cartModel);
 
   @JsonKey(ignore: true)
   @override
@@ -179,11 +185,10 @@ class _$LoadingImpl implements _Loading {
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function(List<CartModel> cartModel) loading,
-    required TResult Function(List<CartModel> cartModel) content,
-    required TResult Function(List<CartModel> cartModel) success,
-    required TResult Function(List<CartModel> cartModel, dynamic message)
-        failed,
+    required TResult Function(CartModel cartModel) loading,
+    required TResult Function(CartModel cartModel) content,
+    required TResult Function(CartModel cartModel) success,
+    required TResult Function(CartModel cartModel, dynamic message) failed,
   }) {
     return loading(cartModel);
   }
@@ -191,10 +196,10 @@ class _$LoadingImpl implements _Loading {
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(List<CartModel> cartModel)? loading,
-    TResult? Function(List<CartModel> cartModel)? content,
-    TResult? Function(List<CartModel> cartModel)? success,
-    TResult? Function(List<CartModel> cartModel, dynamic message)? failed,
+    TResult? Function(CartModel cartModel)? loading,
+    TResult? Function(CartModel cartModel)? content,
+    TResult? Function(CartModel cartModel)? success,
+    TResult? Function(CartModel cartModel, dynamic message)? failed,
   }) {
     return loading?.call(cartModel);
   }
@@ -202,10 +207,10 @@ class _$LoadingImpl implements _Loading {
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function(List<CartModel> cartModel)? loading,
-    TResult Function(List<CartModel> cartModel)? content,
-    TResult Function(List<CartModel> cartModel)? success,
-    TResult Function(List<CartModel> cartModel, dynamic message)? failed,
+    TResult Function(CartModel cartModel)? loading,
+    TResult Function(CartModel cartModel)? content,
+    TResult Function(CartModel cartModel)? success,
+    TResult Function(CartModel cartModel, dynamic message)? failed,
     required TResult orElse(),
   }) {
     if (loading != null) {
@@ -253,10 +258,10 @@ class _$LoadingImpl implements _Loading {
 }
 
 abstract class _Loading implements CartState {
-  const factory _Loading(final List<CartModel> cartModel) = _$LoadingImpl;
+  const factory _Loading(final CartModel cartModel) = _$LoadingImpl;
 
   @override
-  List<CartModel> get cartModel;
+  CartModel get cartModel;
   @override
   @JsonKey(ignore: true)
   _$$LoadingImplCopyWith<_$LoadingImpl> get copyWith =>
@@ -271,7 +276,10 @@ abstract class _$$ContentImplCopyWith<$Res>
       __$$ContentImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({List<CartModel> cartModel});
+  $Res call({CartModel cartModel});
+
+  @override
+  $CartModelCopyWith<$Res> get cartModel;
 }
 
 /// @nodoc
@@ -289,9 +297,9 @@ class __$$ContentImplCopyWithImpl<$Res>
   }) {
     return _then(_$ContentImpl(
       null == cartModel
-          ? _value._cartModel
+          ? _value.cartModel
           : cartModel // ignore: cast_nullable_to_non_nullable
-              as List<CartModel>,
+              as CartModel,
     ));
   }
 }
@@ -299,15 +307,10 @@ class __$$ContentImplCopyWithImpl<$Res>
 /// @nodoc
 
 class _$ContentImpl implements _Content {
-  const _$ContentImpl(final List<CartModel> cartModel) : _cartModel = cartModel;
+  const _$ContentImpl(this.cartModel);
 
-  final List<CartModel> _cartModel;
   @override
-  List<CartModel> get cartModel {
-    if (_cartModel is EqualUnmodifiableListView) return _cartModel;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_cartModel);
-  }
+  final CartModel cartModel;
 
   @override
   String toString() {
@@ -319,13 +322,12 @@ class _$ContentImpl implements _Content {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$ContentImpl &&
-            const DeepCollectionEquality()
-                .equals(other._cartModel, _cartModel));
+            (identical(other.cartModel, cartModel) ||
+                other.cartModel == cartModel));
   }
 
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, const DeepCollectionEquality().hash(_cartModel));
+  int get hashCode => Object.hash(runtimeType, cartModel);
 
   @JsonKey(ignore: true)
   @override
@@ -336,11 +338,10 @@ class _$ContentImpl implements _Content {
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function(List<CartModel> cartModel) loading,
-    required TResult Function(List<CartModel> cartModel) content,
-    required TResult Function(List<CartModel> cartModel) success,
-    required TResult Function(List<CartModel> cartModel, dynamic message)
-        failed,
+    required TResult Function(CartModel cartModel) loading,
+    required TResult Function(CartModel cartModel) content,
+    required TResult Function(CartModel cartModel) success,
+    required TResult Function(CartModel cartModel, dynamic message) failed,
   }) {
     return content(cartModel);
   }
@@ -348,10 +349,10 @@ class _$ContentImpl implements _Content {
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(List<CartModel> cartModel)? loading,
-    TResult? Function(List<CartModel> cartModel)? content,
-    TResult? Function(List<CartModel> cartModel)? success,
-    TResult? Function(List<CartModel> cartModel, dynamic message)? failed,
+    TResult? Function(CartModel cartModel)? loading,
+    TResult? Function(CartModel cartModel)? content,
+    TResult? Function(CartModel cartModel)? success,
+    TResult? Function(CartModel cartModel, dynamic message)? failed,
   }) {
     return content?.call(cartModel);
   }
@@ -359,10 +360,10 @@ class _$ContentImpl implements _Content {
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function(List<CartModel> cartModel)? loading,
-    TResult Function(List<CartModel> cartModel)? content,
-    TResult Function(List<CartModel> cartModel)? success,
-    TResult Function(List<CartModel> cartModel, dynamic message)? failed,
+    TResult Function(CartModel cartModel)? loading,
+    TResult Function(CartModel cartModel)? content,
+    TResult Function(CartModel cartModel)? success,
+    TResult Function(CartModel cartModel, dynamic message)? failed,
     required TResult orElse(),
   }) {
     if (content != null) {
@@ -410,10 +411,10 @@ class _$ContentImpl implements _Content {
 }
 
 abstract class _Content implements CartState {
-  const factory _Content(final List<CartModel> cartModel) = _$ContentImpl;
+  const factory _Content(final CartModel cartModel) = _$ContentImpl;
 
   @override
-  List<CartModel> get cartModel;
+  CartModel get cartModel;
   @override
   @JsonKey(ignore: true)
   _$$ContentImplCopyWith<_$ContentImpl> get copyWith =>
@@ -428,7 +429,10 @@ abstract class _$$SuccessImplCopyWith<$Res>
       __$$SuccessImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({List<CartModel> cartModel});
+  $Res call({CartModel cartModel});
+
+  @override
+  $CartModelCopyWith<$Res> get cartModel;
 }
 
 /// @nodoc
@@ -446,9 +450,9 @@ class __$$SuccessImplCopyWithImpl<$Res>
   }) {
     return _then(_$SuccessImpl(
       null == cartModel
-          ? _value._cartModel
+          ? _value.cartModel
           : cartModel // ignore: cast_nullable_to_non_nullable
-              as List<CartModel>,
+              as CartModel,
     ));
   }
 }
@@ -456,15 +460,10 @@ class __$$SuccessImplCopyWithImpl<$Res>
 /// @nodoc
 
 class _$SuccessImpl implements _Success {
-  const _$SuccessImpl(final List<CartModel> cartModel) : _cartModel = cartModel;
+  const _$SuccessImpl(this.cartModel);
 
-  final List<CartModel> _cartModel;
   @override
-  List<CartModel> get cartModel {
-    if (_cartModel is EqualUnmodifiableListView) return _cartModel;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_cartModel);
-  }
+  final CartModel cartModel;
 
   @override
   String toString() {
@@ -476,13 +475,12 @@ class _$SuccessImpl implements _Success {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$SuccessImpl &&
-            const DeepCollectionEquality()
-                .equals(other._cartModel, _cartModel));
+            (identical(other.cartModel, cartModel) ||
+                other.cartModel == cartModel));
   }
 
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, const DeepCollectionEquality().hash(_cartModel));
+  int get hashCode => Object.hash(runtimeType, cartModel);
 
   @JsonKey(ignore: true)
   @override
@@ -493,11 +491,10 @@ class _$SuccessImpl implements _Success {
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function(List<CartModel> cartModel) loading,
-    required TResult Function(List<CartModel> cartModel) content,
-    required TResult Function(List<CartModel> cartModel) success,
-    required TResult Function(List<CartModel> cartModel, dynamic message)
-        failed,
+    required TResult Function(CartModel cartModel) loading,
+    required TResult Function(CartModel cartModel) content,
+    required TResult Function(CartModel cartModel) success,
+    required TResult Function(CartModel cartModel, dynamic message) failed,
   }) {
     return success(cartModel);
   }
@@ -505,10 +502,10 @@ class _$SuccessImpl implements _Success {
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(List<CartModel> cartModel)? loading,
-    TResult? Function(List<CartModel> cartModel)? content,
-    TResult? Function(List<CartModel> cartModel)? success,
-    TResult? Function(List<CartModel> cartModel, dynamic message)? failed,
+    TResult? Function(CartModel cartModel)? loading,
+    TResult? Function(CartModel cartModel)? content,
+    TResult? Function(CartModel cartModel)? success,
+    TResult? Function(CartModel cartModel, dynamic message)? failed,
   }) {
     return success?.call(cartModel);
   }
@@ -516,10 +513,10 @@ class _$SuccessImpl implements _Success {
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function(List<CartModel> cartModel)? loading,
-    TResult Function(List<CartModel> cartModel)? content,
-    TResult Function(List<CartModel> cartModel)? success,
-    TResult Function(List<CartModel> cartModel, dynamic message)? failed,
+    TResult Function(CartModel cartModel)? loading,
+    TResult Function(CartModel cartModel)? content,
+    TResult Function(CartModel cartModel)? success,
+    TResult Function(CartModel cartModel, dynamic message)? failed,
     required TResult orElse(),
   }) {
     if (success != null) {
@@ -567,10 +564,10 @@ class _$SuccessImpl implements _Success {
 }
 
 abstract class _Success implements CartState {
-  const factory _Success(final List<CartModel> cartModel) = _$SuccessImpl;
+  const factory _Success(final CartModel cartModel) = _$SuccessImpl;
 
   @override
-  List<CartModel> get cartModel;
+  CartModel get cartModel;
   @override
   @JsonKey(ignore: true)
   _$$SuccessImplCopyWith<_$SuccessImpl> get copyWith =>
@@ -584,7 +581,10 @@ abstract class _$$FailedImplCopyWith<$Res> implements $CartStateCopyWith<$Res> {
       __$$FailedImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({List<CartModel> cartModel, dynamic message});
+  $Res call({CartModel cartModel, dynamic message});
+
+  @override
+  $CartModelCopyWith<$Res> get cartModel;
 }
 
 /// @nodoc
@@ -603,9 +603,9 @@ class __$$FailedImplCopyWithImpl<$Res>
   }) {
     return _then(_$FailedImpl(
       null == cartModel
-          ? _value._cartModel
+          ? _value.cartModel
           : cartModel // ignore: cast_nullable_to_non_nullable
-              as List<CartModel>,
+              as CartModel,
       freezed == message ? _value.message! : message,
     ));
   }
@@ -614,17 +614,10 @@ class __$$FailedImplCopyWithImpl<$Res>
 /// @nodoc
 
 class _$FailedImpl implements _Failed {
-  const _$FailedImpl(final List<CartModel> cartModel, this.message)
-      : _cartModel = cartModel;
+  const _$FailedImpl(this.cartModel, this.message);
 
-  final List<CartModel> _cartModel;
   @override
-  List<CartModel> get cartModel {
-    if (_cartModel is EqualUnmodifiableListView) return _cartModel;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_cartModel);
-  }
-
+  final CartModel cartModel;
   @override
   final dynamic message;
 
@@ -638,16 +631,14 @@ class _$FailedImpl implements _Failed {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$FailedImpl &&
-            const DeepCollectionEquality()
-                .equals(other._cartModel, _cartModel) &&
+            (identical(other.cartModel, cartModel) ||
+                other.cartModel == cartModel) &&
             const DeepCollectionEquality().equals(other.message, message));
   }
 
   @override
   int get hashCode => Object.hash(
-      runtimeType,
-      const DeepCollectionEquality().hash(_cartModel),
-      const DeepCollectionEquality().hash(message));
+      runtimeType, cartModel, const DeepCollectionEquality().hash(message));
 
   @JsonKey(ignore: true)
   @override
@@ -658,11 +649,10 @@ class _$FailedImpl implements _Failed {
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function(List<CartModel> cartModel) loading,
-    required TResult Function(List<CartModel> cartModel) content,
-    required TResult Function(List<CartModel> cartModel) success,
-    required TResult Function(List<CartModel> cartModel, dynamic message)
-        failed,
+    required TResult Function(CartModel cartModel) loading,
+    required TResult Function(CartModel cartModel) content,
+    required TResult Function(CartModel cartModel) success,
+    required TResult Function(CartModel cartModel, dynamic message) failed,
   }) {
     return failed(cartModel, message);
   }
@@ -670,10 +660,10 @@ class _$FailedImpl implements _Failed {
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(List<CartModel> cartModel)? loading,
-    TResult? Function(List<CartModel> cartModel)? content,
-    TResult? Function(List<CartModel> cartModel)? success,
-    TResult? Function(List<CartModel> cartModel, dynamic message)? failed,
+    TResult? Function(CartModel cartModel)? loading,
+    TResult? Function(CartModel cartModel)? content,
+    TResult? Function(CartModel cartModel)? success,
+    TResult? Function(CartModel cartModel, dynamic message)? failed,
   }) {
     return failed?.call(cartModel, message);
   }
@@ -681,10 +671,10 @@ class _$FailedImpl implements _Failed {
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function(List<CartModel> cartModel)? loading,
-    TResult Function(List<CartModel> cartModel)? content,
-    TResult Function(List<CartModel> cartModel)? success,
-    TResult Function(List<CartModel> cartModel, dynamic message)? failed,
+    TResult Function(CartModel cartModel)? loading,
+    TResult Function(CartModel cartModel)? content,
+    TResult Function(CartModel cartModel)? success,
+    TResult Function(CartModel cartModel, dynamic message)? failed,
     required TResult orElse(),
   }) {
     if (failed != null) {
@@ -732,11 +722,11 @@ class _$FailedImpl implements _Failed {
 }
 
 abstract class _Failed implements CartState {
-  const factory _Failed(
-      final List<CartModel> cartModel, final dynamic message) = _$FailedImpl;
+  const factory _Failed(final CartModel cartModel, final dynamic message) =
+      _$FailedImpl;
 
   @override
-  List<CartModel> get cartModel;
+  CartModel get cartModel;
   dynamic get message;
   @override
   @JsonKey(ignore: true)

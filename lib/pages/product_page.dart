@@ -2,9 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 import 'package:minda_sales/bloc/add_to_cart_bloc.dart';
+import 'package:minda_sales/bloc/employee_list_bloc.dart';
 import 'package:minda_sales/bloc/product_list_bloc.dart';
+import 'package:minda_sales/model/employee_list_model.dart';
 import 'package:minda_sales/services/product_service.dart';
 import 'package:minda_sales/state/add_to_cart_state.dart';
+import 'package:minda_sales/state/employee_list_state.dart';
 import 'package:minda_sales/state/product_list_state.dart';
 import 'package:minda_sales/utils/screen_size_config.dart';
 import 'package:minda_sales/widgets/app_top_bar.dart';
@@ -89,8 +92,11 @@ class _ProductPageState extends State<ProductPage> {
 
   late AddToCartBloc addToCartBloc;
 
+  late EmployeeListBloc employeeListBloc;
+
   var token;
   var userId;
+  var userType;
 
   @override
   void initState() {
@@ -99,10 +105,12 @@ class _ProductPageState extends State<ProductPage> {
     final loginService = Provider.of<LoginService>(context, listen: false);
     token = loginService.getCurrentUser!.token!;
     userId = loginService.getCurrentUser!.userId!;
+    userType = loginService.getCurrentUser!.userType!;
     productListBloc = ProductListBloc(productService);
     addToCartBloc = AddToCartBloc(productService);
-    productListBloc.init(
-        token, userId, widget.category, widget.subCategory, "");
+    productListBloc.init(token, userId, widget.category, widget.subCategory, "");
+    employeeListBloc = EmployeeListBloc(productService);
+    employeeListBloc.init(token, userId);
   }
 
   @override
@@ -134,7 +142,7 @@ class _ProductPageState extends State<ProductPage> {
       children: [
         _buildBoldHeadingText("Products"),
         _buildCategoryButton(),
-        _buildUserDropdown(),
+        userType == "E" ? _buildEmployeeListBody() : const SizedBox(),
         _buildSearchField(model,listNotifier),
         Expanded(
           child: ValueListenableBuilder<List<ProductListModel>>(
@@ -265,10 +273,28 @@ class _ProductPageState extends State<ProductPage> {
     );
   }
 
-  _buildUserDropdown(){
+  _buildEmployeeListBody(){
+    return BlocConsumer<EmployeeListBloc, EmployeeListState>(
+      bloc: employeeListBloc,
+      listener: (_, state){},
+      builder: (_, state){
+        return state.when(
+            loading: _buildEmployeeLoading,
+            content: _buildEmployeeContent,
+            success: _buildEmployeeContent,
+            failed: (form, __) => _buildEmployeeContent(form));
+      },
+    );
+  }
+
+  Widget _buildEmployeeLoading(List<EmployeeListModel> model){
+    return const Center(child: CircularProgressIndicator(),);
+  }
+
+ Widget  _buildEmployeeContent(List<EmployeeListModel> model){
     return InkWell(
       onTap: (){
-        _buildUserListDialog();
+        _buildUserListDialog(model);
       },
       child: Container(
         width: ScreenSizeConfig.getFullWidth,
@@ -305,8 +331,8 @@ class _ProductPageState extends State<ProductPage> {
     );
   }
 
-  Future<void> _buildUserListDialog() {
-  //  final listNotifier = SearchableListNotifier(model);
+  Future<void> _buildUserListDialog(List<EmployeeListModel> model) {
+    final listNotifier = SearchableEmployeeListNotifier(model);
     return showDialog(
         context: context,
         builder: (context) {
@@ -324,7 +350,7 @@ class _ProductPageState extends State<ProductPage> {
                   TextStyle(fontSize: 16.dw, fontWeight: FontWeight.w500),
                 ),
                 TextFormField(
-               //   onChanged: listNotifier.filterBasedOn,
+                  onChanged: listNotifier.filterBasedOn,
                   decoration:  InputDecoration(
                       hintText: "search here...",
                       hintStyle: TextStyle(fontSize: 14.dw),
@@ -339,11 +365,11 @@ class _ProductPageState extends State<ProductPage> {
             content: SizedBox(
                 width: ScreenSizeConfig.getFullWidth,
                 height: 200.dw,
-                child:ValueListenableBuilder<String>(
-                    valueListenable: user,
+                child:ValueListenableBuilder<List<EmployeeListModel>>(
+                    valueListenable: listNotifier,
                     builder: (context, list, widget){
                       return ListView.builder(
-                          itemCount: userName.length,
+                          itemCount: list.length,
                           shrinkWrap: true,
                           itemBuilder: (context, index) {
                             return Column(
@@ -351,14 +377,12 @@ class _ProductPageState extends State<ProductPage> {
                               children: [
                                 InkWell(
                                   onTap: () {
-                                    user.value = userName[index];
-
-
+                                    user.value = list[index].name;
                                     Navigator.pop(context);
                                   },
                                   child: Padding(
                                     padding: EdgeInsets.all(5.0.dw),
-                                    child: Text(userName[index],style: TextStyle(fontSize: 15.dw),),
+                                    child: Text(list[index].name,style: TextStyle(fontSize: 15.dw),),
                                   ),
                                 ),
                                 Padding(
@@ -535,7 +559,6 @@ class _ProductPageState extends State<ProductPage> {
       "rate": model[index].mainPrice,
       "moq": model[index].moq
     };
-    print(data);
     await addToCartBloc.init(data);
     _controllers[index].clear();
     final state= addToCartBloc.state;
@@ -671,3 +694,22 @@ class SearchableListNotifier extends ValueNotifier<List<ProductListModel>> {
     notifyListeners();
   }
 }
+
+class SearchableEmployeeListNotifier extends ValueNotifier<List<EmployeeListModel>> {
+  SearchableEmployeeListNotifier(super.value) {
+    initialValue = value;
+    print("INITIAL VALUE WAS $value");
+  }
+
+  late List<EmployeeListModel> initialValue;
+
+  void filterBasedOn(String query) {
+    if (query.isEmpty) {
+      value = initialValue;
+    } else {
+      value = initialValue.where((e) => e.name.toLowerCase().startsWith(query)).toList();
+    }
+    notifyListeners();
+  }
+}
+

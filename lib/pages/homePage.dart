@@ -133,21 +133,17 @@ class _HomePageState extends State<HomePage> {
             crossAxisSpacing: 15.dw,
           ),
           itemBuilder: (BuildContext context, int index){
-            return Column(
-              children: [
-                Container(
-                  decoration:BoxDecoration(
-                    borderRadius: BorderRadius.circular(10.dw),
-                      gradient: LinearGradient(
-                          begin: Alignment.bottomLeft,
-                          end: Alignment.topRight,
-                          colors: [
-                            AppColors.blue,
-                            AppColors.orangeShade300
-                          ])),
-                  child: Container(
-                    decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(10.dw),
+            return InkWell(
+              onTap: (){
+                if(homeDataModel[index].fileName == "Catalogue Master"){
+                          Navigator.pushNamed(context, AppRoutes.cataloguePage);
+                        }
+              },
+              child: Column(
+                children: [
+                  Container(
+                    decoration:BoxDecoration(
+                      borderRadius: BorderRadius.circular(10.dw),
                         gradient: LinearGradient(
                             begin: Alignment.bottomLeft,
                             end: Alignment.topRight,
@@ -155,61 +151,72 @@ class _HomePageState extends State<HomePage> {
                               AppColors.blue,
                               AppColors.orangeShade300
                             ])),
-                    child: Card(
-                      margin: EdgeInsets.all(2.dw),
-                      color: AppColors.white,
-                      elevation: 5.dw,
-                      shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10.dw)),
-                      child: Padding(
-                        padding: EdgeInsets.all(10.dw),
-                          child: Image.asset(
-                            images[index],
-                            fit: BoxFit.cover,
-                            scale: 15.dw,
-                          )),
+                    child: Container(
+                      decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(10.dw),
+                          gradient: LinearGradient(
+                              begin: Alignment.bottomLeft,
+                              end: Alignment.topRight,
+                              colors: [
+                                AppColors.blue,
+                                AppColors.orangeShade300
+                              ])),
+                      child: Card(
+                        margin: EdgeInsets.all(2.dw),
+                        color: AppColors.white,
+                        elevation: 5.dw,
+                        shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10.dw)),
+                        child: Padding(
+                          padding: EdgeInsets.all(10.dw),
+                            child: Image.asset(
+                              images[index],
+                              fit: BoxFit.cover,
+                              scale: 15.dw,
+                            )),
+                      ),
+                    ),
+
+
+                    // ElevatedButton(
+                    //     onPressed: () {
+                    //       if(homeDataModel[index].fileName == "Catalogue Master"){
+                    //         Navigator.pushNamed(context, AppRoutes.cataloguePage);
+                    //       }
+                    //       // if(number == 2){
+                    //       //   Navigator.pushNamed(context, AppRoutes.complainHistoryPage);
+                    //       // }
+                    //       // if(number == 3){
+                    //       //   Navigator.pushNamed(context, AppRoutes.feedbackPage);
+                    //       // }
+                    //       // if(number == 4){
+                    //       //   Navigator.pushNamed(context, AppRoutes.newsletterPage);
+                    //       // }
+                    //     },
+                    //     style: ElevatedButton.styleFrom(
+                    //         backgroundColor: Colors.transparent,
+                    //         // elevation: 0,
+                    //         fixedSize: Size(600.dw, 50.dh)
+                    //     ),
+                    //     child: Text(
+                    //       homeDataModel[index].fileName,
+                    //       style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16.dw),
+                    //     )),
+                  ),
+                  Padding(
+                    padding: EdgeInsets.all(10.0.dw),
+                    child: Text(
+                      homeDataModel[index].fileName,
+                      maxLines: 2,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          color: AppColors.black,
+                          fontSize: 13.dw),
                     ),
                   ),
-
-
-                  // ElevatedButton(
-                  //     onPressed: () {
-                  //       if(homeDataModel[index].fileName == "Catalogue Master"){
-                  //         Navigator.pushNamed(context, AppRoutes.cataloguePage);
-                  //       }
-                  //       // if(number == 2){
-                  //       //   Navigator.pushNamed(context, AppRoutes.complainHistoryPage);
-                  //       // }
-                  //       // if(number == 3){
-                  //       //   Navigator.pushNamed(context, AppRoutes.feedbackPage);
-                  //       // }
-                  //       // if(number == 4){
-                  //       //   Navigator.pushNamed(context, AppRoutes.newsletterPage);
-                  //       // }
-                  //     },
-                  //     style: ElevatedButton.styleFrom(
-                  //         backgroundColor: Colors.transparent,
-                  //         // elevation: 0,
-                  //         fixedSize: Size(600.dw, 50.dh)
-                  //     ),
-                  //     child: Text(
-                  //       homeDataModel[index].fileName,
-                  //       style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16.dw),
-                  //     )),
-                ),
-                Padding(
-                  padding: EdgeInsets.all(10.0.dw),
-                  child: Text(
-                    homeDataModel[index].fileName,
-                    maxLines: 2,
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                        fontWeight: FontWeight.bold,
-                        color: AppColors.black,
-                        fontSize: 13.dw),
-                  ),
-                ),
-              ],
+                ],
+              ),
             );
           }),
     );

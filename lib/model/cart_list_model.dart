@@ -19,6 +19,7 @@ class CartListModel with _$CartListModel{
     @JsonKey(name: "lead_time") @Default("") String leadTime,
     @JsonKey(name: "emp_cd") @Default("") String empCode,
     @JsonKey(name: "cart_date") @Default("") String cartDate,
+    @JsonKey(name: "image_path") @Default("") String imagePath,
   }) = _CartListModel;
 
   factory CartListModel.fromJson(Map<String, dynamic> json) => _$CartListModelFromJson(json);

@@ -51,7 +51,7 @@ class _CataloguePageState extends State<CataloguePage> {
   }
 
   Widget _buildLoading(List<CatalogueModel> catalogueModel) {
-    return const CircularProgressIndicator();
+    return const Center(child: CircularProgressIndicator());
   }
 
   Widget _buildContent(List<CatalogueModel> catalogueModel) {

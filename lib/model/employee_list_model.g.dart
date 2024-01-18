@@ -1,0 +1,21 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'employee_list_model.dart';
+
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+_$EmployeeListModelImpl _$$EmployeeListModelImplFromJson(
+        Map<String, dynamic> json) =>
+    _$EmployeeListModelImpl(
+      custCode: json['cust_code'] as String? ?? "",
+      name: json['name'] as String? ?? "",
+    );
+
+Map<String, dynamic> _$$EmployeeListModelImplToJson(
+        _$EmployeeListModelImpl instance) =>
+    <String, dynamic>{
+      'cust_code': instance.custCode,
+      'name': instance.name,
+    };

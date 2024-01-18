@@ -1,0 +1,14 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+part 'employee_list_model.g.dart';
+part 'employee_list_model.freezed.dart';
+
+@freezed
+class EmployeeListModel with _$EmployeeListModel{
+  const factory EmployeeListModel({
+    @JsonKey(name: "cust_code") @Default("") String custCode,
+    @JsonKey(name: "name") @Default("") String name,
+  }) = _EmployeeListModel;
+
+  factory EmployeeListModel.fromJson(Map<String, dynamic> json) => _$EmployeeListModelFromJson(json);
+}

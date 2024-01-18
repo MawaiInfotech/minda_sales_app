@@ -46,6 +46,8 @@ mixin _$CartListModel {
   String get empCode => throw _privateConstructorUsedError;
   @JsonKey(name: "cart_date")
   String get cartDate => throw _privateConstructorUsedError;
+  @JsonKey(name: "image_path")
+  String get imagePath => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -72,7 +74,8 @@ abstract class $CartListModelCopyWith<$Res> {
       @JsonKey(name: "order_dt") String orderDate,
       @JsonKey(name: "lead_time") String leadTime,
       @JsonKey(name: "emp_cd") String empCode,
-      @JsonKey(name: "cart_date") String cartDate});
+      @JsonKey(name: "cart_date") String cartDate,
+      @JsonKey(name: "image_path") String imagePath});
 }
 
 /// @nodoc
@@ -101,6 +104,7 @@ class _$CartListModelCopyWithImpl<$Res, $Val extends CartListModel>
     Object? leadTime = null,
     Object? empCode = null,
     Object? cartDate = null,
+    Object? imagePath = null,
   }) {
     return _then(_value.copyWith(
       cartNo: null == cartNo
@@ -155,6 +159,10 @@ class _$CartListModelCopyWithImpl<$Res, $Val extends CartListModel>
           ? _value.cartDate
           : cartDate // ignore: cast_nullable_to_non_nullable
               as String,
+      imagePath: null == imagePath
+          ? _value.imagePath
+          : imagePath // ignore: cast_nullable_to_non_nullable
+              as String,
     ) as $Val);
   }
 }
@@ -180,7 +188,8 @@ abstract class _$$CartListModelImplCopyWith<$Res>
       @JsonKey(name: "order_dt") String orderDate,
       @JsonKey(name: "lead_time") String leadTime,
       @JsonKey(name: "emp_cd") String empCode,
-      @JsonKey(name: "cart_date") String cartDate});
+      @JsonKey(name: "cart_date") String cartDate,
+      @JsonKey(name: "image_path") String imagePath});
 }
 
 /// @nodoc
@@ -207,6 +216,7 @@ class __$$CartListModelImplCopyWithImpl<$Res>
     Object? leadTime = null,
     Object? empCode = null,
     Object? cartDate = null,
+    Object? imagePath = null,
   }) {
     return _then(_$CartListModelImpl(
       cartNo: null == cartNo
@@ -261,6 +271,10 @@ class __$$CartListModelImplCopyWithImpl<$Res>
           ? _value.cartDate
           : cartDate // ignore: cast_nullable_to_non_nullable
               as String,
+      imagePath: null == imagePath
+          ? _value.imagePath
+          : imagePath // ignore: cast_nullable_to_non_nullable
+              as String,
     ));
   }
 }
@@ -281,7 +295,8 @@ class _$CartListModelImpl implements _CartListModel {
       @JsonKey(name: "order_dt") this.orderDate = "",
       @JsonKey(name: "lead_time") this.leadTime = "",
       @JsonKey(name: "emp_cd") this.empCode = "",
-      @JsonKey(name: "cart_date") this.cartDate = ""});
+      @JsonKey(name: "cart_date") this.cartDate = "",
+      @JsonKey(name: "image_path") this.imagePath = ""});
 
   factory _$CartListModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$CartListModelImplFromJson(json);
@@ -325,10 +340,13 @@ class _$CartListModelImpl implements _CartListModel {
   @override
   @JsonKey(name: "cart_date")
   final String cartDate;
+  @override
+  @JsonKey(name: "image_path")
+  final String imagePath;
 
   @override
   String toString() {
-    return 'CartListModel(cartNo: $cartNo, productCode: $productCode, description: $description, quantity: $quantity, rate: $rate, ammount: $ammount, orderQty: $orderQty, custCode: $custCode, netRate: $netRate, orderDate: $orderDate, leadTime: $leadTime, empCode: $empCode, cartDate: $cartDate)';
+    return 'CartListModel(cartNo: $cartNo, productCode: $productCode, description: $description, quantity: $quantity, rate: $rate, ammount: $ammount, orderQty: $orderQty, custCode: $custCode, netRate: $netRate, orderDate: $orderDate, leadTime: $leadTime, empCode: $empCode, cartDate: $cartDate, imagePath: $imagePath)';
   }
 
   @override
@@ -356,7 +374,9 @@ class _$CartListModelImpl implements _CartListModel {
                 other.leadTime == leadTime) &&
             (identical(other.empCode, empCode) || other.empCode == empCode) &&
             (identical(other.cartDate, cartDate) ||
-                other.cartDate == cartDate));
+                other.cartDate == cartDate) &&
+            (identical(other.imagePath, imagePath) ||
+                other.imagePath == imagePath));
   }
 
   @JsonKey(ignore: true)
@@ -375,7 +395,8 @@ class _$CartListModelImpl implements _CartListModel {
       orderDate,
       leadTime,
       empCode,
-      cartDate);
+      cartDate,
+      imagePath);
 
   @JsonKey(ignore: true)
   @override
@@ -393,19 +414,21 @@ class _$CartListModelImpl implements _CartListModel {
 
 abstract class _CartListModel implements CartListModel {
   const factory _CartListModel(
-      {@JsonKey(name: "cart_no") final int cartNo,
-      @JsonKey(name: "product_code") final String productCode,
-      @JsonKey(name: "description") final String description,
-      @JsonKey(name: "quantity") final String quantity,
-      @JsonKey(name: "rate") final String rate,
-      @JsonKey(name: "ammount") final String ammount,
-      @JsonKey(name: "order_qty") final String orderQty,
-      @JsonKey(name: "cust_code") final String custCode,
-      @JsonKey(name: "net_rate") final String netRate,
-      @JsonKey(name: "order_dt") final String orderDate,
-      @JsonKey(name: "lead_time") final String leadTime,
-      @JsonKey(name: "emp_cd") final String empCode,
-      @JsonKey(name: "cart_date") final String cartDate}) = _$CartListModelImpl;
+          {@JsonKey(name: "cart_no") final int cartNo,
+          @JsonKey(name: "product_code") final String productCode,
+          @JsonKey(name: "description") final String description,
+          @JsonKey(name: "quantity") final String quantity,
+          @JsonKey(name: "rate") final String rate,
+          @JsonKey(name: "ammount") final String ammount,
+          @JsonKey(name: "order_qty") final String orderQty,
+          @JsonKey(name: "cust_code") final String custCode,
+          @JsonKey(name: "net_rate") final String netRate,
+          @JsonKey(name: "order_dt") final String orderDate,
+          @JsonKey(name: "lead_time") final String leadTime,
+          @JsonKey(name: "emp_cd") final String empCode,
+          @JsonKey(name: "cart_date") final String cartDate,
+          @JsonKey(name: "image_path") final String imagePath}) =
+      _$CartListModelImpl;
 
   factory _CartListModel.fromJson(Map<String, dynamic> json) =
       _$CartListModelImpl.fromJson;
@@ -449,6 +472,9 @@ abstract class _CartListModel implements CartListModel {
   @override
   @JsonKey(name: "cart_date")
   String get cartDate;
+  @override
+  @JsonKey(name: "image_path")
+  String get imagePath;
   @override
   @JsonKey(ignore: true)
   _$$CartListModelImplCopyWith<_$CartListModelImpl> get copyWith =>

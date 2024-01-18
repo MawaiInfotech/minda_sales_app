@@ -148,7 +148,7 @@ class _CartPageState extends State<CartPage> {
               style: TextStyle(
                   color: (user.value ==
                       "Select User")
-                      ? AppColors.grey
+                      ? AppColors.grey.shade700
                       : AppColors.black),
             ),
           ),
@@ -270,7 +270,7 @@ class _CartPageState extends State<CartPage> {
                 crossAxisAlignment: CrossAxisAlignment.center,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  _buildImageRow(),
+                  _buildImageRow(model,index),
                   SizedBox(width: 20.dw,),
                   _buildDetailsColumn(model,index)
                 ],
@@ -282,12 +282,12 @@ class _CartPageState extends State<CartPage> {
     );
   }
 
-  _buildImageRow() {
+  _buildImageRow(List<CartListModel> model,int index) {
     return SizedBox(
       width: 100.dw,
       height: 120.dw,
-      child: Image.asset(
-        "assets/images/silcaman.jpg",
+      child: Image.network(
+        model[index].imagePath,
         alignment: Alignment.center,
         fit: BoxFit.scaleDown,
         //   height: 200.dw,
@@ -410,7 +410,7 @@ class _CartPageState extends State<CartPage> {
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
             Text("Total(INR): ",style: TextStyle(fontSize: 13.dw),),
-             Text(model.totalAmount,style: const TextStyle(fontWeight: FontWeight.w500),),
+             Text(model.totalAmount,style:  TextStyle(fontWeight: FontWeight.w600,fontSize: 15.dw),),
           ],),
            Align(alignment:Alignment.centerRight,child: Text("*Excluding GST",style: TextStyle(color: AppColors.red,fontSize: 12.dw),)),
           RichText(

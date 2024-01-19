@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:minda_sales/bloc/cart_bloc.dart';
+import 'package:minda_sales/bloc/cart_employee_list_bloc.dart';
 import 'package:minda_sales/bloc/remove_cart_item_bloc.dart';
+import 'package:minda_sales/model/cart_employee_list_model.dart';
 import 'package:minda_sales/model/cart_list_model.dart';
 import 'package:minda_sales/model/cart_model.dart';
 import 'package:minda_sales/services/product_service.dart';
+import 'package:minda_sales/state/cart_employee_list_state.dart';
 import 'package:minda_sales/state/cart_state.dart';
 import 'package:provider/provider.dart';
 
@@ -30,11 +33,14 @@ class _CartPageState extends State<CartPage> {
 
   late RemoveCartItemBloc removeCartItemBloc;
 
+  late CartEmployeeListBloc cartEmployeeListBloc;
+
   var token;
-  var userId;
+  var empCode;
 
 
   ValueNotifier<String> user = ValueNotifier("Select User");
+  ValueNotifier<String> custCode = ValueNotifier("");
 
   List userName = ["Anurag","Abhishek","Madhur","Shilpi","Ujjval"];
 
@@ -45,10 +51,13 @@ class _CartPageState extends State<CartPage> {
     productService = Provider.of<ProductService>(context, listen: false);
     final loginService = Provider.of<LoginService>(context, listen: false);
     token = loginService.getCurrentUser!.token!;
-    userId = loginService.getCurrentUser!.userId!;
+    empCode = loginService.getCurrentUser!.userId!;
     cartBloc = CartBloc(productService);
-    cartBloc.init(token, userId);
+   // cartBloc.init(token, userId);
     removeCartItemBloc = RemoveCartItemBloc(productService);
+
+    cartEmployeeListBloc = CartEmployeeListBloc(productService);
+    cartEmployeeListBloc.init(token, empCode);
   }
 
   @override
@@ -80,7 +89,7 @@ class _CartPageState extends State<CartPage> {
       body:  Column(
         children: [
           _buildHeadingMainText("My Cart"),
-          _buildUserDropdown(),
+          _buildCartEmployeeListBody(),
           Expanded(
             child: ListView.builder(
               shrinkWrap: true,
@@ -117,10 +126,28 @@ class _CartPageState extends State<CartPage> {
     );
   }
 
-  _buildUserDropdown(){
+  _buildCartEmployeeListBody(){
+    return BlocConsumer<CartEmployeeListBloc, CartEmployeeListState>(
+      bloc: cartEmployeeListBloc,
+      listener: (_, state){},
+      builder: (_, state){
+        return state.when(
+            loading: _buildEmployeeLoading,
+            content: _buildEmployeeContent,
+            success: _buildEmployeeContent,
+            failed: (form, __) => _buildEmployeeContent(form));
+      },
+    );
+  }
+
+  Widget _buildEmployeeLoading(List<CartEmployeeListModel> model){
+    return const Center(child: CircularProgressIndicator(),);
+  }
+
+  Widget _buildEmployeeContent(List<CartEmployeeListModel> model){
     return InkWell(
       onTap: (){
-        _buildUserListDialog();
+        _buildUserListDialog(model);
       },
       child: Container(
         width: ScreenSizeConfig.getFullWidth,
@@ -157,8 +184,9 @@ class _CartPageState extends State<CartPage> {
     );
   }
 
-  Future<void> _buildUserListDialog() {
-    //  final listNotifier = SearchableListNotifier(model);
+
+  Future<void> _buildUserListDialog(List<CartEmployeeListModel> model) {
+    final listNotifier = SearchableEmployeeListNotifier(model);
     return showDialog(
         context: context,
         builder: (context) {
@@ -176,7 +204,7 @@ class _CartPageState extends State<CartPage> {
                   TextStyle(fontSize: 16.dw, fontWeight: FontWeight.w500),
                 ),
                 TextFormField(
-                  //   onChanged: listNotifier.filterBasedOn,
+                  onChanged: listNotifier.filterBasedOn,
                   decoration:  InputDecoration(
                       hintText: "search here...",
                       hintStyle: TextStyle(fontSize: 14.dw),
@@ -191,11 +219,11 @@ class _CartPageState extends State<CartPage> {
             content: SizedBox(
                 width: ScreenSizeConfig.getFullWidth,
                 height: 200.dw,
-                child:ValueListenableBuilder<String>(
-                    valueListenable: user,
+                child:ValueListenableBuilder<List<CartEmployeeListModel>>(
+                    valueListenable: listNotifier,
                     builder: (context, list, widget){
                       return ListView.builder(
-                          itemCount: userName.length,
+                          itemCount: list.length,
                           shrinkWrap: true,
                           itemBuilder: (context, index) {
                             return Column(
@@ -203,14 +231,14 @@ class _CartPageState extends State<CartPage> {
                               children: [
                                 InkWell(
                                   onTap: () {
-                                    user.value = userName[index];
-
-
+                                    user.value = list[index].customerName;
+                                    custCode.value = list[index].custCode;
                                     Navigator.pop(context);
+                                    cartBloc.init(token, empCode, custCode.value);
                                   },
                                   child: Padding(
                                     padding: EdgeInsets.all(5.0.dw),
-                                    child: Text(userName[index],style: TextStyle(fontSize: 15.dw),),
+                                    child: Text(list[index].customerName,style: TextStyle(fontSize: 15.dw),),
                                   ),
                                 ),
                                 Padding(
@@ -383,7 +411,7 @@ class _CartPageState extends State<CartPage> {
   }
 
   _removeItem(List<CartListModel> model, int index) async {
-    await removeCartItemBloc.init(token, userId, model[index].cartNo.toString());
+    await removeCartItemBloc.init(token, empCode, model[index].cartNo.toString());
     final state= removeCartItemBloc.state;
     state.maybeWhen(
         success: (model, message){
@@ -395,7 +423,7 @@ class _CartPageState extends State<CartPage> {
         orElse: (){
 
         });
-    cartBloc.init(token, userId);
+    cartBloc.init(token, empCode,custCode.value);
   }
 
 
@@ -432,5 +460,23 @@ class _CartPageState extends State<CartPage> {
         ],
       ),
     );
+  }
+}
+
+class SearchableEmployeeListNotifier extends ValueNotifier<List<CartEmployeeListModel>> {
+  SearchableEmployeeListNotifier(super.value) {
+    initialValue = value;
+    print("INITIAL VALUE WAS $value");
+  }
+
+  late List<CartEmployeeListModel> initialValue;
+
+  void filterBasedOn(String query) {
+    if (query.isEmpty) {
+      value = initialValue;
+    } else {
+      value = initialValue.where((e) => e.customerName.toLowerCase().startsWith(query)).toList();
+    }
+    notifyListeners();
   }
 }

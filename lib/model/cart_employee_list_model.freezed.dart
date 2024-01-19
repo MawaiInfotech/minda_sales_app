@@ -1,0 +1,189 @@
+// coverage:ignore-file
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint
+// ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
+
+part of 'cart_employee_list_model.dart';
+
+// **************************************************************************
+// FreezedGenerator
+// **************************************************************************
+
+T _$identity<T>(T value) => value;
+
+final _privateConstructorUsedError = UnsupportedError(
+    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#custom-getters-and-methods');
+
+CartEmployeeListModel _$CartEmployeeListModelFromJson(
+    Map<String, dynamic> json) {
+  return _CartEmployeeListModel.fromJson(json);
+}
+
+/// @nodoc
+mixin _$CartEmployeeListModel {
+  @JsonKey(name: "cust_code")
+  String get custCode => throw _privateConstructorUsedError;
+  @JsonKey(name: "customer_name")
+  String get customerName => throw _privateConstructorUsedError;
+
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  @JsonKey(ignore: true)
+  $CartEmployeeListModelCopyWith<CartEmployeeListModel> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $CartEmployeeListModelCopyWith<$Res> {
+  factory $CartEmployeeListModelCopyWith(CartEmployeeListModel value,
+          $Res Function(CartEmployeeListModel) then) =
+      _$CartEmployeeListModelCopyWithImpl<$Res, CartEmployeeListModel>;
+  @useResult
+  $Res call(
+      {@JsonKey(name: "cust_code") String custCode,
+      @JsonKey(name: "customer_name") String customerName});
+}
+
+/// @nodoc
+class _$CartEmployeeListModelCopyWithImpl<$Res,
+        $Val extends CartEmployeeListModel>
+    implements $CartEmployeeListModelCopyWith<$Res> {
+  _$CartEmployeeListModelCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? custCode = null,
+    Object? customerName = null,
+  }) {
+    return _then(_value.copyWith(
+      custCode: null == custCode
+          ? _value.custCode
+          : custCode // ignore: cast_nullable_to_non_nullable
+              as String,
+      customerName: null == customerName
+          ? _value.customerName
+          : customerName // ignore: cast_nullable_to_non_nullable
+              as String,
+    ) as $Val);
+  }
+}
+
+/// @nodoc
+abstract class _$$CartEmployeeListModelImplCopyWith<$Res>
+    implements $CartEmployeeListModelCopyWith<$Res> {
+  factory _$$CartEmployeeListModelImplCopyWith(
+          _$CartEmployeeListModelImpl value,
+          $Res Function(_$CartEmployeeListModelImpl) then) =
+      __$$CartEmployeeListModelImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call(
+      {@JsonKey(name: "cust_code") String custCode,
+      @JsonKey(name: "customer_name") String customerName});
+}
+
+/// @nodoc
+class __$$CartEmployeeListModelImplCopyWithImpl<$Res>
+    extends _$CartEmployeeListModelCopyWithImpl<$Res,
+        _$CartEmployeeListModelImpl>
+    implements _$$CartEmployeeListModelImplCopyWith<$Res> {
+  __$$CartEmployeeListModelImplCopyWithImpl(_$CartEmployeeListModelImpl _value,
+      $Res Function(_$CartEmployeeListModelImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? custCode = null,
+    Object? customerName = null,
+  }) {
+    return _then(_$CartEmployeeListModelImpl(
+      custCode: null == custCode
+          ? _value.custCode
+          : custCode // ignore: cast_nullable_to_non_nullable
+              as String,
+      customerName: null == customerName
+          ? _value.customerName
+          : customerName // ignore: cast_nullable_to_non_nullable
+              as String,
+    ));
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$CartEmployeeListModelImpl implements _CartEmployeeListModel {
+  const _$CartEmployeeListModelImpl(
+      {@JsonKey(name: "cust_code") this.custCode = "",
+      @JsonKey(name: "customer_name") this.customerName = ""});
+
+  factory _$CartEmployeeListModelImpl.fromJson(Map<String, dynamic> json) =>
+      _$$CartEmployeeListModelImplFromJson(json);
+
+  @override
+  @JsonKey(name: "cust_code")
+  final String custCode;
+  @override
+  @JsonKey(name: "customer_name")
+  final String customerName;
+
+  @override
+  String toString() {
+    return 'CartEmployeeListModel(custCode: $custCode, customerName: $customerName)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$CartEmployeeListModelImpl &&
+            (identical(other.custCode, custCode) ||
+                other.custCode == custCode) &&
+            (identical(other.customerName, customerName) ||
+                other.customerName == customerName));
+  }
+
+  @JsonKey(ignore: true)
+  @override
+  int get hashCode => Object.hash(runtimeType, custCode, customerName);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$CartEmployeeListModelImplCopyWith<_$CartEmployeeListModelImpl>
+      get copyWith => __$$CartEmployeeListModelImplCopyWithImpl<
+          _$CartEmployeeListModelImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$CartEmployeeListModelImplToJson(
+      this,
+    );
+  }
+}
+
+abstract class _CartEmployeeListModel implements CartEmployeeListModel {
+  const factory _CartEmployeeListModel(
+          {@JsonKey(name: "cust_code") final String custCode,
+          @JsonKey(name: "customer_name") final String customerName}) =
+      _$CartEmployeeListModelImpl;
+
+  factory _CartEmployeeListModel.fromJson(Map<String, dynamic> json) =
+      _$CartEmployeeListModelImpl.fromJson;
+
+  @override
+  @JsonKey(name: "cust_code")
+  String get custCode;
+  @override
+  @JsonKey(name: "customer_name")
+  String get customerName;
+  @override
+  @JsonKey(ignore: true)
+  _$$CartEmployeeListModelImplCopyWith<_$CartEmployeeListModelImpl>
+      get copyWith => throw _privateConstructorUsedError;
+}

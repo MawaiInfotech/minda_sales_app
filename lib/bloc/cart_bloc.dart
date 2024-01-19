@@ -10,10 +10,10 @@ class CartBloc extends Cubit<CartState>{
 
   final ProductService productService;
 
-  void init(String token, String userId)async{
+  void init(String token, String userId, String custCode)async{
     emit(CartState.loading(state.cartModel));
     try{
-      final cartList = await productService.getCartList(token, userId);
+      final cartList = await productService.getCartList(token, userId,custCode);
       emit(CartState.content(cartList!));
     }on ApiError catch(error){
       emit(CartState.failed(state.cartModel,  error.message));

@@ -74,6 +74,7 @@ class _ProductPageState extends State<ProductPage> {
   ];
 
   ValueNotifier<String> user = ValueNotifier("Select User");
+  ValueNotifier<String> custCode = ValueNotifier("");
 
   List userName = ["Anurag","Abhishek","Madhur","Shilpi","Ujjval"];
 
@@ -378,6 +379,7 @@ class _ProductPageState extends State<ProductPage> {
                                 InkWell(
                                   onTap: () {
                                     user.value = list[index].name;
+                                    custCode.value = list[index].custCode;
                                     Navigator.pop(context);
                                   },
                                   child: Padding(
@@ -552,13 +554,15 @@ class _ProductPageState extends State<ProductPage> {
   _applyAddToCart(List<ProductListModel> model,int index) async {
     final data = {
       "token": token,
-      "user_id": userId,
+      "emp_code": userId,
+      "cust_code" : custCode.value,
       "product_code": model[index].partNo,
       "description": model[index].description,
       "quantity":_controllers[index].text,
       "rate": model[index].mainPrice,
       "moq": model[index].moq
     };
+    //print(data);
     await addToCartBloc.init(data);
     _controllers[index].clear();
     final state= addToCartBloc.state;

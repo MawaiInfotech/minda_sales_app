@@ -138,6 +138,9 @@ class _HomePageState extends State<HomePage> {
                 if(homeDataModel[index].fileName == "Catalogue Master"){
                           Navigator.pushNamed(context, AppRoutes.cataloguePage);
                         }
+                if(homeDataModel[index].fileName == "Newletter Master"){
+                  Navigator.pushNamed(context, AppRoutes.newsletterPage);
+                }
               },
               child: Column(
                 children: [

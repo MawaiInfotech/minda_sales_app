@@ -9,6 +9,7 @@ import 'package:minda_sales/model/product_list_model.dart';
 import 'package:minda_sales/model/sub_category_model.dart';
 import 'package:minda_sales/prefbox.dart';
 import '../error/api_error.dart';
+import '../model/cart_employee_list_model.dart';
 import 'constant.dart';
 import 'package:http/http.dart' as http;
 
@@ -93,11 +94,12 @@ class ProductService {
 
   }
 
-  Future<CartModel?> getCartList(String token,String userId) async {
+  Future<CartModel?> getCartList(String token,String userId,String custCode) async {
     const url = '${root}product/cartview';
     final body = {
       "token" : token,
-      "user_id" : userId
+      "emp_code" : userId,
+      "cust_code" : custCode
     };
     try {
       final response = await http.post(Uri.parse(url), headers: headers, body: json.encode(body));
@@ -150,6 +152,25 @@ class ProductService {
       if (responseBody['status'] == true) {
         final itemList = responseBody['data'] as List;
         return itemList.map((e) => EmployeeListModel.fromJson(e)).toList();
+      }
+    } catch (e) {
+      _handleError(e);
+    }
+    return [];
+  }
+
+  Future<List<CartEmployeeListModel>> getCartEmployeeListData(String token, String empCode) async {
+    const url = '${root}product/cartviewshow';
+    final body = {
+      "token" : token,
+      "emp_code" : empCode,
+    };
+    try {
+      final response = await http.post(Uri.parse(url), headers: headers, body: json.encode(body));
+      final responseBody = json.decode(response.body);
+      if (responseBody['status'] == true) {
+        final itemList = responseBody['data'] as List;
+        return itemList.map((e) => CartEmployeeListModel.fromJson(e)).toList();
       }
     } catch (e) {
       _handleError(e);

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:minda_sales/bloc/cart_bloc.dart';
 import 'package:minda_sales/bloc/cart_employee_list_bloc.dart';
+import 'package:minda_sales/bloc/order_confirm_bloc.dart';
 import 'package:minda_sales/bloc/remove_cart_item_bloc.dart';
 import 'package:minda_sales/model/cart_employee_list_model.dart';
 import 'package:minda_sales/model/cart_list_model.dart';
@@ -35,6 +36,8 @@ class _CartPageState extends State<CartPage> {
 
   late CartEmployeeListBloc cartEmployeeListBloc;
 
+  late OrderConfirmBloc orderConfirmBloc;
+
   var token;
   var empCode;
 
@@ -42,7 +45,6 @@ class _CartPageState extends State<CartPage> {
   ValueNotifier<String> user = ValueNotifier("Select User");
   ValueNotifier<String> custCode = ValueNotifier("");
 
-  List userName = ["Anurag","Abhishek","Madhur","Shilpi","Ujjval"];
 
 
   @override
@@ -58,6 +60,7 @@ class _CartPageState extends State<CartPage> {
 
     cartEmployeeListBloc = CartEmployeeListBloc(productService);
     cartEmployeeListBloc.init(token, empCode);
+    orderConfirmBloc = OrderConfirmBloc(productService);
   }
 
   @override
@@ -292,7 +295,6 @@ class _CartPageState extends State<CartPage> {
         child: Padding(
           padding: EdgeInsets.symmetric(vertical: 10.dw, horizontal: 5.dw),
           child: Column(
-            //   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
               Row(
                 crossAxisAlignment: CrossAxisAlignment.center,
@@ -423,7 +425,8 @@ class _CartPageState extends State<CartPage> {
         orElse: (){
 
         });
-    cartBloc.init(token, empCode,custCode.value);
+    cartBloc.init(token,empCode,custCode.value);
+    cartEmployeeListBloc.init(token, empCode);
   }
 
 
@@ -455,18 +458,39 @@ class _CartPageState extends State<CartPage> {
             ),
           ),
           ElevatedButton(
-              onPressed: (){},
+              onPressed: (){
+             _applyOrder();
+              },
               child: const Center(child: Text("Proceed",)))
         ],
       ),
     );
+  }
+
+  _applyOrder() async {
+
+    //print(data);
+    await orderConfirmBloc.init(token, empCode, custCode.value);
+    final state= orderConfirmBloc.state;
+    state.maybeWhen(
+        success: (model, message){
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message!, style: const TextStyle(color: Colors.white),)));
+        },
+        failed: (model, message){
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
+        },
+        orElse: (){
+
+        });
+    cartBloc.init(token, empCode, custCode.value);
+    cartEmployeeListBloc.init(token, empCode);
   }
 }
 
 class SearchableEmployeeListNotifier extends ValueNotifier<List<CartEmployeeListModel>> {
   SearchableEmployeeListNotifier(super.value) {
     initialValue = value;
-    print("INITIAL VALUE WAS $value");
+  //  print("INITIAL VALUE WAS $value");
   }
 
   late List<CartEmployeeListModel> initialValue;

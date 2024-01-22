@@ -101,9 +101,10 @@ class ProductService {
       "emp_code" : userId,
       "cust_code" : custCode
     };
+    final response = await http.post(Uri.parse(url), headers: headers, body: json.encode(body));
+    final responseBody = json.decode(response.body);
     try {
-      final response = await http.post(Uri.parse(url), headers: headers, body: json.encode(body));
-      final responseBody = json.decode(response.body);
+
       if (responseBody['status'] == true) {
         return CartModel.fromJson(responseBody);
       }
@@ -111,7 +112,7 @@ class ProductService {
       _handleError(e);
     }
    // return [];
-    return null;
+    return const CartModel();
   }
 
   Future<String?> removeCartItem(String token, String userId, String cartId)async{
@@ -176,6 +177,33 @@ class ProductService {
       _handleError(e);
     }
     return [];
+  }
+
+  Future<String?> orderConfirmation(String token, String empCode, String custCode)async{
+    const url = "${root}order/confirmation";
+    final body = {
+      "token" : token,
+      "emp_code" : empCode,
+      "cust_code" : custCode
+    };
+     print(body);
+    final response = await http.post(Uri.parse(url),body: json.encode(body), headers: headers);
+    print(response);
+    try{
+      final responseBody = json.decode(response.body);
+      if(responseBody["status"] == true){
+
+        return responseBody["message"];
+      }else{
+        throw ApiError.fromResponse(responseBody["message"]);
+      }
+    }catch(e){
+      print(e);
+      _handleError(e);
+    }
+    return null;
+    // return const ApplyBiddingModel();
+
   }
 
   _handleError(var e) {

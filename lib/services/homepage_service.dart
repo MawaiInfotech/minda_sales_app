@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'package:minda_sales/model/catalogue_model.dart';
 import 'package:minda_sales/model/dashboard_model.dart';
+import 'package:minda_sales/model/newletter_model.dart';
 import 'package:minda_sales/prefbox.dart';
 import '../error/api_error.dart';
 import 'constant.dart';
@@ -34,6 +35,27 @@ class HomePageService {
       if (responseBody['status'] == true) {
         final itemList = responseBody['data'] as List;
         return itemList.map((e) => CatalogueModel.fromJson(e)).toList();
+      }
+    } catch (e) {
+      _handleError(e);
+    }
+    return [];
+  }
+
+  Future<List<NewletterModel>> getNewletterData(String token, String fromDate, String toDate) async {
+    const url = '${root}dashboard/newletter';
+    final body = {
+      "token" : token,
+      "from_date" : fromDate,
+      "to_date" : toDate
+    };
+    try {
+      final response = await http.post(Uri.parse(url), headers: headers,body: json.encode(body));
+
+      final responseBody = json.decode(response.body);
+      if (responseBody['status'] == true) {
+        final itemList = responseBody['data'] as List;
+        return itemList.map((e) => NewletterModel.fromJson(e)).toList();
       }
     } catch (e) {
       _handleError(e);

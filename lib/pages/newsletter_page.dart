@@ -1,5 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:intl/intl.dart';
+import 'package:minda_sales/bloc/newletter_bloc.dart';
+import 'package:minda_sales/model/newletter_model.dart';
+import 'package:minda_sales/state/newletter_state.dart';
+import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
 
+import '../services/homepage_service.dart';
+import '../services/login_service.dart';
 import '../themes/app_colors.dart';
 import '../utils/screen_size_config.dart';
 import '../widgets/app_top_bar.dart';
@@ -13,179 +22,64 @@ class NewsletterPage extends StatefulWidget {
 
 class _NewsletterPageState extends State<NewsletterPage> {
 
-  final List<String> _monthList = [
-    "January",
-    "February",
-    "March",
-    "April",
-    "May",
-    "June",
-    "July",
-    "August",
-    "September",
-    "October",
-    "November",
-    "December"
-  ];
+  TextEditingController startDateInput = TextEditingController();
+  TextEditingController endDateInput = TextEditingController();
 
-  List name = [
-    "NEWSLETTER DEC 2022",
-    "NEWSLETTER JAN 2023",
-    "NEWSLETTER FEB 2023",
-    "NEWSLETTER MAR 2023",
-    "NEWSLETTER APR 2023",
-    "NEWSLETTER MAY 2023",
-    "NEWSLETTER JUN 2023",
-    "NEWSLETTER JUL 2023",
-    "NEWSLETTER AUG 2023",
-    "NEWSLETTER SEP 2023",
-    "NEWSLETTER OCT 2023",
-    "NEWSLETTER NOV 2023",
-  ];
+  late NewletterBloc newletterBloc;
 
-  final List<String> _yearList = [];
-  late int selectedMonthIndex;
-  late int selectedYearIndex;
-  String selectedMonth = "";
-  String selectedYear = "";
-
+  var token;
   @override
   void initState() {
-    for (int i = 2000; i <= 2024; i++) {
-      _yearList.add(i.toString());
-    }
-    selectedMonthIndex = 0;
-    selectedYearIndex = _yearList.indexOf(2024.toString());
-    WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
-      setState(() {
-        selectedMonth = _monthList[selectedMonthIndex];
-        selectedYear = _yearList[selectedYearIndex];
-      });
-    });
-    print(selectedMonth);
-    print(selectedMonthIndex);
     super.initState();
+    final homePageService = Provider.of<HomePageService>(context, listen: false);
+    final loginService = Provider.of<LoginService>(context, listen: false);
+    token = loginService.getCurrentUser!.token!;
+    newletterBloc = NewletterBloc(homePageService);
+    newletterBloc.init(token, "", "");
   }
+
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: const AppTopBar(),
-      body: SingleChildScrollView(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.start,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _buildHeadingText("Newsletter"),
-            _buildMonthYearDropdown(),
-            _buildNewsletterList()
-          ],
-        ),
-      ),
+      body: _buildBody()
     );
   }
 
-  _buildMonthYearDropdown(){
-    return Padding(
-      padding:  EdgeInsets.symmetric(horizontal: 10.0.dw),
-      child: Row(
+  _buildBody() {
+    return BlocConsumer<NewletterBloc, NewletterState>(
+      bloc: newletterBloc,
+      listener: (_, state) {},
+      builder: (_, state) {
+        return state.when(
+            loading: _buildLoading,
+            content: _buildContent,
+            success: _buildContent,
+            failed: (form, __) => _buildContent(form));
+      },
+    );
+  }
 
+  Widget _buildLoading(List<NewletterModel> model) {
+    return const Center(child: CircularProgressIndicator());
+  }
+
+  Widget _buildContent(List<NewletterModel> model){
+    return SingleChildScrollView(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Expanded(
-            child: Container(
-              width: ScreenSizeConfig.getFullWidth,
-              margin: EdgeInsets.all(10.dw),
-              padding: EdgeInsets.all(1.dw),
-              decoration:BoxDecoration(
-                  borderRadius: BorderRadius.circular(10.dw),
-                  gradient: LinearGradient(
-                      begin: Alignment.bottomLeft,
-                      end: Alignment.topRight,
-                      colors: [
-                        AppColors.blue,
-                        AppColors.orangeShade300
-                      ])),
-              child: Container(
-               // width: 160.dw,
-                height: 50.dh,
-                padding: EdgeInsets.symmetric(horizontal: 10.dw),
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(10.dw),
-                  color: AppColors.white
-                ),
-                child: DropdownButton<String>(
-                  isExpanded: true,
-                  underline: Container(),
-                  items: _monthList.map((e){
-                    return DropdownMenuItem<String>(
-                        value: e,
-                        child: Text(e,style: TextStyle(fontSize: 14.dw),)
-                    );
-
-                  }).toList(),
-                  value: selectedMonth,
-                  onChanged: (val){
-                    setState(() {
-                      selectedMonthIndex  = _monthList.indexOf(val!);
-                      selectedMonth = val;
-                      print(selectedMonth);
-                    });
-                  },
-                ),
-              ),
-            ),
-          ),
-           SizedBox(width: 10.dw),
-          Expanded(
-            child: Container(
-              width: ScreenSizeConfig.getFullWidth,
-              margin: EdgeInsets.all(10.dw),
-              padding: EdgeInsets.all(1.dw),
-              decoration:BoxDecoration(
-                  borderRadius: BorderRadius.circular(10.dw),
-                  gradient: LinearGradient(
-                      begin: Alignment.bottomLeft,
-                      end: Alignment.topRight,
-                      colors: [
-                        AppColors.blue,
-                        AppColors.orangeShade300
-                      ])),
-              child: Container(
-                height: 50.dh,
-                padding: EdgeInsets.symmetric(horizontal: 10.dw),
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(10.dw),
-                  color: AppColors.white
-                ),
-                child: DropdownButton<String>(
-                  isExpanded: true,
-                  underline: Container(),
-                  items: _yearList.map((e){
-                    return DropdownMenuItem<String>(
-                        value: e,
-                        child:  Text(e,style: TextStyle(fontSize: 14.dw),)
-                    );
-
-                  }).toList(),
-                  value: selectedYear,
-                  onChanged: (val){
-                    setState(() {
-                      selectedYear = val!;
-                      print(selectedYear);
-                    });
-                  },
-                ),
-              ),
-            ),
-          ),
-          SizedBox(width: 20.dw,),
-          Icon(Icons.filter_alt,size: 35.dw,)
+          _buildHeadingText("Newsletter"),
+          _buildDateInputRow(),
+          _buildNewsletterList(model)
         ],
       ),
     );
   }
+
+
 
   _buildHeadingText(String title){
     return Padding(
@@ -209,49 +103,198 @@ class _NewsletterPageState extends State<NewsletterPage> {
     );
   }
 
-  _buildNewsletterList(){
+  _buildDateInputRow(){
+    return Padding(
+      padding:  EdgeInsets.all(10.dw),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+        children: [
+          _buildStartDateContainer("From Date", startDateInput),
+          SizedBox(width: 20.dw,),
+          _buildEndDateContainer("To Date", endDateInput),
+        ],
+      ),
+    );
+  }
+
+
+  _buildStartDateContainer(String hintText, TextEditingController controller){
+    return  Flexible(
+      child: Container(
+        width: ScreenSizeConfig.getFullWidth,
+        padding: EdgeInsets.all(1.5.dw),
+        decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(10.dw),
+            gradient: LinearGradient(
+                begin: Alignment.bottomLeft,
+                end: Alignment.topRight,
+                colors: [AppColors.blue, AppColors.orangeShade300])),
+        child: Container(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(10.dw),
+            color: AppColors.white
+          ),
+          child: TextFormField(
+            cursorColor: AppColors.black,
+            controller: controller,
+            decoration: InputDecoration(
+               // contentPadding: EdgeInsets.all(10.dw),
+                hintText: hintText,
+                border: InputBorder.none,
+                filled: true,
+                suffixIcon: const Icon(
+                  Icons.calendar_month,
+                ),
+               ),
+            readOnly: true,
+            onTap: () async {
+              DateTime? pickedDate = await showDatePicker(
+                context: context, initialDate: DateTime.now(),
+                firstDate: DateTime(2000),
+                lastDate: DateTime
+                    .now(), //DateTime.now() - not to allow to choose after today.
+              );
+              if (pickedDate != null) {
+                //  print(pickedDate);  pickedDate output format => 2021-03-10 00:00:00.000
+                String formattedDate =
+                DateFormat('yyyy-MM-dd').format(pickedDate);
+                //  print(formattedDate); //formatted date output using intl package =>  2021-03-16
+
+                setState(() {
+                  startDateInput.text =
+                      formattedDate; //set output date to TextField value.
+                });
+                if(startDateInput.text.isNotEmpty && endDateInput.text.isNotEmpty){
+                  newletterBloc.init(token, startDateInput.text, endDateInput.text);
+                }
+              } else {
+                // print("Date is not selected");
+              }
+            },
+          ),
+        ),
+      ),
+    );
+  }
+
+  _buildEndDateContainer(String hintText, TextEditingController controller){
+    return  Flexible(
+      child: Container(
+        width: ScreenSizeConfig.getFullWidth,
+        padding: EdgeInsets.all(1.5.dw),
+        decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(10.dw),
+            gradient: LinearGradient(
+                begin: Alignment.bottomLeft,
+                end: Alignment.topRight,
+                colors: [AppColors.blue, AppColors.orangeShade300])),
+        child: Container(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(10.dw),
+            color: AppColors.white
+          ),
+          child: TextFormField(
+            cursorColor: AppColors.black,
+            controller: controller,
+            decoration: InputDecoration(
+                hintText: hintText,
+                suffixIcon: const Icon(
+                  Icons.calendar_month,
+                ),
+                filled: true,
+              border: InputBorder.none
+               ),
+            readOnly: true,
+            onTap: () async {
+              DateTime? pickedDate = await showDatePicker(
+                context: context, initialDate: DateTime.now(),
+                firstDate: DateTime(2000),
+                lastDate: DateTime
+                    .now(), //DateTime.now() - not to allow to choose after today.
+              );
+              if (pickedDate != null) {
+                //  print(pickedDate);  pickedDate output format => 2021-03-10 00:00:00.000
+                String formattedDate =
+                DateFormat('yyyy-MM-dd').format(pickedDate);
+                //  print(formattedDate); //formatted date output using intl package =>  2021-03-16
+
+                setState(() {
+                  endDateInput.text =
+                      formattedDate; //set output date to TextField value.
+                });
+                if(startDateInput.text.isNotEmpty && endDateInput.text.isNotEmpty){
+                  newletterBloc.init(token, startDateInput.text, endDateInput.text);
+                }
+              } else {
+                // print("Date is not selected");
+              }
+            },
+          ),
+        ),
+      ),
+    );
+  }
+
+  _buildNewsletterList(List<NewletterModel> model){
     return ListView.builder(
-      itemCount: name.length,
+      itemCount: model.length,
       shrinkWrap: true,
       physics: const ScrollPhysics(),
       itemBuilder: (BuildContext context, int index) {
         return Container(
           width: ScreenSizeConfig.getFullWidth,
           margin: EdgeInsets.all(10.dw),
-
-          decoration:BoxDecoration(
+          decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(5.dw),
               gradient: LinearGradient(
                   begin: Alignment.bottomLeft,
                   end: Alignment.topRight,
-                  colors: [
-                    AppColors.blue,
-                    AppColors.orangeShade300
-                  ])),
+                  colors: [AppColors.blue, AppColors.orangeShade300])),
           child: Card(
             margin: EdgeInsets.all(1.5.dw),
             color: AppColors.grey.shade100,
             child: Padding(
-              padding:  EdgeInsets.all(8.0.dw),
+              padding: EdgeInsets.all(8.0.dw),
               child: Row(
                 children: [
-                  _buildImage(),
+                  Image.asset(
+                    "assets/images/boy.png",
+                    height: 50.dw,
+                    width: 50.dw,
+                  ),
                   Expanded(
                     child: Padding(
-                      padding:  EdgeInsets.only(left: 8.0.dw),
-                      child: Text(name[index],style:  TextStyle(color: AppColors.black,fontSize: 13.dw),),
+                      padding: EdgeInsets.only(left: 8.0.dw),
+                      child: Text(
+                        model[index].name,
+                        style:
+                        TextStyle(color: AppColors.black, fontSize: 13.dw),
+                      ),
                     ),
                   ),
-                  Image.asset("assets/images/download.png",scale: 17,)
+                  ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                        backgroundColor: AppColors.blue,
+                        fixedSize: Size(30.dw, 30.dh)),
+                    onPressed: () async {
+                      final url = model[index].pdfPath;
+                      if (await canLaunchUrl(Uri.parse(url))) {
+                        await launch(url);
+                      } else {
+                        throw 'Could not launch : $url';
+                      }
+                    },
+                    child: const Icon(Icons.arrow_downward_outlined),
+                  ),
                 ],
               ),
             ),
           ),
         );
-      },);
+      },
+    );
   }
 
-  _buildImage(){
-    return SizedBox(height: 50.dw,width: 50.dw,);
-  }
+
 }

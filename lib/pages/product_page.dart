@@ -555,7 +555,7 @@ class _ProductPageState extends State<ProductPage> {
     final data = {
       "token": token,
       "emp_code": userId,
-      "cust_code" : custCode.value,
+      "cust_code" : userType == "E" ? custCode.value : userId,
       "product_code": model[index].partNo,
       "description": model[index].description,
       "quantity":_controllers[index].text,

@@ -1,12 +1,22 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:minda_sales/bloc/order_details_bloc.dart';
+import 'package:minda_sales/model/order_details_model.dart';
+import 'package:minda_sales/services/login_service.dart';
+import 'package:minda_sales/services/order_service.dart';
+import 'package:minda_sales/state/order_details_state.dart';
 import 'package:minda_sales/utils/screen_size_config.dart';
 import 'package:minda_sales/widgets/app_top_bar.dart';
+import 'package:provider/provider.dart';
 
+import '../model/order_details_list_model.dart';
 import '../routes/app_routes.dart';
 import '../themes/app_colors.dart';
 
 class OrderDetailsPage extends StatefulWidget {
-  const OrderDetailsPage({super.key});
+   OrderDetailsPage({super.key, required this.orderId});
+
+  String orderId;
 
   @override
   State<OrderDetailsPage> createState() => _OrderDetailsPageState();
@@ -14,7 +24,21 @@ class OrderDetailsPage extends StatefulWidget {
 
 class _OrderDetailsPageState extends State<OrderDetailsPage> {
 
+  late OrderService orderService;
+  late LoginService loginService;
+  late OrderDetailsBloc orderDetailsBloc;
 
+  var token;
+
+  @override
+  void initState() {
+    super.initState();
+    orderService = Provider.of<OrderService>(context, listen: false);
+    loginService = Provider.of<LoginService>(context, listen: false);
+    token = loginService.getCurrentUser!.token!;
+    orderDetailsBloc = OrderDetailsBloc(orderService);
+    orderDetailsBloc.init(token, widget.orderId);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -25,19 +49,38 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
     );
   }
 
-  _buildBody(){
+  _buildBody() {
+    return BlocConsumer<OrderDetailsBloc, OrderDetailsState>(
+      bloc: orderDetailsBloc,
+      listener: (_, state) {},
+      builder: (_, state) {
+        return state.when(
+            loading: _buildLoading,
+            content: _buildContent,
+            success: _buildContent,
+            failed: (form, __) => _buildContent(form));
+      },
+    );
+  }
+
+  Widget _buildLoading(OrderDetailsModel model) {
+    return const Center(child: CircularProgressIndicator());
+  }
+
+  Widget _buildContent(OrderDetailsModel model){
     return SingleChildScrollView(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _buildHeadingMainText("Order History Details"),
-          _buildContainer(),
-          _buildListCard()
+          _buildContainer(model),
+          _buildListCard(model.data)
         ],
       ),
     );
   }
+
 
   _buildHeadingMainText(String title){
     return Padding(
@@ -69,7 +112,7 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
     );
   }
 
-  _buildContainer(){
+  _buildContainer(OrderDetailsModel model){
     return Container(
     padding: EdgeInsets.all(10.dw),
     margin: EdgeInsets.all(10.dw),
@@ -90,7 +133,7 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     _buildHeadingText("Order Id"),
-                    _buildHeaderCardText("A166/-7-23/1077"),
+                    _buildHeaderCardText(model.orderNo),
                   ],
                 ),
               ),
@@ -101,7 +144,7 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     _buildHeadingText("Date & Time"),
-                    _buildHeaderCardText("2023-07-28 2:49:42"),
+                    _buildHeaderCardText(model.orderDate),
                   ],
                 ),
               )
@@ -119,7 +162,7 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
               child: _buildHeadingText("Distributor Name"),
               ),
               Expanded(
-                child:  _buildHeaderCardText("Aman Lock House")
+                child:  _buildHeaderCardText(model.name)
               ),
 
 
@@ -134,7 +177,7 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               _buildHeadingText("Shipping Address"),
-              _buildHeaderCardText("Aman Lock House Tale Wali Gali Chowk Faizabad, Up, India Faizabad Uttar Pradesh 221308 India")
+              _buildHeaderCardText(model.billingAddress)
             ],
           ),
         ],
@@ -143,9 +186,9 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
   }
 
 
-  Widget _buildListCard() {
+  Widget _buildListCard(List<OrderDetailsListModel> model) {
     return ListView.builder(
-      itemCount: 2,
+      itemCount: model.length,
       shrinkWrap: true,
       physics: const ScrollPhysics(),
       itemBuilder: (BuildContext context, int index) {
@@ -176,7 +219,7 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   _buildHeadingText("Part Number"),
-                  _buildText("T7017 KEYS FOR BAJAJ DISCOVER")
+                  _buildText("${model[index].productCode} - ${model[index].description}")
                 ],
               ),
               Divider(
@@ -192,7 +235,7 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       _buildHeadingText("Billing Price"),
-                      _buildText("10.62"),
+                      _buildText(model[index].rate),
                     ],
                   ),
                   Column(
@@ -200,7 +243,7 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       _buildHeadingText("Quantity"),
-                      _buildText("500")
+                      _buildText(model[index].quantity)
                       //_buildText("₹${model.totalorderNetPrice}"),
                     ],
                   ),
@@ -209,7 +252,7 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       _buildHeadingText("Total"),
-                      _buildText("₹ 5305.00")
+                      _buildText("₹ ${model[index].amount}")
                     ],
                   ),
                 ],

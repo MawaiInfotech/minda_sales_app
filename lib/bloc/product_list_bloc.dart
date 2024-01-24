@@ -1,6 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:minda_sales/services/product_service.dart';
-import 'package:minda_sales/state/category_state.dart';
 import 'package:minda_sales/state/product_list_state.dart';
 import '../error/api_error.dart';
 

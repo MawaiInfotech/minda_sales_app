@@ -1,0 +1,27 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'order_details_list_model.dart';
+
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+_$OrderDetailsListModelImpl _$$OrderDetailsListModelImplFromJson(
+        Map<String, dynamic> json) =>
+    _$OrderDetailsListModelImpl(
+      productCode: json['product_code'] as String? ?? "",
+      description: json['description'] as String? ?? "",
+      quantity: json['quantity'] as String? ?? "",
+      rate: json['rate'] as String? ?? "",
+      amount: json['ammount'] as String? ?? "",
+    );
+
+Map<String, dynamic> _$$OrderDetailsListModelImplToJson(
+        _$OrderDetailsListModelImpl instance) =>
+    <String, dynamic>{
+      'product_code': instance.productCode,
+      'description': instance.description,
+      'quantity': instance.quantity,
+      'rate': instance.rate,
+      'ammount': instance.amount,
+    };

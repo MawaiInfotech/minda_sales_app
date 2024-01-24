@@ -253,7 +253,15 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
         },
         builder: (context, state) {
           return state.maybeWhen(loading: (_) {
-            return const CircularProgressIndicator();
+            return  ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.orange
+                ),
+                onPressed: (){
+                 // _applyCheckIn("O");
+                },
+                child: const Center(child: Text("Check Out"))
+            );
           }, orElse: () {
             return Center(
               child: ElevatedButton(

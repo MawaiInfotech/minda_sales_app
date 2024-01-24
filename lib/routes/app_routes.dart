@@ -32,7 +32,6 @@ class AppRoutes {
   static const forgetPasswordPage = '/forgetPasswordPage';
   static const loginOtpPage = '/loginOtpPage';
   static const orderHistoryPage = '/orderHistoryPage';
-  static const orderDetailsPage = '/orderDetailsPage';
   static const cataloguePage = '/cataloguePage';
   static const newsletterPage = '/newsletterPage';
   static const feedbackPage = '/feedbackPage';
@@ -58,7 +57,6 @@ class AppRoutes {
       forgetPasswordPage: (_) => const ForgetPasswordPage(),
       loginOtpPage: (_) => const LoginOtpPage(),
       orderHistoryPage: (_) => const OrderHistoryPage(),
-      orderDetailsPage: (_) => const OrderDetailsPage(),
       cataloguePage: (_) => const CataloguePage(),
       newsletterPage: (_) => const NewsletterPage(),
       feedbackPage: (_) => const FeedbackPage(),

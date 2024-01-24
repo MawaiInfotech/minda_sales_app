@@ -1,8 +1,15 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:minda_sales/bloc/order_history_bloc.dart';
+import 'package:minda_sales/model/order_history_model.dart';
 import 'package:minda_sales/pages/order_details_page.dart';
+import 'package:minda_sales/services/order_service.dart';
+import 'package:minda_sales/state/order_history_state.dart';
 import 'package:minda_sales/utils/screen_size_config.dart';
+import 'package:provider/provider.dart';
 
+import '../services/login_service.dart';
 import '../themes/app_colors.dart';
 
 class OrderHistoryPage extends StatefulWidget {
@@ -13,18 +20,59 @@ class OrderHistoryPage extends StatefulWidget {
 }
 
 class _OrderHistoryPageState extends State<OrderHistoryPage> {
+
+  late OrderService orderService;
+  late OrderHistoryBloc orderHistoryBloc;
+
+  var token;
+  var userId;
+
+  @override
+  void initState() {
+    super.initState();
+    orderService = Provider.of<OrderService>(context, listen: false);
+    final loginService = Provider.of<LoginService>(context, listen: false);
+    token = loginService.getCurrentUser!.token!;
+    userId = loginService.getCurrentUser!.userId!;
+    orderHistoryBloc = OrderHistoryBloc(orderService);
+    orderHistoryBloc.init(token, userId);
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SingleChildScrollView(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.start,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _buildHeadingText("Order History"),
-            _buildCard(),
-          ],
-        ),
+      body: _buildBody()
+    );
+  }
+
+  _buildBody() {
+    return BlocConsumer<OrderHistoryBloc, OrderHistoryState>(
+      bloc: orderHistoryBloc,
+      listener: (_, state) {},
+      builder: (_, state) {
+        return state.when(
+            loading: _buildLoading,
+            content: _buildContent,
+            success: _buildContent,
+            failed: (form, __) => _buildContent(form));
+      },
+    );
+  }
+
+
+  Widget _buildLoading(List<OrderHistoryModel> model) {
+    return const Center(child: CircularProgressIndicator());
+  }
+
+  Widget _buildContent(List<OrderHistoryModel> model) {
+    return SingleChildScrollView(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _buildHeadingText("Order History"),
+          _buildCard(model),
+        ],
       ),
     );
   }
@@ -51,9 +99,9 @@ class _OrderHistoryPageState extends State<OrderHistoryPage> {
     );
   }
 
-  _buildCard(){
+  _buildCard(List<OrderHistoryModel> model){
     return ListView.builder(
-      itemCount: 5,
+      itemCount: model.length,
       shrinkWrap: true,
       physics: const ScrollPhysics(),
       itemBuilder: (BuildContext context, int index) {
@@ -77,16 +125,16 @@ class _OrderHistoryPageState extends State<OrderHistoryPage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                  _buildStatusRow(),
-                 _buildCardRow("Order id", "A247/32/3"),
-                 _buildCardRow("Total Amount", "₹ 8300.00"),
-                 _buildCardRow("Distributor", "Aman Lock House"),
-                 _buildCardRow("Remark", "Test"),
-                 _buildCardRow("Date", "01-Dec-2023"),
+                 _buildCardRow("Order id", model[index].orderNo),
+                 _buildCardRow("Total Amount", model[index].totalAmount),
+                 _buildCardRow("Distributor", model[index].custName),
+                 _buildCardRow("Remark", ""),
+                 _buildCardRow("Date", model[index].orderDate),
                   Divider(
                     height: 5.dh,
                     color: AppColors.black,
                   ),
-                  _buildElevatedButton()
+                  _buildElevatedButton(model,index)
                 ],
               ),
             ),
@@ -101,7 +149,7 @@ class _OrderHistoryPageState extends State<OrderHistoryPage> {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         _buildText("Status", AppColors.black),
-        Image.asset("assets/images/dispatched.png", scale: 10.dw,)
+        Image.asset("assets/images/pending.png", scale: 12.dw,)
       ],
     );
   }
@@ -145,7 +193,7 @@ class _OrderHistoryPageState extends State<OrderHistoryPage> {
     return Expanded(child: _buildText(text, AppColors.black));
   }
 
-  _buildElevatedButton() {
+  _buildElevatedButton(List<OrderHistoryModel> model, int index) {
     return Align(
       alignment: Alignment.center,
       child: Padding(
@@ -153,7 +201,7 @@ class _OrderHistoryPageState extends State<OrderHistoryPage> {
         child: ElevatedButton(
           onPressed: () {
             Navigator.push(context, CupertinoPageRoute(
-                builder: (context) => const OrderDetailsPage()));
+                builder: (context) =>  OrderDetailsPage(orderId: model[index].orderNo,)));
           },
           style: ElevatedButton.styleFrom(
               backgroundColor: AppColors.lightBlue,

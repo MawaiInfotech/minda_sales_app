@@ -63,6 +63,28 @@ class HomePageService {
     return [];
   }
 
+  Future<String?> getFindLocation(Map<String, dynamic> data)async{
+    const url = "${root}dashboard/locationfind";
+    final body = data;
+    print(body);
+    final response = await http.post(Uri.parse(url),body: json.encode(body), headers: headers);
+    print(response);
+    try{
+      final responseBody = json.decode(response.body);
+      if(responseBody["status"] == true){
+
+        return responseBody["message"];
+      }else{
+        throw ApiError.fromResponse(responseBody["message"]);
+      }
+    }catch(e){
+      print(e);
+      _handleError(e);
+    }
+    return null;
+
+  }
+
   _handleError(var e) {
     if (e is String) throw e;
     if (e is SocketException) throw ApiError.internet();

@@ -1,8 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:lottie/lottie.dart';
+import 'package:minda_sales/bloc/find_location_bloc.dart';
+import 'package:minda_sales/services/homepage_service.dart';
+import 'package:minda_sales/services/login_service.dart';
+import 'package:minda_sales/state/find_location_state.dart';
 import 'package:minda_sales/widgets/app_top_bar.dart';
+import 'package:provider/provider.dart';
 
 import '../themes/app_colors.dart';
 import '../utils/screen_size_config.dart';
@@ -75,11 +81,30 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
     });
   }
 
+  late HomePageService homePageService;
+  late LoginService loginService;
+
+  late FindLocationBloc findLocationBloc;
+
+  var token;
+  var userId;
+
+  @override
+  void initState() {
+    super.initState();
+    homePageService = Provider.of<HomePageService>(context, listen: false);
+    loginService = Provider.of<LoginService>(context, listen: false);
+    token = loginService.getCurrentUser!.token!;
+    userId = loginService.getCurrentUser!.userId!;
+    findLocationBloc = FindLocationBloc(homePageService);
+    _getCurrentPosition();
+  }
+
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppTopBar(),
+      appBar: const AppTopBar(),
       body: _buildBody(),
     );
   }
@@ -136,97 +161,167 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
     return  Expanded(
       child: Column(
         children: [
-          ElevatedButton(
-            style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.blue
-            ),
-              onPressed: _getCurrentPosition,
-              child: const Center(child: Text("Check In"))
-          ),
+          _buildCheckInButton(),
 
-          Card(
-            child: Column(
-              children: [
-                Container(
-                  width: double.infinity,
-
-                  padding: EdgeInsets.all(6.dw),
-
-                  decoration: BoxDecoration(
-                      color: AppColors.orange,
-                    borderRadius: BorderRadius.only(
-                      topLeft: Radius.circular(5.dw),
-                      topRight: Radius.circular(5.dw),
-
-                    )
-                  ),
-                  child: const Center(child: Text("Check In")),
-                ),
-                Padding(padding: EdgeInsets.all(10.dw),
-                child: Column(
-                  children: [
-                    // Text('LAT: ${_currentPosition?.latitude ?? ""}'),
-                    // Text('LNG: ${_currentPosition?.longitude ?? ""}'),
-                    Text("9:40 AM",style: TextStyle(color: AppColors.blue,fontWeight: FontWeight.bold,fontSize: 15.dw),),
-                    SizedBox(height: 5.dw,),
-                    Text('ADDRESS: ${_currentAddress ?? ""}',style: TextStyle(
-                      fontSize: 12.dw
-                    ),),
-                  ],
-                ),)
-              ],
-            ),
-          )
+          // Card(
+          //   child: Column(
+          //     children: [
+          //       Container(
+          //         width: double.infinity,
+          //
+          //         padding: EdgeInsets.all(6.dw),
+          //
+          //         decoration: BoxDecoration(
+          //             color: AppColors.orange,
+          //           borderRadius: BorderRadius.only(
+          //             topLeft: Radius.circular(5.dw),
+          //             topRight: Radius.circular(5.dw),
+          //
+          //           )
+          //         ),
+          //         child: const Center(child: Text("Check In")),
+          //       ),
+          //       Padding(padding: EdgeInsets.all(10.dw),
+          //       child: Column(
+          //         children: [
+          //           // Text('LAT: ${_currentPosition?.latitude ?? ""}'),
+          //           // Text('LNG: ${_currentPosition?.longitude ?? ""}'),
+          //           // Text("9:40 AM",style: TextStyle(color: AppColors.blue,fontWeight: FontWeight.bold,fontSize: 15.dw),),
+          //           // SizedBox(height: 5.dw,),
+          //           // Text('ADDRESS: ${_currentAddress ?? ""}',style: TextStyle(
+          //           //   fontSize: 12.dw
+          //           // ),),
+          //         ],
+          //       ),)
+          //     ],
+          //   ),
+          // )
         ],
       ),
     );
+  }
+
+  _buildCheckInButton(){
+    return BlocConsumer<FindLocationBloc, FindLocationState>(
+        bloc: findLocationBloc,
+        listener: (_, state) {
+          state.maybeWhen(
+              success: (_, message) {
+                ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message ?? "Something")));
+              //  Navigator.pop(context, true);
+              },
+              failed: (_, message) {
+                ScaffoldMessenger.of(context)
+                    .showSnackBar(SnackBar(content: Text(message)));
+              },
+              orElse: () {});
+        },
+        builder: (context, state) {
+          return state.maybeWhen(loading: (_) {
+            return const CircularProgressIndicator();
+          }, orElse: () {
+            return Center(
+              child: ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                        backgroundColor: AppColors.blue
+                    ),
+                    onPressed: (){
+                      _applyCheckIn("I");
+                    },
+                    child: const Center(child: Text("Check In"))
+                ),
+            );
+          });
+        });
+
+  }
+
+  _buildCheckOutButton(){
+    return BlocConsumer<FindLocationBloc, FindLocationState>(
+        bloc: findLocationBloc,
+        listener: (_, state) {
+          state.maybeWhen(
+              success: (_, message) {
+                ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message ?? "Something")));
+                //  Navigator.pop(context, true);
+              },
+              failed: (_, message) {
+                ScaffoldMessenger.of(context)
+                    .showSnackBar(SnackBar(content: Text(message)));
+              },
+              orElse: () {});
+        },
+        builder: (context, state) {
+          return state.maybeWhen(loading: (_) {
+            return const CircularProgressIndicator();
+          }, orElse: () {
+            return Center(
+              child: ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.orange
+                  ),
+                  onPressed: (){
+                    _applyCheckIn("O");
+                  },
+                  child: const Center(child: Text("Check Out"))
+              ),
+            );
+          });
+        });
+
+  }
+
+  _applyCheckIn(String type) async{
+    print(_currentPosition?.latitude);
+    final data = {
+      "token" : token,
+      "user_id" : userId,
+      "latitude" : _currentPosition?.latitude ,
+      "longitude" : _currentPosition?.longitude,
+      "type" : type
+    };
+    await findLocationBloc.init(data);
   }
 
   _buildCheckOutColumn(){
     return  Expanded(
       child: Column(
         children: [
-          ElevatedButton(
-            style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.orange
-            ),
-              onPressed: _getCurrentPosition,
-              child: Center(child: Text("Check Out"))
-          ),
+          _buildCheckOutButton(),
 
-          Card(
-            child: Column(
-              children: [
-                Container(
-                  width: double.infinity,
-
-                  padding: EdgeInsets.all(6.dw),
-
-                  decoration: BoxDecoration(
-                      color: AppColors.orange,
-                      borderRadius: BorderRadius.only(
-                        topLeft: Radius.circular(5.dw),
-                        topRight: Radius.circular(5.dw),
-
-                      )
-                  ),
-                  child: const Center(child: Text("Check Out")),
-                ),
-                Padding(padding: EdgeInsets.all(10.dw),
-                  child: Column(
-                    children: [
-                      // Text('LAT: ${_currentPosition?.latitude ?? ""}'),
-                      // Text('LNG: ${_currentPosition?.longitude ?? ""}'),
-                      Text("6:10 AM",style: TextStyle(color: AppColors.blue,fontWeight: FontWeight.bold,fontSize: 15.dw),),
-                      SizedBox(height: 5.dw,),
-                      Text('ADDRESS: ${_currentAddress ?? ""}',style: TextStyle(
-                          fontSize: 12.dw
-                      ),),
-                    ],
-                  ),)
-              ],
-            ),
-          )
+          // Card(
+          //   child: Column(
+          //     children: [
+          //       Container(
+          //         width: double.infinity,
+          //
+          //         padding: EdgeInsets.all(6.dw),
+          //
+          //         decoration: BoxDecoration(
+          //             color: AppColors.orange,
+          //             borderRadius: BorderRadius.only(
+          //               topLeft: Radius.circular(5.dw),
+          //               topRight: Radius.circular(5.dw),
+          //
+          //             )
+          //         ),
+          //         child: const Center(child: Text("Check Out")),
+          //       ),
+          //       Padding(padding: EdgeInsets.all(10.dw),
+          //         child: Column(
+          //           children: [
+          //             // Text('LAT: ${_currentPosition?.latitude ?? ""}'),
+          //             // Text('LNG: ${_currentPosition?.longitude ?? ""}'),
+          //             Text("6:10 AM",style: TextStyle(color: AppColors.blue,fontWeight: FontWeight.bold,fontSize: 15.dw),),
+          //             SizedBox(height: 5.dw,),
+          //             Text('ADDRESS: ${_currentAddress ?? ""}',style: TextStyle(
+          //                 fontSize: 12.dw
+          //             ),),
+          //           ],
+          //         ),)
+          //     ],
+          //   ),
+          // )
         ],
       ),
     );

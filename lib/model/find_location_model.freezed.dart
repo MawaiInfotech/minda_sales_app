@@ -20,9 +20,8 @@ FindLocationModel _$FindLocationModelFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$FindLocationModel {
-  String get address => throw _privateConstructorUsedError;
-  String get date => throw _privateConstructorUsedError;
-  String get time => throw _privateConstructorUsedError;
+  bool get status => throw _privateConstructorUsedError;
+  String get message => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -36,7 +35,7 @@ abstract class $FindLocationModelCopyWith<$Res> {
           FindLocationModel value, $Res Function(FindLocationModel) then) =
       _$FindLocationModelCopyWithImpl<$Res, FindLocationModel>;
   @useResult
-  $Res call({String address, String date, String time});
+  $Res call({bool status, String message});
 }
 
 /// @nodoc
@@ -52,22 +51,17 @@ class _$FindLocationModelCopyWithImpl<$Res, $Val extends FindLocationModel>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? address = null,
-    Object? date = null,
-    Object? time = null,
+    Object? status = null,
+    Object? message = null,
   }) {
     return _then(_value.copyWith(
-      address: null == address
-          ? _value.address
-          : address // ignore: cast_nullable_to_non_nullable
-              as String,
-      date: null == date
-          ? _value.date
-          : date // ignore: cast_nullable_to_non_nullable
-              as String,
-      time: null == time
-          ? _value.time
-          : time // ignore: cast_nullable_to_non_nullable
+      status: null == status
+          ? _value.status
+          : status // ignore: cast_nullable_to_non_nullable
+              as bool,
+      message: null == message
+          ? _value.message
+          : message // ignore: cast_nullable_to_non_nullable
               as String,
     ) as $Val);
   }
@@ -81,7 +75,7 @@ abstract class _$$FindLocationModelImplCopyWith<$Res>
       __$$FindLocationModelImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({String address, String date, String time});
+  $Res call({bool status, String message});
 }
 
 /// @nodoc
@@ -95,22 +89,17 @@ class __$$FindLocationModelImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? address = null,
-    Object? date = null,
-    Object? time = null,
+    Object? status = null,
+    Object? message = null,
   }) {
     return _then(_$FindLocationModelImpl(
-      address: null == address
-          ? _value.address
-          : address // ignore: cast_nullable_to_non_nullable
-              as String,
-      date: null == date
-          ? _value.date
-          : date // ignore: cast_nullable_to_non_nullable
-              as String,
-      time: null == time
-          ? _value.time
-          : time // ignore: cast_nullable_to_non_nullable
+      status: null == status
+          ? _value.status
+          : status // ignore: cast_nullable_to_non_nullable
+              as bool,
+      message: null == message
+          ? _value.message
+          : message // ignore: cast_nullable_to_non_nullable
               as String,
     ));
   }
@@ -119,25 +108,21 @@ class __$$FindLocationModelImplCopyWithImpl<$Res>
 /// @nodoc
 @JsonSerializable()
 class _$FindLocationModelImpl implements _FindLocationModel {
-  const _$FindLocationModelImpl(
-      {this.address = "", this.date = "", this.time = ""});
+  const _$FindLocationModelImpl({this.status = false, this.message = ""});
 
   factory _$FindLocationModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$FindLocationModelImplFromJson(json);
 
   @override
   @JsonKey()
-  final String address;
+  final bool status;
   @override
   @JsonKey()
-  final String date;
-  @override
-  @JsonKey()
-  final String time;
+  final String message;
 
   @override
   String toString() {
-    return 'FindLocationModel(address: $address, date: $date, time: $time)';
+    return 'FindLocationModel(status: $status, message: $message)';
   }
 
   @override
@@ -145,14 +130,13 @@ class _$FindLocationModelImpl implements _FindLocationModel {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$FindLocationModelImpl &&
-            (identical(other.address, address) || other.address == address) &&
-            (identical(other.date, date) || other.date == date) &&
-            (identical(other.time, time) || other.time == time));
+            (identical(other.status, status) || other.status == status) &&
+            (identical(other.message, message) || other.message == message));
   }
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode => Object.hash(runtimeType, address, date, time);
+  int get hashCode => Object.hash(runtimeType, status, message);
 
   @JsonKey(ignore: true)
   @override
@@ -170,20 +154,16 @@ class _$FindLocationModelImpl implements _FindLocationModel {
 }
 
 abstract class _FindLocationModel implements FindLocationModel {
-  const factory _FindLocationModel(
-      {final String address,
-      final String date,
-      final String time}) = _$FindLocationModelImpl;
+  const factory _FindLocationModel({final bool status, final String message}) =
+      _$FindLocationModelImpl;
 
   factory _FindLocationModel.fromJson(Map<String, dynamic> json) =
       _$FindLocationModelImpl.fromJson;
 
   @override
-  String get address;
+  bool get status;
   @override
-  String get date;
-  @override
-  String get time;
+  String get message;
   @override
   @JsonKey(ignore: true)
   _$$FindLocationModelImplCopyWith<_$FindLocationModelImpl> get copyWith =>

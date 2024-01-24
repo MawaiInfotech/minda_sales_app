@@ -258,11 +258,14 @@ class _NewsletterPageState extends State<NewsletterPage> {
               padding: EdgeInsets.all(8.0.dw),
               child: Row(
                 children: [
-                  Image.asset(
-                    "assets/images/boy.png",
-                    height: 50.dw,
-                    width: 50.dw,
-                  ),
+                  Image.network(
+                  model[index].imagePath,
+                  width: 40.dw,
+                  height: 40.dw,
+                  errorBuilder: (BuildContext context, Object exception,
+                      StackTrace? stackTrace) {
+                    return  Image.asset("assets/images/newsletter.png",width: 40.dw, height: 40.dw,scale: 2,);
+                  },),
                   Expanded(
                     child: Padding(
                       padding: EdgeInsets.only(left: 8.0.dw),

@@ -6,9 +6,8 @@ part 'find_location_model.freezed.dart';
 @freezed
 class FindLocationModel with _$FindLocationModel{
   const factory FindLocationModel({
-    @Default("") String address,
-    @Default("") String date,
-    @Default("") String time,
+    @Default(false) bool status,
+    @Default("") String message,
   }) = _FindLocationModel;
 
   factory FindLocationModel.fromJson(Map<String, dynamic> json) => _$FindLocationModelFromJson(json);

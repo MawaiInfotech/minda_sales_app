@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hive/hive.dart';
 import 'package:minda_sales/prefbox.dart';
 import 'package:minda_sales/services/homepage_service.dart';
+import 'package:minda_sales/services/locartion_service.dart';
 import 'package:minda_sales/services/login_service.dart';
 import 'package:minda_sales/services/order_service.dart';
 import 'package:minda_sales/services/product_service.dart';
@@ -28,7 +29,8 @@ Future<void> main() async {
     Provider<LoginService>(create: (_) => loginService),
     Provider<HomePageService>(create: (_) => HomePageService()),
     Provider<ProductService>(create:(_) => ProductService()),
-    Provider<OrderService>(create:(_) => OrderService())
+    Provider<OrderService>(create:(_) => OrderService()),
+    Provider<LocationService>(create:(_) => LocationService()),
 
   ],
     child:  MyApp(),

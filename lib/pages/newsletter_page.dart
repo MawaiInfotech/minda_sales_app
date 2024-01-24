@@ -264,7 +264,7 @@ class _NewsletterPageState extends State<NewsletterPage> {
                   height: 40.dw,
                   errorBuilder: (BuildContext context, Object exception,
                       StackTrace? stackTrace) {
-                    return  Image.asset("assets/images/newsletter.png",width: 40.dw, height: 40.dw,scale: 2,);
+                    return  Image.asset("assets/images/silcaman.jpg",width: 40.dw, height: 40.dw,scale: 2,);
                   },),
                   Expanded(
                     child: Padding(

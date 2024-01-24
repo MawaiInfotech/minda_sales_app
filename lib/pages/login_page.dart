@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:minda_sales/routes/app_routes.dart';
 import 'package:minda_sales/themes/app_colors.dart';
 import 'package:minda_sales/utils/screen_size_config.dart';
@@ -170,7 +169,7 @@ class _LoginPageState extends State<LoginPage> {
                   children: [
                     Text(
                       'SIGNUP',
-                      style: GoogleFonts.inter(
+                      style: TextStyle(
                           fontSize: 20.dw,
                           fontWeight: FontWeight.bold,
                           color: isSignupScreen

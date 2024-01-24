@@ -40,7 +40,7 @@ class _CartPageState extends State<CartPage> {
 
   var token;
   var empCode;
-
+  var userType;
 
   ValueNotifier<String> user = ValueNotifier("Select User");
   ValueNotifier<String> custCode = ValueNotifier("");
@@ -54,13 +54,21 @@ class _CartPageState extends State<CartPage> {
     final loginService = Provider.of<LoginService>(context, listen: false);
     token = loginService.getCurrentUser!.token!;
     empCode = loginService.getCurrentUser!.userId!;
+    userType = loginService.getCurrentUser!.userType!;
     cartBloc = CartBloc(productService);
-   // cartBloc.init(token, userId);
+   userType == "E" ?null: cartBloc.init(token, empCode,empCode);
     removeCartItemBloc = RemoveCartItemBloc(productService);
 
     cartEmployeeListBloc = CartEmployeeListBloc(productService);
     cartEmployeeListBloc.init(token, empCode);
     orderConfirmBloc = OrderConfirmBloc(productService);
+  }
+
+  @override
+  void dispose() {
+    // TODO: implement dispose
+    super.dispose();
+    user.dispose();
   }
 
   @override
@@ -92,7 +100,7 @@ class _CartPageState extends State<CartPage> {
       body:  Column(
         children: [
           _buildHeadingMainText("My Cart"),
-          _buildCartEmployeeListBody(),
+         userType == "E" ? _buildCartEmployeeListBody() : SizedBox(),
           Expanded(
             child: ListView.builder(
               shrinkWrap: true,
@@ -484,6 +492,8 @@ class _CartPageState extends State<CartPage> {
         });
     cartBloc.init(token, empCode, custCode.value);
     cartEmployeeListBloc.init(token, empCode);
+    user.value= "Select User";
+    custCode.value = "";
   }
 }
 

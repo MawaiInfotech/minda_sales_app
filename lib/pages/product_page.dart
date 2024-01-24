@@ -562,7 +562,7 @@ class _ProductPageState extends State<ProductPage> {
       "rate": model[index].mainPrice,
       "moq": model[index].moq
     };
-    //print(data);
+    print(data);
     await addToCartBloc.init(data);
     _controllers[index].clear();
     final state= addToCartBloc.state;

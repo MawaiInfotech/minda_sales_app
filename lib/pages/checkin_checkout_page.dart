@@ -1,17 +1,25 @@
+
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:lottie/lottie.dart';
+import 'package:minda_sales/bloc/checkinout_bloc.dart';
 import 'package:minda_sales/bloc/find_location_bloc.dart';
-import 'package:minda_sales/services/homepage_service.dart';
+import 'package:minda_sales/model/checkinout_model.dart';
+import 'package:minda_sales/services/locartion_service.dart';
 import 'package:minda_sales/services/login_service.dart';
+import 'package:minda_sales/state/checkinout_state.dart';
 import 'package:minda_sales/state/find_location_state.dart';
 import 'package:minda_sales/widgets/app_top_bar.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:provider/provider.dart';
 
 import '../themes/app_colors.dart';
 import '../utils/screen_size_config.dart';
+import 'camera_screen.dart';
 
 class CheckInCheckOutPage extends StatefulWidget {
   const CheckInCheckOutPage({super.key});
@@ -22,82 +30,32 @@ class CheckInCheckOutPage extends StatefulWidget {
 
 class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
 
-  String? _currentAddress;
-  Position? _currentPosition;
 
-  Future<bool> _handleLocationPermission() async {
-    bool serviceEnabled;
-    LocationPermission permission;
 
-    serviceEnabled = await Geolocator.isLocationServiceEnabled();
-    if (!serviceEnabled) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-          content: Text(
-              'Location services are disabled. Please enable the services')));
-      return false;
-    }
-    permission = await Geolocator.checkPermission();
-    if (permission == LocationPermission.denied) {
-      permission = await Geolocator.requestPermission();
-      if (permission == LocationPermission.denied) {
-        ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Location permissions are denied')));
-        return false;
-      }
-    }
-    if (permission == LocationPermission.deniedForever) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-          content: Text(
-              'Location permissions are permanently denied, we cannot request permissions.')));
-      return false;
-    }
-    return true;
-  }
 
-  Future<void> _getCurrentPosition() async {
-    final hasPermission = await _handleLocationPermission();
-
-    if (!hasPermission) return;
-    await Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.high)
-        .then((Position position) {
-      setState(() => _currentPosition = position);
-      _getAddressFromLatLng(_currentPosition!);
-    }).catchError((e) {
-      debugPrint(e);
-    });
-  }
-
-  Future<void> _getAddressFromLatLng(Position position) async {
-    await placemarkFromCoordinates(
-        _currentPosition!.latitude, _currentPosition!.longitude)
-        .then((List<Placemark> placemarks) {
-      Placemark place = placemarks[0];
-      setState(() {
-        _currentAddress =
-        '${place.street}, ${place.subLocality}, ${place.subAdministrativeArea}, ${place.postalCode}';
-      });
-    }).catchError((e) {
-      debugPrint(e);
-    });
-  }
-
-  late HomePageService homePageService;
+  late LocationService locationService;
   late LoginService loginService;
 
   late FindLocationBloc findLocationBloc;
 
+  late CheckInOutBloc checkInOutBloc;
+
   var token;
   var userId;
+
+  bool type = true;
+
 
   @override
   void initState() {
     super.initState();
-    homePageService = Provider.of<HomePageService>(context, listen: false);
+    locationService = Provider.of<LocationService>(context, listen: false);
     loginService = Provider.of<LoginService>(context, listen: false);
     token = loginService.getCurrentUser!.token!;
     userId = loginService.getCurrentUser!.userId!;
-    findLocationBloc = FindLocationBloc(homePageService);
-    _getCurrentPosition();
+    findLocationBloc = FindLocationBloc(locationService,loginService);
+    checkInOutBloc = CheckInOutBloc(locationService);
+    checkInOutBloc.init(token, userId);
   }
 
 
@@ -108,12 +66,31 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
       body: _buildBody(),
     );
   }
-  _buildBody(){
+
+  _buildBody() {
+    return BlocConsumer<CheckInOutBloc, CheckInOutState>(
+      bloc: checkInOutBloc,
+      listener: (_, state) {},
+      builder: (_, state) {
+        return state.when(
+            loading: _buildLoading,
+            content: _buildContent,
+            success: _buildContent,
+            failed: (form, __) => _buildContent(form));
+      },
+    );
+  }
+
+  Widget _buildLoading(CheckInOutModel model) {
+    return const Center(child: CircularProgressIndicator());
+  }
+
+  Widget _buildContent(CheckInOutModel model){
     return Column(
       children: [
         _buildBoldHeadingText("Mark Location"),
         _buildLottieContainer(),
-        _buildButtonRow()
+        _buildButtonRow(model)
       ],
     );
   }
@@ -140,64 +117,14 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
   }
 
   _buildLottieContainer(){
-    return SizedBox(height: 200.dh,child:
+    return SizedBox(height: 150.dh,child:
     Lottie.asset("assets/lottie/checkin.json",));
   }
 
-  _buildButtonRow(){
+  _buildButtonRow(CheckInOutModel model){
     return Padding(
       padding:  EdgeInsets.symmetric(vertical: 8.0.dw,horizontal: 10.dw),
-      child: Row(
-        children: [
-         _buildCheckInColumn(),
-          SizedBox(width: 10.dw,),
-         _buildCheckOutColumn()
-        ],
-      ),
-    );
-  }
-
-  _buildCheckInColumn(){
-    return  Expanded(
-      child: Column(
-        children: [
-          _buildCheckInButton(),
-
-          // Card(
-          //   child: Column(
-          //     children: [
-          //       Container(
-          //         width: double.infinity,
-          //
-          //         padding: EdgeInsets.all(6.dw),
-          //
-          //         decoration: BoxDecoration(
-          //             color: AppColors.orange,
-          //           borderRadius: BorderRadius.only(
-          //             topLeft: Radius.circular(5.dw),
-          //             topRight: Radius.circular(5.dw),
-          //
-          //           )
-          //         ),
-          //         child: const Center(child: Text("Check In")),
-          //       ),
-          //       Padding(padding: EdgeInsets.all(10.dw),
-          //       child: Column(
-          //         children: [
-          //           // Text('LAT: ${_currentPosition?.latitude ?? ""}'),
-          //           // Text('LNG: ${_currentPosition?.longitude ?? ""}'),
-          //           // Text("9:40 AM",style: TextStyle(color: AppColors.blue,fontWeight: FontWeight.bold,fontSize: 15.dw),),
-          //           // SizedBox(height: 5.dw,),
-          //           // Text('ADDRESS: ${_currentAddress ?? ""}',style: TextStyle(
-          //           //   fontSize: 12.dw
-          //           // ),),
-          //         ],
-          //       ),)
-          //     ],
-          //   ),
-          // )
-        ],
-      ),
+      child: model.type == "I" ?  _buildCheckOutButton() : _buildCheckInButton()
     );
   }
 
@@ -208,6 +135,7 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
           state.maybeWhen(
               success: (_, message) {
                 ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message ?? "Something")));
+                checkInOutBloc.init(token, userId);
               //  Navigator.pop(context, true);
               },
               failed: (_, message) {
@@ -225,8 +153,9 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
                     style: ElevatedButton.styleFrom(
                         backgroundColor: AppColors.blue
                     ),
-                    onPressed: (){
-                      _applyCheckIn("I");
+                    onPressed: () async {
+                      XFile? imagePicture = await launchCustomImagePicker(context);
+                      _applyCheckIn("I",imagePicture!.path);
                     },
                     child: const Center(child: Text("Check In"))
                 ),
@@ -243,7 +172,7 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
           state.maybeWhen(
               success: (_, message) {
                 ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message ?? "Something")));
-                //  Navigator.pop(context, true);
+                checkInOutBloc.init(token, userId);
               },
               failed: (_, message) {
                 ScaffoldMessenger.of(context)
@@ -253,23 +182,16 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
         },
         builder: (context, state) {
           return state.maybeWhen(loading: (_) {
-            return  ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.orange
-                ),
-                onPressed: (){
-                 // _applyCheckIn("O");
-                },
-                child: const Center(child: Text("Check Out"))
-            );
+            return  const Center(child: CircularProgressIndicator());
           }, orElse: () {
             return Center(
               child: ElevatedButton(
                   style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.orange
                   ),
-                  onPressed: (){
-                    _applyCheckIn("O");
+                  onPressed: () async{
+                    XFile? imagePicture = await launchCustomImagePicker(context);
+                    _applyCheckIn("O",imagePicture!.path);
                   },
                   child: const Center(child: Text("Check Out"))
               ),
@@ -279,60 +201,77 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
 
   }
 
-  _applyCheckIn(String type) async{
-    print(_currentPosition?.latitude);
-    final data = {
-      "token" : token,
-      "user_id" : userId,
-      "latitude" : _currentPosition?.latitude ,
-      "longitude" : _currentPosition?.longitude,
-      "type" : type
-    };
-    await findLocationBloc.init(data);
+  _applyCheckIn(String type,file) async{
+
+    await findLocationBloc.init(type,file);
   }
 
-  _buildCheckOutColumn(){
-    return  Expanded(
-      child: Column(
-        children: [
-          _buildCheckOutButton(),
+  _buildAttendanceList(){
+    return ListView.builder(
+      itemBuilder: (BuildContext context, int index) {
+        return Padding(
+            padding: EdgeInsets.all(10.dw),
+          child:  Card(
+            child: Row(
+              children: [
+                Container(
+                  width: 3.dw,
+                  height: 80.dw,
+                  color: AppColors.blue,
+                ),
+                Column(
+                  children: [
 
-          // Card(
-          //   child: Column(
-          //     children: [
-          //       Container(
-          //         width: double.infinity,
-          //
-          //         padding: EdgeInsets.all(6.dw),
-          //
-          //         decoration: BoxDecoration(
-          //             color: AppColors.orange,
-          //             borderRadius: BorderRadius.only(
-          //               topLeft: Radius.circular(5.dw),
-          //               topRight: Radius.circular(5.dw),
-          //
-          //             )
-          //         ),
-          //         child: const Center(child: Text("Check Out")),
-          //       ),
-          //       Padding(padding: EdgeInsets.all(10.dw),
-          //         child: Column(
-          //           children: [
-          //             // Text('LAT: ${_currentPosition?.latitude ?? ""}'),
-          //             // Text('LNG: ${_currentPosition?.longitude ?? ""}'),
-          //             Text("6:10 AM",style: TextStyle(color: AppColors.blue,fontWeight: FontWeight.bold,fontSize: 15.dw),),
-          //             SizedBox(height: 5.dw,),
-          //             Text('ADDRESS: ${_currentAddress ?? ""}',style: TextStyle(
-          //                 fontSize: 12.dw
-          //             ),),
-          //           ],
-          //         ),)
-          //     ],
-          //   ),
-          // )
-        ],
-      ),
+                  ],
+                )
+              ],
+            ),
+          ),
+        );
+      },
     );
+  }
+
+
+  static Future<XFile?> launchCustomImagePicker(BuildContext context,
+      {CameraDevice camera = CameraDevice.front}) async {
+    PermissionStatus permission = await Permission.camera.status;
+    if (permission.isGranted) {
+      File? selectedFile = await Navigator.of(context).push(
+        MaterialPageRoute(
+          builder: (context) => CameraScreen(camera: camera),
+        ),
+      );
+      if (selectedFile != null) {
+        return XFile(selectedFile.path);
+      } else {
+        return null;
+      }
+    }
+
+    if (permission.isDenied) {
+      permission = await Permission.camera.request();
+      if (permission.isGranted) {
+        File? selectedFile = await Navigator.of(context).push(
+          MaterialPageRoute(
+            builder: (context) => CameraScreen(camera: camera),
+          ),
+        );
+
+        if (selectedFile != null) {
+          return XFile(selectedFile.path);
+        } else {
+          // HelperUI.showSnackBar(strTile: STRING_ERROR, strMessage: 'No image selected');
+          return null;
+        }
+      }
+      if (permission.isDenied ||
+          permission.isPermanentlyDenied ||
+          permission.isRestricted) {
+        // HelperUI.showCameraPermissionBottomSheet();
+      }
+    }
+    return null;
   }
 
 }

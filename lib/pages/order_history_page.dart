@@ -197,7 +197,7 @@ class _OrderHistoryPageState extends State<OrderHistoryPage> {
     return Align(
       alignment: Alignment.center,
       child: Padding(
-        padding: EdgeInsets.all(8.0.dw),
+        padding: EdgeInsets.symmetric(vertical: 5.dw),
         child: ElevatedButton(
           onPressed: () {
             Navigator.push(context, CupertinoPageRoute(

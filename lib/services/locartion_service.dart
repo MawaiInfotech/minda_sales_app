@@ -1,0 +1,105 @@
+
+
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io' as Io;
+import 'dart:io';
+import 'package:flutter/cupertino.dart';
+import 'package:geocoding/geocoding.dart';
+import 'package:geolocator/geolocator.dart';
+import 'package:http/http.dart' as http;
+import 'package:minda_sales/model/checkinout_model.dart';
+import '../error/api_error.dart';
+import 'constant.dart';
+
+class LocationService {
+
+
+  Future<String?> getFindLocation(String token, String userId, String inputType, file,)async{
+    const url = "${root}dashboard/locationfind";
+
+    final bytes = Io.File(file).readAsBytesSync();
+    String img64 = base64Encode(bytes);
+
+    String getBase64FileExtension(String img64) {
+      switch (img64.characters.first) {
+        case '/':
+          return 'jpeg';
+        case 'i':
+          return 'png';
+        case 'R':
+          return 'gif';
+        case 'U':
+          return 'webp';
+        case 'J':
+          return 'pdf';
+        default:
+          return 'unknown';
+      }
+    }
+    String type = getBase64FileExtension(img64);
+
+
+    try{
+      final location = await Geolocator.getCurrentPosition();
+      // location.isMocked;
+      final results = await placemarkFromCoordinates(location.latitude, location.longitude);
+      if (results.isNotEmpty) {
+        final placemark = results.first;
+        print(placemark.toJson());
+
+      }
+
+      final body = {
+        "token" : token,
+        "user_id" : userId,
+        "type" : inputType,
+        "image" : "data:image/$type;base64,$img64",
+        "latitude" : location.latitude,
+        "longitude" : location.longitude
+      };
+      print(body);
+      final response = await http.post(Uri.parse(url),body: json.encode(body), headers: headers);
+      print(response);
+
+      final responseBody = json.decode(response.body);
+      if(responseBody["status"] == true){
+
+        return responseBody["message"];
+      }else{
+        throw ApiError.fromResponse(responseBody["message"]);
+      }
+    }catch(e){
+      print(e);
+      _handleError(e);
+    }
+  }
+
+  Future<CheckInOutModel?> getAttendanceList(String token,String userId) async {
+    const url = '${root}dashboard/checkinnout';
+    final body = {
+      "token" : token,
+      "user_id" : userId
+    };
+    final response = await http.post(Uri.parse(url), headers: headers, body: json.encode(body));
+    final responseBody = json.decode(response.body);
+    try {
+
+      if (responseBody['status'] == true) {
+        return CheckInOutModel.fromJson(responseBody);
+      }
+    } catch (e) {
+      _handleError(e);
+    }
+    // return [];
+    return const CheckInOutModel();
+  }
+
+  _handleError(var e) {
+    if (e is String) throw e;
+    if (e is SocketException) throw ApiError.internet();
+    if (e is TimeoutException) throw ApiError.timeOut();
+    if (e is ApiError) throw e;
+    throw ApiError.unKnown();
+  }
+}

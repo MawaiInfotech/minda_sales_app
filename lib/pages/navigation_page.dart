@@ -30,10 +30,12 @@ class _NavigationPageState extends State<NavigationPage> {
   late PageController pageController;
 
   var Items = [
+
     Image.asset(
       'assets/images/house.png',
       scale: 14.dw,
     ),
+
     Image.asset(
       'assets/images/order.png',
       scale: 14.dw,
@@ -136,15 +138,11 @@ class _NavigationPageState extends State<NavigationPage> {
         ),
 
 
-        bottomNavigationBar: Container(
-          //height: 90,
-          color: AppColors.white,
-          child: CurvedNavigationBar(
-            backgroundColor: Colors.transparent,
-            items: Items,
-            index: pageIndex,
-            onTap: onTabTapped,
-          ),
+        bottomNavigationBar: CurvedNavigationBar(
+          backgroundColor: Colors.transparent,
+          items: Items,
+          index: pageIndex,
+          onTap: onTabTapped,
         ),
         body: PageView(
           onPageChanged: onPageChanged,

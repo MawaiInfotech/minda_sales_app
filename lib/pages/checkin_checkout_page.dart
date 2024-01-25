@@ -120,8 +120,8 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
   }
 
   _buildLottieContainer(){
-    return SizedBox(height: 150.dh,child:
-    Lottie.asset("assets/lottie/checkin.json",));
+    return SizedBox(height: 180.dh,child:
+    Lottie.asset("assets/lottie/attendance.json",));
   }
 
   _buildButtonRow(CheckInOutModel model){

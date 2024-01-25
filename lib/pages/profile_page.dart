@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:minda_sales/services/login_service.dart';
 import 'package:minda_sales/utils/screen_size_config.dart';
 import 'package:minda_sales/widgets/app_top_bar.dart';
+import 'package:provider/provider.dart';
 import 'package:slider_button/slider_button.dart';
 
 import '../routes/app_routes.dart';
@@ -14,12 +16,32 @@ class ProfilePage extends StatefulWidget {
 }
 
 class _ProfilePageState extends State<ProfilePage> {
+
+  late LoginService loginService;
+
+  var name;
+  var mobileNo;
+  var email;
+  var designation;
+  var reportPerson;
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    loginService = Provider.of<LoginService>(context, listen: false);
+    name = loginService.getCurrentUser!.userName!;
+    mobileNo = loginService.getCurrentUser!.employeeContactno!;
+    email = loginService.getCurrentUser!.emailId!;
+    designation = loginService.getCurrentUser!.designation!;
+    reportPerson = loginService.getCurrentUser!.reportingEmployeeId!;
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.white,
       appBar: const AppTopBar(),
-      bottomNavigationBar: _buildButton(),
       body: _buildBody(),
     );
   }
@@ -54,13 +76,16 @@ class _ProfilePageState extends State<ProfilePage> {
             ),
           ),
           _buildName(),
-          _buildEmailRow(Icons.phone_android," 7982381603"),
-          _buildEmailRow(Icons.email_outlined," sanchit.kaul@mindasilca.com"),
+          _buildEmailRow(Icons.email_outlined,email),
+          _buildEmailRow(Icons.phone_android,mobileNo),
+          _buildEmailRow(Icons.contact_page_outlined,designation),
+
+          _buildEmailRow(Icons.person,reportPerson),
+
          SizedBox(height: 40.dh,),
          _buildReportContainer("assets/images/report1.png", "My Reports",1),
          _buildReportContainer("assets/images/report.png", "Emp Reports",2),
-          SizedBox(height: 20.dh,),
-          _buildAddMarketContainer(),
+
 
          // _buildButton()
         ],
@@ -71,20 +96,23 @@ class _ProfilePageState extends State<ProfilePage> {
   _buildName(){
     return  Padding(
       padding: EdgeInsets.only(top: 10.dw),
-      child: Text("Sanchit Kaul",style: TextStyle(
-          fontSize: 29.dw,
+      child: Text(name,style: TextStyle(
+          fontSize: 20.dw,
           fontWeight: FontWeight.bold
       ),),
     );
   }
 
   _buildEmailRow(IconData icon,String text){
-    return  Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-         Icon(icon),
-        Text(text,style: TextStyle(color: AppColors.grey.shade800),),
-      ],
+    return  Padding(
+      padding:  EdgeInsets.only(top: 8.0.dw),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+           Icon(icon,size: 20.dw,),
+          Text(text,style: TextStyle(color: AppColors.grey.shade800),),
+        ],
+      ),
     );
   }
 
@@ -126,27 +154,6 @@ class _ProfilePageState extends State<ProfilePage> {
     );
   }
 
-  _buildAddMarketContainer(){
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: 25.dw,vertical: 10.dw),
-      decoration: BoxDecoration(
-          gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [
-                AppColors.orangeShade100,
-                AppColors.lightBlue,
-
-              ]),
-        borderRadius: BorderRadius.circular(30.dw)
-      ),
-      child: Text("Add Market/Route",style: TextStyle(
-        fontSize: 18.dw,
-        fontWeight: FontWeight.bold,
-
-      ),),
-    );
-  }
 
   _buildButton(){
     return Container(

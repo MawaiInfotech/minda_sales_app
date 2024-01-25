@@ -76,7 +76,8 @@ class _ProductPageState extends State<ProductPage> {
   ValueNotifier<String> user = ValueNotifier("Select User");
   ValueNotifier<String> custCode = ValueNotifier("");
 
-  List userName = ["Anurag","Abhishek","Madhur","Shilpi","Ujjval"];
+
+  bool isWishList = false;
 
   void onPressed(Map button) {
     setState(() {
@@ -518,7 +519,11 @@ class _ProductPageState extends State<ProductPage> {
   _buildWishlistButton() {
     return Expanded(
       child: ElevatedButton(
-          onPressed: () {},
+          onPressed: () {
+            setState(() {
+              isWishList = !isWishList;
+            });
+          },
           style: ElevatedButton.styleFrom(
               backgroundColor: AppColors.white,
               side: const BorderSide(color: AppColors.grey)),
@@ -526,13 +531,13 @@ class _ProductPageState extends State<ProductPage> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Icon(
-                Icons.favorite_border,
-                color: AppColors.black,
+                isWishList? Icons.favorite :Icons.favorite_border,
+                color: isWishList ? AppColors.red : AppColors.black,
                 size: 20.dw,
               ),
               Text(
-                " WISHLIST",
-                style: TextStyle(color: AppColors.black, fontSize: 14.dw),
+                isWishList ? " WISHLISTED" : " WISHLIST",
+                style: TextStyle(color: isWishList ? AppColors.red : AppColors.black, fontSize: 14.dw),
               ),
             ],
           )),

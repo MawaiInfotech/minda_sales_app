@@ -12,6 +12,7 @@ _$CheckInOutListModelImpl _$$CheckInOutListModelImplFromJson(
       officePunch: json['officepunch'] as String? ?? "",
       address: json['address'] as String? ?? "",
       punchType: json['p_type'] as String? ?? "",
+      punchTypeMain: json['p_type_main'] as String? ?? "",
     );
 
 Map<String, dynamic> _$$CheckInOutListModelImplToJson(
@@ -20,4 +21,5 @@ Map<String, dynamic> _$$CheckInOutListModelImplToJson(
       'officepunch': instance.officePunch,
       'address': instance.address,
       'p_type': instance.punchType,
+      'p_type_main': instance.punchTypeMain,
     };

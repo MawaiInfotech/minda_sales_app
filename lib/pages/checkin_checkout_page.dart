@@ -17,6 +17,7 @@ import 'package:minda_sales/widgets/app_top_bar.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:provider/provider.dart';
 
+import '../model/checkinout_list_model.dart';
 import '../themes/app_colors.dart';
 import '../utils/screen_size_config.dart';
 import 'camera_screen.dart';
@@ -90,7 +91,8 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
       children: [
         _buildBoldHeadingText("Mark Location"),
         _buildLottieContainer(),
-        _buildButtonRow(model)
+        _buildButtonRow(model),
+        _buildAttendanceList(model.data)
       ],
     );
   }
@@ -206,30 +208,58 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
     await findLocationBloc.init(type,file);
   }
 
-  _buildAttendanceList(){
-    return ListView.builder(
-      itemBuilder: (BuildContext context, int index) {
-        return Padding(
-            padding: EdgeInsets.all(10.dw),
-          child:  Card(
-            child: Row(
-              children: [
-                Container(
-                  width: 3.dw,
-                  height: 80.dw,
-                  color: AppColors.blue,
-                ),
-                Column(
-                  children: [
+  _buildAttendanceList(List<CheckInOutListModel> model){
+    return Expanded(
+      child: ListView.builder(
+        shrinkWrap: true,
+        itemCount: model.length,
 
-                  ],
-                )
-              ],
+        itemBuilder: (BuildContext context, int index) {
+          return Padding(
+              padding: EdgeInsets.all(10.dw),
+            child:  Card(
+              child: Row(
+
+                children: [
+                  Container(
+                    width: 3.dw,
+                    height: 80.dw,
+                    color: AppColors.blue,
+                  ),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Row(
+                        children: [
+                          _buildHeadingText("Time       :   "),
+                          _buildText(model[index].officePunch)
+                        ],
+                      ),
+                      Row(
+                        children: [
+                          _buildHeadingText("Address    :   "),
+                          _buildText(model[index].address)
+                        ],
+                      )
+                    ],
+                  )
+                ],
+              ),
             ),
-          ),
-        );
-      },
+          );
+        },
+      ),
     );
+  }
+
+  _buildHeadingText(String text){
+    return Text(text,style: TextStyle(fontSize: 13.dw),);
+  }
+
+  _buildText(String text){
+    return Text(text,style: TextStyle(fontSize: 12.dw),overflow: TextOverflow.ellipsis,);
   }
 
 

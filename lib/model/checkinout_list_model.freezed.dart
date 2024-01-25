@@ -26,6 +26,8 @@ mixin _$CheckInOutListModel {
   String get address => throw _privateConstructorUsedError;
   @JsonKey(name: "p_type")
   String get punchType => throw _privateConstructorUsedError;
+  @JsonKey(name: "p_type_main")
+  String get punchTypeMain => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -42,7 +44,8 @@ abstract class $CheckInOutListModelCopyWith<$Res> {
   $Res call(
       {@JsonKey(name: "officepunch") String officePunch,
       @JsonKey(name: "address") String address,
-      @JsonKey(name: "p_type") String punchType});
+      @JsonKey(name: "p_type") String punchType,
+      @JsonKey(name: "p_type_main") String punchTypeMain});
 }
 
 /// @nodoc
@@ -61,6 +64,7 @@ class _$CheckInOutListModelCopyWithImpl<$Res, $Val extends CheckInOutListModel>
     Object? officePunch = null,
     Object? address = null,
     Object? punchType = null,
+    Object? punchTypeMain = null,
   }) {
     return _then(_value.copyWith(
       officePunch: null == officePunch
@@ -74,6 +78,10 @@ class _$CheckInOutListModelCopyWithImpl<$Res, $Val extends CheckInOutListModel>
       punchType: null == punchType
           ? _value.punchType
           : punchType // ignore: cast_nullable_to_non_nullable
+              as String,
+      punchTypeMain: null == punchTypeMain
+          ? _value.punchTypeMain
+          : punchTypeMain // ignore: cast_nullable_to_non_nullable
               as String,
     ) as $Val);
   }
@@ -90,7 +98,8 @@ abstract class _$$CheckInOutListModelImplCopyWith<$Res>
   $Res call(
       {@JsonKey(name: "officepunch") String officePunch,
       @JsonKey(name: "address") String address,
-      @JsonKey(name: "p_type") String punchType});
+      @JsonKey(name: "p_type") String punchType,
+      @JsonKey(name: "p_type_main") String punchTypeMain});
 }
 
 /// @nodoc
@@ -107,6 +116,7 @@ class __$$CheckInOutListModelImplCopyWithImpl<$Res>
     Object? officePunch = null,
     Object? address = null,
     Object? punchType = null,
+    Object? punchTypeMain = null,
   }) {
     return _then(_$CheckInOutListModelImpl(
       officePunch: null == officePunch
@@ -121,6 +131,10 @@ class __$$CheckInOutListModelImplCopyWithImpl<$Res>
           ? _value.punchType
           : punchType // ignore: cast_nullable_to_non_nullable
               as String,
+      punchTypeMain: null == punchTypeMain
+          ? _value.punchTypeMain
+          : punchTypeMain // ignore: cast_nullable_to_non_nullable
+              as String,
     ));
   }
 }
@@ -131,7 +145,8 @@ class _$CheckInOutListModelImpl implements _CheckInOutListModel {
   const _$CheckInOutListModelImpl(
       {@JsonKey(name: "officepunch") this.officePunch = "",
       @JsonKey(name: "address") this.address = "",
-      @JsonKey(name: "p_type") this.punchType = ""});
+      @JsonKey(name: "p_type") this.punchType = "",
+      @JsonKey(name: "p_type_main") this.punchTypeMain = ""});
 
   factory _$CheckInOutListModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$CheckInOutListModelImplFromJson(json);
@@ -145,10 +160,13 @@ class _$CheckInOutListModelImpl implements _CheckInOutListModel {
   @override
   @JsonKey(name: "p_type")
   final String punchType;
+  @override
+  @JsonKey(name: "p_type_main")
+  final String punchTypeMain;
 
   @override
   String toString() {
-    return 'CheckInOutListModel(officePunch: $officePunch, address: $address, punchType: $punchType)';
+    return 'CheckInOutListModel(officePunch: $officePunch, address: $address, punchType: $punchType, punchTypeMain: $punchTypeMain)';
   }
 
   @override
@@ -160,12 +178,15 @@ class _$CheckInOutListModelImpl implements _CheckInOutListModel {
                 other.officePunch == officePunch) &&
             (identical(other.address, address) || other.address == address) &&
             (identical(other.punchType, punchType) ||
-                other.punchType == punchType));
+                other.punchType == punchType) &&
+            (identical(other.punchTypeMain, punchTypeMain) ||
+                other.punchTypeMain == punchTypeMain));
   }
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode => Object.hash(runtimeType, officePunch, address, punchType);
+  int get hashCode =>
+      Object.hash(runtimeType, officePunch, address, punchType, punchTypeMain);
 
   @JsonKey(ignore: true)
   @override
@@ -186,7 +207,8 @@ abstract class _CheckInOutListModel implements CheckInOutListModel {
   const factory _CheckInOutListModel(
           {@JsonKey(name: "officepunch") final String officePunch,
           @JsonKey(name: "address") final String address,
-          @JsonKey(name: "p_type") final String punchType}) =
+          @JsonKey(name: "p_type") final String punchType,
+          @JsonKey(name: "p_type_main") final String punchTypeMain}) =
       _$CheckInOutListModelImpl;
 
   factory _CheckInOutListModel.fromJson(Map<String, dynamic> json) =
@@ -201,6 +223,9 @@ abstract class _CheckInOutListModel implements CheckInOutListModel {
   @override
   @JsonKey(name: "p_type")
   String get punchType;
+  @override
+  @JsonKey(name: "p_type_main")
+  String get punchTypeMain;
   @override
   @JsonKey(ignore: true)
   _$$CheckInOutListModelImplCopyWith<_$CheckInOutListModelImpl> get copyWith =>

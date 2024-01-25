@@ -35,6 +35,7 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
 
 
   late LocationService locationService;
+
   late LoginService loginService;
 
   late FindLocationBloc findLocationBloc;
@@ -219,12 +220,11 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
               padding: EdgeInsets.all(10.dw),
             child:  Card(
               child: Row(
-
                 children: [
                   Container(
                     width: 3.dw,
                     height: 80.dw,
-                    color: AppColors.blue,
+                    color: model[index].punchType == "I" ? AppColors.blue : AppColors.darkOrange
                   ),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -235,6 +235,12 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
                         children: [
                           _buildHeadingText("Time       :   "),
                           _buildText(model[index].officePunch)
+                        ],
+                      ),
+                      Row(
+                        children: [
+                          _buildHeadingText("Type       :   "),
+                          _buildText(model[index].punchTypeMain)
                         ],
                       ),
                       Row(
@@ -255,16 +261,22 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
   }
 
   _buildHeadingText(String text){
-    return Text(text,style: TextStyle(fontSize: 13.dw),);
+    return Padding(
+      padding: EdgeInsets.all(8.0.dw),
+      child: Text(text,style: TextStyle(fontSize: 14.dw, fontWeight: FontWeight.bold),),
+    );
   }
 
   _buildText(String text){
-    return Text(text,style: TextStyle(fontSize: 12.dw),overflow: TextOverflow.ellipsis,);
+    return SizedBox(
+      width: ScreenSizeConfig.dWidth/2.dw,
+        child: Text(text,style: TextStyle(fontSize: 12.dw),
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,));
   }
 
 
-  static Future<XFile?> launchCustomImagePicker(BuildContext context,
-      {CameraDevice camera = CameraDevice.front}) async {
+  static Future<XFile?> launchCustomImagePicker(BuildContext context, {CameraDevice camera = CameraDevice.front}) async {
     PermissionStatus permission = await Permission.camera.status;
     if (permission.isGranted) {
       File? selectedFile = await Navigator.of(context).push(

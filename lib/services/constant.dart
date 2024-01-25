@@ -1,6 +1,7 @@
 import '../prefbox.dart';
 
-const root = 'http://192.168.1.6:118/api/';
+//const root = 'http://192.168.1.6:118/api/';
+const root = 'http://45.64.8.46:118/api/';
 
 const headers = <String, String>{
   'Accept': 'Application/json',

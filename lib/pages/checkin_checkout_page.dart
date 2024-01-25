@@ -223,33 +223,36 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
                 children: [
                   Container(
                     width: 3.dw,
-                    height: 80.dw,
+                    height: 100.dw,
                     color: model[index].punchType == "I" ? AppColors.blue : AppColors.darkOrange
                   ),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Row(
-                        children: [
-                          _buildHeadingText("Time       :   "),
-                          _buildText(model[index].officePunch)
-                        ],
-                      ),
-                      Row(
-                        children: [
-                          _buildHeadingText("Type       :   "),
-                          _buildText(model[index].punchTypeMain)
-                        ],
-                      ),
-                      Row(
-                        children: [
-                          _buildHeadingText("Address    :   "),
-                          _buildText(model[index].address)
-                        ],
-                      )
-                    ],
+                  Padding(
+                    padding:  EdgeInsets.all(8.0.dw),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Row(
+                          children: [
+                            _buildHeadingText("Time          :   "),
+                            _buildText(model[index].officePunch)
+                          ],
+                        ),
+                        Row(
+                          children: [
+                            _buildHeadingText("Type          :   "),
+                            _buildText(model[index].punchTypeMain)
+                          ],
+                        ),
+                        Row(
+                          children: [
+                            _buildHeadingText("Address    :   "),
+                            _buildText(model[index].address)
+                          ],
+                        )
+                      ],
+                    ),
                   )
                 ],
               ),
@@ -262,14 +265,14 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
 
   _buildHeadingText(String text){
     return Padding(
-      padding: EdgeInsets.all(8.0.dw),
+      padding: EdgeInsets.all(4.0.dw),
       child: Text(text,style: TextStyle(fontSize: 14.dw, fontWeight: FontWeight.bold),),
     );
   }
 
   _buildText(String text){
     return SizedBox(
-      width: ScreenSizeConfig.dWidth/2.dw,
+      width: ScreenSizeConfig.dWidth/2.2.dw,
         child: Text(text,style: TextStyle(fontSize: 12.dw),
           maxLines: 2,
           overflow: TextOverflow.ellipsis,));

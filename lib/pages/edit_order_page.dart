@@ -93,6 +93,7 @@ class _EditOrderPageState extends State<EditOrderPage> {
                   _buildDetailsColumn(index)
                 ],
               ),
+              _buildButtonRow(index)
             ],
           ),
         ),
@@ -172,7 +173,7 @@ class _EditOrderPageState extends State<EditOrderPage> {
               ],
             ),
           ),
-          _buildRemoveButton(index)
+
         ],
       ),
     );
@@ -195,18 +196,47 @@ class _EditOrderPageState extends State<EditOrderPage> {
         fontWeight: FontWeight.w500),);
   }
 
+  _buildButtonRow(int index){
+    return Row(
+      children: [
+        _buildRemoveButton(index),
+        SizedBox(width: 20.dw,),
+        _buildUpdateButton(index)
+      ],
+    );
+  }
+
   _buildRemoveButton(int index) {
-    return ElevatedButton(
-        onPressed: () {
-          setState(() {
-            partNumber.removeAt(index);
-          });
-        },
-        style: ElevatedButton.styleFrom(
-            backgroundColor: AppColors.white,
-            side: const BorderSide(color: AppColors.grey)
-        ),
-        child:  Center(child: Text(" REMOVE FROM LIST",style: TextStyle(color: AppColors.black,fontSize: 14.dw),)));
+    return Expanded(
+      child: ElevatedButton(
+          onPressed: () {
+            setState(() {
+              partNumber.removeAt(index);
+            });
+          },
+          style: ElevatedButton.styleFrom(
+              backgroundColor: AppColors.white,
+              side: const BorderSide(color: AppColors.grey)
+          ),
+          child:  Center(child: Text(" REMOVE ",style: TextStyle(color: AppColors.black,fontSize: 14.dw),))),
+    );
+  }
+
+  _buildUpdateButton(int index) {
+    return Expanded(
+      child: ElevatedButton(
+          onPressed: () {
+            setState(() {
+             // partNumber.removeAt(index);
+            });
+          },
+          style: ElevatedButton.styleFrom(
+            elevation: 02,
+              backgroundColor: Colors.orange,
+             // side: const BorderSide(color: AppColors.grey)
+          ),
+          child:  Center(child: Text(" UPDATE",style: TextStyle(color: AppColors.white,fontSize: 15.dw,fontWeight: FontWeight.w500),))),
+    );
   }
 
 
@@ -238,9 +268,9 @@ class _EditOrderPageState extends State<EditOrderPage> {
               ],
             ),
           ),
-          ElevatedButton(
-              onPressed: (){},
-              child: const Center(child: Text("Proceed",)))
+          // ElevatedButton(
+          //     onPressed: (){},
+          //     child: const Center(child: Text("Proceed",)))
         ],
       ),
     );

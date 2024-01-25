@@ -42,11 +42,7 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: const AppTopBar(),
-      bottomNavigationBar: _buildBottomBar(),
-      body: _buildBody(),
-    );
+    return _buildBody();
   }
 
   _buildBody() {
@@ -68,15 +64,19 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
   }
 
   Widget _buildContent(OrderDetailsModel model){
-    return SingleChildScrollView(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.start,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          _buildHeadingMainText("Order History Details"),
-          _buildContainer(model),
-          _buildListCard(model.data)
-        ],
+    return Scaffold(
+      appBar: const AppTopBar(),
+      bottomNavigationBar: _buildBottomBar(model),
+      body: SingleChildScrollView(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _buildHeadingMainText("Order History Details"),
+            _buildContainer(model),
+            _buildListCard(model.data)
+          ],
+        ),
       ),
     );
   }
@@ -303,20 +303,31 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
     );
   }
 
-  _buildBottomBar(){
+  _buildBottomBar(OrderDetailsModel model){
     return Padding(
       padding:  EdgeInsets.all(8.0.dw),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
+          RichText(
+            text:   TextSpan(
+
+              children: <TextSpan>[
+                TextSpan(text: "Total Price :  ₹ ",style: TextStyle(fontWeight: FontWeight.w500,color: AppColors.black,fontSize: 16.dw)),
+                TextSpan(text: model.totalAmount.toString(),
+                    style: TextStyle(color: AppColors.black,fontSize: 17.dw,fontWeight: FontWeight.w500)),
+
+              ],
+            ),
+          ),
            Text("*Excluding GST",style: TextStyle(color: AppColors.red,fontSize: 12.dw),),
           RichText(
             text:   TextSpan(
 
               children: <TextSpan>[
                 TextSpan(text: "Disclaimer",style: TextStyle(fontWeight: FontWeight.bold,color: AppColors.red,fontSize: 12.dw)),
-                TextSpan(text: ' : Prices & the availability of products aresubject to change at the time of Invoicing. Management reserves the right to accept and exicute any order.',
+                TextSpan(text: ' : Prices & the availability of products are subject to change at the time of Invoicing. Management reserves the right to accept and exicute any order.',
                     style: TextStyle(color: AppColors.red,fontSize: 12.dw)),
 
               ],

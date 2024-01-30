@@ -55,8 +55,13 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
     findLocationBloc = FindLocationBloc(locationService,loginService);
     checkInOutBloc = CheckInOutBloc(locationService);
     checkInOutBloc.init(token, userId);
-    Permission.locationAlways;
+    Geolocator.requestPermission();
+
   }
+
+  // void loc()async{
+  //   final location = await Geolocator.getCurrentPosition();
+  // }
 
 
   @override

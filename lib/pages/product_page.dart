@@ -459,12 +459,12 @@ class _ProductPageState extends State<ProductPage> {
 
   _buildImageRow(List<ProductListModel> model, int index) {
     return SizedBox(
-      width: 170.dw,
-      height: 100.dw,
+      width: 150.dw,
+      height: 180.dw,
       child: Image.network(
         model[index].image,
         alignment: Alignment.center,
-        fit: BoxFit.scaleDown,
+        fit: BoxFit.cover,
         //   height: 200.dw,
       ),
     );

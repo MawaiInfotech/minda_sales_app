@@ -65,13 +65,6 @@ class _CartPageState extends State<CartPage> {
   }
 
   @override
-  void dispose() {
-    // TODO: implement dispose
-    super.dispose();
-    user.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
     return _buildBody();
   }
@@ -100,7 +93,7 @@ class _CartPageState extends State<CartPage> {
       body:  Column(
         children: [
           _buildHeadingMainText("My Cart"),
-         userType == "E" ? _buildCartEmployeeListBody() : SizedBox(),
+         userType == "E" ? _buildCartEmployeeListBody() : const SizedBox(),
           Expanded(
             child: ListView.builder(
               shrinkWrap: true,
@@ -490,7 +483,11 @@ class _CartPageState extends State<CartPage> {
         orElse: (){
 
         });
-    cartBloc.init(token, empCode, custCode.value);
+    cartBloc.init(
+        token,
+        empCode,
+        userType =="E" ?   custCode.value : empCode
+    );
     cartEmployeeListBloc.init(token, empCode);
     user.value= "Select User";
     custCode.value = "";

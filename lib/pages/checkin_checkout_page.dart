@@ -1,14 +1,12 @@
-
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:geocoding/geocoding.dart';
-import 'package:geolocator/geolocator.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:lottie/lottie.dart';
 import 'package:minda_sales/bloc/checkinout_bloc.dart';
 import 'package:minda_sales/bloc/find_location_bloc.dart';
 import 'package:minda_sales/model/checkinout_model.dart';
+import 'package:minda_sales/routes/app_routes.dart';
 import 'package:minda_sales/services/locartion_service.dart';
 import 'package:minda_sales/services/login_service.dart';
 import 'package:minda_sales/state/checkinout_state.dart';
@@ -16,7 +14,6 @@ import 'package:minda_sales/state/find_location_state.dart';
 import 'package:minda_sales/widgets/app_top_bar.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:provider/provider.dart';
-
 import '../model/checkinout_list_model.dart';
 import '../themes/app_colors.dart';
 import '../utils/screen_size_config.dart';
@@ -66,6 +63,18 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: const AppTopBar(),
+      bottomNavigationBar: BottomAppBar(
+        child: Padding(
+          padding: EdgeInsets.all(8.0.dw),
+          child: ElevatedButton(
+            onPressed: (){
+              Navigator.pushNamed(context, AppRoutes.locationDetailPage);
+            },
+            style: ElevatedButton.styleFrom(backgroundColor: AppColors.darkOrange),
+            child:  Text("Location Details", style: TextStyle(fontSize: 20.dw, fontWeight: FontWeight.bold),),
+          ),
+        ),
+      ),
       body: _buildBody(),
     );
   }

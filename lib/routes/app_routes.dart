@@ -11,6 +11,7 @@ import 'package:minda_sales/pages/employee_report_page.dart';
 import 'package:minda_sales/pages/feedback_page.dart';
 import 'package:minda_sales/pages/forget_password_page.dart';
 import 'package:minda_sales/pages/homePage.dart';
+import 'package:minda_sales/pages/location_detail_page.dart';
 import 'package:minda_sales/pages/login_otp_page.dart';
 import 'package:minda_sales/pages/newsletter_page.dart';
 import 'package:minda_sales/pages/order_details_page.dart';
@@ -46,6 +47,7 @@ class AppRoutes {
   static const disclaimerPage = '/disclaimerPage';
   static const privacyPolicyPage = '/privacyPolicyPage';
   static const checkInCheckoutPage = '/checkInCheckoutPage';
+  static const locationDetailPage = '/locationDetailpage';
 
 
   static Map<String, Widget Function(BuildContext)> getRoutes(BuildContext _) {
@@ -71,6 +73,7 @@ class AppRoutes {
       disclaimerPage: (_) => const DisclaimerPage(),
       privacyPolicyPage: (_) => const PrivacyPolicyPage(),
       checkInCheckoutPage: (_) => const CheckInCheckOutPage(),
+      locationDetailPage: (_) => const LocationDetailsPage()
     };
   }
 }

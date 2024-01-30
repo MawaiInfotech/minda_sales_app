@@ -6,7 +6,6 @@ import 'package:minda_sales/model/newletter_model.dart';
 import 'package:minda_sales/state/newletter_state.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
-
 import '../services/homepage_service.dart';
 import '../services/login_service.dart';
 import '../themes/app_colors.dart';
@@ -117,7 +116,6 @@ class _NewsletterPageState extends State<NewsletterPage> {
       ),
     );
   }
-
 
   _buildStartDateContainer(String hintText, TextEditingController controller){
     return  Flexible(

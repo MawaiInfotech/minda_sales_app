@@ -40,6 +40,7 @@ class LocationService {
 
 
     try{
+
       final location = await Geolocator.getCurrentPosition();
       // location.isMocked;
       final results = await placemarkFromCoordinates(location.latitude, location.longitude);

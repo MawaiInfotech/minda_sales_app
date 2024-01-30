@@ -51,6 +51,33 @@ class OrderService{
     return const OrderDetailsModel();
   }
 
+  Future<String?> updateProductDetails(String token, String lineId, String type, String quantity)async{
+    const url = "${root}order/changeitemdetail";
+    final body = {
+      "token" : token,
+      "line_id" : lineId,
+      "type" : type,
+      "qty" : quantity
+    };
+    // print(body);
+    final response = await http.post(Uri.parse(url),body: json.encode(body), headers: headers);
+    try{
+      final responseBody = json.decode(response.body);
+      if(responseBody["status"] == true){
+
+        return responseBody["message"];
+      }else{
+        throw ApiError.fromResponse(responseBody["message"]);
+      }
+    }catch(e){
+      print(e);
+      _handleError(e);
+    }
+    return null;
+    // return const ApplyBiddingModel();
+
+  }
+
   _handleError(var e) {
     if (e is String) throw e;
     if (e is SocketException) throw ApiError.internet();

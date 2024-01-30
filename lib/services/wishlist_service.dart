@@ -1,0 +1,38 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+import 'package:minda_sales/model/wishlist_view_model.dart';
+import '../error/api_error.dart';
+import 'constant.dart';
+import 'package:http/http.dart' as http;
+
+class WishlistService{
+
+  Future<List<WishlistViewModel>> getWishlistData(String token,String userId, String customerCode) async {
+    const url = '${root}product/wishlistview';
+    final body = {
+      "token" : token,
+      "user_id" : userId,
+      "cust_code" : customerCode
+    };
+    try {
+      final response = await http.post(Uri.parse(url), headers: headers,body: json.encode(body));
+      final responseBody = json.decode(response.body);
+      if (responseBody['status'] == true) {
+        final itemList = responseBody['data'] as List;
+        return itemList.map((e) => WishlistViewModel.fromJson(e)).toList();
+      }
+    } catch (e) {
+      _handleError(e);
+    }
+    return [];
+  }
+
+  _handleError(var e) {
+    if (e is String) throw e;
+    if (e is SocketException) throw ApiError.internet();
+    if (e is TimeoutException) throw ApiError.timeOut();
+    if (e is ApiError) throw e;
+    throw ApiError.unKnown();
+  }
+}

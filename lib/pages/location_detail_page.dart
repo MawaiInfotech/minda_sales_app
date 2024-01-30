@@ -1,8 +1,6 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:minda_sales/widgets/app_top_bar.dart';
-
 import '../themes/app_colors.dart';
 import '../utils/screen_size_config.dart';
 
@@ -21,7 +19,7 @@ class _LocationDetailsPageState extends State<LocationDetailsPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppTopBar(),
+      appBar: const AppTopBar(),
       body: SingleChildScrollView(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.start,
@@ -61,12 +59,10 @@ class _LocationDetailsPageState extends State<LocationDetailsPage> {
   _buildHeadingText(String title){
     return Padding(
       padding: EdgeInsets.symmetric(vertical: 8.dw, horizontal: 8.dw),
-      child: Container(
-        child: Padding(
-          padding: EdgeInsets.all(8.0.dw),
-          child: Text(title,
-            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18.dw),
-          ),
+      child: Padding(
+        padding: EdgeInsets.all(8.0.dw),
+        child: Text(title,
+          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18.dw),
         ),
       ),
     );

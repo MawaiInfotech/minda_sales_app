@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:lottie/lottie.dart';
 import 'package:minda_sales/bloc/checkinout_bloc.dart';
@@ -55,9 +56,9 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
     findLocationBloc = FindLocationBloc(locationService,loginService);
     checkInOutBloc = CheckInOutBloc(locationService);
     checkInOutBloc.init(token, userId);
-    Permission.locationAlways;
-  }
+    Geolocator.requestPermission();
 
+  }
 
   @override
   Widget build(BuildContext context) {

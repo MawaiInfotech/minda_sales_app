@@ -7,7 +7,6 @@ import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:http/http.dart' as http;
 import 'package:minda_sales/model/checkinout_model.dart';
-import 'package:permission_handler/permission_handler.dart';
 import '../error/api_error.dart';
 import 'constant.dart';
 
@@ -38,43 +37,41 @@ class LocationService {
     }
     String type = getBase64FileExtension(img64);
 
-    if(await Permission.locationAlways.request().isGranted){
-      try{
-        final location = await Geolocator.getCurrentPosition();
-        // location.isMocked;
-        final results = await placemarkFromCoordinates(location.latitude, location.longitude);
-        if (results.isNotEmpty) {
-          final placemark = results.first;
-          print(placemark.toJson());
 
-        }
-        final body = {
-          "token" : token,
-          "user_id" : userId,
-          "type" : inputType,
-          "image" : "data:image/$type;base64,$img64",
-          "latitude" : location.latitude,
-          "longitude" : location.longitude
-        };
-        print(body);
-        final response = await http.post(Uri.parse(url),body: json.encode(body), headers: headers);
-        print(response);
 
-        final responseBody = json.decode(response.body);
-        if(responseBody["status"] == true){
+    try{
+      final location = await Geolocator.getCurrentPosition();
+      // location.isMocked;
+      final results = await placemarkFromCoordinates(location.latitude, location.longitude);
+      if (results.isNotEmpty) {
+        final placemark = results.first;
+        print(placemark.toJson());
 
-          return responseBody["message"];
-        }else{
-          throw ApiError.fromResponse(responseBody["message"]);
-        }
-      }catch(e){
-        print(e);
-        _handleError(e);
       }
+
+      final body = {
+        "token" : token,
+        "user_id" : userId,
+        "type" : inputType,
+        "image" : "data:image/$type;base64,$img64",
+        "latitude" : location.latitude,
+        "longitude" : location.longitude
+      };
+      print(body);
+      final response = await http.post(Uri.parse(url),body: json.encode(body), headers: headers);
+      print(response);
+
+      final responseBody = json.decode(response.body);
+      if(responseBody["status"] == true){
+
+        return responseBody["message"];
+      }else{
+        throw ApiError.fromResponse(responseBody["message"]);
+      }
+    }catch(e){
+      print(e);
+      _handleError(e);
     }
-
-
-
   }
 
   Future<CheckInOutModel?> getAttendanceList(String token,String userId) async {

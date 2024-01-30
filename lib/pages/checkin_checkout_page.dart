@@ -58,6 +58,7 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
     findLocationBloc = FindLocationBloc(locationService,loginService);
     checkInOutBloc = CheckInOutBloc(locationService);
     checkInOutBloc.init(token, userId);
+    Permission.locationAlways;
   }
 
 

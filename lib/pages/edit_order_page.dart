@@ -291,7 +291,17 @@ class _EditOrderPageState extends State<EditOrderPage> {
     return Expanded(
       child: ElevatedButton(
           onPressed: () {
-           updateItem(model, index);
+            if(_controllers[index].text.isEmpty){
+              ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Please Enter Quantity !", style: TextStyle(color: Colors.white),)));
+
+            }
+            else if((int.parse(_controllers[index].text) % int.parse(model[index].moq)) == 0){
+              updateItem(model, index);
+            }
+            else{
+              ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Quantity should be multiple of moq ", style: TextStyle(color: Colors.white),)));
+            }
+
           },
           style: ElevatedButton.styleFrom(
             elevation: 02,

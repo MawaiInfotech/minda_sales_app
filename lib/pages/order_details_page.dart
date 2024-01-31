@@ -1,7 +1,9 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:minda_sales/bloc/order_details_bloc.dart';
 import 'package:minda_sales/model/order_details_model.dart';
+import 'package:minda_sales/pages/edit_order_page.dart';
 import 'package:minda_sales/services/login_service.dart';
 import 'package:minda_sales/services/order_service.dart';
 import 'package:minda_sales/state/order_details_state.dart';
@@ -18,6 +20,8 @@ class OrderDetailsPage extends StatefulWidget {
 
   String orderId;
 
+
+
   @override
   State<OrderDetailsPage> createState() => _OrderDetailsPageState();
 }
@@ -30,6 +34,8 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
 
   var token;
 
+  final hasLoadedDataNotifier = ValueNotifier<bool>(false);
+
   @override
   void initState() {
     super.initState();
@@ -39,6 +45,9 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
     orderDetailsBloc = OrderDetailsBloc(orderService);
     orderDetailsBloc.init(token, widget.orderId);
   }
+
+
+
 
   @override
   Widget build(BuildContext context) {
@@ -103,7 +112,8 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
                 style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20.dw),
               ),
               IconButton(onPressed: (){
-                Navigator.pushNamed(context, AppRoutes.editOrderPage);
+                Navigator.push(context, CupertinoPageRoute(
+                    builder: (context) =>  EditOrderPage(token: token, orderId: widget.orderId,))).whenComplete(() => orderDetailsBloc.init(token, widget.orderId));
               }, icon: const Icon(Icons.edit)),
             ],
           ),

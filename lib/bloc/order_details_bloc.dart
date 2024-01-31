@@ -8,7 +8,7 @@ class OrderDetailsBloc extends Cubit<OrderDetailsState>{
 
   final OrderService orderService;
 
-  void init(String token, String orderId)async{
+  Future<void> init(String token, String orderId)async{
     emit(OrderDetailsState.loading(state.orderDetailsModel));
     try{
       final orderDetailsList = await orderService.getOrderDetailsList(token, orderId);

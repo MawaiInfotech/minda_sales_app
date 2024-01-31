@@ -14,6 +14,9 @@ _$OrderDetailsListModelImpl _$$OrderDetailsListModelImplFromJson(
       quantity: json['quantity'] as String? ?? "",
       rate: json['rate'] as String? ?? "",
       amount: json['ammount'] as String? ?? "",
+      lineId: json['line_id'] as String? ?? "",
+      moq: json['moq'] as String? ?? "",
+      imagePath: json['imagepath'] as String? ?? "",
     );
 
 Map<String, dynamic> _$$OrderDetailsListModelImplToJson(
@@ -24,4 +27,7 @@ Map<String, dynamic> _$$OrderDetailsListModelImplToJson(
       'quantity': instance.quantity,
       'rate': instance.rate,
       'ammount': instance.amount,
+      'line_id': instance.lineId,
+      'moq': instance.moq,
+      'imagepath': instance.imagePath,
     };

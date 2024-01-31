@@ -31,6 +31,12 @@ mixin _$OrderDetailsListModel {
   String get rate => throw _privateConstructorUsedError;
   @JsonKey(name: "ammount")
   String get amount => throw _privateConstructorUsedError;
+  @JsonKey(name: "line_id")
+  String get lineId => throw _privateConstructorUsedError;
+  @JsonKey(name: "moq")
+  String get moq => throw _privateConstructorUsedError;
+  @JsonKey(name: "imagepath")
+  String get imagePath => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -49,7 +55,10 @@ abstract class $OrderDetailsListModelCopyWith<$Res> {
       @JsonKey(name: "description") String description,
       @JsonKey(name: "quantity") String quantity,
       @JsonKey(name: "rate") String rate,
-      @JsonKey(name: "ammount") String amount});
+      @JsonKey(name: "ammount") String amount,
+      @JsonKey(name: "line_id") String lineId,
+      @JsonKey(name: "moq") String moq,
+      @JsonKey(name: "imagepath") String imagePath});
 }
 
 /// @nodoc
@@ -71,6 +80,9 @@ class _$OrderDetailsListModelCopyWithImpl<$Res,
     Object? quantity = null,
     Object? rate = null,
     Object? amount = null,
+    Object? lineId = null,
+    Object? moq = null,
+    Object? imagePath = null,
   }) {
     return _then(_value.copyWith(
       productCode: null == productCode
@@ -93,6 +105,18 @@ class _$OrderDetailsListModelCopyWithImpl<$Res,
           ? _value.amount
           : amount // ignore: cast_nullable_to_non_nullable
               as String,
+      lineId: null == lineId
+          ? _value.lineId
+          : lineId // ignore: cast_nullable_to_non_nullable
+              as String,
+      moq: null == moq
+          ? _value.moq
+          : moq // ignore: cast_nullable_to_non_nullable
+              as String,
+      imagePath: null == imagePath
+          ? _value.imagePath
+          : imagePath // ignore: cast_nullable_to_non_nullable
+              as String,
     ) as $Val);
   }
 }
@@ -111,7 +135,10 @@ abstract class _$$OrderDetailsListModelImplCopyWith<$Res>
       @JsonKey(name: "description") String description,
       @JsonKey(name: "quantity") String quantity,
       @JsonKey(name: "rate") String rate,
-      @JsonKey(name: "ammount") String amount});
+      @JsonKey(name: "ammount") String amount,
+      @JsonKey(name: "line_id") String lineId,
+      @JsonKey(name: "moq") String moq,
+      @JsonKey(name: "imagepath") String imagePath});
 }
 
 /// @nodoc
@@ -131,6 +158,9 @@ class __$$OrderDetailsListModelImplCopyWithImpl<$Res>
     Object? quantity = null,
     Object? rate = null,
     Object? amount = null,
+    Object? lineId = null,
+    Object? moq = null,
+    Object? imagePath = null,
   }) {
     return _then(_$OrderDetailsListModelImpl(
       productCode: null == productCode
@@ -153,6 +183,18 @@ class __$$OrderDetailsListModelImplCopyWithImpl<$Res>
           ? _value.amount
           : amount // ignore: cast_nullable_to_non_nullable
               as String,
+      lineId: null == lineId
+          ? _value.lineId
+          : lineId // ignore: cast_nullable_to_non_nullable
+              as String,
+      moq: null == moq
+          ? _value.moq
+          : moq // ignore: cast_nullable_to_non_nullable
+              as String,
+      imagePath: null == imagePath
+          ? _value.imagePath
+          : imagePath // ignore: cast_nullable_to_non_nullable
+              as String,
     ));
   }
 }
@@ -165,7 +207,10 @@ class _$OrderDetailsListModelImpl implements _OrderDetailsListModel {
       @JsonKey(name: "description") this.description = "",
       @JsonKey(name: "quantity") this.quantity = "",
       @JsonKey(name: "rate") this.rate = "",
-      @JsonKey(name: "ammount") this.amount = ""});
+      @JsonKey(name: "ammount") this.amount = "",
+      @JsonKey(name: "line_id") this.lineId = "",
+      @JsonKey(name: "moq") this.moq = "",
+      @JsonKey(name: "imagepath") this.imagePath = ""});
 
   factory _$OrderDetailsListModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$OrderDetailsListModelImplFromJson(json);
@@ -185,10 +230,19 @@ class _$OrderDetailsListModelImpl implements _OrderDetailsListModel {
   @override
   @JsonKey(name: "ammount")
   final String amount;
+  @override
+  @JsonKey(name: "line_id")
+  final String lineId;
+  @override
+  @JsonKey(name: "moq")
+  final String moq;
+  @override
+  @JsonKey(name: "imagepath")
+  final String imagePath;
 
   @override
   String toString() {
-    return 'OrderDetailsListModel(productCode: $productCode, description: $description, quantity: $quantity, rate: $rate, amount: $amount)';
+    return 'OrderDetailsListModel(productCode: $productCode, description: $description, quantity: $quantity, rate: $rate, amount: $amount, lineId: $lineId, moq: $moq, imagePath: $imagePath)';
   }
 
   @override
@@ -203,13 +257,17 @@ class _$OrderDetailsListModelImpl implements _OrderDetailsListModel {
             (identical(other.quantity, quantity) ||
                 other.quantity == quantity) &&
             (identical(other.rate, rate) || other.rate == rate) &&
-            (identical(other.amount, amount) || other.amount == amount));
+            (identical(other.amount, amount) || other.amount == amount) &&
+            (identical(other.lineId, lineId) || other.lineId == lineId) &&
+            (identical(other.moq, moq) || other.moq == moq) &&
+            (identical(other.imagePath, imagePath) ||
+                other.imagePath == imagePath));
   }
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode => Object.hash(
-      runtimeType, productCode, description, quantity, rate, amount);
+  int get hashCode => Object.hash(runtimeType, productCode, description,
+      quantity, rate, amount, lineId, moq, imagePath);
 
   @JsonKey(ignore: true)
   @override
@@ -232,7 +290,10 @@ abstract class _OrderDetailsListModel implements OrderDetailsListModel {
           @JsonKey(name: "description") final String description,
           @JsonKey(name: "quantity") final String quantity,
           @JsonKey(name: "rate") final String rate,
-          @JsonKey(name: "ammount") final String amount}) =
+          @JsonKey(name: "ammount") final String amount,
+          @JsonKey(name: "line_id") final String lineId,
+          @JsonKey(name: "moq") final String moq,
+          @JsonKey(name: "imagepath") final String imagePath}) =
       _$OrderDetailsListModelImpl;
 
   factory _OrderDetailsListModel.fromJson(Map<String, dynamic> json) =
@@ -253,6 +314,15 @@ abstract class _OrderDetailsListModel implements OrderDetailsListModel {
   @override
   @JsonKey(name: "ammount")
   String get amount;
+  @override
+  @JsonKey(name: "line_id")
+  String get lineId;
+  @override
+  @JsonKey(name: "moq")
+  String get moq;
+  @override
+  @JsonKey(name: "imagepath")
+  String get imagePath;
   @override
   @JsonKey(ignore: true)
   _$$OrderDetailsListModelImplCopyWith<_$OrderDetailsListModelImpl>

@@ -41,7 +41,6 @@ class AppRoutes {
   static const employeeReportPage = '/employeeReportPage';
   static const reportHistoryPage = '/reportHistoryPage';
   static const profilePage = '/profilePage';
-  static const editOrderPage = '/editOrderPage';
   static const drawerScreen = '/drawerScreen';
   static const contactUsScreen = '/contactUsScreen';
   static const disclaimerPage = '/disclaimerPage';
@@ -67,7 +66,6 @@ class AppRoutes {
       employeeReportPage: (_) => const EmployeeReportPage(),
       reportHistoryPage: (_) => const ReportHistoryPage(),
       profilePage: (_) => const ProfilePage(),
-      editOrderPage: (_) => const EditOrderPage(),
       drawerScreen: (_) => const DrawerScreen(),
       contactUsScreen: (_) => const ContactUsPage(),
       disclaimerPage: (_) => const DisclaimerPage(),

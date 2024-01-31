@@ -548,7 +548,17 @@ class _ProductPageState extends State<ProductPage> {
       return Expanded(
         child: ElevatedButton(
             onPressed: ()  {
-              _applyAddToCart(model,index);
+              if(_controllers[index].text.isEmpty){
+                ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Please Enter Quantity !", style: TextStyle(color: Colors.white),)));
+
+              }
+              else if((int.parse(_controllers[index].text) % int.parse(model[index].moq)) == 0){
+                _applyAddToCart(model,index);
+              }
+              else{
+                ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Quantity should be multiple of moq ", style: TextStyle(color: Colors.white),)));
+              }
+
 
             },
             style: ElevatedButton.styleFrom(backgroundColor: Colors.orange),
@@ -567,7 +577,6 @@ class _ProductPageState extends State<ProductPage> {
       "rate": model[index].mainPrice,
       "moq": model[index].moq
     };
-    print(data);
     await addToCartBloc.init(data);
     _controllers[index].clear();
     final state= addToCartBloc.state;

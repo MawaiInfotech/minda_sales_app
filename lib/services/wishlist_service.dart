@@ -40,7 +40,23 @@ class WishlistService{
         throw ApiError.fromResponse(responseBody["message"]);
       }
     }catch(e){
-      print(e);
+      _handleError(e);
+    }
+    return null;
+  }
+
+  Future<String?> removeWishlist(Map<String, dynamic> data)async{
+    const url = "${root}product/wishlistremove";
+    final body = data;
+    final response = await http.post(Uri.parse(url),body: json.encode(body), headers: headers);
+    try{
+      final responseBody = json.decode(response.body);
+      if(responseBody["status"] == true){
+        return responseBody["message"];
+      }else{
+        throw ApiError.fromResponse(responseBody["message"]);
+      }
+    }catch(e){
       _handleError(e);
     }
     return null;

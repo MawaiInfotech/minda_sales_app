@@ -38,6 +38,8 @@ class _OrderHistoryPageState extends State<OrderHistoryPage> {
     orderHistoryBloc.init(token, userId);
   }
 
+
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -201,7 +203,7 @@ class _OrderHistoryPageState extends State<OrderHistoryPage> {
         child: ElevatedButton(
           onPressed: () {
             Navigator.push(context, CupertinoPageRoute(
-                builder: (context) =>  OrderDetailsPage(orderId: model[index].orderNo,)));
+                builder: (context) =>  OrderDetailsPage(orderId: model[index].orderNo,))).whenComplete(() => orderHistoryBloc.init(token, userId));
           },
           style: ElevatedButton.styleFrom(
               backgroundColor: AppColors.lightBlue,

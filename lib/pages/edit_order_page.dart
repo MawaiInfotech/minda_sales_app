@@ -1,11 +1,22 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:minda_sales/bloc/update_order_item_bloc.dart';
 import 'package:minda_sales/widgets/app_top_bar.dart';
+import 'package:provider/provider.dart';
 
+import '../bloc/order_details_bloc.dart';
+import '../model/order_details_list_model.dart';
+import '../model/order_details_model.dart';
+import '../services/order_service.dart';
+import '../state/order_details_state.dart';
 import '../themes/app_colors.dart';
 import '../utils/screen_size_config.dart';
 
 class EditOrderPage extends StatefulWidget {
-  const EditOrderPage({super.key});
+   EditOrderPage({super.key, required this.token, required this.orderId});
+
+  String token;
+  String orderId;
 
   @override
   State<EditOrderPage> createState() => _EditOrderPageState();
@@ -17,22 +28,60 @@ class _EditOrderPageState extends State<EditOrderPage> {
 
   final List<TextEditingController> _controllers = [];
 
+  late OrderService orderService;
+
+  late OrderDetailsBloc orderDetailsBloc;
+
+  late UpdateOrderItemBloc updateOrderItemBloc;
+
+  @override
+  void initState() {
+    super.initState();
+    orderService = Provider.of<OrderService>(context, listen: false);
+    orderDetailsBloc = OrderDetailsBloc(orderService);
+    orderDetailsBloc.init(widget.token, widget.orderId);
+    updateOrderItemBloc = UpdateOrderItemBloc(orderService);
+  }
+
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return _buildBody();
+
+  }
+
+  _buildBody() {
+    return BlocConsumer<OrderDetailsBloc, OrderDetailsState>(
+      bloc: orderDetailsBloc,
+      listener: (_, state) {},
+      builder: (_, state) {
+        return state.when(
+            loading: _buildLoading,
+            content: _buildContent,
+            success: _buildContent,
+            failed: (form, __) => _buildContent(form));
+      },
+    );
+  }
+
+  Widget _buildLoading(OrderDetailsModel model) {
+    return const Center(child: CircularProgressIndicator());
+  }
+
+  Widget _buildContent(OrderDetailsModel model){
+    return   Scaffold(
       appBar: const AppTopBar(),
-      bottomNavigationBar: _bottomNavContainer(),
+      bottomNavigationBar: _bottomNavContainer(model),
       body: Column(
         children: [
           _buildHeadingMainText("Edit Order"),
           Expanded(
             child: ListView.builder(
               shrinkWrap: true,
-              itemCount: partNumber.length,
+              itemCount: model.data.length,
               itemBuilder: (BuildContext context, int index) {
                 _controllers.add(TextEditingController());
-                return _buildProductDetailsCard(index);
+                return _buildProductDetailsCard(model.data,index);
               },
 
             ),
@@ -63,7 +112,7 @@ class _EditOrderPageState extends State<EditOrderPage> {
     );
   }
 
-  _buildProductDetailsCard(int index){
+  _buildProductDetailsCard(List<OrderDetailsListModel> model, int index){
     return  Container(
       width: ScreenSizeConfig.getFullWidth,
       margin: EdgeInsets.all(10.dw),
@@ -88,12 +137,12 @@ class _EditOrderPageState extends State<EditOrderPage> {
                 crossAxisAlignment: CrossAxisAlignment.center,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  _buildImageRow(),
+                  _buildImageRow(model,index),
                   SizedBox(width: 20.dw,),
-                  _buildDetailsColumn(index)
+                  _buildDetailsColumn(model,index)
                 ],
               ),
-              _buildButtonRow(index)
+              _buildButtonRow(model,index)
             ],
           ),
         ),
@@ -101,20 +150,20 @@ class _EditOrderPageState extends State<EditOrderPage> {
     );
   }
 
-  _buildImageRow() {
+  _buildImageRow(List<OrderDetailsListModel> model, int index) {
     return SizedBox(
       width: 100.dw,
       height: 100.dw,
-      child: Image.asset(
-        "assets/images/mindaIcon.png",
+      child: Image.network(
+        model[index].imagePath,
         alignment: Alignment.center,
-        fit: BoxFit.scaleDown,
+        fit: BoxFit.cover,
         //   height: 200.dw,
       ),
     );
   }
 
-  _buildDetailsColumn(int index){
+  _buildDetailsColumn(List<OrderDetailsListModel> model,int index){
     return Expanded(
       child: Column(
         children: [
@@ -123,7 +172,7 @@ class _EditOrderPageState extends State<EditOrderPage> {
             child: Row(
               children: [
                 Expanded(flex:2,child: _buildTitleText("Part No")),
-                Expanded(flex:4,child: _buildText(partNumber[index]))
+                Expanded(flex:4,child: _buildText(model[index].productCode))
 
               ],
             ),
@@ -133,7 +182,7 @@ class _EditOrderPageState extends State<EditOrderPage> {
             child: Row(
               children: [
                 Expanded(flex:2,child: _buildTitleText("For")),
-                Expanded(flex:4,child: _buildText("Hero"))
+                Expanded(flex:4,child: _buildText(model[index].description))
               ],
             ),
           ),
@@ -142,7 +191,7 @@ class _EditOrderPageState extends State<EditOrderPage> {
             child: Row(
               children: [
                 Expanded(flex:2,child: _buildTitleText("MOQ")),
-                Expanded(flex:4,child: _buildText("1 (per box)"))
+                Expanded(flex:4,child: _buildText(model[index].moq))
               ],
             ),
           ),
@@ -151,7 +200,7 @@ class _EditOrderPageState extends State<EditOrderPage> {
             child: Row(
               children: [
                 Expanded(flex:2,child: _buildTitleText("Billing Price")),
-                Expanded(flex:4,child: _buildText("INR 281.4+GST(per piece)"))
+                Expanded(flex:4,child: _buildText("INR ${model[index].amount} +GST(per piece)"))
               ],
             ),
           ),
@@ -169,7 +218,7 @@ class _EditOrderPageState extends State<EditOrderPage> {
             child: Row(
               children: [
                 Expanded(flex:2,child: _buildTitleText("Piece")),
-                Expanded(flex:4,child: _buildText("10"))
+                Expanded(flex:4,child: _buildText(model[index].quantity))
               ],
             ),
           ),
@@ -196,23 +245,21 @@ class _EditOrderPageState extends State<EditOrderPage> {
         fontWeight: FontWeight.w500),);
   }
 
-  _buildButtonRow(int index){
+  _buildButtonRow(List<OrderDetailsListModel> model,int index){
     return Row(
       children: [
-        _buildRemoveButton(index),
-        SizedBox(width: 20.dw,),
-        _buildUpdateButton(index)
+      //  _buildRemoveButton(model,index),
+        // SizedBox(width: 20.dw,),
+        _buildUpdateButton(model,index)
       ],
     );
   }
 
-  _buildRemoveButton(int index) {
+  _buildRemoveButton(List<OrderDetailsListModel> model,int index) {
     return Expanded(
       child: ElevatedButton(
           onPressed: () {
-            setState(() {
-              partNumber.removeAt(index);
-            });
+           removeItem(model, index);
           },
           style: ElevatedButton.styleFrom(
               backgroundColor: AppColors.white,
@@ -222,13 +269,39 @@ class _EditOrderPageState extends State<EditOrderPage> {
     );
   }
 
-  _buildUpdateButton(int index) {
+  removeItem(List<OrderDetailsListModel> model,int index) async{
+    await updateOrderItemBloc.init(widget.token, model[index].lineId, "D", _controllers[index].text);
+    final state= updateOrderItemBloc.state;
+    state.maybeWhen(
+        success: (model, message){
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message!, style: const TextStyle(color: Colors.white),)));
+          orderDetailsBloc.init(widget.token, widget.orderId);
+          _controllers[index].clear();
+        },
+        failed: (model, message){
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
+        },
+        orElse: (){
+
+        });
+
+  }
+
+  _buildUpdateButton(List<OrderDetailsListModel> model,int index) {
     return Expanded(
       child: ElevatedButton(
           onPressed: () {
-            setState(() {
-             // partNumber.removeAt(index);
-            });
+            if(_controllers[index].text.isEmpty){
+              ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Please Enter Quantity !", style: TextStyle(color: Colors.white),)));
+
+            }
+            else if((int.parse(_controllers[index].text) % int.parse(model[index].moq)) == 0){
+              updateItem(model, index);
+            }
+            else{
+              ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Quantity should be multiple of moq ", style: TextStyle(color: Colors.white),)));
+            }
+
           },
           style: ElevatedButton.styleFrom(
             elevation: 02,
@@ -239,9 +312,27 @@ class _EditOrderPageState extends State<EditOrderPage> {
     );
   }
 
+  updateItem(List<OrderDetailsListModel> model,int index) async{
+    await updateOrderItemBloc.init(widget.token, model[index].lineId, "U", _controllers[index].text);
+    final state= updateOrderItemBloc.state;
+    state.maybeWhen(
+        success: (model, message){
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message!, style: const TextStyle(color: Colors.white),)));
+          orderDetailsBloc.init(widget.token, widget.orderId);
+          _controllers[index].clear();
+        },
+        failed: (model, message){
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
+        },
+        orElse: (){
+
+        });
+
+  }
 
 
-  _bottomNavContainer(){
+
+  _bottomNavContainer(OrderDetailsModel model){
     return Container(
       padding: EdgeInsets.all(10.dw),
       child: Column(
@@ -252,7 +343,7 @@ class _EditOrderPageState extends State<EditOrderPage> {
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
               Text("Total(INR): ",style: TextStyle(fontSize: 13.dw),),
-              const Text("281.4",style: TextStyle(fontWeight: FontWeight.w500),),
+               Text(model.totalAmount.toString(),style: const TextStyle(fontWeight: FontWeight.w500),),
             ],),
           Align(alignment:Alignment.centerRight,child: Text("*Excluding GST",style: TextStyle(color: AppColors.red,fontSize: 12.dw),)),
           RichText(

@@ -1,5 +1,21 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:minda_sales/bloc/add_to_cart_bloc.dart';
+import 'package:minda_sales/bloc/addwishtlist_bloc.dart';
+import 'package:minda_sales/bloc/wishlist_view_bloc.dart';
+import 'package:minda_sales/model/wishlist_view_model.dart';
+import 'package:minda_sales/services/product_service.dart';
+import 'package:minda_sales/services/wishlist_service.dart';
+import 'package:minda_sales/state/wishlist_view_state.dart';
+import 'package:minda_sales/state/wl_employee_list_state.dart';
+import 'package:provider/provider.dart';
 
+import '../bloc/cart_employee_list_bloc.dart';
+import '../bloc/wl_employee_list_bloc.dart';
+import '../model/cart_employee_list_model.dart';
+import '../model/wl_employee_list_model.dart';
+import '../services/login_service.dart';
+import '../state/cart_employee_list_state.dart';
 import '../themes/app_colors.dart';
 import '../utils/screen_size_config.dart';
 
@@ -14,20 +30,85 @@ class _WishlistPageState extends State<WishlistPage> {
 
   List productName = ["A15001FLZ","A15001FFZ","A15001FLM","A15001FLY","A15001FLW","A15001FLX"];
 
+  final List<TextEditingController> _controllers = [];
+
+  late ProductService productService;
+  late WlEmployeeListBloc wlEmployeeListBloc;
+
+  late WishlistService wishlistService;
+
+  late WishlistViewBloc wishlistViewBloc;
+
+  late AddToCartBloc addToCartBloc;
+
+  var token;
+  var empCode;
+  var userType;
+
+  ValueNotifier<String> user = ValueNotifier("Select User");
+  ValueNotifier<String> custCode = ValueNotifier("");
+
+  @override
+  void initState() {
+    super.initState();
+     productService = Provider.of<ProductService>(context, listen: false);
+    wishlistService = Provider.of<WishlistService>(context, listen: false);
+    final loginService = Provider.of<LoginService>(context, listen: false);
+    token = loginService.getCurrentUser!.token!;
+    empCode = loginService.getCurrentUser!.userId!;
+    userType = loginService.getCurrentUser!.userType!;
+   // userType == "E" ?null: cartBloc.init(token, empCode,empCode);
+    wishlistViewBloc = WishlistViewBloc(wishlistService, loginService);
+    wlEmployeeListBloc = WlEmployeeListBloc(wishlistService,loginService);
+    wlEmployeeListBloc.init();
+    addToCartBloc = AddToCartBloc(productService);
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
 
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            _buildHeadingMainText("My Wishlist"),
-            _buildGridviewList()
-          ],
-        ),
-      ),
+      body: _buildBody()
     );
   }
+
+  _buildBody() {
+    return BlocConsumer<WishlistViewBloc, WishlistViewState>(
+      bloc: wishlistViewBloc,
+      listener: (_, state) {},
+      builder: (_, state) {
+        return state.when(
+            loading: _buildLoading,
+            content: _buildContent,
+            success: _buildContent,
+            failed: (form, __) => _buildContent(form));
+      },
+    );
+  }
+
+  Widget _buildLoading(List<WishlistViewModel> categoryModel) {
+    return const Center(child: CircularProgressIndicator());
+  }
+
+  Widget _buildContent(List<WishlistViewModel> model) {
+    return Column(
+      children: [
+        _buildHeadingMainText("My Wishlist"),
+        userType == "E" ? _buildCartEmployeeListBody() : const SizedBox(),
+        Expanded(
+          child: ListView.builder(
+            itemCount: model.length,
+            shrinkWrap: true,
+            itemBuilder: (BuildContext context, int index) {
+              _controllers.add(TextEditingController());
+              return _buildCard(model, index);
+            },
+          ),
+        ),
+      ],
+    );
+  }
+
   _buildHeadingMainText(String title){
     return Padding(
       padding: EdgeInsets.symmetric(vertical: 8.dw, horizontal: 8.dw),
@@ -50,89 +131,432 @@ class _WishlistPageState extends State<WishlistPage> {
     );
   }
 
-  _buildGridviewList(){
-    return GridView.builder(
-      shrinkWrap: true,
-      physics: const ScrollPhysics(),
-      gridDelegate:  SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 2,
-        mainAxisSpacing: 8.0.dw,
-        crossAxisSpacing: 8.0.dw,
-        childAspectRatio: 2/3
-      ),
-      padding: EdgeInsets.all(8.0.dw), 
-      itemCount: productName.length, // total number of items
-      itemBuilder: (context, index) {
-        return Container(
-          width: ScreenSizeConfig.getFullWidth,
-          margin: EdgeInsets.all(10.dw),
-          padding: EdgeInsets.all(1.5.dw),
-          decoration:BoxDecoration(
-              borderRadius: BorderRadius.circular(10.dw),
-              gradient: LinearGradient(
-                  begin: Alignment.bottomLeft,
-                  end: Alignment.topRight,
-                  colors: [
-                    AppColors.blue,
-                    AppColors.orangeShade300
-                  ])),
-          child: Container(
-            decoration: BoxDecoration(
-           color: AppColors.white,
-              borderRadius: BorderRadius.circular(10.dw)
-            ),
-            padding: EdgeInsets.all(10.dw),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                _buildImage(),
-                 Text(productName[index],style: TextStyle(fontSize: 14.dw,fontWeight: FontWeight.w500),),
-                  Text("YAMAHA",style: TextStyle(fontSize: 13.dw,fontWeight: FontWeight.w500),),
-                _buildText("INR 281.5+GST(per box)"),
-                _buildText("500(per box)"),
-                _buildRemoveButton(index)
-              ],
-            ),
-          ),
-        );
+  _buildCartEmployeeListBody(){
+    return BlocConsumer<WlEmployeeListBloc, WlEmployeeListState>(
+      bloc: wlEmployeeListBloc,
+      listener: (_, state){},
+      builder: (_, state){
+        return state.when(
+            loading: _buildEmployeeLoading,
+            content: _buildEmployeeContent,
+            success: _buildEmployeeContent,
+            failed: (form, __) => _buildEmployeeContent(form));
       },
     );
   }
 
-  _buildText(String title){
-    return Text(title,
+  Widget _buildEmployeeLoading(List<WlEmployeeListModel> model){
+    return const Center(child: CircularProgressIndicator(),);
+  }
+
+  Widget _buildEmployeeContent(List<WlEmployeeListModel> model){
+    return InkWell(
+      onTap: (){
+        _buildUserListDialog(model);
+      },
+      child: Container(
+        width: ScreenSizeConfig.getFullWidth,
+        margin: EdgeInsets.all(10.dw),
+        padding: EdgeInsets.all(1.5.dw),
+        decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(10.dw),
+            gradient: LinearGradient(
+                begin: Alignment.bottomLeft,
+                end: Alignment.topRight,
+                colors: [AppColors.blue, AppColors.orangeShade300])),
+        child: Container(
+          alignment: Alignment.centerLeft,
+          // height: 60.dh,
+          padding: EdgeInsets.all(10.dw),
+          width: double.infinity,
+          decoration: BoxDecoration(
+            color: AppColors.white,
+            borderRadius: BorderRadius.circular(8.0),
+          ),
+          child: ValueListenableBuilder<String>(
+            valueListenable: user,
+            builder: (context, value, child) => Text(
+              user.value,
+              style: TextStyle(
+                  color: (user.value ==
+                      "Select User")
+                      ? AppColors.grey.shade700
+                      : AppColors.black),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+
+  Future<void> _buildUserListDialog(List<WlEmployeeListModel> model) {
+    final listNotifier = SearchableEmployeeListNotifier(model);
+    return showDialog(
+        context: context,
+        builder: (context) {
+          return AlertDialog(
+            // actionsPadding: EdgeInsets.all(5.dw),
+            shape: const RoundedRectangleBorder(
+                borderRadius: BorderRadius.all(Radius.circular(10))),
+            // contentPadding: EdgeInsets.all(10.dw),
+            title: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  "Select or search division",
+                  style:
+                  TextStyle(fontSize: 16.dw, fontWeight: FontWeight.w500),
+                ),
+                TextFormField(
+                  onChanged: listNotifier.filterBasedOn,
+                  decoration:  InputDecoration(
+                      hintText: "search here...",
+                      hintStyle: TextStyle(fontSize: 14.dw),
+                      prefixIcon: Icon(
+                        Icons.search,
+                        color: AppColors.black,
+                        size: 22.dw,
+                      )),
+                )
+              ],
+            ),
+            content: SizedBox(
+                width: ScreenSizeConfig.getFullWidth,
+                height: 200.dw,
+                child:ValueListenableBuilder<List<WlEmployeeListModel>>(
+                    valueListenable: listNotifier,
+                    builder: (context, list, widget){
+                      return ListView.builder(
+                          itemCount: list.length,
+                          shrinkWrap: true,
+                          itemBuilder: (context, index) {
+                            return Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                InkWell(
+                                  onTap: () {
+                                    user.value = list[index].customerName;
+                                    custCode.value = list[index].custCode;
+                                    Navigator.pop(context);
+                                    wishlistViewBloc.init(custCode.value);
+                                 //   cartBloc.init(token, empCode, custCode.value);
+                                  },
+                                  child: Padding(
+                                    padding: EdgeInsets.all(5.0.dw),
+                                    child: Text(list[index].customerName,style: TextStyle(fontSize: 15.dw),),
+                                  ),
+                                ),
+                                Padding(
+                                  padding: EdgeInsets.all(5.0.dw),
+                                  child: Divider(
+                                    height: 0.8.dh,
+                                    thickness: 1.dw,
+                                    color: AppColors.grey,
+                                  ),
+                                )
+                              ],
+                            );
+                          });
+                    }
+                )
+            ),
+            actionsPadding: EdgeInsets.symmetric(vertical: 0.dw),
+            actions: [
+              Align(
+                alignment: Alignment.centerRight,
+                child: TextButton(
+                  onPressed: () {
+                    Navigator.pop(context);
+                  },
+                  child: Text(
+                    "close",
+                    style: TextStyle(color: AppColors.black, fontSize: 18.dw),
+                  ),
+                ),
+              )
+            ],
+          );
+        });
+  }
+
+  _buildCard(List<WishlistViewModel> model, int index) {
+    return Container(
+      padding: EdgeInsets.all(1.5.dw),
+      margin: EdgeInsets.all(10.dw),
+      width: ScreenSizeConfig.getFullWidth,
+      decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(5.dw),
+          gradient: LinearGradient(
+              begin: Alignment.bottomLeft,
+              end: Alignment.topRight,
+              colors: [AppColors.blue, AppColors.orangeShade300])),
+      child: Container(
+        decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(5.dw), color: AppColors.white),
+        child: Card(
+          child: Padding(
+            padding: EdgeInsets.symmetric(vertical: 10.dw, horizontal: 5.dw),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    _buildImageRow(model, index),
+                    _buildProductDetailsColumn(model, index)
+                  ],
+                ),
+                _buildCartButtonRow(model,index),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  _buildImageRow(List<WishlistViewModel> model, int index) {
+    return SizedBox(
+      width: 150.dw,
+      height: 180.dw,
+      child: Image.network(
+        model[index].image,
+        alignment: Alignment.center,
+        fit: BoxFit.cover,
+        //   height: 200.dw,
+      ),
+    );
+  }
+
+  _buildProductDetailsColumn(List<WishlistViewModel> model, int index) {
+    return Expanded(
+        flex: 3,
+        child: Padding(
+          padding: const EdgeInsets.only(left: 8.0),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _buildPartNumberRow(model, index),
+              SizedBox(
+                height: 10.dh,
+              ),
+              _buildDescriptionRow(model, index),
+              SizedBox(
+                height: 10.dh,
+              ),
+              // _buildMoqRow(model,index),
+              // SizedBox(height: 10.dw,),
+              _buildPriceRow(model, index),
+              SizedBox(
+                height: 10.dw,
+              ),
+              _buildItemQuantityRow(index),
+              SizedBox(
+                height: 10.dh,
+              ),
+            ],
+          ),
+        ));
+  }
+
+
+  _buildCartButtonRow(List<WishlistViewModel> model,int index) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+      children: [
+        _buildRemoveButton(model,index),
+        SizedBox(
+          width: 10.dw,
+        ),
+        _buildAddToCartButton(model,index)
+      ],
+    );
+  }
+
+  _buildRemoveButton(List<WishlistViewModel> model,int index) {
+    return Expanded(
+      child: ElevatedButton(
+          onPressed: () {
+            setState(() {
+           //   isWishList = !isWishList;
+            });
+          },
+          style: ElevatedButton.styleFrom(
+              backgroundColor: AppColors.white,
+              side: const BorderSide(color: AppColors.grey)),
+          child: const Text("Remove",style: TextStyle(color: AppColors.black),)),
+    );
+  }
+
+  _buildAddToCartButton(List<WishlistViewModel> model,int index){
+    return Expanded(
+      child: ElevatedButton(
+          onPressed: ()  {
+            if(_controllers[index].text.isEmpty){
+              ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Please Enter Quantity !", style: TextStyle(color: Colors.white),)));
+
+            }
+            else if((int.parse(_controllers[index].text) % int.parse(model[index].moq)) == 0){
+              _applyAddToCart(model,index);
+            }
+            else{
+              ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Quantity should be multiple of moq ", style: TextStyle(color: Colors.white),)));
+            }
+
+          },
+          style: ElevatedButton.styleFrom(backgroundColor: Colors.orange),
+          child: const Text("Add To Cart")),
+    );
+  }
+
+  _applyAddToCart(List<WishlistViewModel> model,int index) async {
+    final data = {
+      "token": token,
+      "user_id": empCode,
+      "cust_code" : userType == "E" ? custCode.value : empCode,
+      "product_code": model[index].partNo,
+      "description": model[index].description,
+      "quantity":_controllers[index].text,
+      "rate": model[index].main_price,
+      "moq": model[index].moq,
+      "type" : "W",
+      "wish_id" : model[index].id
+    };
+    await addToCartBloc.init(data);
+    _controllers[index].clear();
+    final state= addToCartBloc.state;
+    state.maybeWhen(
+        success: (model, message){
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message!, style: const TextStyle(color: Colors.white),)));
+          wishlistViewBloc.init(custCode.value);
+        },
+        failed: (model, message){
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
+        },
+        orElse: (){
+
+        });
+  }
+
+  _buildPartNumberRow(List<WishlistViewModel> model, int index) {
+    return Padding(
+      padding: EdgeInsets.only(right: 20.0.dw),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _buildTitleText("Part Number"),
+              _buildText(model[index].partNo)
+            ],
+          ),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _buildTitleText("MOQ"),
+              _buildText(model[index].moq),
+            ],
+          )
+        ],
+      ),
+    );
+  }
+
+  _buildDescriptionRow(List<WishlistViewModel> model, int index) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _buildTitleText("Description"),
+        _buildText(model[index].description)
+      ],
+    );
+  }
+
+
+  _buildPriceRow(List<WishlistViewModel> model, int index) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _buildTitleText("Billing Price"),
+        _buildText("INR ${model[index].moq} + GST(per piece)"),
+      ],
+    );
+  }
+
+  _buildTitleText(String text) {
+    return Text(
+      text,
       style: TextStyle(
-          fontSize: 12.dw,
+          fontSize: 13.dw,
+          color: Colors.grey.shade700,
           fontWeight: FontWeight.w500),
     );
   }
 
-  _buildImage(){
-    return  SizedBox(height: 60.dw,child:  Image.asset("assets/images/mindaIcon.png",),);
+  _buildText(String text) {
+    return Text(
+      text,
+      style: TextStyle(
+          fontSize: 14.dw, color: AppColors.black, fontWeight: FontWeight.w500),
+    );
   }
 
-  _buildCartButton() {
-    return ElevatedButton(
-        onPressed: () {},
-        style: ElevatedButton.styleFrom(
-            backgroundColor: AppColors.white,
-            side: const BorderSide(color: AppColors.grey)
+  _buildItemQuantityRow(int index) {
+    return Row(
+      children: [
+        _buildTitleText("QTY : "),
+        SizedBox(
+          width: 20.dw,
         ),
-        child:  Center(child: Text(" MOVE TO CART",style: TextStyle(color: AppColors.black,fontSize: 10.dw),)));
+        _buildQtyTextField(index)
+      ],
+    );
   }
 
-  _buildRemoveButton(int index) {
-    return ElevatedButton(
-        onPressed: () {
-         setState(() {
-           productName.removeAt(index);
-         });
-        },
-        style: ElevatedButton.styleFrom(
-            backgroundColor: AppColors.white,
-            side: const BorderSide(color: AppColors.grey)
+  _buildQtyTextField(int index) {
+    return Expanded(
+      child: SizedBox(
+        height: 35.dw,
+        child: TextField(
+          style: TextStyle(fontSize: 14.dw),
+          controller: _controllers[index],
+          keyboardType: TextInputType.number,
+          decoration: InputDecoration(
+              hintText: "Enter quantity",
+              hintStyle: TextStyle(fontSize: 14.dw),
+              enabledBorder: _border(),
+              focusedBorder: _border(),
+              contentPadding: EdgeInsets.symmetric(horizontal: 10.dw)),
         ),
-        child:  Center(child: Text(" REMOVE FROM LIST",style: TextStyle(color: AppColors.black,fontSize: 10.dw),)));
+      ),
+    );
+  }
+
+  _border() => OutlineInputBorder(
+      borderRadius: BorderRadius.circular(10.dh),
+      borderSide: const BorderSide(color: AppColors.black));
+
+
+}
+
+class SearchableEmployeeListNotifier extends ValueNotifier<List<WlEmployeeListModel>> {
+  SearchableEmployeeListNotifier(super.value) {
+    initialValue = value;
+    //  print("INITIAL VALUE WAS $value");
+  }
+
+  late List<WlEmployeeListModel> initialValue;
+
+  void filterBasedOn(String query) {
+    if (query.isEmpty) {
+      value = initialValue;
+    } else {
+      value = initialValue.where((e) => e.customerName.toLowerCase().startsWith(query)).toList();
+    }
+    notifyListeners();
   }
 }
+

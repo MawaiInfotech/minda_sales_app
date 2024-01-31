@@ -507,7 +507,7 @@ class _ProductPageState extends State<ProductPage> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       children: [
-        _buildWishlistButton(),
+        _buildWishlistButton(model,index),
         SizedBox(
           width: 10.dw,
         ),
@@ -516,7 +516,7 @@ class _ProductPageState extends State<ProductPage> {
     );
   }
 
-  _buildWishlistButton() {
+  _buildWishlistButton(List<ProductListModel> model,int index) {
     return Expanded(
       child: ElevatedButton(
           onPressed: () {
@@ -531,13 +531,13 @@ class _ProductPageState extends State<ProductPage> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Icon(
-                isWishList? Icons.favorite :Icons.favorite_border,
-                color: isWishList ? AppColors.red : AppColors.black,
+                model[index].wishlistStatus? Icons.favorite :Icons.favorite_border,
+                color: model[index].wishlistStatus ? AppColors.red : AppColors.black,
                 size: 20.dw,
               ),
               Text(
-                isWishList ? " WISHLISTED" : " WISHLIST",
-                style: TextStyle(color: isWishList ? AppColors.red : AppColors.black, fontSize: 14.dw),
+                model[index].wishlistStatus ? " WISHLISTED" : " WISHLIST",
+                style: TextStyle(color: model[index].wishlistStatus ? AppColors.red : AppColors.black, fontSize: 14.dw),
               ),
             ],
           )),
@@ -569,13 +569,15 @@ class _ProductPageState extends State<ProductPage> {
   _applyAddToCart(List<ProductListModel> model,int index) async {
     final data = {
       "token": token,
-      "emp_code": userId,
+      "user_id": userId,
       "cust_code" : userType == "E" ? custCode.value : userId,
       "product_code": model[index].partNo,
       "description": model[index].description,
       "quantity":_controllers[index].text,
       "rate": model[index].mainPrice,
-      "moq": model[index].moq
+      "moq": model[index].moq,
+      "type" : "",
+      "wish_id" : ""
     };
     await addToCartBloc.init(data);
     _controllers[index].clear();

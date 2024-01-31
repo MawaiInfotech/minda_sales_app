@@ -18,6 +18,7 @@ class ProductListModel with _$ProductListModel{
     @JsonKey(name: "moq") @Default("") String moq,
     @JsonKey(name: "image") @Default("") String image,
     @JsonKey(name: "main_price") @Default("") String mainPrice,
+    @JsonKey(name: "wishliststatus") @Default(false) bool wishlistStatus,
   }) = _ProductListModel;
 
   factory ProductListModel.fromJson(Map<String, dynamic> json) => _$ProductListModelFromJson(json);

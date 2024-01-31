@@ -44,6 +44,8 @@ mixin _$ProductListModel {
   String get image => throw _privateConstructorUsedError;
   @JsonKey(name: "main_price")
   String get mainPrice => throw _privateConstructorUsedError;
+  @JsonKey(name: "wishliststatus")
+  bool get wishlistStatus => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -69,7 +71,8 @@ abstract class $ProductListModelCopyWith<$Res> {
       @JsonKey(name: "model") String model,
       @JsonKey(name: "moq") String moq,
       @JsonKey(name: "image") String image,
-      @JsonKey(name: "main_price") String mainPrice});
+      @JsonKey(name: "main_price") String mainPrice,
+      @JsonKey(name: "wishliststatus") bool wishlistStatus});
 }
 
 /// @nodoc
@@ -97,6 +100,7 @@ class _$ProductListModelCopyWithImpl<$Res, $Val extends ProductListModel>
     Object? moq = null,
     Object? image = null,
     Object? mainPrice = null,
+    Object? wishlistStatus = null,
   }) {
     return _then(_value.copyWith(
       partNo: null == partNo
@@ -147,6 +151,10 @@ class _$ProductListModelCopyWithImpl<$Res, $Val extends ProductListModel>
           ? _value.mainPrice
           : mainPrice // ignore: cast_nullable_to_non_nullable
               as String,
+      wishlistStatus: null == wishlistStatus
+          ? _value.wishlistStatus
+          : wishlistStatus // ignore: cast_nullable_to_non_nullable
+              as bool,
     ) as $Val);
   }
 }
@@ -171,7 +179,8 @@ abstract class _$$ProductListModelImplCopyWith<$Res>
       @JsonKey(name: "model") String model,
       @JsonKey(name: "moq") String moq,
       @JsonKey(name: "image") String image,
-      @JsonKey(name: "main_price") String mainPrice});
+      @JsonKey(name: "main_price") String mainPrice,
+      @JsonKey(name: "wishliststatus") bool wishlistStatus});
 }
 
 /// @nodoc
@@ -197,6 +206,7 @@ class __$$ProductListModelImplCopyWithImpl<$Res>
     Object? moq = null,
     Object? image = null,
     Object? mainPrice = null,
+    Object? wishlistStatus = null,
   }) {
     return _then(_$ProductListModelImpl(
       partNo: null == partNo
@@ -247,6 +257,10 @@ class __$$ProductListModelImplCopyWithImpl<$Res>
           ? _value.mainPrice
           : mainPrice // ignore: cast_nullable_to_non_nullable
               as String,
+      wishlistStatus: null == wishlistStatus
+          ? _value.wishlistStatus
+          : wishlistStatus // ignore: cast_nullable_to_non_nullable
+              as bool,
     ));
   }
 }
@@ -266,7 +280,8 @@ class _$ProductListModelImpl implements _ProductListModel {
       @JsonKey(name: "model") this.model = "",
       @JsonKey(name: "moq") this.moq = "",
       @JsonKey(name: "image") this.image = "",
-      @JsonKey(name: "main_price") this.mainPrice = ""});
+      @JsonKey(name: "main_price") this.mainPrice = "",
+      @JsonKey(name: "wishliststatus") this.wishlistStatus = false});
 
   factory _$ProductListModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$ProductListModelImplFromJson(json);
@@ -307,10 +322,13 @@ class _$ProductListModelImpl implements _ProductListModel {
   @override
   @JsonKey(name: "main_price")
   final String mainPrice;
+  @override
+  @JsonKey(name: "wishliststatus")
+  final bool wishlistStatus;
 
   @override
   String toString() {
-    return 'ProductListModel(partNo: $partNo, description: $description, hsn: $hsn, category: $category, subCategory: $subCategory, segment: $segment, subSegment: $subSegment, oem: $oem, model: $model, moq: $moq, image: $image, mainPrice: $mainPrice)';
+    return 'ProductListModel(partNo: $partNo, description: $description, hsn: $hsn, category: $category, subCategory: $subCategory, segment: $segment, subSegment: $subSegment, oem: $oem, model: $model, moq: $moq, image: $image, mainPrice: $mainPrice, wishlistStatus: $wishlistStatus)';
   }
 
   @override
@@ -334,7 +352,9 @@ class _$ProductListModelImpl implements _ProductListModel {
             (identical(other.moq, moq) || other.moq == moq) &&
             (identical(other.image, image) || other.image == image) &&
             (identical(other.mainPrice, mainPrice) ||
-                other.mainPrice == mainPrice));
+                other.mainPrice == mainPrice) &&
+            (identical(other.wishlistStatus, wishlistStatus) ||
+                other.wishlistStatus == wishlistStatus));
   }
 
   @JsonKey(ignore: true)
@@ -352,7 +372,8 @@ class _$ProductListModelImpl implements _ProductListModel {
       model,
       moq,
       image,
-      mainPrice);
+      mainPrice,
+      wishlistStatus);
 
   @JsonKey(ignore: true)
   @override
@@ -382,7 +403,8 @@ abstract class _ProductListModel implements ProductListModel {
           @JsonKey(name: "model") final String model,
           @JsonKey(name: "moq") final String moq,
           @JsonKey(name: "image") final String image,
-          @JsonKey(name: "main_price") final String mainPrice}) =
+          @JsonKey(name: "main_price") final String mainPrice,
+          @JsonKey(name: "wishliststatus") final bool wishlistStatus}) =
       _$ProductListModelImpl;
 
   factory _ProductListModel.fromJson(Map<String, dynamic> json) =
@@ -424,6 +446,9 @@ abstract class _ProductListModel implements ProductListModel {
   @override
   @JsonKey(name: "main_price")
   String get mainPrice;
+  @override
+  @JsonKey(name: "wishliststatus")
+  bool get wishlistStatus;
   @override
   @JsonKey(ignore: true)
   _$$ProductListModelImplCopyWith<_$ProductListModelImpl> get copyWith =>

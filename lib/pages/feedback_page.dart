@@ -95,6 +95,7 @@ class _FeedbackPageState extends State<FeedbackPage> {
               Navigator.of(context).pop();
               // get image from camera
               getImageFromCamera(1);
+              print(pickedImage?.path ?? "");
             },
           ),
         ],
@@ -360,6 +361,7 @@ class _FeedbackPageState extends State<FeedbackPage> {
           children: [
            if(pickedImage == null)
              InkWell(
+
                onTap: showOptions,
                  child: Image.asset("assets/images/camera.png",height: 100.dw,width: 100.dw,))
                else SizedBox(height: 100.dw,width: 100.dw,child:  Image.file(File(pickedImage!.path)),),

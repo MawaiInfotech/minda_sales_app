@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:minda_sales/bloc/add_to_cart_bloc.dart';
 import 'package:minda_sales/bloc/addwishtlist_bloc.dart';
+import 'package:minda_sales/bloc/removewishlist_bloc.dart';
 import 'package:minda_sales/bloc/wishlist_view_bloc.dart';
 import 'package:minda_sales/model/wishlist_view_model.dart';
 import 'package:minda_sales/services/product_service.dart';
@@ -41,6 +42,8 @@ class _WishlistPageState extends State<WishlistPage> {
 
   late AddToCartBloc addToCartBloc;
 
+  late RemoveWishlistBloc removeWishlistBloc;
+
   var token;
   var empCode;
   var userType;
@@ -57,8 +60,9 @@ class _WishlistPageState extends State<WishlistPage> {
     token = loginService.getCurrentUser!.token!;
     empCode = loginService.getCurrentUser!.userId!;
     userType = loginService.getCurrentUser!.userType!;
-   // userType == "E" ?null: cartBloc.init(token, empCode,empCode);
+    userType == "E" ?null: wishlistViewBloc.init(empCode);
     wishlistViewBloc = WishlistViewBloc(wishlistService, loginService);
+    removeWishlistBloc = RemoveWishlistBloc(wishlistService);
     wlEmployeeListBloc = WlEmployeeListBloc(wishlistService,loginService);
     wlEmployeeListBloc.init();
     addToCartBloc = AddToCartBloc(productService);
@@ -280,6 +284,7 @@ class _WishlistPageState extends State<WishlistPage> {
         });
   }
 
+
   _buildCard(List<WishlistViewModel> model, int index) {
     return Container(
       padding: EdgeInsets.all(1.5.dw),
@@ -380,7 +385,7 @@ class _WishlistPageState extends State<WishlistPage> {
       child: ElevatedButton(
           onPressed: () {
             setState(() {
-           //   isWishList = !isWishList;
+           _removeFromWishList(model, index);
             });
           },
           style: ElevatedButton.styleFrom(
@@ -389,6 +394,29 @@ class _WishlistPageState extends State<WishlistPage> {
           child: const Text("Remove",style: TextStyle(color: AppColors.black),)),
     );
   }
+
+  _removeFromWishList(List<WishlistViewModel> model,int index) async {
+    final data = {
+      "token" : token,
+      "wish_id" : model[index].id
+    };
+    await removeWishlistBloc.init(data);
+   // _controllers[index].clear();
+    final state= removeWishlistBloc.state;
+    state.maybeWhen(
+        success: (model, message){
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message!, style: const TextStyle(color: Colors.white),)));
+          wishlistViewBloc.init(custCode.value);
+          wlEmployeeListBloc.init();
+        },
+        failed: (model, message){
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
+        },
+        orElse: (){
+
+        });
+  }
+
 
   _buildAddToCartButton(List<WishlistViewModel> model,int index){
     return Expanded(

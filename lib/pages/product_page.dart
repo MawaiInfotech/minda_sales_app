@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 import 'package:minda_sales/bloc/add_to_cart_bloc.dart';
+import 'package:minda_sales/bloc/addwishtlist_bloc.dart';
 import 'package:minda_sales/bloc/employee_list_bloc.dart';
 import 'package:minda_sales/bloc/product_list_bloc.dart';
 import 'package:minda_sales/model/employee_list_model.dart';
 import 'package:minda_sales/services/product_service.dart';
+import 'package:minda_sales/services/wishlist_service.dart';
 import 'package:minda_sales/state/add_to_cart_state.dart';
 import 'package:minda_sales/state/employee_list_state.dart';
 import 'package:minda_sales/state/product_list_state.dart';
@@ -90,11 +92,15 @@ class _ProductPageState extends State<ProductPage> {
 
   late ProductListBloc productListBloc;
 
+  late WishlistService wishlistService;
+
   late ProductService productService;
 
   late AddToCartBloc addToCartBloc;
 
   late EmployeeListBloc employeeListBloc;
+
+  late AddWislistBloc addWislistBloc;
 
   var token;
   var userId;
@@ -104,12 +110,14 @@ class _ProductPageState extends State<ProductPage> {
   void initState() {
     super.initState();
     productService = Provider.of<ProductService>(context, listen: false);
+    wishlistService = Provider.of<WishlistService>(context, listen: false);
     final loginService = Provider.of<LoginService>(context, listen: false);
     token = loginService.getCurrentUser!.token!;
     userId = loginService.getCurrentUser!.userId!;
     userType = loginService.getCurrentUser!.userType!;
     productListBloc = ProductListBloc(productService);
     addToCartBloc = AddToCartBloc(productService);
+    addWislistBloc = AddWislistBloc(wishlistService);
     productListBloc.init(token, userId, widget.category, widget.subCategory, "");
     employeeListBloc = EmployeeListBloc(productService);
     employeeListBloc.init(token, userId);
@@ -211,15 +219,15 @@ class _ProductPageState extends State<ProductPage> {
                   }
                   if (index == 1) {
                     productListBloc.init(token, userId, widget.category,
-                        widget.subCategory, "2WHEELER");
+                        widget.subCategory, "2 WHEELER");
                   }
                   if (index == 2) {
                     productListBloc.init(token, userId, widget.category,
-                        widget.subCategory, "3WHEELER");
+                        widget.subCategory, "3 WHEELER");
                   }
                   if (index == 3) {
                     productListBloc.init(token, userId, widget.category,
-                        widget.subCategory, "4WHEELER");
+                        widget.subCategory, "4 WHEELER");
                   }
                   if (index == 4) {
                     productListBloc.init(token, userId, widget.category,
@@ -520,9 +528,7 @@ class _ProductPageState extends State<ProductPage> {
     return Expanded(
       child: ElevatedButton(
           onPressed: () {
-            setState(() {
-              isWishList = !isWishList;
-            });
+            _applyWishList(model, index);
           },
           style: ElevatedButton.styleFrom(
               backgroundColor: AppColors.white,
@@ -542,6 +548,28 @@ class _ProductPageState extends State<ProductPage> {
             ],
           )),
     );
+  }
+
+  _applyWishList(List<ProductListModel> model,int index) async {
+    final data = {
+      "token" : token,
+      "user_id" : userId,
+      "cust_code" : userType == "E" ? custCode.value : userId,
+      "product_code" : model[index].partNo
+    };
+    await addWislistBloc.init(data);
+    final state= addWislistBloc.state;
+    state.maybeWhen(
+        success: (model, message){
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message!, style: const TextStyle(color: Colors.white),)));
+
+        },
+        failed: (model, message){
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
+        },
+        orElse: (){
+
+        });
   }
 
   _buildAddToCartButton(List<ProductListModel> model,int index){

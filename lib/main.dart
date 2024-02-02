@@ -7,6 +7,7 @@ import 'package:minda_sales/services/locartion_service.dart';
 import 'package:minda_sales/services/login_service.dart';
 import 'package:minda_sales/services/order_service.dart';
 import 'package:minda_sales/services/product_service.dart';
+import 'package:minda_sales/services/wishlist_service.dart';
 import 'package:provider/provider.dart';
 import 'app.dart';
 import 'package:path_provider/path_provider.dart' as path_provider;
@@ -31,6 +32,7 @@ Future<void> main() async {
     Provider<ProductService>(create:(_) => ProductService()),
     Provider<OrderService>(create:(_) => OrderService()),
     Provider<LocationService>(create:(_) => LocationService()),
+    Provider<WishlistService>(create:(_) => WishlistService()),
 
   ],
     child:  MyApp(),

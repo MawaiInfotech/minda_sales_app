@@ -159,10 +159,21 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
                   itemBuilder: (BuildContext context, int index) {
                     return InkWell(
                       onTap: () {
-                        category = list[index].meaning;
-                        subCategoryBloc.init(
-                            token,userId ,list[index].controlCode);
-                        _buildShowDialog(context);
+                        if(list[index].meaning == "ALL"){
+                          Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (context) => ProductPage(
+                                      list[index].meaning,
+                                    "ALL",
+                                  )));
+                        }
+                        else {
+                          category = list[index].meaning;
+                          subCategoryBloc.init(
+                              token,userId ,list[index].controlCode);
+                          _buildShowDialog(context);
+                        }
                         //Navigator.pushNamed(context, AppRoutes.productDetailPage);
                       },
                       child: Container(

@@ -216,7 +216,6 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
   }
 
   _applyCheckIn(String type,file) async{
-
     await findLocationBloc.init(type,file);
   }
 

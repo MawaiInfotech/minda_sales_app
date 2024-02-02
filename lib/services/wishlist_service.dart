@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'package:minda_sales/model/wishlist_view_model.dart';
+import 'package:minda_sales/model/wl_employee_list_model.dart';
 import '../error/api_error.dart';
 import 'constant.dart';
 import 'package:http/http.dart' as http;
@@ -60,6 +61,25 @@ class WishlistService{
       _handleError(e);
     }
     return null;
+  }
+
+  Future<List<WlEmployeeListModel>> getWishListEmployeeListData(String token, String userId) async {
+    const url = '${root}product/wishlistcustomer';
+    final body = {
+      "token" : token,
+      "user_id" : userId,
+    };
+    try {
+      final response = await http.post(Uri.parse(url), headers: headers, body: json.encode(body));
+      final responseBody = json.decode(response.body);
+      if (responseBody['status'] == true) {
+        final itemList = responseBody['data'] as List;
+        return itemList.map((e) => WlEmployeeListModel.fromJson(e)).toList();
+      }
+    } catch (e) {
+      _handleError(e);
+    }
+    return [];
   }
 
 

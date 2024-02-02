@@ -16,7 +16,7 @@ class RemoveWishlistBloc extends Cubit<RemoveWishlistState>{
   Future<void> init(Map<String, dynamic> data)async{
     try{
       emit(RemoveWishlistState.loading(state.removeWishlistModel));
-      final message = await wishlistService.addToWishlist(data);
+      final message = await wishlistService.removeWishlist(data);
       emit(RemoveWishlistState.success(state.removeWishlistModel, message));
     }on ApiError catch(error){
       emit(RemoveWishlistState.failed(state.removeWishlistModel,  error.message));

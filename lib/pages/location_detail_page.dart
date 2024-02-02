@@ -1,6 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
+import 'package:minda_sales/bloc/location_details_bloc.dart';
+import 'package:minda_sales/services/locartion_service.dart';
+import 'package:minda_sales/services/login_service.dart';
+import 'package:minda_sales/state/location_details_state.dart';
 import 'package:minda_sales/widgets/app_top_bar.dart';
+import 'package:provider/provider.dart';
+import '../model/location_details_model.dart';
 import '../themes/app_colors.dart';
 import '../utils/screen_size_config.dart';
 
@@ -16,22 +23,59 @@ class _LocationDetailsPageState extends State<LocationDetailsPage> {
   TextEditingController startDateInput = TextEditingController();
   TextEditingController endDateInput = TextEditingController();
 
+  late LocationService locationService;
+
+  late LoginService loginService;
+
+  late LocationDetailsBloc locationDetailsBloc;
+
+  @override
+  void initState() {
+    super.initState();
+    locationService = Provider.of<LocationService>(context, listen: false);
+    loginService = Provider.of<LoginService>(context, listen: false);
+    locationDetailsBloc = LocationDetailsBloc(locationService, loginService);
+    locationDetailsBloc.init("", "");
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: const AppTopBar(),
-      body: SingleChildScrollView(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.start,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _buildBoldHeadingText("Location Details"),
-            _buildDateInputRow(),
-            _buildLocationDetailList()
-          ],
-        ),
-      ),
+      body:_buildBody()
 
+    );
+  }
+
+  _buildBody() {
+    return BlocConsumer<LocationDetailsBloc, LocationDetailsState>(
+      bloc: locationDetailsBloc,
+      listener: (_, state) {},
+      builder: (_, state) {
+        return state.when(
+            loading: _buildLoading,
+            content: _buildContent,
+            success: _buildContent,
+            failed: (form, __) => _buildContent(form));
+      },
+    );
+  }
+
+  Widget _buildLoading(List<LocationDetailsModel> categoryModel) {
+    return const Center(child: CircularProgressIndicator());
+  }
+
+  Widget _buildContent(List<LocationDetailsModel> model) {
+    return  SingleChildScrollView(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _buildBoldHeadingText("Location Details"),
+          _buildDateInputRow(),
+          _buildLocationDetailList(model)
+        ],
+      ),
     );
   }
 
@@ -56,17 +100,6 @@ class _LocationDetailsPageState extends State<LocationDetailsPage> {
     );
   }
 
-  _buildHeadingText(String title){
-    return Padding(
-      padding: EdgeInsets.symmetric(vertical: 8.dw, horizontal: 8.dw),
-      child: Padding(
-        padding: EdgeInsets.all(8.0.dw),
-        child: Text(title,
-          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18.dw),
-        ),
-      ),
-    );
-  }
 
   _buildDateInputRow(){
     return Padding(
@@ -130,6 +163,7 @@ class _LocationDetailsPageState extends State<LocationDetailsPage> {
                       formattedDate; //set output date to TextField value.
                 });
                 if(startDateInput.text.isNotEmpty && endDateInput.text.isNotEmpty){
+                  locationDetailsBloc.init(endDateInput.text, startDateInput.text);
                 }
               } else {
                 // print("Date is not selected");
@@ -187,6 +221,7 @@ class _LocationDetailsPageState extends State<LocationDetailsPage> {
                       formattedDate; //set output date to TextField value.
                 });
                 if(startDateInput.text.isNotEmpty && endDateInput.text.isNotEmpty){
+                  locationDetailsBloc.init(endDateInput.text, startDateInput.text);
                 }
               } else {
                 // print("Date is not selected");
@@ -198,87 +233,56 @@ class _LocationDetailsPageState extends State<LocationDetailsPage> {
     );
   }
 
-  _buildLocationDetailList(){
+  _buildLocationDetailList(List<LocationDetailsModel> model){
     return ListView.builder(
-      itemCount: 5,
+      itemCount: model.length,
       shrinkWrap: true,
       physics: const ScrollPhysics(),
       itemBuilder: (BuildContext context, int index) {
-        return Container(
-          width: ScreenSizeConfig.getFullWidth,
-          margin: EdgeInsets.all(10.dw),
-          child: Card(
-              margin: EdgeInsets.all(10.dw),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20.dw)),
-              elevation: 10.dw,
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  _buildDate(),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    children: [
-                      _buildCheckIn(),
-                      _buildCheckOut()
+        return Card(
+            margin: EdgeInsets.all(10.dw),
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.dw)),
+            elevation: 4.dw,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                _buildDate(model,index),
+                Padding(padding: EdgeInsets.all(10.dw),child:  _buildText(model[index].address),)
 
-                    ],
-                  ),
-                ],
-              ))
-        );
+              ],
+            ));
       },
     );
   }
 
-  _buildDate(){
+  _buildDate(List<LocationDetailsModel> model, int index){
     return Container(
       width: ScreenSizeConfig.getFullWidth,
+      padding: EdgeInsets.all(5.dw),
       decoration: BoxDecoration(
           color:AppColors.lightBlue,
-          borderRadius: BorderRadius.only(topLeft: Radius.circular(20.dh), topRight: Radius.circular(20.dh))
+          borderRadius: BorderRadius.only(topLeft: Radius.circular(10.dh), topRight: Radius.circular(10.dh))
       ),
-      child: Padding(
-        padding: EdgeInsets.all(5.0.dh),
-        child: Text("20/01/2024",
-          textAlign: TextAlign.center,
-          style: TextStyle(fontSize: 18.dw, fontWeight: FontWeight.w600, color: AppColors.black),),
-      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceAround,
+        children: [
+          _buildText(model[index].punchTypeMain),
+          _buildText(model[index].date),
+          _buildText(model[index].time),
+        ],
+      )
     );
   }
 
-  _buildCheckIn(){
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        _buildHeadingText("Check-In"),
-        _buildText("9:30"),
-        _buildText("Noida"),
-      ],
-    );
-  }
 
-  _buildCheckOut(){
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        _buildHeadingText("Check-Out"),
-        _buildText("9;45"),
-        _buildText("Noida"),
-      ],
-    );
-  }
 
   _buildText(String title){
-    return Container(
-      width: 150.dw,
-      margin: EdgeInsets.only(left: 10.dw,bottom: 8.dw),
-      child: Text(title,
-        maxLines: 2,
-        overflow: TextOverflow.ellipsis,
-        style: TextStyle(fontSize: 16.dw,
-            fontWeight: FontWeight.w700,color: AppColors.black),),
-    );
+    return Text(title,
+      maxLines: 2,
+      overflow: TextOverflow.ellipsis,
+      textAlign: TextAlign.center,
+      style: TextStyle(fontSize: 15.dw,fontWeight: FontWeight.w500,
+          color: AppColors.black),);
   }
 }

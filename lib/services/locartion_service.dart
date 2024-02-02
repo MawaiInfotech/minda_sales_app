@@ -7,6 +7,7 @@ import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:http/http.dart' as http;
 import 'package:minda_sales/model/checkinout_model.dart';
+import 'package:minda_sales/model/location_details_model.dart';
 import '../error/api_error.dart';
 import 'constant.dart';
 
@@ -92,6 +93,27 @@ class LocationService {
     }
     // return [];
     return const CheckInOutModel();
+  }
+
+  Future<List<LocationDetailsModel>> getLocationListData(String token, String userId,String toDate,String fromDate) async {
+    const url = '${root}dashboard/checkinnoutdetails';
+    final body = {
+      "token" : token,
+      "user_id" : userId,
+      "to_date" : toDate,
+      "frm_date" : fromDate
+    };
+    try {
+      final response = await http.post(Uri.parse(url), headers: headers, body: json.encode(body));
+      final responseBody = json.decode(response.body);
+      if (responseBody['status'] == true) {
+        final itemList = responseBody['data'] as List;
+        return itemList.map((e) => LocationDetailsModel.fromJson(e)).toList();
+      }
+    } catch (e) {
+      _handleError(e);
+    }
+    return [];
   }
 
   _handleError(var e) {

@@ -141,6 +141,10 @@ class _HomePageState extends State<HomePage> {
                 if(homeDataModel[index].fileName == "Newletter Master"){
                   Navigator.pushNamed(context, AppRoutes.newsletterPage);
                 }
+
+                if(homeDataModel[index].fileName == "Employee Master"){
+                  _showDialog();
+                }
               },
               child: Column(
                 children: [
@@ -179,32 +183,6 @@ class _HomePageState extends State<HomePage> {
                             )),
                       ),
                     ),
-
-
-                    // ElevatedButton(
-                    //     onPressed: () {
-                    //       if(homeDataModel[index].fileName == "Catalogue Master"){
-                    //         Navigator.pushNamed(context, AppRoutes.cataloguePage);
-                    //       }
-                    //       // if(number == 2){
-                    //       //   Navigator.pushNamed(context, AppRoutes.complainHistoryPage);
-                    //       // }
-                    //       // if(number == 3){
-                    //       //   Navigator.pushNamed(context, AppRoutes.feedbackPage);
-                    //       // }
-                    //       // if(number == 4){
-                    //       //   Navigator.pushNamed(context, AppRoutes.newsletterPage);
-                    //       // }
-                    //     },
-                    //     style: ElevatedButton.styleFrom(
-                    //         backgroundColor: Colors.transparent,
-                    //         // elevation: 0,
-                    //         fixedSize: Size(600.dw, 50.dh)
-                    //     ),
-                    //     child: Text(
-                    //       homeDataModel[index].fileName,
-                    //       style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16.dw),
-                    //     )),
                   ),
                   Padding(
                     padding: EdgeInsets.all(10.0.dw),
@@ -224,15 +202,6 @@ class _HomePageState extends State<HomePage> {
           }),
     );
 
-
-      Column(
-      children: [
-        _buildButtons("Catalogue",1),
-        _buildButtons("Complain",2),
-        _buildButtons("Feedback",3),
-        _buildButtons("Newsletter",4),
-      ],
-    );
   }
 
   _buildBottomImage(List<BannerModel> banner){
@@ -256,43 +225,99 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
-  _buildButtons(String title, int number) {
-    return Padding(
-      padding: EdgeInsets.symmetric(vertical: 8.dw, horizontal: 30.dw),
-      child: Container(
-        decoration:BoxDecoration(
-            gradient: LinearGradient(
-                begin: Alignment.bottomLeft,
-                end: Alignment.topRight,
-                colors: [
-                  AppColors.blue,
-                  AppColors.orangeShade300
-                ])),
-        child: ElevatedButton(
-            onPressed: () {
-              if(number == 1){
-                Navigator.pushNamed(context, AppRoutes.cataloguePage);
-              }
-              if(number == 2){
-                Navigator.pushNamed(context, AppRoutes.complainHistoryPage);
-              }
-              if(number == 3){
-                Navigator.pushNamed(context, AppRoutes.feedbackPage);
-              }
-              if(number == 4){
-                Navigator.pushNamed(context, AppRoutes.newsletterPage);
-              }
-            },
-            style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.transparent,
-               // elevation: 0,
-                fixedSize: Size(600.dw, 50.dh)),
-            child: Text(
-              title,
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16.dw),
-            )),
+  _showDialog(){
+    return showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        titlePadding:  EdgeInsets.all(0.dw),
+        contentPadding: EdgeInsets.all(0.dw),
+        title: Container(alignment: Alignment.topRight,
+        child: IconButton(onPressed:(){
+          Navigator.pop(context);
+        }, icon: const Icon(Icons.close)),),
+        content:Column(
+          children: [
+            Image.asset("assets/images/mindaIcon.png",scale: 6,),
+            SizedBox(height: 20.dh,),
+            _buildCarouselSlider()
+          ],
+        ),
+        actions: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              ElevatedButton(
+                  onPressed: (){
+                carouselController.previousPage();
+              },
+                  style: ElevatedButton.styleFrom(
+                      shape:const CircleBorder(),
+                    backgroundColor: AppColors.black.withOpacity(0.2),
+                  ),
+                  child: const Icon(Icons.arrow_back_ios_new_outlined)),
+              ElevatedButton(onPressed: (){
+                carouselController.nextPage();
+              },
+                  style: ElevatedButton.styleFrom(
+                      shape:const CircleBorder(),
+                    backgroundColor: AppColors.black.withOpacity(0.2),
+                  ),
+                  child: const Icon(Icons.arrow_forward_ios))
+            ],
+          )
+        ],
       ),
     );
   }
+
+  _buildCarouselSlider() {
+    return CarouselSlider.builder(
+      carouselController: carouselController,
+      options: CarouselOptions(
+          autoPlay: false,
+          height: 400.dw,
+          scrollPhysics: const BouncingScrollPhysics(),
+          aspectRatio: 9/10,
+          viewportFraction: 1,
+          onPageChanged: (index, reason) {
+            setState(() {
+              currentIndex = index;
+            });
+          }),
+      itemCount: images.length,
+      itemBuilder: (BuildContext context, int index, int realIndex) {
+        return Column(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Padding(
+              padding: EdgeInsets.all(5.0.dw),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(10),
+                child: Image.asset(
+                  images[index],
+                  fit: BoxFit.cover,
+
+                  width: double.infinity,
+                ),
+              ),
+            ),
+            ElevatedButton(
+                onPressed: (){
+                  Navigator.pushNamed(context, AppRoutes.popupDetailsScreen);
+                },
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.orange,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(30.dw),
+                  )
+                ),
+                child: const Text("View Details")
+            )
+          ],
+        );
+      },
+    );
+  }
+
 
 }

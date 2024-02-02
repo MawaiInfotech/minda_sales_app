@@ -248,7 +248,7 @@ class _LocationDetailsPageState extends State<LocationDetailsPage> {
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 _buildDate(model,index),
-                Padding(padding: EdgeInsets.all(10.dw),child:  _buildText(model[index].address),)
+                Padding(padding: EdgeInsets.all(10.dw),child:  _buildAddressText(model[index].address),)
 
               ],
             ));
@@ -282,7 +282,16 @@ class _LocationDetailsPageState extends State<LocationDetailsPage> {
       maxLines: 2,
       overflow: TextOverflow.ellipsis,
       textAlign: TextAlign.center,
-      style: TextStyle(fontSize: 15.dw,fontWeight: FontWeight.w500,
+      style: TextStyle(fontSize: 14.dw,fontWeight: FontWeight.w500,
+          color: AppColors.black),);
+  }
+
+  _buildAddressText(String title){
+    return Text(title,
+      maxLines: 2,
+      overflow: TextOverflow.ellipsis,
+      textAlign: TextAlign.center,
+      style: TextStyle(fontSize: 13.dw,
           color: AppColors.black),);
   }
 }

@@ -48,7 +48,7 @@ class _PopupDetailsPageState extends State<PopupDetailsPage> with SingleTickerPr
             unselectedLabelColor: Colors.black,
 
             labelColor: Colors.black,
-            labelStyle: TextStyle(
+            labelStyle: const TextStyle(
               fontWeight: FontWeight.w500
             ),
             tabs: const [

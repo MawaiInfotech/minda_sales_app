@@ -235,12 +235,16 @@ class _HomePageState extends State<HomePage> {
         child: IconButton(onPressed:(){
           Navigator.pop(context);
         }, icon: const Icon(Icons.close)),),
-        content:Column(
-          children: [
-            Image.asset("assets/images/mindaIcon.png",scale: 6,),
-            SizedBox(height: 20.dh,),
-            _buildCarouselSlider()
-          ],
+        content:SizedBox(
+          width: double.maxFinite,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Image.asset("assets/images/mindaIcon.png",scale: 6,),
+              SizedBox(height: 20.dh,),
+              _buildCarouselSlider()
+            ],
+          ),
         ),
         actions: [
           Row(

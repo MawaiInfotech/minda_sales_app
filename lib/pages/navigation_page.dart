@@ -1,3 +1,5 @@
+import 'package:carousel_slider/carousel_controller.dart';
+import 'package:carousel_slider/carousel_slider.dart';
 import 'package:curved_navigation_bar/curved_navigation_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_zoom_drawer/flutter_zoom_drawer.dart';
@@ -28,6 +30,19 @@ class NavigationPage extends StatefulWidget {
 class _NavigationPageState extends State<NavigationPage> {
   int pageIndex = 0;
   late PageController pageController;
+
+  final CarouselController carouselController = CarouselController();
+
+  int currentIndex = 0;
+
+  List images = [
+    "assets/images/catalogue.png",
+    "assets/images/newsletter.png",
+    "assets/images/order.png",
+    "assets/images/boy.png",
+    "assets/images/catalogue.png",
+    "assets/images/catalogue.png",
+  ];
 
   var Items = [
 
@@ -77,6 +92,7 @@ class _NavigationPageState extends State<NavigationPage> {
     final homePageService = Provider.of<HomePageService>(context, listen: false);
     homePageBloc = HomePageBloc(homePageService);
     homePageBloc.init();
+    _showDialog();
   }
 
   @override
@@ -187,5 +203,103 @@ class _NavigationPageState extends State<NavigationPage> {
         false;
   }
 
+  _showDialog() async{
+    await Future.delayed(const Duration(milliseconds: 50));
+    return showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        titlePadding:  EdgeInsets.all(0.dw),
+        contentPadding: EdgeInsets.all(0.dw),
+        title: Container(alignment: Alignment.topRight,
+          child: IconButton(onPressed:(){
+            Navigator.pop(context);
+          }, icon: const Icon(Icons.close)),),
+        content:SizedBox(
+          width: double.maxFinite,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Image.asset("assets/images/mindaIcon.png",scale: 6,),
+              SizedBox(height: 20.dh,),
+              _buildCarouselSlider()
+            ],
+          ),
+        ),
+        actions: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              ElevatedButton(
+                  onPressed: (){
+                    carouselController.previousPage();
+                  },
+                  style: ElevatedButton.styleFrom(
+                    shape:const CircleBorder(),
+                    backgroundColor: AppColors.black.withOpacity(0.2),
+                  ),
+                  child: const Icon(Icons.arrow_back_ios_new_outlined)),
+              ElevatedButton(onPressed: (){
+                carouselController.nextPage();
+              },
+                  style: ElevatedButton.styleFrom(
+                    shape:const CircleBorder(),
+                    backgroundColor: AppColors.black.withOpacity(0.2),
+                  ),
+                  child: const Icon(Icons.arrow_forward_ios))
+            ],
+          )
+        ],
+      ),
+    );
+  }
+
+  _buildCarouselSlider() {
+    return CarouselSlider.builder(
+      carouselController: carouselController,
+      options: CarouselOptions(
+          autoPlay: false,
+          height: 400.dw,
+          scrollPhysics: const BouncingScrollPhysics(),
+          aspectRatio: 9/10,
+          viewportFraction: 1,
+          onPageChanged: (index, reason) {
+            setState(() {
+              currentIndex = index;
+            });
+          }),
+      itemCount: images.length,
+      itemBuilder: (BuildContext context, int index, int realIndex) {
+        return Column(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Padding(
+              padding: EdgeInsets.all(5.0.dw),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(10),
+                child: Image.asset(
+                  images[index],
+                  fit: BoxFit.cover,
+
+                  width: double.infinity,
+                ),
+              ),
+            ),
+            ElevatedButton(
+                onPressed: (){
+                  Navigator.pushNamed(context, AppRoutes.popupDetailsScreen);
+                },
+                style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.orange,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(30.dw),
+                    )
+                ),
+                child: const Text("View Details")
+            )
+          ],
+        );
+      },
+    );
+  }
 
 }

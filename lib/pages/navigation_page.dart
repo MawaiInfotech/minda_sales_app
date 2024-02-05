@@ -1,4 +1,3 @@
-import 'package:carousel_slider/carousel_controller.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:curved_navigation_bar/curved_navigation_bar.dart';
 import 'package:flutter/material.dart';
@@ -9,7 +8,6 @@ import 'package:minda_sales/bloc/popup_bloc.dart';
 import 'package:minda_sales/model/popup_model.dart';
 import 'package:minda_sales/pages/cart_page.dart';
 import 'package:minda_sales/pages/login_page.dart';
-import 'package:minda_sales/pages/order_details_page.dart';
 import 'package:minda_sales/pages/order_history_page.dart';
 import 'package:minda_sales/pages/outstanding_page.dart';
 import 'package:minda_sales/pages/popup_details_page.dart';
@@ -19,7 +17,6 @@ import 'package:minda_sales/state/popup_state.dart';
 import 'package:minda_sales/utils/screen_size_config.dart';
 import 'package:minda_sales/themes/app_colors.dart';
 import 'package:minda_sales/pages/homePage.dart';
-import 'package:minda_sales/widgets/app_top_bar.dart';
 import 'package:provider/provider.dart';
 
 import '../routes/app_routes.dart';
@@ -49,32 +46,72 @@ class _NavigationPageState extends State<NavigationPage> {
     "assets/images/catalogue.png",
   ];
 
-  var Items = [
-
-    Image.asset(
-      'assets/images/house.png',
-      scale: 14.dw,
+  var items = [
+    Column(
+      mainAxisAlignment: MainAxisAlignment.spaceAround,
+      children: [
+        Image.asset(
+          'assets/images/house.png',
+          scale: 17.dw,
+        ),
+        Text("Home",style: TextStyle(fontSize: 11.dw),textAlign: TextAlign.center,)
+      ],
     ),
 
-    Image.asset(
-      'assets/images/order.png',
-      scale: 14.dw,
+    Column(
+      mainAxisAlignment: MainAxisAlignment.spaceAround,
+      children: [
+        Image.asset(
+          'assets/images/order.png',
+          scale: 16.dw,
+        ),
+        Text("Products",style: TextStyle(fontSize: 11.dw),textAlign: TextAlign.center,)
+
+      ],
     ),
-    Image.asset(
-      'assets/images/order_history.png',
-      scale: 18.dw,
+    Column(
+      mainAxisAlignment: MainAxisAlignment.spaceAround,
+      children: [
+        Image.asset(
+          'assets/images/order_history.png',
+          scale: 20.dw,
+        ),
+        Text("Order History",style: TextStyle(fontSize: 11.dw),textAlign: TextAlign.center,)
+
+      ],
     ),
-    Image.asset(
-      'assets/images/outstanding.png',
-      scale: 16.dw,
+    Column(
+      mainAxisAlignment: MainAxisAlignment.spaceAround,
+      children: [
+        Image.asset(
+          'assets/images/outstanding.png',
+          scale: 16.dw,
+        ),
+        Text("Outstanding",style: TextStyle(fontSize: 11.dw),textAlign: TextAlign.center,)
+
+      ],
     ),
-    Image.asset(
-      'assets/images/wishlist.png',
-      scale: 18.dw,
+    Column(
+      mainAxisAlignment: MainAxisAlignment.spaceAround,
+      children: [
+        Image.asset(
+          'assets/images/wishlist.png',
+          scale: 20.dw,
+        ),
+        Text("Wishlist",style: TextStyle(fontSize: 11.dw),textAlign: TextAlign.center,)
+
+      ],
     ),
-    Image.asset(
-      'assets/images/cart.png',
-      scale: 14.dw,
+    Column(
+      mainAxisAlignment: MainAxisAlignment.spaceAround,
+      children: [
+        Image.asset(
+          'assets/images/cart.png',
+          scale: 16.dw,
+        ),
+        Text("Cart",style: TextStyle(fontSize: 11.dw),textAlign: TextAlign.center,)
+
+      ],
     ),
   ];
 
@@ -164,8 +201,9 @@ class _NavigationPageState extends State<NavigationPage> {
 
 
         bottomNavigationBar: CurvedNavigationBar(
+        //  height: 50.dw,
           backgroundColor: Colors.transparent,
-          items: Items,
+          items: items,
           index: pageIndex,
           onTap: onTabTapped,
         ),
@@ -242,6 +280,7 @@ class _NavigationPageState extends State<NavigationPage> {
     return AlertDialog(
       titlePadding:  EdgeInsets.all(0.dw),
       contentPadding: EdgeInsets.all(0.dw),
+      insetPadding: EdgeInsets.all(20.dw),
       title: Container(alignment: Alignment.topRight,
         child: IconButton(onPressed:(){
           Navigator.pop(context);
@@ -285,55 +324,56 @@ class _NavigationPageState extends State<NavigationPage> {
   }
 
   _buildCarouselSlider(List<PopUpModel> model) {
-    print(model.length);
-    return CarouselSlider.builder(
-      carouselController: carouselController,
-      options: CarouselOptions(
-          autoPlay: false,
-          height: 400.dw,
-          scrollPhysics: const BouncingScrollPhysics(),
-          aspectRatio: 9/10,
-          viewportFraction: 1,
-          onPageChanged: (index, reason) {
-            setState(() {
-              currentIndex = index;
-            });
-          }),
-      itemCount: model.length,
-      itemBuilder: (BuildContext context, int index, int realIndex) {
-        return Column(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Padding(
-              padding: EdgeInsets.all(5.0.dw),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(10),
-                child: Image.network(
-                  model[index].imagePath,
-                  fit: BoxFit.cover,
+    return Expanded(
+      child: CarouselSlider.builder(
+        carouselController: carouselController,
+        options: CarouselOptions(
+            autoPlay: false,
+          //  height: 400.dw,
+            scrollPhysics: const BouncingScrollPhysics(),
+            aspectRatio: 9/10,
+            viewportFraction: 1,
+            onPageChanged: (index, reason) {
+              setState(() {
+                currentIndex = index;
+              });
+            }),
+        itemCount: model.length,
+        itemBuilder: (BuildContext context, int index, int realIndex) {
+          return Column(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Padding(
+                padding: EdgeInsets.all(5.0.dw),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(10),
+                  child: Image.network(
+                    model[index].imagePath,
+                    fit: BoxFit.cover,
 
-                  width: double.infinity,
+                    width: double.infinity,
+                  ),
                 ),
               ),
-            ),
-            ElevatedButton(
-                onPressed: (){
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (context) =>  PopupDetailsPage(partNo: model[index].partNo)),
-                  );
-                },
-                style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.orange,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(30.dw),
-                    )
-                ),
-                child: const Text("View Details")
-            )
-          ],
-        );
-      },
+              ElevatedButton(
+                  onPressed: (){
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (context) =>  PopupDetailsPage(partNo: model[index].partNo)),
+                    );
+                  },
+                  style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.orange,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(30.dw),
+                      )
+                  ),
+                  child: const Text("View Details")
+              )
+            ],
+          );
+        },
+      ),
     );
   }
 

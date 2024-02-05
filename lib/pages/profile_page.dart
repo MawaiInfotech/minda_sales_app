@@ -77,10 +77,11 @@ class _ProfilePageState extends State<ProfilePage> {
           ),
           _buildName(),
           _buildEmailRow(Icons.email_outlined,email),
+          _buildEmailRow(Icons.person,reportPerson),
           _buildEmailRow(Icons.phone_android,mobileNo),
           _buildEmailRow(Icons.contact_page_outlined,designation),
 
-          _buildEmailRow(Icons.person,reportPerson),
+
 
          SizedBox(height: 40.dh,),
          _buildReportContainer("assets/images/report1.png", "My Reports",1),

@@ -14,12 +14,12 @@ class FindLocationBloc extends Cubit<FindLocationState>{
 
   LoginService loginService;
 
-  Future<void> init(String type, file,)async{
+  Future<void> init(String type, file,String custCode, String custName, String remark, String purpose)async{
     try{
       final token = loginService.getCurrentUser?.token;
       final userId = loginService.getCurrentUser?.userId;
       emit(FindLocationState.loading(state.findLocationModel));
-      final message = await locationService.getFindLocation(token!, userId!, type, file);
+      final message = await locationService.getFindLocation(token!, userId!, type, file,custCode,custName,remark,purpose);
       emit(FindLocationState.success(state.findLocationModel, message));
     }on ApiError catch(error){
       emit(FindLocationState.failed(state.findLocationModel,  error.message));

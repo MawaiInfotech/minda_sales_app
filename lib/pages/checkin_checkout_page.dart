@@ -3,9 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:lottie/lottie.dart';
 import 'package:minda_sales/bloc/checkinout_bloc.dart';
 import 'package:minda_sales/bloc/find_location_bloc.dart';
+import 'package:minda_sales/bloc/location_employee_list_bloc.dart';
 import 'package:minda_sales/model/checkinout_model.dart';
 import 'package:minda_sales/routes/app_routes.dart';
 import 'package:minda_sales/services/locartion_service.dart';
@@ -16,6 +16,8 @@ import 'package:minda_sales/widgets/app_top_bar.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:provider/provider.dart';
 import '../model/checkinout_list_model.dart';
+import '../model/employee_list_model.dart';
+import '../state/employee_list_state.dart';
 import '../themes/app_colors.dart';
 import '../utils/screen_size_config.dart';
 import 'camera_screen.dart';
@@ -29,7 +31,12 @@ class CheckInCheckOutPage extends StatefulWidget {
 
 class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
 
+  ValueNotifier<String> user = ValueNotifier("Select User");
+  ValueNotifier<String> custCode = ValueNotifier("");
 
+  TextEditingController remarkController = TextEditingController();
+  TextEditingController purposeController = TextEditingController();
+  TextEditingController siteNameController = TextEditingController();
 
 
   late LocationService locationService;
@@ -40,10 +47,12 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
 
   late CheckInOutBloc checkInOutBloc;
 
+  late LocationEmployeeListBloc locationEmployeeListBloc;
+
   var token;
   var userId;
 
-  bool type = true;
+  bool isNewSite = false;
 
 
   @override
@@ -54,6 +63,8 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
     token = loginService.getCurrentUser!.token!;
     userId = loginService.getCurrentUser!.userId!;
     findLocationBloc = FindLocationBloc(locationService,loginService);
+    locationEmployeeListBloc = LocationEmployeeListBloc(locationService, loginService);
+    locationEmployeeListBloc.init();
     checkInOutBloc = CheckInOutBloc(locationService);
     checkInOutBloc.init(token, userId);
     Geolocator.requestPermission();
@@ -99,13 +110,18 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
   }
 
   Widget _buildContent(CheckInOutModel model){
-    return Column(
-      children: [
-        _buildBoldHeadingText("Mark Location"),
-        _buildLottieContainer(),
-        _buildButtonRow(model),
-        _buildAttendanceList(model.data)
-      ],
+    return SingleChildScrollView(
+      child: Column(
+        children: [
+          _buildBoldHeadingText("Mark Location"),
+          _buildEmployeeListBody(),
+          isNewSite ?_buildNSField() : const SizedBox(),
+          _buildPurposeField(),
+          _buildDetailsTextField(),
+          _buildButtonRow(model),
+          _buildAttendanceList(model.data)
+        ],
+      ),
     );
   }
 
@@ -130,9 +146,271 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
     );
   }
 
-  _buildLottieContainer(){
-    return SizedBox(height: 180.dh,child:
-    Lottie.asset("assets/lottie/attendance.json",));
+  _buildEmployeeListBody(){
+    return BlocConsumer<LocationEmployeeListBloc, EmployeeListState>(
+      bloc: locationEmployeeListBloc,
+      listener: (_, state){},
+      builder: (_, state){
+        return state.when(
+            loading: _buildEmployeeLoading,
+            content: _buildEmployeeContent,
+            success: _buildEmployeeContent,
+            failed: (form, __) => _buildEmployeeContent(form));
+      },
+    );
+  }
+
+  Widget _buildEmployeeLoading(List<EmployeeListModel> model){
+    return const Center(child: CircularProgressIndicator(),);
+  }
+
+  Widget  _buildEmployeeContent(List<EmployeeListModel> model){
+    return InkWell(
+      onTap: (){
+        _buildUserListDialog(model);
+      },
+      child: Container(
+        width: ScreenSizeConfig.getFullWidth,
+        margin: EdgeInsets.all(10.dw),
+        padding: EdgeInsets.all(1.5.dw),
+        decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(10.dw),
+            gradient: LinearGradient(
+                begin: Alignment.bottomLeft,
+                end: Alignment.topRight,
+                colors: [AppColors.blue, AppColors.orangeShade300])),
+        child: Container(
+          alignment: Alignment.centerLeft,
+          // height: 60.dh,
+          padding: EdgeInsets.all(10.dw),
+          width: double.infinity,
+          decoration: BoxDecoration(
+            color: AppColors.white,
+            borderRadius: BorderRadius.circular(8.0),
+          ),
+          child: ValueListenableBuilder<String>(
+            valueListenable: user,
+            builder: (context, value, child) => Text(
+              user.value,
+              style: TextStyle(
+                  color: (user.value ==
+                      "Select User")
+                      ? AppColors.grey
+                      : AppColors.black),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _buildUserListDialog(List<EmployeeListModel> model) {
+    final listNotifier = SearchableEmployeeListNotifier(model);
+    return showDialog(
+        context: context,
+        builder: (context) {
+          return AlertDialog(
+            // actionsPadding: EdgeInsets.all(5.dw),
+            shape: const RoundedRectangleBorder(
+                borderRadius: BorderRadius.all(Radius.circular(10))),
+            // contentPadding: EdgeInsets.all(10.dw),
+            title: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  "Select or search division",
+                  style:
+                  TextStyle(fontSize: 16.dw, fontWeight: FontWeight.w500),
+                ),
+                TextFormField(
+                  onChanged: listNotifier.filterBasedOn,
+                  decoration:  InputDecoration(
+                      hintText: "search here...",
+                      hintStyle: TextStyle(fontSize: 14.dw),
+                      prefixIcon: Icon(
+                        Icons.search,
+                        color: AppColors.black,
+                        size: 22.dw,
+                      )),
+                )
+              ],
+            ),
+            content: SizedBox(
+                width: ScreenSizeConfig.getFullWidth,
+                height: 200.dw,
+                child:ValueListenableBuilder<List<EmployeeListModel>>(
+                    valueListenable: listNotifier,
+                    builder: (context, list, widget){
+                      return ListView.builder(
+                          itemCount: list.length,
+                          shrinkWrap: true,
+                          itemBuilder: (context, index) {
+                            return Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                InkWell(
+                                  onTap: () {
+                                    user.value = list[index].name;
+                                    custCode.value = list[index].custCode;
+                                    if(custCode.value == "NS"){
+                                      setState(() {
+                                        isNewSite = true;
+                                      });
+                                    }
+                                    else{
+                                      setState(() {
+                                        isNewSite = false;
+                                      });
+                                    }
+                                    Navigator.pop(context);
+                                  },
+                                  child: Padding(
+                                    padding: EdgeInsets.all(5.0.dw),
+                                    child: Text(list[index].name,style: TextStyle(fontSize: 15.dw),),
+                                  ),
+                                ),
+                                Padding(
+                                  padding: EdgeInsets.all(5.0.dw),
+                                  child: Divider(
+                                    height: 0.8.dh,
+                                    thickness: 1.dw,
+                                    color: AppColors.grey,
+                                  ),
+                                )
+                              ],
+                            );
+                          });
+                    }
+                )
+            ),
+            actionsPadding: EdgeInsets.symmetric(vertical: 0.dw),
+            actions: [
+              Align(
+                alignment: Alignment.centerRight,
+                child: TextButton(
+                  onPressed: () {
+                    Navigator.pop(context);
+                  },
+                  child: Text(
+                    "close",
+                    style: TextStyle(color: AppColors.black, fontSize: 18.dw),
+                  ),
+                ),
+              )
+            ],
+          );
+        });
+  }
+
+  _buildPurposeField(){
+    return Container(
+      width: ScreenSizeConfig.getFullWidth,
+      margin: EdgeInsets.all(10.dw),
+      padding: EdgeInsets.all(1.5.dw),
+      decoration:BoxDecoration(
+          borderRadius: BorderRadius.circular(10.dw),
+          gradient: LinearGradient(
+              begin: Alignment.bottomLeft,
+              end: Alignment.topRight,
+              colors: [
+                AppColors.blue,
+                AppColors.orangeShade300
+              ])),
+      child: Container(
+        height: 50.dw,
+        decoration: BoxDecoration(
+            color: AppColors.white,
+            borderRadius: BorderRadius.circular(10.dw)
+        ),
+        child: TextField(
+          controller: purposeController,
+          style: TextStyle(
+              fontSize: 14.dw
+          ),
+          decoration: InputDecoration(
+              hintText: "Purpose of visit",
+              hintStyle: TextStyle(
+                  fontSize: 14.dw
+              ),
+              border: InputBorder.none,
+              contentPadding: EdgeInsets.symmetric(horizontal:10.dw)
+          ),
+        ),
+      ),
+    );
+  }
+
+  _buildNSField(){
+    return Container(
+      width: ScreenSizeConfig.getFullWidth,
+      margin: EdgeInsets.all(10.dw),
+      padding: EdgeInsets.all(1.5.dw),
+      decoration:BoxDecoration(
+          borderRadius: BorderRadius.circular(10.dw),
+          gradient: LinearGradient(
+              begin: Alignment.bottomLeft,
+              end: Alignment.topRight,
+              colors: [
+                AppColors.blue,
+                AppColors.orangeShade300
+              ])),
+      child: Container(
+        height: 50.dw,
+        decoration: BoxDecoration(
+            color: AppColors.white,
+            borderRadius: BorderRadius.circular(10.dw)
+        ),
+        child: TextField(
+          controller: siteNameController,
+          style: TextStyle(
+              fontSize: 14.dw
+          ),
+          decoration: InputDecoration(
+              hintText: "Site Name",
+              hintStyle: TextStyle(
+                  fontSize: 14.dw
+              ),
+              border: InputBorder.none,
+              contentPadding: EdgeInsets.symmetric(horizontal:10.dw)
+          ),
+        ),
+      ),
+    );
+  }
+
+  _buildDetailsTextField(){
+    return Container(
+      width: ScreenSizeConfig.getFullWidth,
+      margin: EdgeInsets.all(10.dw),
+      padding: EdgeInsets.all(1.5.dw),
+      decoration:BoxDecoration(
+          borderRadius: BorderRadius.circular(10.dw),
+          gradient: LinearGradient(
+              begin: Alignment.bottomLeft,
+              end: Alignment.topRight,
+              colors: [
+                AppColors.blue,
+                AppColors.orangeShade300
+              ])),
+      child: Container(
+        decoration: BoxDecoration(
+            color: AppColors.white,
+            borderRadius: BorderRadius.circular(10.dw)
+        ),
+        child: TextField(
+          controller: remarkController,
+          maxLines: 2,
+          decoration: InputDecoration(
+              hintText: "Enter Remark",
+              hintStyle: TextStyle(
+                  fontSize: 14.dw
+              ),
+              border: InputBorder.none,
+              contentPadding: EdgeInsets.all(10.dw)
+          ),
+        ),
+      ),
+    );
   }
 
   _buildButtonRow(CheckInOutModel model){
@@ -150,6 +428,11 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
               success: (_, message) {
                 ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message ?? "Something")));
                 checkInOutBloc.init(token, userId);
+                user.value = "Select User";
+                custCode.value = "";
+                remarkController.clear();
+                siteNameController.clear();
+                purposeController.clear();
               //  Navigator.pop(context, true);
               },
               failed: (_, message) {
@@ -187,6 +470,11 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
               success: (_, message) {
                 ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message ?? "Something")));
                 checkInOutBloc.init(token, userId);
+                user.value = "Select User";
+                custCode.value = "";
+                remarkController.clear();
+                siteNameController.clear();
+                purposeController.clear();
               },
               failed: (_, message) {
                 ScaffoldMessenger.of(context)
@@ -216,60 +504,59 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
   }
 
   _applyCheckIn(String type,file) async{
-    await findLocationBloc.init(type,file);
+    await findLocationBloc.init(type,file,custCode.value,siteNameController.text, remarkController.text,purposeController.text);
   }
 
   _buildAttendanceList(List<CheckInOutListModel> model){
-    return Expanded(
-      child: ListView.builder(
-        shrinkWrap: true,
-        itemCount: model.length,
+    return ListView.builder(
+      physics: ScrollPhysics(),
+      shrinkWrap: true,
+      itemCount: model.length,
 
-        itemBuilder: (BuildContext context, int index) {
-          return Padding(
-              padding: EdgeInsets.all(10.dw),
-            child:  Card(
-              child: Row(
-                children: [
-                  Container(
-                    width: 3.dw,
-                    height: 100.dw,
-                    color: model[index].punchType == "I" ? AppColors.blue : AppColors.darkOrange
+      itemBuilder: (BuildContext context, int index) {
+        return Padding(
+            padding: EdgeInsets.all(10.dw),
+          child:  Card(
+            child: Row(
+              children: [
+                Container(
+                  width: 3.dw,
+                  height: 100.dw,
+                  color: model[index].punchType == "I" ? AppColors.blue : AppColors.darkOrange
+                ),
+                Padding(
+                  padding:  EdgeInsets.all(8.0.dw),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Row(
+                        children: [
+                          _buildHeadingText("Time          :   "),
+                          _buildText(model[index].officePunch)
+                        ],
+                      ),
+                      Row(
+                        children: [
+                          _buildHeadingText("Type          :   "),
+                          _buildText(model[index].punchTypeMain)
+                        ],
+                      ),
+                      Row(
+                        children: [
+                          _buildHeadingText("Address    :   "),
+                          _buildText(model[index].address)
+                        ],
+                      )
+                    ],
                   ),
-                  Padding(
-                    padding:  EdgeInsets.all(8.0.dw),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Row(
-                          children: [
-                            _buildHeadingText("Time          :   "),
-                            _buildText(model[index].officePunch)
-                          ],
-                        ),
-                        Row(
-                          children: [
-                            _buildHeadingText("Type          :   "),
-                            _buildText(model[index].punchTypeMain)
-                          ],
-                        ),
-                        Row(
-                          children: [
-                            _buildHeadingText("Address    :   "),
-                            _buildText(model[index].address)
-                          ],
-                        )
-                      ],
-                    ),
-                  )
-                ],
-              ),
+                )
+              ],
             ),
-          );
-        },
-      ),
+          ),
+        );
+      },
     );
   }
 
@@ -329,4 +616,22 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
     return null;
   }
 
+}
+
+class SearchableEmployeeListNotifier extends ValueNotifier<List<EmployeeListModel>> {
+  SearchableEmployeeListNotifier(super.value) {
+    initialValue = value;
+    print("INITIAL VALUE WAS $value");
+  }
+
+  late List<EmployeeListModel> initialValue;
+
+  void filterBasedOn(String query) {
+    if (query.isEmpty) {
+      value = initialValue;
+    } else {
+      value = initialValue.where((e) => e.name.toLowerCase().startsWith(query)).toList();
+    }
+    notifyListeners();
+  }
 }

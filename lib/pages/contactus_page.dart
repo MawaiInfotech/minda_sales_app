@@ -26,15 +26,17 @@ class _ContactUsPageState extends State<ContactUsPage> {
   }
 
   _buildBody(){
-    return Column(
-      children: [
-        _buildBoldHeadingText("Contact Us"),
-        _buildDetailsRow(),
-        _buildTextField("Enter Name...",nameController),
-        _buildTextField("Enter Email...",emailController),
-        _buildDetailsTextField(),
-        _buildSubmit()
-      ],
+    return SingleChildScrollView(
+      child: Column(
+        children: [
+          _buildBoldHeadingText("Contact Us"),
+          _buildDetailsRow(),
+          _buildTextField("Enter Name...",nameController),
+          _buildTextField("Enter Email...",emailController),
+          _buildDetailsTextField(),
+          _buildSubmit()
+        ],
+      ),
     );
   }
 

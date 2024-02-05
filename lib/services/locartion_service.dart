@@ -9,12 +9,13 @@ import 'package:http/http.dart' as http;
 import 'package:minda_sales/model/checkinout_model.dart';
 import 'package:minda_sales/model/location_details_model.dart';
 import '../error/api_error.dart';
+import '../model/employee_list_model.dart';
 import 'constant.dart';
 
 class LocationService {
 
 
-  Future<String?> getFindLocation(String token, String userId, String inputType, file,)async{
+  Future<String?> getFindLocation(String token, String userId, String inputType, file,String custCode, String custName, String remark, String purpose)async{
     const url = "${root}dashboard/locationfind";
 
     final bytes = Io.File(file).readAsBytesSync();
@@ -56,7 +57,11 @@ class LocationService {
         "type" : inputType,
         "image" : "data:image/$type;base64,$img64",
         "latitude" : location.latitude,
-        "longitude" : location.longitude
+        "longitude" : location.longitude,
+        "cust_cd": custCode,
+        "cust_name_ns" : custName,
+        "remark" : remark,
+        "purpose" : purpose
       };
       print(body);
       final response = await http.post(Uri.parse(url),body: json.encode(body), headers: headers);
@@ -109,6 +114,25 @@ class LocationService {
       if (responseBody['status'] == true) {
         final itemList = responseBody['data'] as List;
         return itemList.map((e) => LocationDetailsModel.fromJson(e)).toList();
+      }
+    } catch (e) {
+      _handleError(e);
+    }
+    return [];
+  }
+
+  Future<List<EmployeeListModel>> getEmployeeList(String token, String userId) async {
+    const url = '${root}dashboard/customerdetails';
+    final body = {
+      "token" : token,
+      "user_id" : userId,
+    };
+    try {
+      final response = await http.post(Uri.parse(url), headers: headers, body: json.encode(body));
+      final responseBody = json.decode(response.body);
+      if (responseBody['status'] == true) {
+        final itemList = responseBody['data'] as List;
+        return itemList.map((e) => EmployeeListModel.fromJson(e)).toList();
       }
     } catch (e) {
       _handleError(e);

@@ -190,7 +190,7 @@ class _HomePageState extends State<HomePage> {
                       style: TextStyle(
                           fontWeight: FontWeight.bold,
                           color: AppColors.black,
-                          fontSize: 13.dw),
+                          fontSize: 11.dw),
                     ),
                   ),
                 ],

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:full_screen_image/full_screen_image.dart';
 import 'package:minda_sales/bloc/popup_detail_bloc.dart';
 import 'package:minda_sales/model/popup_detail_model.dart';
 import 'package:minda_sales/services/homepage_service.dart';
@@ -153,9 +154,14 @@ class _PopupDetailsPageState extends State<PopupDetailsPage> with SingleTickerPr
   }
 
   _buildImage(){
-    return Padding(
-      padding:  EdgeInsets.all(8.0.dw),
-      child: Center(child: Image.asset("assets/images/newsletter.png",scale: 2,height: 220.dh,)),
+    return FullScreenWidget(
+      disposeLevel: DisposeLevel.Medium,
+      backgroundIsTransparent: true,
+      child: Container(
+          height: 220.dh,
+        padding:  EdgeInsets.all(8.0.dw),
+        child: Center(child: Image.asset("assets/images/newsletter.png",scale: 2,)),
+      ),
     );
   }
 

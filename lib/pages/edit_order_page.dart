@@ -46,7 +46,9 @@ class _EditOrderPageState extends State<EditOrderPage> {
 
   @override
   Widget build(BuildContext context) {
-    return _buildBody();
+    return Scaffold(
+      body: _buildBody(),
+    );
 
   }
 

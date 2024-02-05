@@ -51,7 +51,9 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
 
   @override
   Widget build(BuildContext context) {
-    return _buildBody();
+    return Scaffold(
+      body: _buildBody(),
+    );
   }
 
   _buildBody() {
@@ -69,7 +71,9 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
   }
 
   Widget _buildLoading(OrderDetailsModel model) {
-    return const Center(child: CircularProgressIndicator());
+    return const Center(child: CircularProgressIndicator(
+
+    ));
   }
 
   Widget _buildContent(OrderDetailsModel model){

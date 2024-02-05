@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:minda_sales/themes/app_colors.dart';
 import 'package:minda_sales/utils/screen_size_config.dart';
+import 'package:provider/provider.dart';
 
 import '../pages/login_page.dart';
 import '../routes/app_routes.dart';
+import '../services/login_service.dart';
 
 class MenuScreen extends StatefulWidget {
   const MenuScreen({super.key});
@@ -13,6 +15,19 @@ class MenuScreen extends StatefulWidget {
 }
 
 class _MenuScreenState extends State<MenuScreen> {
+
+  var name;
+  var email;
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    final loginService = Provider.of<LoginService>(context, listen: false);
+    name = loginService.getCurrentUser?.userName;
+    email = loginService.getCurrentUser?.emailId;
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -23,13 +38,11 @@ class _MenuScreenState extends State<MenuScreen> {
           _buildHeaderName(),
          _buildEmailText(),
           const Divider(),
-          _buildListTile("Home", "assets/images/home.png"),
-          _buildListTile("Catalogue", "assets/images/catalogue.png"),
-          _buildListTile("Products", "assets/images/product.png"),
-          _buildContactListTile("Contact Us", "assets/images/contact.png"),
+          _buildProfileTile("Profile", "assets/images/user-profile.png"),
+
           _buildDisclaimerListTile("Disclaimer", "assets/images/disclaimer.png"),
           _buildPrivacyListTile("Privacy Policy", "assets/images/privacy_policy.png"),
-          _buildProfileTile("Profile", "assets/images/user-profile.png"),
+          _buildContactListTile("Contact Us", "assets/images/contact.png"),
           _buildLogoutTile("Logout", "assets/images/logout.png"),
         ],
       ),
@@ -39,12 +52,19 @@ class _MenuScreenState extends State<MenuScreen> {
   _buildHeaderImage(){
     return  SizedBox(
       height: 180.dh,
-      child: Image.asset("assets/images/boy.png",scale: 6,),
+      child: Image.network(
+       "",
+        width: 40.dw,
+        height: 40.dw,
+        errorBuilder: (BuildContext context, Object exception,
+            StackTrace? stackTrace) {
+          return  Image.asset("assets/images/silcaman.png",width: 40.dw, height: 40.dw,scale: 2,);
+        },),
     );
   }
 
   _buildHeaderName(){
-    return Text("Minda Silca Engineering Pvt. Ltd.",
+    return Text(name,
       style: TextStyle(
           fontSize: 18.dw,
           color: AppColors.blue
@@ -54,7 +74,7 @@ class _MenuScreenState extends State<MenuScreen> {
   _buildEmailText(){
     return  Padding(
       padding:  EdgeInsets.symmetric(vertical: 8.0.dw),
-      child: Text("silcaminda@gmail.com",textAlign: TextAlign.center,
+      child: Text(email,textAlign: TextAlign.center,
         style: TextStyle(
             fontSize: 14.dw
         ),),

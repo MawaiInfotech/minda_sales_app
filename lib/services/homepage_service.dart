@@ -4,6 +4,8 @@ import 'dart:io';
 import 'package:minda_sales/model/catalogue_model.dart';
 import 'package:minda_sales/model/dashboard_model.dart';
 import 'package:minda_sales/model/newletter_model.dart';
+import 'package:minda_sales/model/popup_detail_model.dart';
+import 'package:minda_sales/model/popup_model.dart';
 import 'package:minda_sales/prefbox.dart';
 import '../error/api_error.dart';
 import 'constant.dart';
@@ -84,6 +86,48 @@ class HomePageService {
     return null;
 
   }
+
+  //pop data
+
+  Future<List<PopUpModel>> getPopupData() async {
+    final url = '${root}product/popdata';
+    try {
+      final response = await http.get(Uri.parse(url), headers: headers);
+      final responseBody = json.decode(response.body);
+      if (responseBody['status'] == true) {
+        final itemList = responseBody['data'] as List;
+        return itemList.map((e) => PopUpModel.fromJson(e)).toList();
+      }
+    } catch (e) {
+      print(e);
+      _handleError(e);
+    }
+    return [];
+  }
+
+  //pop up data detail
+
+  Future<PopUpDetailModel?> getPopUpDetail(String token, String userId, String partNo) async {
+    const url = '${root}product/popdatadetail';
+    final body = {
+      "token" : token,
+      "user_id" : userId,
+      "part_no" : partNo
+    };
+    try {
+      final response = await http.post(Uri.parse(url), headers: headers, body: json.encode(body));
+
+      final responseBody = json.decode(response.body);
+      if (responseBody['status'] == true) {
+        return PopUpDetailModel.fromJson(responseBody);
+      }
+    } catch (e) {
+      _handleError(e);
+    }
+    return null;
+  }
+
+
 
   _handleError(var e) {
     if (e is String) throw e;

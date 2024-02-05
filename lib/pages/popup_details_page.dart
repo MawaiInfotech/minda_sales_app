@@ -1,9 +1,19 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:minda_sales/bloc/popup_detail_bloc.dart';
+import 'package:minda_sales/model/popup_detail_model.dart';
+import 'package:minda_sales/services/homepage_service.dart';
+import 'package:minda_sales/services/login_service.dart';
+import 'package:minda_sales/state/popup_detail_state.dart';
+import 'package:minda_sales/themes/app_colors.dart';
 import 'package:minda_sales/utils/screen_size_config.dart';
 import 'package:minda_sales/widgets/app_top_bar.dart';
+import 'package:provider/provider.dart';
 
 class PopupDetailsPage extends StatefulWidget {
-  const PopupDetailsPage({super.key});
+   PopupDetailsPage({super.key,required this.partNo});
+
+   String partNo;
 
   @override
   State<PopupDetailsPage> createState() => _PopupDetailsPageState();
@@ -12,65 +22,98 @@ class PopupDetailsPage extends StatefulWidget {
 class _PopupDetailsPageState extends State<PopupDetailsPage> with SingleTickerProviderStateMixin {
 
   late TabController _tabController;
+
+  late LoginService loginService;
+  late HomePageService homePageService;
+  late PopUpDetailBloc popUpDetailBloc;
   @override
   void initState() {
-    _tabController = TabController(length: 2, vsync: this);
     super.initState();
+    _tabController = TabController(length: 2, vsync: this);
+     homePageService = Provider.of<HomePageService>(context, listen: false);
+     loginService = Provider.of<LoginService>(context, listen: false);
+     popUpDetailBloc = PopUpDetailBloc(homePageService, loginService);
+     popUpDetailBloc.init(widget.partNo);
+
   }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: const AppTopBar(),
-      body: Column(
-        children: [
-          _buildImage(),
-          _buildHeaderText(),
-          Text("Click to enlarge",style: TextStyle(fontSize: 12.dw,color: Colors.blue),),
-          Padding(
-            padding:  EdgeInsets.symmetric(vertical: 10.0.dw,horizontal: 15.dw),
-            child: const Row(
-              children: [
-                Expanded(flex:1,child: Text("Part number")),
-                Expanded(flex:2,child: Text("TR-T9120",style: TextStyle(color: Colors.orange),)),
-              ],
-            ),
-          ),
-          Padding(
-            padding:  EdgeInsets.symmetric(vertical: 10.0.dw,horizontal: 15.dw),
-            child: const Row(
-              children: [
-                Expanded(flex:1,child: Text("Billing Price")),
-                Expanded(flex:2,child: Text("INR 65 + GST(per piece)",style: TextStyle(color: Colors.orange),)),
-              ],
-            ),
-          ),
-          TabBar(
-            unselectedLabelColor: Colors.black,
+      body: _buildBody(),
+    );
+  }
 
-            labelColor: Colors.black,
-            labelStyle: const TextStyle(
-              fontWeight: FontWeight.w500
-            ),
-            tabs: const [
-              Tab(
-               text: "DETAILS",
-              ),
-              Tab(
-               text: "OTHER",
-              )
+  _buildBody() {
+    return BlocConsumer<PopUpDetailBloc, PopUpDetailState>(
+      bloc: popUpDetailBloc,
+      listener: (_, state) {},
+      builder: (_, state) {
+        return state.when(
+            loading: _buildLoading,
+            content: _buildContent,
+            success: _buildContent,
+            failed: (form, __) => _buildContent(form));
+      },
+    );
+  }
+
+  Widget _buildLoading(PopUpDetailModel model) {
+    return const Center(child: CircularProgressIndicator());
+  }
+
+  Widget _buildContent(PopUpDetailModel model){
+    print(model.description);
+    return Column(
+      children: [
+        _buildImage(),
+        _buildHeaderText(model),
+        Text("Click to enlarge",style: TextStyle(fontSize: 12.dw,color: Colors.blue),),
+        Padding(
+          padding:  EdgeInsets.symmetric(vertical: 10.0.dw,horizontal: 15.dw),
+          child:  Row(
+            children: [
+              const Expanded(flex:1,child: Text("Part number")),
+              Expanded(flex:2,child: Text(model.partNo,style: const TextStyle(color: Colors.orange),)),
             ],
-            controller: _tabController,
-            indicatorSize: TabBarIndicatorSize.tab,
           ),
-          Expanded(
-            child: TabBarView(
-              controller: _tabController,
-              children: [
-                Padding(
-                  padding:  EdgeInsets.all(10.0.dw),
-                  child: const Text('Description'),
-                ),
-                Padding(padding: EdgeInsets.all(10.dw),
+        ),
+        Padding(
+          padding:  EdgeInsets.symmetric(vertical: 10.0.dw,horizontal: 15.dw),
+          child:  Row(
+            children: [
+              Expanded(flex:1,child: Text("Billing Price")),
+              Expanded(flex:2,child: Text("INR ${model.mainPrice} + GST(per piece)",style: TextStyle(color: Colors.orange),)),
+            ],
+          ),
+        ),
+        TabBar(
+          unselectedLabelColor: Colors.black,
+
+          labelColor: Colors.black,
+          labelStyle: const TextStyle(
+              fontWeight: FontWeight.w500
+          ),
+          tabs: const [
+            Tab(
+              text: "DETAILS",
+            ),
+            Tab(
+              text: "OTHER",
+            )
+          ],
+          controller: _tabController,
+          indicatorSize: TabBarIndicatorSize.tab,
+        ),
+        Expanded(
+          child: TabBarView(
+            controller: _tabController,
+            children: [
+              Padding(
+                padding:  EdgeInsets.all(10.0.dw),
+                child:  Text(model.description,style: const TextStyle(color: AppColors.black),),
+              ),
+              Padding(padding: EdgeInsets.all(10.dw),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
@@ -101,12 +144,11 @@ class _PopupDetailsPageState extends State<PopupDetailsPage> with SingleTickerPr
                         )
                       ],
                     )
-                ],),)
-              ],
-            ),
+                  ],),)
+            ],
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 
@@ -117,10 +159,10 @@ class _PopupDetailsPageState extends State<PopupDetailsPage> with SingleTickerPr
     );
   }
 
-  _buildHeaderText(){
+  _buildHeaderText(PopUpDetailModel model){
     return Padding(
       padding:  EdgeInsets.all(8.0.dw),
-      child: Text("TR-T9120",style: TextStyle(
+      child: Text(model.partNo,style: TextStyle(
         fontSize: 22.dw,
         fontWeight: FontWeight.bold
       ),),

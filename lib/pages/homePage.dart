@@ -142,9 +142,6 @@ class _HomePageState extends State<HomePage> {
                   Navigator.pushNamed(context, AppRoutes.newsletterPage);
                 }
 
-                if(homeDataModel[index].fileName == "Employee Master"){
-                  _showDialog();
-                }
               },
               child: Column(
                 children: [
@@ -225,103 +222,7 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
-  _showDialog(){
-    return showDialog(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        titlePadding:  EdgeInsets.all(0.dw),
-        contentPadding: EdgeInsets.all(0.dw),
-        title: Container(alignment: Alignment.topRight,
-        child: IconButton(onPressed:(){
-          Navigator.pop(context);
-        }, icon: const Icon(Icons.close)),),
-        content:SizedBox(
-          width: double.maxFinite,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Image.asset("assets/images/mindaIcon.png",scale: 6,),
-              SizedBox(height: 20.dh,),
-              _buildCarouselSlider()
-            ],
-          ),
-        ),
-        actions: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              ElevatedButton(
-                  onPressed: (){
-                carouselController.previousPage();
-              },
-                  style: ElevatedButton.styleFrom(
-                      shape:const CircleBorder(),
-                    backgroundColor: AppColors.black.withOpacity(0.2),
-                  ),
-                  child: const Icon(Icons.arrow_back_ios_new_outlined)),
-              ElevatedButton(onPressed: (){
-                carouselController.nextPage();
-              },
-                  style: ElevatedButton.styleFrom(
-                      shape:const CircleBorder(),
-                    backgroundColor: AppColors.black.withOpacity(0.2),
-                  ),
-                  child: const Icon(Icons.arrow_forward_ios))
-            ],
-          )
-        ],
-      ),
-    );
-  }
 
-  _buildCarouselSlider() {
-    return CarouselSlider.builder(
-      carouselController: carouselController,
-      options: CarouselOptions(
-          autoPlay: false,
-          height: 400.dw,
-          scrollPhysics: const BouncingScrollPhysics(),
-          aspectRatio: 9/10,
-          viewportFraction: 1,
-          onPageChanged: (index, reason) {
-            setState(() {
-              currentIndex = index;
-            });
-          }),
-      itemCount: images.length,
-      itemBuilder: (BuildContext context, int index, int realIndex) {
-        return Column(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Padding(
-              padding: EdgeInsets.all(5.0.dw),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(10),
-                child: Image.asset(
-                  images[index],
-                  fit: BoxFit.cover,
-
-                  width: double.infinity,
-                ),
-              ),
-            ),
-            ElevatedButton(
-                onPressed: (){
-                  Navigator.pushNamed(context, AppRoutes.popupDetailsScreen);
-                },
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.orange,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(30.dw),
-                  )
-                ),
-                child: const Text("View Details")
-            )
-          ],
-        );
-      },
-    );
-  }
 
 
 }

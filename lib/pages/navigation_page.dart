@@ -2,15 +2,20 @@ import 'package:carousel_slider/carousel_controller.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:curved_navigation_bar/curved_navigation_bar.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_zoom_drawer/flutter_zoom_drawer.dart';
 import 'package:minda_sales/bloc/homepage_bloc.dart';
+import 'package:minda_sales/bloc/popup_bloc.dart';
+import 'package:minda_sales/model/popup_model.dart';
 import 'package:minda_sales/pages/cart_page.dart';
 import 'package:minda_sales/pages/login_page.dart';
 import 'package:minda_sales/pages/order_details_page.dart';
 import 'package:minda_sales/pages/order_history_page.dart';
 import 'package:minda_sales/pages/outstanding_page.dart';
+import 'package:minda_sales/pages/popup_details_page.dart';
 import 'package:minda_sales/pages/product_category_page.dart';
 import 'package:minda_sales/pages/wishlist_page.dart';
+import 'package:minda_sales/state/popup_state.dart';
 import 'package:minda_sales/utils/screen_size_config.dart';
 import 'package:minda_sales/themes/app_colors.dart';
 import 'package:minda_sales/pages/homePage.dart';
@@ -84,6 +89,8 @@ class _NavigationPageState extends State<NavigationPage> {
 
   late HomePageBloc homePageBloc;
 
+  late PopUpBloc popUpBloc;
+
   @override
   void initState() {
     // TODO: implement initState
@@ -92,6 +99,8 @@ class _NavigationPageState extends State<NavigationPage> {
     final homePageService = Provider.of<HomePageService>(context, listen: false);
     homePageBloc = HomePageBloc(homePageService);
     homePageBloc.init();
+    popUpBloc = PopUpBloc(homePageService);
+    popUpBloc.init();
     _showDialog();
   }
 
@@ -207,53 +216,76 @@ class _NavigationPageState extends State<NavigationPage> {
     await Future.delayed(const Duration(milliseconds: 50));
     return showDialog(
       context: context,
-      builder: (ctx) => AlertDialog(
-        titlePadding:  EdgeInsets.all(0.dw),
-        contentPadding: EdgeInsets.all(0.dw),
-        title: Container(alignment: Alignment.topRight,
-          child: IconButton(onPressed:(){
-            Navigator.pop(context);
-          }, icon: const Icon(Icons.close)),),
-        content:SizedBox(
-          width: double.maxFinite,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Image.asset("assets/images/mindaIcon.png",scale: 6,),
-              SizedBox(height: 20.dh,),
-              _buildCarouselSlider()
-            ],
-          ),
-        ),
-        actions: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              ElevatedButton(
-                  onPressed: (){
-                    carouselController.previousPage();
-                  },
-                  style: ElevatedButton.styleFrom(
-                    shape:const CircleBorder(),
-                    backgroundColor: AppColors.black.withOpacity(0.2),
-                  ),
-                  child: const Icon(Icons.arrow_back_ios_new_outlined)),
-              ElevatedButton(onPressed: (){
-                carouselController.nextPage();
-              },
-                  style: ElevatedButton.styleFrom(
-                    shape:const CircleBorder(),
-                    backgroundColor: AppColors.black.withOpacity(0.2),
-                  ),
-                  child: const Icon(Icons.arrow_forward_ios))
-            ],
-          )
-        ],
-      ),
+      builder: (ctx) => _buildDialogBody(),
     );
   }
 
-  _buildCarouselSlider() {
+  _buildDialogBody(){
+    return BlocConsumer<PopUpBloc, PopUpState>(
+      bloc: popUpBloc,
+      listener: (_, state) {},
+      builder: (_, state) {
+        return state.when(
+            loading: _buildDialogLoading,
+            content: _buildDialogContent,
+            success: _buildDialogContent,
+            failed: (form, __) => _buildDialogContent(form));
+      },
+    );
+  }
+
+  Widget _buildDialogLoading(List<PopUpModel> model) {
+    return const Center(child: CircularProgressIndicator());
+  }
+
+  Widget _buildDialogContent(List<PopUpModel> model) {
+    return AlertDialog(
+      titlePadding:  EdgeInsets.all(0.dw),
+      contentPadding: EdgeInsets.all(0.dw),
+      title: Container(alignment: Alignment.topRight,
+        child: IconButton(onPressed:(){
+          Navigator.pop(context);
+        }, icon: const Icon(Icons.close)),),
+      content:SizedBox(
+        width: double.maxFinite,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Image.asset("assets/images/mindaIcon.png",scale: 6,),
+            SizedBox(height: 20.dh,),
+            _buildCarouselSlider(model)
+          ],
+        ),
+      ),
+      actions: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            ElevatedButton(
+                onPressed: (){
+                  carouselController.previousPage();
+                },
+                style: ElevatedButton.styleFrom(
+                  shape:const CircleBorder(),
+                  backgroundColor: AppColors.black.withOpacity(0.2),
+                ),
+                child: const Icon(Icons.arrow_back_ios_new_outlined)),
+            ElevatedButton(onPressed: (){
+              carouselController.nextPage();
+            },
+                style: ElevatedButton.styleFrom(
+                  shape:const CircleBorder(),
+                  backgroundColor: AppColors.black.withOpacity(0.2),
+                ),
+                child: const Icon(Icons.arrow_forward_ios))
+          ],
+        )
+      ],
+    );
+  }
+
+  _buildCarouselSlider(List<PopUpModel> model) {
+    print(model.length);
     return CarouselSlider.builder(
       carouselController: carouselController,
       options: CarouselOptions(
@@ -267,7 +299,7 @@ class _NavigationPageState extends State<NavigationPage> {
               currentIndex = index;
             });
           }),
-      itemCount: images.length,
+      itemCount: model.length,
       itemBuilder: (BuildContext context, int index, int realIndex) {
         return Column(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -276,8 +308,8 @@ class _NavigationPageState extends State<NavigationPage> {
               padding: EdgeInsets.all(5.0.dw),
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(10),
-                child: Image.asset(
-                  images[index],
+                child: Image.network(
+                  model[index].imagePath,
                   fit: BoxFit.cover,
 
                   width: double.infinity,
@@ -286,7 +318,10 @@ class _NavigationPageState extends State<NavigationPage> {
             ),
             ElevatedButton(
                 onPressed: (){
-                  Navigator.pushNamed(context, AppRoutes.popupDetailsScreen);
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) =>  PopupDetailsPage(partNo: model[index].partNo)),
+                  );
                 },
                 style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.orange,

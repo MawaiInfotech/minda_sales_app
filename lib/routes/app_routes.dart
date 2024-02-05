@@ -48,8 +48,6 @@ class AppRoutes {
   static const privacyPolicyPage = '/privacyPolicyPage';
   static const checkInCheckoutPage = '/checkInCheckoutPage';
   static const locationDetailPage = '/locationDetailpage';
-  static const popupDetailsScreen = '/popupDetailsScreen';
-
 
   static Map<String, Widget Function(BuildContext)> getRoutes(BuildContext _) {
     return <String, Widget Function(BuildContext)>{
@@ -74,7 +72,6 @@ class AppRoutes {
       privacyPolicyPage: (_) => const PrivacyPolicyPage(),
       checkInCheckoutPage: (_) => const CheckInCheckOutPage(),
       locationDetailPage: (_) => const LocationDetailsPage(),
-      popupDetailsScreen: (_) => const PopupDetailsPage(),
     };
   }
 }

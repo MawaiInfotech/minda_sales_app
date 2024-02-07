@@ -34,6 +34,41 @@ class _HomePageState extends State<HomePage> {
     "assets/images/boy.png",
     "assets/images/catalogue.png",
     "assets/images/catalogue.png",
+    "assets/images/catalogue.png",
+    "assets/images/catalogue.png",
+    "assets/images/catalogue.png",
+    "assets/images/catalogue.png",
+    "assets/images/catalogue.png",
+    "assets/images/catalogue.png",
+    "assets/images/catalogue.png",
+    "assets/images/catalogue.png",
+    "assets/images/catalogue.png",
+    "assets/images/catalogue.png",
+    "assets/images/catalogue.png",
+    "assets/images/catalogue.png",
+    "assets/images/catalogue.png",
+    "assets/images/catalogue.png",
+    "assets/images/catalogue.png",
+    "assets/images/catalogue.png",
+    "assets/images/catalogue.png",
+    "assets/images/catalogue.png",
+    "assets/images/catalogue.png",
+    "assets/images/catalogue.png",
+    "assets/images/catalogue.png",
+    "assets/images/catalogue.png",
+    "assets/images/catalogue.png",
+    "assets/images/catalogue.png",
+    "assets/images/catalogue.png",
+    "assets/images/catalogue.png",
+    "assets/images/catalogue.png",
+    "assets/images/catalogue.png",
+    "assets/images/catalogue.png",
+    "assets/images/catalogue.png",
+    "assets/images/catalogue.png",
+    "assets/images/catalogue.png",
+    "assets/images/catalogue.png",
+    "assets/images/catalogue.png",
+    "assets/images/catalogue.png",
   ];
 
 
@@ -78,7 +113,7 @@ class _HomePageState extends State<HomePage> {
         children: [
           _buildBanner(dashboardModel.banner_data),
           _buildTiles(dashboardModel.data),
-          _buildBottomImage(dashboardModel.banner_data)
+          _buildBottomImage(dashboardModel.banner_data),
         ],
       ),
     );
@@ -125,6 +160,7 @@ class _HomePageState extends State<HomePage> {
       padding:  EdgeInsets.all(10.0.dw),
       child: GridView.builder(
         shrinkWrap: true,
+        physics: const ScrollPhysics(),
         itemCount: homeDataModel.length,
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: 4,
@@ -138,7 +174,7 @@ class _HomePageState extends State<HomePage> {
                 if(homeDataModel[index].fileName == "Catalogue Master"){
                           Navigator.pushNamed(context, AppRoutes.cataloguePage);
                         }
-                if(homeDataModel[index].fileName == "Newletter Master"){
+                if(homeDataModel[index].fileName == "Newsletter Master"){
                   Navigator.pushNamed(context, AppRoutes.newsletterPage);
                 }
 

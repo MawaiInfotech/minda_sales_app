@@ -509,7 +509,7 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
 
   _buildAttendanceList(List<CheckInOutListModel> model){
     return ListView.builder(
-      physics: ScrollPhysics(),
+      physics: const ScrollPhysics(),
       shrinkWrap: true,
       itemCount: model.length,
 

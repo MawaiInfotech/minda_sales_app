@@ -42,6 +42,8 @@ mixin _$ProductListModel {
   String get moq => throw _privateConstructorUsedError;
   @JsonKey(name: "image")
   String get image => throw _privateConstructorUsedError;
+  @JsonKey(name: "image_path")
+  String get imagePath => throw _privateConstructorUsedError;
   @JsonKey(name: "main_price")
   String get mainPrice => throw _privateConstructorUsedError;
   @JsonKey(name: "wishliststatus")
@@ -71,6 +73,7 @@ abstract class $ProductListModelCopyWith<$Res> {
       @JsonKey(name: "model") String model,
       @JsonKey(name: "moq") String moq,
       @JsonKey(name: "image") String image,
+      @JsonKey(name: "image_path") String imagePath,
       @JsonKey(name: "main_price") String mainPrice,
       @JsonKey(name: "wishliststatus") bool wishlistStatus});
 }
@@ -99,6 +102,7 @@ class _$ProductListModelCopyWithImpl<$Res, $Val extends ProductListModel>
     Object? model = null,
     Object? moq = null,
     Object? image = null,
+    Object? imagePath = null,
     Object? mainPrice = null,
     Object? wishlistStatus = null,
   }) {
@@ -147,6 +151,10 @@ class _$ProductListModelCopyWithImpl<$Res, $Val extends ProductListModel>
           ? _value.image
           : image // ignore: cast_nullable_to_non_nullable
               as String,
+      imagePath: null == imagePath
+          ? _value.imagePath
+          : imagePath // ignore: cast_nullable_to_non_nullable
+              as String,
       mainPrice: null == mainPrice
           ? _value.mainPrice
           : mainPrice // ignore: cast_nullable_to_non_nullable
@@ -179,6 +187,7 @@ abstract class _$$ProductListModelImplCopyWith<$Res>
       @JsonKey(name: "model") String model,
       @JsonKey(name: "moq") String moq,
       @JsonKey(name: "image") String image,
+      @JsonKey(name: "image_path") String imagePath,
       @JsonKey(name: "main_price") String mainPrice,
       @JsonKey(name: "wishliststatus") bool wishlistStatus});
 }
@@ -205,6 +214,7 @@ class __$$ProductListModelImplCopyWithImpl<$Res>
     Object? model = null,
     Object? moq = null,
     Object? image = null,
+    Object? imagePath = null,
     Object? mainPrice = null,
     Object? wishlistStatus = null,
   }) {
@@ -253,6 +263,10 @@ class __$$ProductListModelImplCopyWithImpl<$Res>
           ? _value.image
           : image // ignore: cast_nullable_to_non_nullable
               as String,
+      imagePath: null == imagePath
+          ? _value.imagePath
+          : imagePath // ignore: cast_nullable_to_non_nullable
+              as String,
       mainPrice: null == mainPrice
           ? _value.mainPrice
           : mainPrice // ignore: cast_nullable_to_non_nullable
@@ -280,6 +294,7 @@ class _$ProductListModelImpl implements _ProductListModel {
       @JsonKey(name: "model") this.model = "",
       @JsonKey(name: "moq") this.moq = "",
       @JsonKey(name: "image") this.image = "",
+      @JsonKey(name: "image_path") this.imagePath = "",
       @JsonKey(name: "main_price") this.mainPrice = "",
       @JsonKey(name: "wishliststatus") this.wishlistStatus = false});
 
@@ -320,6 +335,9 @@ class _$ProductListModelImpl implements _ProductListModel {
   @JsonKey(name: "image")
   final String image;
   @override
+  @JsonKey(name: "image_path")
+  final String imagePath;
+  @override
   @JsonKey(name: "main_price")
   final String mainPrice;
   @override
@@ -328,7 +346,7 @@ class _$ProductListModelImpl implements _ProductListModel {
 
   @override
   String toString() {
-    return 'ProductListModel(partNo: $partNo, description: $description, hsn: $hsn, category: $category, subCategory: $subCategory, segment: $segment, subSegment: $subSegment, oem: $oem, model: $model, moq: $moq, image: $image, mainPrice: $mainPrice, wishlistStatus: $wishlistStatus)';
+    return 'ProductListModel(partNo: $partNo, description: $description, hsn: $hsn, category: $category, subCategory: $subCategory, segment: $segment, subSegment: $subSegment, oem: $oem, model: $model, moq: $moq, image: $image, imagePath: $imagePath, mainPrice: $mainPrice, wishlistStatus: $wishlistStatus)';
   }
 
   @override
@@ -351,6 +369,8 @@ class _$ProductListModelImpl implements _ProductListModel {
             (identical(other.model, model) || other.model == model) &&
             (identical(other.moq, moq) || other.moq == moq) &&
             (identical(other.image, image) || other.image == image) &&
+            (identical(other.imagePath, imagePath) ||
+                other.imagePath == imagePath) &&
             (identical(other.mainPrice, mainPrice) ||
                 other.mainPrice == mainPrice) &&
             (identical(other.wishlistStatus, wishlistStatus) ||
@@ -372,6 +392,7 @@ class _$ProductListModelImpl implements _ProductListModel {
       model,
       moq,
       image,
+      imagePath,
       mainPrice,
       wishlistStatus);
 
@@ -403,6 +424,7 @@ abstract class _ProductListModel implements ProductListModel {
           @JsonKey(name: "model") final String model,
           @JsonKey(name: "moq") final String moq,
           @JsonKey(name: "image") final String image,
+          @JsonKey(name: "image_path") final String imagePath,
           @JsonKey(name: "main_price") final String mainPrice,
           @JsonKey(name: "wishliststatus") final bool wishlistStatus}) =
       _$ProductListModelImpl;
@@ -443,6 +465,9 @@ abstract class _ProductListModel implements ProductListModel {
   @override
   @JsonKey(name: "image")
   String get image;
+  @override
+  @JsonKey(name: "image_path")
+  String get imagePath;
   @override
   @JsonKey(name: "main_price")
   String get mainPrice;

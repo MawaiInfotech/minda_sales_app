@@ -354,7 +354,7 @@ class _CartPageState extends State<CartPage> {
             child: Row(
               children: [
                 Expanded(flex:2,child: _buildTitleText("MOQ")),
-                Expanded(flex:4,child: _buildText("${model[index].quantity} (per box)"))
+                Expanded(flex:4,child: _buildText("${model[index].moq} (per box)"))
               ],
             ),
           ),
@@ -426,7 +426,10 @@ class _CartPageState extends State<CartPage> {
         orElse: (){
 
         });
-    cartBloc.init(token,empCode,custCode.value);
+    cartBloc.init(
+        token,empCode,
+        userType == "E" ? custCode.value : empCode
+    );
     cartEmployeeListBloc.init(token, empCode);
   }
 
@@ -471,7 +474,10 @@ class _CartPageState extends State<CartPage> {
   _applyOrder() async {
 
     //print(data);
-    await orderConfirmBloc.init(token, empCode, custCode.value);
+    await orderConfirmBloc.init(
+        token, empCode,
+        userType == "E" ? custCode.value : empCode
+    );
     final state= orderConfirmBloc.state;
     state.maybeWhen(
         success: (model, message){

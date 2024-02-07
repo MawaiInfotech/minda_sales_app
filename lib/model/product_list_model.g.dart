@@ -20,6 +20,7 @@ _$ProductListModelImpl _$$ProductListModelImplFromJson(
       model: json['model'] as String? ?? "",
       moq: json['moq'] as String? ?? "",
       image: json['image'] as String? ?? "",
+      imagePath: json['image_path'] as String? ?? "",
       mainPrice: json['main_price'] as String? ?? "",
       wishlistStatus: json['wishliststatus'] as bool? ?? false,
     );
@@ -38,6 +39,7 @@ Map<String, dynamic> _$$ProductListModelImplToJson(
       'model': instance.model,
       'moq': instance.moq,
       'image': instance.image,
+      'image_path': instance.imagePath,
       'main_price': instance.mainPrice,
       'wishliststatus': instance.wishlistStatus,
     };

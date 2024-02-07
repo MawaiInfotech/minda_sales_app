@@ -17,6 +17,7 @@ class ProductListModel with _$ProductListModel{
     @JsonKey(name: "model") @Default("") String model,
     @JsonKey(name: "moq") @Default("") String moq,
     @JsonKey(name: "image") @Default("") String image,
+    @JsonKey(name: "image_path") @Default("") String imagePath,
     @JsonKey(name: "main_price") @Default("") String mainPrice,
     @JsonKey(name: "wishliststatus") @Default(false) bool wishlistStatus,
   }) = _ProductListModel;

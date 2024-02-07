@@ -13,6 +13,7 @@ class CartListModel with _$CartListModel{
     @JsonKey(name: "rate") @Default("") String rate,
     @JsonKey(name: "ammount") @Default("") String ammount,
     @JsonKey(name: "order_qty") @Default("") String orderQty,
+    @JsonKey(name: "moq") @Default("") String moq,
     @JsonKey(name: "cust_code") @Default("") String custCode,
     @JsonKey(name: "net_rate") @Default("") String netRate,
     @JsonKey(name: "order_dt") @Default("") String orderDate,

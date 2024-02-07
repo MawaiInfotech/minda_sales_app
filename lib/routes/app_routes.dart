@@ -10,6 +10,7 @@ import 'package:minda_sales/pages/edit_order_page.dart';
 import 'package:minda_sales/pages/employee_report_page.dart';
 import 'package:minda_sales/pages/feedback_page.dart';
 import 'package:minda_sales/pages/forget_password_page.dart';
+import 'package:minda_sales/pages/holidays_page.dart';
 import 'package:minda_sales/pages/homePage.dart';
 import 'package:minda_sales/pages/location_detail_page.dart';
 import 'package:minda_sales/pages/login_otp_page.dart';
@@ -48,6 +49,7 @@ class AppRoutes {
   static const privacyPolicyPage = '/privacyPolicyPage';
   static const checkInCheckoutPage = '/checkInCheckoutPage';
   static const locationDetailPage = '/locationDetailpage';
+  static const holidayPage = '/holidayPage';
 
   static Map<String, Widget Function(BuildContext)> getRoutes(BuildContext _) {
     return <String, Widget Function(BuildContext)>{
@@ -72,6 +74,7 @@ class AppRoutes {
       privacyPolicyPage: (_) => const PrivacyPolicyPage(),
       checkInCheckoutPage: (_) => const CheckInCheckOutPage(),
       locationDetailPage: (_) => const LocationDetailsPage(),
+      holidayPage: (_) => const HolidayPage(),
     };
   }
 }

@@ -60,8 +60,9 @@ class _WishlistPageState extends State<WishlistPage> {
     token = loginService.getCurrentUser!.token!;
     empCode = loginService.getCurrentUser!.userId!;
     userType = loginService.getCurrentUser!.userType!;
-    userType == "E" ?null: wishlistViewBloc.init(empCode);
+
     wishlistViewBloc = WishlistViewBloc(wishlistService, loginService);
+    userType == "E" ?null: wishlistViewBloc.init(empCode);
     removeWishlistBloc = RemoveWishlistBloc(wishlistService);
     wlEmployeeListBloc = WlEmployeeListBloc(wishlistService,loginService);
     wlEmployeeListBloc.init();

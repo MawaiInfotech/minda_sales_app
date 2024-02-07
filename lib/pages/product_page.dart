@@ -470,7 +470,7 @@ class _ProductPageState extends State<ProductPage> {
       width: 150.dw,
       height: 180.dw,
       child: Image.network(
-        model[index].image,
+        model[index].imagePath,
         alignment: Alignment.center,
         fit: BoxFit.cover,
         //   height: 200.dw,
@@ -662,7 +662,7 @@ class _ProductPageState extends State<ProductPage> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         _buildTitleText("Billing Price"),
-        _buildText("INR ${model[index].moq} + GST(per piece)"),
+        _buildText("INR ${model[index].mainPrice} + GST(per piece)"),
       ],
     );
   }

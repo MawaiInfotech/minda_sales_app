@@ -24,6 +24,7 @@ class _HolidayPageState extends State<HolidayPage> {
     return Column(
       children: [
         _buildBoldHeadingText("Holidays"),
+        Text(""),
       ],
     );
   }

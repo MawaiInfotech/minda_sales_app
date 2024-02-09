@@ -16,7 +16,7 @@ import 'constant.dart';
 class LocationService {
 
 
-  Future<String?> getFindLocation(String token, String userId, String inputType, file,String custCode, String custName, String remark, String purpose)async{
+  Future<String?> getFindLocation(String token, String userId, String inputType, file,String custCode, String custName, String remark, String remarkType, String purpose)async{
     const url = "${root}dashboard/locationfind";
 
     final bytes = Io.File(file).readAsBytesSync();
@@ -62,6 +62,7 @@ class LocationService {
         "cust_cd": custCode,
         "cust_name_ns" : custName,
         "remark" : remark,
+        "remark_type" : remarkType,
         "purpose" : purpose
       };
       print(body);

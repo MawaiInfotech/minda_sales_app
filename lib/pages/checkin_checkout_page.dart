@@ -6,6 +6,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:minda_sales/bloc/checkinout_bloc.dart';
 import 'package:minda_sales/bloc/find_location_bloc.dart';
 import 'package:minda_sales/bloc/location_employee_list_bloc.dart';
+import 'package:minda_sales/bloc/remark_type_bloc.dart';
 import 'package:minda_sales/model/checkinout_model.dart';
 import 'package:minda_sales/routes/app_routes.dart';
 import 'package:minda_sales/services/locartion_service.dart';
@@ -49,6 +50,8 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
 
   late LocationEmployeeListBloc locationEmployeeListBloc;
 
+  late RemarkTypeBloc remarkTypeBloc;
+
   var token;
   var userId;
 
@@ -67,6 +70,8 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
     locationEmployeeListBloc.init();
     checkInOutBloc = CheckInOutBloc(locationService);
     checkInOutBloc.init(token, userId);
+    remarkTypeBloc = RemarkTypeBloc(locationService);
+    remarkTypeBloc.init();
     Geolocator.requestPermission();
 
   }

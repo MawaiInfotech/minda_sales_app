@@ -177,7 +177,15 @@ class _HomePageState extends State<HomePage> {
                 if(homeDataModel[index].fileName == "Newsletter Master"){
                   Navigator.pushNamed(context, AppRoutes.newsletterPage);
                 }
-
+                if(homeDataModel[index].fileName == "Holidays Master"){
+                  Navigator.pushNamed(context, AppRoutes.holidayPage);
+                }
+                if(homeDataModel[index].fileName == "Complaint Master"){
+                  Navigator.pushNamed(context, AppRoutes.complainPage);
+                }
+                if(homeDataModel[index].fileName == "Feedback Master"){
+                  Navigator.pushNamed(context, AppRoutes.feedbackPage);
+                }
               },
               child: Column(
                 children: [

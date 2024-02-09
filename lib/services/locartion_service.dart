@@ -8,6 +8,7 @@ import 'package:geolocator/geolocator.dart';
 import 'package:http/http.dart' as http;
 import 'package:minda_sales/model/checkinout_model.dart';
 import 'package:minda_sales/model/location_details_model.dart';
+import 'package:minda_sales/model/remark_type_model.dart';
 import '../error/api_error.dart';
 import '../model/employee_list_model.dart';
 import 'constant.dart';
@@ -133,6 +134,22 @@ class LocationService {
       if (responseBody['status'] == true) {
         final itemList = responseBody['data'] as List;
         return itemList.map((e) => EmployeeListModel.fromJson(e)).toList();
+      }
+    } catch (e) {
+      _handleError(e);
+    }
+    return [];
+  }
+
+  Future<List<RemarkTypeModel>> getRemarkType() async {
+    const url = '${root}product/remarkcat';
+    try {
+      final response = await http.get(Uri.parse(url), headers: headers);
+
+      final responseBody = json.decode(response.body);
+      if (responseBody['status'] == true) {
+        final itemList = responseBody['data'] as List;
+        return itemList.map((e) => RemarkTypeModel.fromJson(e)).toList();
       }
     } catch (e) {
       _handleError(e);

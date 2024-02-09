@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'package:minda_sales/model/catalogue_model.dart';
 import 'package:minda_sales/model/dashboard_model.dart';
+import 'package:minda_sales/model/holiday_model.dart';
 import 'package:minda_sales/model/newletter_model.dart';
 import 'package:minda_sales/model/popup_detail_model.dart';
 import 'package:minda_sales/model/popup_model.dart';
@@ -127,7 +128,21 @@ class HomePageService {
     return null;
   }
 
+  Future<List<HolidayModel>> getHolidayData() async {
+    const url = '${root}dashboard/holidays';
+    try {
+      final response = await http.get(Uri.parse(url), headers: headers);
 
+      final responseBody = json.decode(response.body);
+      if (responseBody['status'] == true) {
+        final itemList = responseBody['data'] as List;
+        return itemList.map((e) => HolidayModel.fromJson(e)).toList();
+      }
+    } catch (e) {
+      _handleError(e);
+    }
+    return [];
+  }
 
   _handleError(var e) {
     if (e is String) throw e;

@@ -3,9 +3,24 @@ import 'dart:io';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:minda_sales/bloc/feedback_user_type_bloc.dart';
+import 'package:minda_sales/bloc/submit_feedback_bloc.dart';
+import 'package:minda_sales/model/feedback_user_type_model.dart';
+import 'package:minda_sales/prefbox.dart';
+import 'package:minda_sales/services/feedback_service.dart';
+import 'package:minda_sales/services/locartion_service.dart';
+import 'package:minda_sales/services/login_service.dart';
+import 'package:minda_sales/state/feedback_user_type_state.dart';
+import 'package:minda_sales/state/submit_feedback_state.dart';
 import 'package:minda_sales/widgets/app_top_bar.dart';
+import 'package:provider/provider.dart';
 
+import '../bloc/feedback_user_list.dart';
+import '../bloc/location_employee_list_bloc.dart';
+import '../model/employee_list_model.dart';
+import '../state/employee_list_state.dart';
 import '../themes/app_colors.dart';
 import '../utils/screen_size_config.dart';
 
@@ -18,11 +33,16 @@ class FeedbackPage extends StatefulWidget {
 
 class _FeedbackPageState extends State<FeedbackPage> {
 
-  List userType = ["Dealer","Employee","Other"];
-
-  String user ="Dealer";
+  ValueNotifier<String> user = ValueNotifier("Select User Type");
+  ValueNotifier<String> custCode = ValueNotifier("");
+  ValueNotifier<String> subUser = ValueNotifier("Select Customer");
+  ValueNotifier<String> subCustCode = ValueNotifier("");
+  TextEditingController nameController = TextEditingController();
+  TextEditingController feedbackController = TextEditingController();
 
  final ImagePicker _picker = ImagePicker();
+
+ bool isOther =false;
 
   XFile? pickedImage;
   XFile? pickedImage1;
@@ -30,6 +50,27 @@ class _FeedbackPageState extends State<FeedbackPage> {
   XFile? pickedImage3;
 
  // bool isPicked = false;
+
+  late FeedbackService feedbackService;
+  late LoginService loginService;
+  late LocationService locationService;
+  late FeedbackUserTypeBloc feedbackUserTypeBloc;
+  late FeedbackUserListBloc feedbackUserListBloc;
+  
+  late SubmitFeedbackBloc submitFeedbackBloc;
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    feedbackService = Provider.of<FeedbackService>(context, listen: false);
+    loginService = Provider.of<LoginService>(context, listen: false);
+    locationService = Provider.of<LocationService>(context, listen: false);
+    feedbackUserTypeBloc = FeedbackUserTypeBloc(feedbackService);
+    feedbackUserTypeBloc.init();
+    feedbackUserListBloc = FeedbackUserListBloc(feedbackService, loginService);
+    submitFeedbackBloc = SubmitFeedbackBloc(feedbackService, loginService);
+  }
 
 
   //Image Picker function to get image from gallery
@@ -95,7 +136,7 @@ class _FeedbackPageState extends State<FeedbackPage> {
               Navigator.of(context).pop();
               // get image from camera
               getImageFromCamera(1);
-              print(pickedImage?.path ?? "");
+             // print(pickedImage?.path ?? "");
             },
           ),
         ],
@@ -198,7 +239,8 @@ class _FeedbackPageState extends State<FeedbackPage> {
         children: [
           _buildHeadingText("Feedback"),
           _buildUserTypeDropdown(),
-          _buildSearchName(),
+          isOther ? _buildCustName() : _buildEmployeeListBody(),
+
           _buildDetailsTextField(),
           _buildUploadImageContainer(),
           _buildCameraText(),
@@ -229,52 +271,296 @@ class _FeedbackPageState extends State<FeedbackPage> {
   }
 
   _buildUserTypeDropdown(){
-    return Container(
+    return InkWell(
+      onTap: (){
+        _buildUserTypeListDialog();
+      },
+      child: Container(
         width: ScreenSizeConfig.getFullWidth,
         margin: EdgeInsets.all(10.dw),
         padding: EdgeInsets.all(1.5.dw),
-        decoration:BoxDecoration(
-          borderRadius: BorderRadius.circular(10.dw),
+        decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(10.dw),
             gradient: LinearGradient(
-        begin: Alignment.bottomLeft,
-        end: Alignment.topRight,
-        colors: [
-        AppColors.blue,
-        AppColors.orangeShade300
-        ])),
-    child: Container(
-       width:double.infinity,
-      height: 50.dh,
-      padding: EdgeInsets.symmetric(horizontal:10.dw),
-     // alignment: Alignment.center,
-      decoration: BoxDecoration(
-
-        borderRadius: BorderRadius.circular(10.dw),
-        color:AppColors.white
+                begin: Alignment.bottomLeft,
+                end: Alignment.topRight,
+                colors: [AppColors.blue, AppColors.orangeShade300])),
+        child: Container(
+          alignment: Alignment.centerLeft,
+          // height: 60.dh,
+          padding: EdgeInsets.all(10.dw),
+          width: double.infinity,
+          decoration: BoxDecoration(
+            color: AppColors.white,
+            borderRadius: BorderRadius.circular(8.0),
+          ),
+          child: ValueListenableBuilder<String>(
+            valueListenable: user,
+            builder: (context, value, child) => Text(
+              user.value,
+              style: TextStyle(
+                  color: (user.value ==
+                      "Select User Type")
+                      ? AppColors.grey
+                      : AppColors.black),
+            ),
+          ),
+        ),
       ),
-      child: DropdownButton<String>(
-        underline: Container(),
-        isExpanded: true,
-        items: userType.map((e){
-          return DropdownMenuItem<String>(
-              value: e,
-              child: Text(e,style: TextStyle(fontSize: 14.dw),)
-          );
-
-        }).toList(),
-        value: user,
-        onChanged: (val){
-          setState(() {
-            user = val!;
-            print(user);
-          });
-        },
-      ),
-    ),
     );
   }
 
-  _buildSearchName(){
+   _buildUserTypeListDialog() {
+    return showDialog(
+        context: context,
+        builder: (context) {
+          return AlertDialog(
+            // actionsPadding: EdgeInsets.all(5.dw),
+            shape: const RoundedRectangleBorder(
+                borderRadius: BorderRadius.all(Radius.circular(10))),
+            // contentPadding: EdgeInsets.all(10.dw),
+            title: Text(
+              "Select User Type",
+              style:
+              TextStyle(fontSize: 20.dw, fontWeight: FontWeight.w500),
+            ),
+            content: _buildUserTypeDropdownBody(),
+            actionsPadding: EdgeInsets.symmetric(vertical: 0.dw),
+            actions: [
+              Align(
+                alignment: Alignment.centerRight,
+                child: TextButton(
+                  onPressed: () {
+                    Navigator.pop(context);
+                  },
+                  child: Text(
+                    "close",
+                    style: TextStyle(color: AppColors.black, fontSize: 18.dw),
+                  ),
+                ),
+              )
+            ],
+          );
+        });
+  }
+
+  _buildUserTypeDropdownBody(){
+    return BlocConsumer<FeedbackUserTypeBloc, FeedbackUserTypeState>(
+      bloc: feedbackUserTypeBloc,
+      listener: (_, state){},
+      builder: (_, state){
+        return state.when(
+            loading: _buildUserTypeLoading,
+            content: _buildUserTypeContent,
+            success: _buildUserTypeContent,
+            failed: (form, __) => _buildUserTypeContent(form));
+      },
+    );
+  }
+
+  Widget _buildUserTypeLoading(List<FeedbackUserTypeModel> model){
+    return const Center(child: CircularProgressIndicator(),);
+  }
+
+  Widget  _buildUserTypeContent(List<FeedbackUserTypeModel> model){
+    return SizedBox(
+        width: ScreenSizeConfig.getFullWidth,
+        height: 160.dw,
+        child:ListView.builder(
+            itemCount: model.length,
+            shrinkWrap: true,
+            itemBuilder: (context, index) {
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  InkWell(
+                    onTap: () {
+                      user.value = model[index].name;
+                      custCode.value = model[index].code;
+                      feedbackUserListBloc.init(custCode.value);
+                      subUser.value ="Select Customer";
+                      subCustCode.value = "";
+                      if(custCode.value == "OT"){
+                        setState(() {
+                          isOther = true;
+                        });
+                      }
+                      else{
+                        setState(() {
+                          isOther = false;
+                        });
+                      }
+                      Navigator.pop(context);
+                    },
+                    child: Padding(
+                      padding: EdgeInsets.all(5.0.dw),
+                      child: Text(model[index].name,style: TextStyle(fontSize: 15.dw),),
+                    ),
+                  ),
+                  Padding(
+                    padding: EdgeInsets.all(5.0.dw),
+                    child: Divider(
+                      height: 0.8.dh,
+                      thickness: 1.dw,
+                      color: AppColors.grey,
+                    ),
+                  )
+                ],
+              );
+            })
+    );
+  }
+
+  // build sub user list
+
+  _buildEmployeeListBody(){
+    return BlocConsumer<FeedbackUserListBloc, EmployeeListState>(
+      bloc: feedbackUserListBloc,
+      listener: (_, state){},
+      builder: (_, state){
+        return state.when(
+            loading: _buildEmployeeLoading,
+            content: _buildEmployeeContent,
+            success: _buildEmployeeContent,
+            failed: (form, __) => _buildEmployeeContent(form));
+      },
+    );
+  }
+
+  Widget _buildEmployeeLoading(List<EmployeeListModel> model){
+    return const Center(child: CircularProgressIndicator(),);
+  }
+
+  Widget  _buildEmployeeContent(List<EmployeeListModel> model){
+    return InkWell(
+      onTap: (){
+        _buildUserListDialog(model);
+      },
+      child: Container(
+        width: ScreenSizeConfig.getFullWidth,
+        margin: EdgeInsets.all(10.dw),
+        padding: EdgeInsets.all(1.5.dw),
+        decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(10.dw),
+            gradient: LinearGradient(
+                begin: Alignment.bottomLeft,
+                end: Alignment.topRight,
+                colors: [AppColors.blue, AppColors.orangeShade300])),
+        child: Container(
+          alignment: Alignment.centerLeft,
+          // height: 60.dh,
+          padding: EdgeInsets.all(10.dw),
+          width: double.infinity,
+          decoration: BoxDecoration(
+            color: AppColors.white,
+            borderRadius: BorderRadius.circular(8.0),
+          ),
+          child: ValueListenableBuilder<String>(
+            valueListenable: subUser,
+            builder: (context, value, child) => Text(
+              subUser.value,
+              style: TextStyle(
+                  color: (subUser.value ==
+                      "Select Customer")
+                      ? AppColors.grey
+                      : AppColors.black),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _buildUserListDialog(List<EmployeeListModel> model) {
+    final listNotifier = SearchableEmployeeListNotifier(model);
+    return showDialog(
+        context: context,
+        builder: (context) {
+          return AlertDialog(
+            // actionsPadding: EdgeInsets.all(5.dw),
+            shape: const RoundedRectangleBorder(
+                borderRadius: BorderRadius.all(Radius.circular(10))),
+            // contentPadding: EdgeInsets.all(10.dw),
+            title: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  "Select or search User",
+                  style:
+                  TextStyle(fontSize: 16.dw, fontWeight: FontWeight.w500),
+                ),
+                TextFormField(
+                  onChanged: listNotifier.filterBasedOn,
+                  decoration:  InputDecoration(
+                      hintText: "search here...",
+                      hintStyle: TextStyle(fontSize: 14.dw),
+                      prefixIcon: Icon(
+                        Icons.search,
+                        color: AppColors.black,
+                        size: 22.dw,
+                      )),
+                )
+              ],
+            ),
+            content: SizedBox(
+                width: ScreenSizeConfig.getFullWidth,
+                height: 200.dw,
+                child:ValueListenableBuilder<List<EmployeeListModel>>(
+                    valueListenable: listNotifier,
+                    builder: (context, list, widget){
+                      return ListView.builder(
+                          itemCount: list.length,
+                          shrinkWrap: true,
+                          itemBuilder: (context, index) {
+                            return Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                InkWell(
+                                  onTap: () {
+                                    subUser.value = list[index].name;
+                                    subCustCode.value = list[index].custCode;
+
+                                    Navigator.pop(context);
+                                  },
+                                  child: Padding(
+                                    padding: EdgeInsets.all(5.0.dw),
+                                    child: Text(list[index].name,style: TextStyle(fontSize: 15.dw),),
+                                  ),
+                                ),
+                                Padding(
+                                  padding: EdgeInsets.all(5.0.dw),
+                                  child: Divider(
+                                    height: 0.8.dh,
+                                    thickness: 1.dw,
+                                    color: AppColors.grey,
+                                  ),
+                                )
+                              ],
+                            );
+                          });
+                    }
+                )
+            ),
+            actionsPadding: EdgeInsets.symmetric(vertical: 0.dw),
+            actions: [
+              Align(
+                alignment: Alignment.centerRight,
+                child: TextButton(
+                  onPressed: () {
+                    Navigator.pop(context);
+                  },
+                  child: Text(
+                    "close",
+                    style: TextStyle(color: AppColors.black, fontSize: 18.dw),
+                  ),
+                ),
+              )
+            ],
+          );
+        });
+  }
+
+  _buildCustName(){
     return Container(
       width: ScreenSizeConfig.getFullWidth,
       margin: EdgeInsets.all(10.dw),
@@ -295,11 +581,12 @@ class _FeedbackPageState extends State<FeedbackPage> {
           borderRadius: BorderRadius.circular(10.dw)
         ),
         child: TextField(
+          controller: nameController,
           style: TextStyle(
-            fontSize: 14.dw
+            fontSize: 17.dw
           ),
           decoration: InputDecoration(
-            hintText: "Search by name",
+            hintText: "Customer name",
               hintStyle: TextStyle(
               fontSize: 14.dw
           ),
@@ -331,6 +618,7 @@ class _FeedbackPageState extends State<FeedbackPage> {
             borderRadius: BorderRadius.circular(10.dw)
         ),
         child: TextField(
+          controller: feedbackController,
           maxLines: 3,
           decoration: InputDecoration(
               hintText: "Type here.......",
@@ -345,11 +633,6 @@ class _FeedbackPageState extends State<FeedbackPage> {
     );
   }
 
-  _border(){
-    return OutlineInputBorder(
-        borderSide:  BorderSide(color: AppColors.grey, width: 1.dw),
-        borderRadius: BorderRadius.circular(10.dw));
-  }
 
   _buildUploadImageContainer(){
     return Padding(
@@ -415,14 +698,72 @@ class _FeedbackPageState extends State<FeedbackPage> {
   }
 
   _buildSubmit(){
-    return Padding(
-      padding:  EdgeInsets.all(10.dw),
-      child: ElevatedButton(
-        style: ElevatedButton.styleFrom(
-        ),
-          onPressed: (){}
-          ,
-          child: const Center(child: Text("Submit"))),
-    );
+    return BlocConsumer<SubmitFeedbackBloc, SubmitFeedbackState>(
+        bloc: submitFeedbackBloc,
+        listener: (_, state) {
+          state.maybeWhen(
+              success: (_, message) {
+                ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message ?? "Something")));
+               // clear();
+                Navigator.pop(context);
+              },
+              failed: (_, message) {
+                ScaffoldMessenger.of(context)
+                    .showSnackBar(SnackBar(content: Text(message)));
+              },
+              orElse: () {});
+        },
+        builder: (context, state) {
+          return state.maybeWhen(loading: (_) {
+            return  const Center(child: CircularProgressIndicator());
+          }, orElse: () {
+            return   Padding(
+              padding:  EdgeInsets.all(10.dw),
+              child: ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                  ),
+                  onPressed: () async{
+                    print(custCode.value);
+                    print(nameController.text);
+                    if(pickedImage == null || pickedImage1 == null || pickedImage2 == null || pickedImage3 == null ){
+                      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("Please select images")));
+                    }
+                    else {
+                      await submitFeedbackBloc.init(
+                          custCode.value,
+                          custCode.value == "OT" ? nameController.text : subCustCode.value,
+                          feedbackController.text,
+                          pickedImage?.path,
+                          pickedImage1?.path,
+                          pickedImage2?.path,
+                          pickedImage3?.path
+                      );
+                    }
+                  }
+                  ,
+                  child: const Center(child: Text("Submit"))),
+            );
+          });
+        });
+      
+    
+  }
+}
+
+class SearchableEmployeeListNotifier extends ValueNotifier<List<EmployeeListModel>> {
+  SearchableEmployeeListNotifier(super.value) {
+    initialValue = value;
+    print("INITIAL VALUE WAS $value");
+  }
+
+  late List<EmployeeListModel> initialValue;
+
+  void filterBasedOn(String query) {
+    if (query.isEmpty) {
+      value = initialValue;
+    } else {
+      value = initialValue.where((e) => e.name.toLowerCase().startsWith(query)).toList();
+    }
+    notifyListeners();
   }
 }

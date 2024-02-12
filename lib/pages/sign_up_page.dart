@@ -2,7 +2,9 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:minda_sales/bloc/signup_bloc.dart';
 import 'package:minda_sales/model/state_code_model.dart';
+import 'package:minda_sales/state/signup_state.dart';
 import 'package:minda_sales/state/state_code_state.dart';
 import 'package:provider/provider.dart';
 
@@ -35,11 +37,13 @@ class _SignUpPageState extends State<SignUpPage> {
   TextEditingController addressController = TextEditingController();
   TextEditingController phoneController = TextEditingController();
 
-  ValueNotifier<String> state = ValueNotifier("Select State");
+  ValueNotifier<String> stateName = ValueNotifier("Select State");
   ValueNotifier<String> stateCode = ValueNotifier("");
   ValueNotifier<String> businessType = ValueNotifier("Select Business Type");
 
   late StateCodeBloc stateCodeBloc;
+
+  late SignupBloc signupBloc;
 
   final ImagePicker _picker = ImagePicker();
 
@@ -51,7 +55,22 @@ class _SignUpPageState extends State<SignUpPage> {
     final loginService = Provider.of<LoginService>(context, listen: false);
     stateCodeBloc = StateCodeBloc(loginService);
     stateCodeBloc.init();
+    signupBloc = SignupBloc(loginService);
     super.initState();
+  }
+
+  void clear(){
+    nameController.clear();
+    phoneController.clear();
+    emailController.clear();
+    addressController.clear();
+    cityController.clear();
+    pinCodeController.clear();
+    passwordController.clear();
+    stateName.value = "Select State";
+    stateCode.value = "";
+    businessType.value = "Select Business Type";
+
   }
 
   @override
@@ -141,7 +160,10 @@ class _SignUpPageState extends State<SignUpPage> {
             _buildTitleText("State*"),
             _buildStateListBody(),
             SizedBox(height: 7.dh,),
-            _buildTitleText("State*"),
+            _buildTitleText("Pin code*"),
+            _buildTextField(Icons.pin_drop_outlined, "Enter Pin Code", false, pinCodeController),
+            SizedBox(height: 7.dh,),
+            _buildTitleText("Business Type*"),
             _buildBusinessType(),
             SizedBox(height: 7.dh,),
             _buildTitleText("Password*"),
@@ -221,11 +243,11 @@ class _SignUpPageState extends State<SignUpPage> {
           border: Border.all(width: 1.dw,color: AppColors.grey)
         ),
         child: ValueListenableBuilder<String>(
-          valueListenable: state,
+          valueListenable: stateName,
           builder: (context, value, child) => Text(
-            state.value,
+            stateName.value,
             style: TextStyle(
-                color: (state.value ==
+                color: (stateName.value ==
                     "Select State")
                     ? AppColors.grey
                     : AppColors.black),
@@ -281,7 +303,7 @@ class _SignUpPageState extends State<SignUpPage> {
                               children: [
                                 InkWell(
                                   onTap: () {
-                                    state.value = list[index].name;
+                                    stateName.value = list[index].name;
                                     stateCode.value = list[index].code;
 
                                     Navigator.pop(context);
@@ -423,7 +445,7 @@ class _SignUpPageState extends State<SignUpPage> {
           child: Column(
             children: [
               ElevatedButton(onPressed: showOptions, child: const Text("Shop Card Image")),
-              Text(pickedImage?.path ?? "",style: const TextStyle(overflow: TextOverflow.ellipsis),)
+              Text(pickedImage?.name ?? "",style: const TextStyle(overflow: TextOverflow.ellipsis),)
             ],
           ),
         ),
@@ -432,7 +454,7 @@ class _SignUpPageState extends State<SignUpPage> {
           child: Column(
             children: [
               ElevatedButton(onPressed: showOptions1, child: Text("Shop Image")),
-              Text(pickedImage1?.path ?? "",style: TextStyle(overflow: TextOverflow.ellipsis),)
+              Text(pickedImage1?.name ?? "",style: TextStyle(overflow: TextOverflow.ellipsis),)
             ],
           ),
         ),
@@ -441,46 +463,74 @@ class _SignUpPageState extends State<SignUpPage> {
   }
 
   Widget buildSubmitContainer() {
-    return Center(
-      child: Container(
-          height: 70.dw,
-          width: 70.dw,
-          margin: EdgeInsets.only(top: 20.dw),
-          decoration: BoxDecoration(
-              color: AppColors.white,
-              borderRadius: BorderRadius.circular(60.dw)),
-          child: Container(
-            decoration: BoxDecoration(
-                gradient: LinearGradient(
-                    colors: [
-                      AppColors.orangeShade200,
-                      AppColors.red.shade400
-                    ],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight),
-                borderRadius: BorderRadius.circular(60.dw),
-                boxShadow: [
-                  BoxShadow(
-                    color: AppColors.black.withOpacity(.3),
-                    spreadRadius: 1.5.dw,
-                    blurRadius: 10.dw,
-                    //  offset: const Offset(1, 2)
-                  ),
-                ]
-            ),
-            child: IconButton(
-              onPressed: () {
-                //  Navigator.pushNamed(context, AppRoutes.loginOtpPage);
+    return BlocConsumer<SignupBloc, SignupState>(
+        bloc: signupBloc,
+        listener: (_, state) {
+          state.maybeWhen(
+              success: (_, message) {
+                ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message ?? "Something")));
+                clear();
+                Navigator.pop(context);
               },
-              icon:  Icon(
-                Icons.arrow_forward,
-                color: AppColors.white,
-                size: 35.dw,
+              failed: (_, message) {
+                ScaffoldMessenger.of(context)
+                    .showSnackBar(SnackBar(content: Text(message)));
+              },
+              orElse: () {});
+        },
+        builder: (context, state) {
+          return state.maybeWhen(loading: (_) {
+            return  const Center(child: CircularProgressIndicator());
+          }, orElse: () {
+            return Center(
+              child: Container(
+                  height: 70.dw,
+                  width: 70.dw,
+                  margin: EdgeInsets.only(top: 20.dw),
+                  decoration: BoxDecoration(
+                      color: AppColors.white,
+                      borderRadius: BorderRadius.circular(60.dw)),
+                  child: Container(
+                    decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                            colors: [
+                              AppColors.orangeShade200,
+                              AppColors.red.shade400
+                            ],
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight),
+                        borderRadius: BorderRadius.circular(60.dw),
+                        boxShadow: [
+                          BoxShadow(
+                            color: AppColors.black.withOpacity(.3),
+                            spreadRadius: 1.5.dw,
+                            blurRadius: 10.dw,
+                            //  offset: const Offset(1, 2)
+                          ),
+                        ]
+                    ),
+                    child: IconButton(
+                      onPressed: () async {
+                        if(pickedImage == null || pickedImage1 == null ){
+                          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("Please select images")));
+                        }
+                        else {
+                          await signupBloc.init(nameController.text, phoneController.text, emailController.text, cityController.text, stateCode.value, pinCodeController.text, addressController.text, businessType.value, passwordController.text, pickedImage?.path ,pickedImage1?.path );
+                        }
+                      },
+                      icon:  Icon(
+                        Icons.arrow_forward,
+                        color: AppColors.white,
+                        size: 35.dw,
+                      ),
+                    ),
+                  )
               ),
-            ),
-          )
-      ),
-    );
+            );
+          });
+        });
+
+
   }
 
 

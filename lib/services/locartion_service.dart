@@ -65,9 +65,7 @@ class LocationService {
         "remark_type" : remarkType,
         "purpose" : purpose
       };
-      print(body);
       final response = await http.post(Uri.parse(url),body: json.encode(body), headers: headers);
-      print(response);
 
       final responseBody = json.decode(response.body);
       if(responseBody["status"] == true){

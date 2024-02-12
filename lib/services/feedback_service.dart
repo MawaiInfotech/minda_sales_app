@@ -1,0 +1,126 @@
+
+
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+import 'dart:io' as Io;
+import 'package:flutter/cupertino.dart';
+import 'package:http/http.dart' as http;
+import 'package:minda_sales/model/feedback_user_type_model.dart';
+
+import '../error/api_error.dart';
+import '../model/employee_list_model.dart';
+import 'constant.dart';
+
+class FeedbackService{
+
+  Future<List<FeedbackUserTypeModel>> getUserType() async {
+    const url = '${root}order/feedbackselecttype';
+    try {
+      final response = await http.get(Uri.parse(url), headers: headers);
+
+      final responseBody = json.decode(response.body);
+      if (responseBody['status'] == true) {
+        final itemList = responseBody['data'] as List;
+        return itemList.map((e) => FeedbackUserTypeModel.fromJson(e)).toList();
+      }
+    } catch (e) {
+      _handleError(e);
+    }
+    return [];
+  }
+
+  Future<List<EmployeeListModel>> getEmployeeList(String token, String userId, String userType) async {
+    const url = '${root}dashboard/customerdetails';
+    final body = {
+      "token" : token,
+      "type" : userType,
+      "user_id" : userId
+    };
+    try {
+      final response = await http.post(Uri.parse(url), headers: headers, body: json.encode(body));
+      final responseBody = json.decode(response.body);
+      if (responseBody['status'] == true) {
+        final itemList = responseBody['data'] as List;
+        return itemList.map((e) => EmployeeListModel.fromJson(e)).toList();
+      }
+    } catch (e) {
+      _handleError(e);
+    }
+    return [];
+  }
+
+  Future<String?> submitFeedback(String token, String custType, String custCode, String feedback,file,file1,file2,file3)async{
+    const url = "${root}order/feedbackdetail";
+
+    final bytes = Io.File(file).readAsBytesSync();
+    String img64 = base64Encode(bytes);
+
+    String getBase64FileExtension(String img64) {
+      switch (img64.characters.first) {
+        case '/':
+          return 'jpeg';
+        case 'i':
+          return 'png';
+        case 'R':
+          return 'gif';
+        case 'U':
+          return 'webp';
+        case 'J':
+          return 'pdf';
+        default:
+          return 'unknown';
+      }
+    }
+    String type = getBase64FileExtension(img64);
+
+    final bytes1 = Io.File(file1).readAsBytesSync();
+    String img65 = base64Encode(bytes1);
+    String type1 = getBase64FileExtension(img65);
+
+    final bytes2 = Io.File(file2).readAsBytesSync();
+    String img66 = base64Encode(bytes2);
+    String type2 = getBase64FileExtension(img66);
+
+    final bytes3 = Io.File(file3).readAsBytesSync();
+    String img67 = base64Encode(bytes3);
+    String type3 = getBase64FileExtension(img67);
+
+
+    final body = {
+      "token" : token,
+      "cust_type" : custType,
+      "cust_code" : custCode,
+      "feedback" : feedback,
+      "image1" : "data:image/$type;base64,$img64",
+      "image2" : "data:image/$type1;base64,$img65",
+      "image3" : "data:image/$type2;base64,$img66",
+      "image4" : "data:image/$type3;base64,$img67"
+    };
+    // print(body);
+    final response = await http.post(Uri.parse(url),body: json.encode(body), headers: headers);
+    try{
+      final responseBody = json.decode(response.body);
+      if(responseBody["status"] == true){
+
+        return responseBody["message"];
+      }else{
+        throw ApiError.fromResponse(responseBody["message"]);
+      }
+    }catch(e){
+      print(e);
+      _handleError(e);
+    }
+    return null;
+    // return const ApplyBiddingModel();
+
+  }
+
+  _handleError(var e) {
+    if (e is String) throw e;
+    if (e is SocketException) throw ApiError.internet();
+    if (e is TimeoutException) throw ApiError.timeOut();
+    if (e is ApiError) throw e;
+    throw ApiError.unKnown();
+  }
+}

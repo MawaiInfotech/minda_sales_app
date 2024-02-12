@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hive/hive.dart';
 import 'package:minda_sales/prefbox.dart';
+import 'package:minda_sales/services/feedback_service.dart';
 import 'package:minda_sales/services/forget_password_service.dart';
 import 'package:minda_sales/services/homepage_service.dart';
 import 'package:minda_sales/services/locartion_service.dart';
@@ -35,6 +36,7 @@ Future<void> main() async {
     Provider<LocationService>(create:(_) => LocationService()),
     Provider<WishlistService>(create:(_) => WishlistService()),
     Provider<ForgetPasswordService>(create:(_) => ForgetPasswordService()),
+    Provider<FeedbackService>(create:(_) => FeedbackService()),
 
   ],
     child:  MyApp(),

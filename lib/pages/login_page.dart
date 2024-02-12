@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:minda_sales/bloc/state_code_bloc.dart';
 import 'package:minda_sales/routes/app_routes.dart';
 import 'package:minda_sales/themes/app_colors.dart';
 import 'package:minda_sales/utils/screen_size_config.dart';
@@ -30,11 +31,15 @@ class _LoginPageState extends State<LoginPage> {
 
   late final LoginPageBloc bloc;
 
+  late StateCodeBloc stateCodeBloc;
+
   @override
   void initState() {
     final loginService = Provider.of<LoginService>(context, listen: false);
     bloc = LoginPageBloc(loginService);
     bloc.init();
+    stateCodeBloc = StateCodeBloc(loginService);
+    stateCodeBloc.init();
     super.initState();
   }
 
@@ -87,14 +92,12 @@ class _LoginPageState extends State<LoginPage> {
       child: Container(
         width: ScreenSizeConfig.getFullWidth,
         height: MediaQuery.of(context).size.height*1,
-        decoration: BoxDecoration(gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [
-              AppColors.orangeShade100,
-              AppColors.lightBlue,
-
-            ])),
+        decoration: BoxDecoration(
+          image: DecorationImage(
+            image: AssetImage("assets/images/Red_Ground_2.jpg"),
+            fit: BoxFit.cover
+          )
+        ),
         child: _buildContainer(form),
       ),
     );
@@ -244,11 +247,35 @@ class _LoginPageState extends State<LoginPage> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
-          buildTextField(Icons.person_outline, 'User Name',false, userNameController),
-          SizedBox(height: 10.dh,),
-          buildTextField(Icons.person, 'User Code', false,signupUserCodeController),
-          SizedBox(height: 10.dh,),
-          buildTextField(Icons.key_outlined, 'password', true,signupPasswordController),
+          Row(
+            children: [
+              Expanded(child:  buildTextField(Icons.person_outline, 'User Name',false, userNameController),),
+              SizedBox(width: 10.dh,),
+              Expanded(child: buildTextField(Icons.person, 'Mobile Number', false,signupUserCodeController),)
+
+            ],
+          ),
+          SizedBox(height: 10.dw,),
+          Row(
+            children: [
+              Expanded(child:  buildTextField(Icons.person_outline, 'Password',false, userNameController),),
+              SizedBox(width: 10.dh,),
+              Expanded(child: buildTextField(Icons.person, 'Email', false,signupUserCodeController),)
+
+            ],
+          ),
+          SizedBox(height: 10.dw,),
+          Row(
+            children: [
+              Expanded(child:  buildTextField(Icons.person_outline, 'City',false, userNameController),),
+              SizedBox(width: 10.dh,),
+              Expanded(child: buildTextField(Icons.person, 'State', false,signupUserCodeController),)
+
+            ],
+          ),
+          SizedBox(height: 10.dw,),
+          buildTextField(Icons.person, 'Address', false,signupUserCodeController),
+          SizedBox(height: 10.dw,),
           buildSubmitContainer()
         ],
       ),
@@ -277,7 +304,17 @@ class _LoginPageState extends State<LoginPage> {
           ),
          // buildTextField(Icons.lock_outline, '********', true,passwordController),
           _buildRememberRow(form),
-          buildLoginButton()
+          buildLoginButton(),
+          SizedBox(height: 20.dw,),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text("New User? "),
+              TextButton(onPressed: (){
+                Navigator.pushNamed(context, AppRoutes.signUpPage);
+              }, child: Text("Sign Up"))
+            ],
+          )
         ],
       ),
     );
@@ -333,16 +370,17 @@ class _LoginPageState extends State<LoginPage> {
   }
 
    buildTextField(IconData icon, String hintText, bool isPassword,TextEditingController controller) {
-    return Padding(
+    return Container(
       padding:  EdgeInsets.only(bottom: 8.0.dh),
+     // height: 60.dh,
       child: TextField(
+        style: TextStyle(
+          fontSize: 15.dw
+        ),
         controller: controller,
         obscureText: isPassword,
         decoration: InputDecoration(
-            prefixIcon: Icon(
-              icon,
-              color: AppColors.black,
-            ),
+
             enabledBorder: _border(),
             focusedBorder: _border(),
             contentPadding:  EdgeInsets.all(10.dw),

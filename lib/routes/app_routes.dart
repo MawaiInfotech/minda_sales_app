@@ -22,6 +22,7 @@ import 'package:minda_sales/pages/privacy_policy_page.dart';
 import 'package:minda_sales/pages/product_page.dart';
 import 'package:minda_sales/pages/profile_page.dart';
 import 'package:minda_sales/pages/report_history_page.dart';
+import 'package:minda_sales/pages/sign_up_page.dart';
 import 'package:minda_sales/widgets/drawer_screen.dart';
 import '../pages/navigation_page.dart';
 import '../pages/login_page.dart';
@@ -29,6 +30,7 @@ import '../pages/login_page.dart';
 
 class AppRoutes {
   static const loginPage = '/login_page';
+  static const signUpPage = '/signUpPage';
   static const homePage = '/home_page';
   static const navigationPage = '/navigationPage';
   static const splashScreenPage = '/splashScreenPage';
@@ -54,6 +56,7 @@ class AppRoutes {
   static Map<String, Widget Function(BuildContext)> getRoutes(BuildContext _) {
     return <String, Widget Function(BuildContext)>{
       loginPage: (_) => const LoginPage(),
+      signUpPage: (_) => const SignUpPage(),
       homePage: (_) => const HomePage(),
       navigationPage: (_) => const NavigationPage(),
       splashScreenPage: (_) => const SplashScreen(),

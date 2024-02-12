@@ -1,7 +1,10 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:io' as Io;
+import 'package:flutter/cupertino.dart';
 import 'package:hive/hive.dart';
+import 'package:minda_sales/model/state_code_model.dart';
 import 'package:minda_sales/services/constant.dart';
 import '../error/api_error.dart';
 import '../model/login_model.dart';
@@ -58,6 +61,104 @@ class LoginService{
         throw ApiError.fromResponse(responseBody['message']);
       }
     } catch (e) {
+      _handleError(e);
+    }
+  }
+
+  Future<List<StateCodeModel>> getStateCode() async {
+    const url = '${root}statecode';
+    try {
+      final response = await http.get(Uri.parse(url), headers: headers);
+
+      final responseBody = json.decode(response.body);
+      if (responseBody['status'] == true) {
+        final itemList = responseBody['data'] as List;
+        return itemList.map((e) => StateCodeModel.fromJson(e)).toList();
+      }
+    } catch (e) {
+      _handleError(e);
+    }
+    return [];
+  }
+
+  Future<String?> getSignUp(String token, String name, String mobileNo, String email, String city, String state, String pinCode, String address, String busType,String password,file,file1)async{
+    const url = "${root}signup";
+
+    final bytes = Io.File(file).readAsBytesSync();
+    String img64 = base64Encode(bytes);
+
+    String getBase64FileExtension(String img64) {
+      switch (img64.characters.first) {
+        case '/':
+          return 'jpeg';
+        case 'i':
+          return 'png';
+        case 'R':
+          return 'gif';
+        case 'U':
+          return 'webp';
+        case 'J':
+          return 'pdf';
+        default:
+          return 'unknown';
+      }
+    }
+    String type = getBase64FileExtension(img64);
+
+    final bytes1 = Io.File(file1).readAsBytesSync();
+    String img65 = base64Encode(bytes1);
+
+    String getBase65FileExtension(String img65) {
+      switch (img65.characters.first) {
+        case '/':
+          return 'jpeg';
+        case 'i':
+          return 'png';
+        case 'R':
+          return 'gif';
+        case 'U':
+          return 'webp';
+        case 'J':
+          return 'pdf';
+        default:
+          return 'unknown';
+      }
+    }
+    String type1 = getBase65FileExtension(img65);
+
+
+    try{
+
+      final body = {
+        "token" : token,
+        "ls_name" : name,
+        "mob_no" : mobileNo,
+        "email_id" : email,
+        "city" : city,
+        "state" : state,
+        "pin_code" : pinCode,
+        "adress" : address,
+        "busi_type" : busType,
+        "password" : password,
+        "image1" :"data:image/$type;base64,$img64",
+        "image2" : "data:image/$type1;base64,$img65"
+
+      //  "image" : "data:image/$type;base64,$img64",
+
+      };
+      print(body);
+      final response = await http.post(Uri.parse(url),body: json.encode(body), headers: headers);
+      print(response);
+
+      final responseBody = json.decode(response.body);
+      if(responseBody["status"] == true){
+
+        return responseBody["message"];
+      }else{
+        throw ApiError.fromResponse(responseBody["message"]);
+      }
+    }catch(e){
+      print(e);
       _handleError(e);
     }
   }

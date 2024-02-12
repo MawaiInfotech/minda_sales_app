@@ -1,0 +1,592 @@
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:minda_sales/model/state_code_model.dart';
+import 'package:minda_sales/state/state_code_state.dart';
+import 'package:provider/provider.dart';
+
+import '../bloc/state_code_bloc.dart';
+import '../services/login_service.dart';
+import '../themes/app_colors.dart';
+import '../utils/screen_size_config.dart';
+
+class SignUpPage extends StatefulWidget {
+  const SignUpPage({super.key});
+
+  @override
+  State<SignUpPage> createState() => _SignUpPageState();
+}
+
+class _SignUpPageState extends State<SignUpPage> {
+
+  List businessList = [
+    "KEYCUTTER",
+    "MECHANIC",
+    "CAR ACCESSORY SHOP",
+    "OTHERS"
+  ];
+
+  TextEditingController nameController = TextEditingController();
+  TextEditingController passwordController = TextEditingController();
+  TextEditingController emailController = TextEditingController();
+  TextEditingController cityController = TextEditingController();
+  TextEditingController pinCodeController = TextEditingController();
+  TextEditingController addressController = TextEditingController();
+  TextEditingController phoneController = TextEditingController();
+
+  ValueNotifier<String> state = ValueNotifier("Select State");
+  ValueNotifier<String> stateCode = ValueNotifier("");
+  ValueNotifier<String> businessType = ValueNotifier("Select Business Type");
+
+  late StateCodeBloc stateCodeBloc;
+
+  final ImagePicker _picker = ImagePicker();
+
+  XFile? pickedImage;
+  XFile? pickedImage1;
+
+  @override
+  void initState() {
+    final loginService = Provider.of<LoginService>(context, listen: false);
+    stateCodeBloc = StateCodeBloc(loginService);
+    stateCodeBloc.init();
+    super.initState();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: SingleChildScrollView(
+        child: Container(
+          width: ScreenSizeConfig.getFullWidth,
+          height: MediaQuery.of(context).size.height*1,
+          decoration: BoxDecoration(
+              image: DecorationImage(
+                  image: AssetImage("assets/images/Red_Ground_2.jpg"),
+                  fit: BoxFit.cover
+              )
+          ),
+          child:SingleChildScrollView(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                _buildLogoImage(),
+                SizedBox(height: 20.dh,),
+                buildSignupSection()
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  _buildLogoImage(){
+    return  Image.asset(
+      "assets/images/mindaIcon.png",
+      alignment: Alignment.topCenter,
+      scale: 6,
+    );
+  }
+
+
+    buildSignupSection() {
+      return Container(
+        padding:  EdgeInsets.all(15.dw),
+        margin: const EdgeInsets.symmetric(horizontal: 20),
+        decoration: BoxDecoration(
+            color: AppColors.white,
+            borderRadius: BorderRadius.circular(15.dw),
+            boxShadow: [
+              BoxShadow(
+                  color: AppColors.black.withOpacity(0.3),
+                  blurRadius: 15.dw,
+                  spreadRadius: 5.dw
+              ),
+            ]),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding:  EdgeInsets.only(bottom: 10.0.dw),
+              child: Align(
+                alignment: Alignment.center,
+                child: Text(
+                  'SIGNUP',
+                  style: TextStyle(
+                      fontSize: 20.dw,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.blue
+                  ),
+                ),
+              ),
+            ),
+            _buildTitleText("Name*"),
+            _buildTextField(Icons.person, "Enter Name", false, nameController),
+            SizedBox(height: 7.dh,),
+            _buildTitleText("Mobile*"),
+            _buildTextField(Icons.phone, "Enter Mobile Number", false, phoneController),
+            SizedBox(height: 7.dh,),
+            _buildTitleText("Email"),
+            _buildTextField(Icons.email_outlined, "Enter email", false, emailController),
+            SizedBox(height: 7.dh,),
+            _buildTitleText("Address*"),
+            _buildTextField(Icons.location_city, "Enter Address", false, addressController),
+            SizedBox(height: 7.dh,),
+            _buildTitleText("City*"),
+            _buildTextField(Icons.location_city, "Enter City", false, cityController),
+            SizedBox(height: 7.dh,),
+            _buildTitleText("State*"),
+            _buildStateListBody(),
+            SizedBox(height: 7.dh,),
+            _buildTitleText("State*"),
+            _buildBusinessType(),
+            SizedBox(height: 7.dh,),
+            _buildTitleText("Password*"),
+            _buildTextField(Icons.key, "Enter password", false, passwordController),
+            SizedBox(height: 7.dh,),
+            _buildImageRow(),
+            SizedBox(height: 7.dh,),
+            buildSubmitContainer()
+          ],
+        ),
+      );
+    }
+
+    _buildTitleText(String text){
+    return Text(text);
+    }
+
+
+  _buildTextField(IconData icon, String hintText, bool isPassword,TextEditingController controller) {
+    return Container(
+      padding:  EdgeInsets.only(bottom: 8.0.dh),
+      // height: 60.dh,
+      child: TextField(
+        style: TextStyle(
+            fontSize: 15.dw
+        ),
+        controller: controller,
+        obscureText: isPassword,
+        decoration: InputDecoration(
+
+            enabledBorder: _border(),
+            focusedBorder: _border(),
+            contentPadding:  EdgeInsets.symmetric(horizontal:10.dw),
+            hintText: hintText,
+            hintStyle:  TextStyle(fontSize: 16.dw, color: AppColors.grey)),
+      ),
+    );
+  }
+
+  _border(){
+    return OutlineInputBorder(
+        borderSide:  BorderSide(color: AppColors.grey, width: 1.dw),
+        borderRadius: BorderRadius.circular(10.dw));
+  }
+
+  _buildStateListBody(){
+    return BlocConsumer<StateCodeBloc, StateCodeState>(
+      bloc: stateCodeBloc,
+      listener: (_, state){},
+      builder: (_, state){
+        return state.when(
+            loading: _buildStateCodeLoading,
+            content: _buildStateCodeContent,
+            success: _buildStateCodeContent,
+            failed: (form, __) => _buildStateCodeContent(form));
+      },
+    );
+  }
+
+  Widget _buildStateCodeLoading(List<StateCodeModel> model){
+    return const Center(child: CircularProgressIndicator(),);
+  }
+
+  Widget  _buildStateCodeContent(List<StateCodeModel> model){
+    return InkWell(
+      onTap: (){
+        _buildStateListDialog(model);
+      },
+      child: Container(
+        alignment: Alignment.centerLeft,
+        // height: 60.dh,
+        padding: EdgeInsets.all(10.dw),
+        width: double.infinity,
+        decoration: BoxDecoration(
+          color: AppColors.white,
+          borderRadius: BorderRadius.circular(8.0),
+          border: Border.all(width: 1.dw,color: AppColors.grey)
+        ),
+        child: ValueListenableBuilder<String>(
+          valueListenable: state,
+          builder: (context, value, child) => Text(
+            state.value,
+            style: TextStyle(
+                color: (state.value ==
+                    "Select State")
+                    ? AppColors.grey
+                    : AppColors.black),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _buildStateListDialog(List<StateCodeModel> model) {
+    final listNotifier = SearchableStateListNotifier(model);
+    return showDialog(
+        context: context,
+        builder: (context) {
+          return AlertDialog(
+            // actionsPadding: EdgeInsets.all(5.dw),
+            shape: const RoundedRectangleBorder(
+                borderRadius: BorderRadius.all(Radius.circular(10))),
+            // contentPadding: EdgeInsets.all(10.dw),
+            title: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  "Select or search User",
+                  style:
+                  TextStyle(fontSize: 16.dw, fontWeight: FontWeight.w500),
+                ),
+                TextFormField(
+                  onChanged: listNotifier.filterBasedOn,
+                  decoration:  InputDecoration(
+                      hintText: "search here...",
+                      hintStyle: TextStyle(fontSize: 14.dw),
+                      prefixIcon: Icon(
+                        Icons.search,
+                        color: AppColors.black,
+                        size: 22.dw,
+                      )),
+                )
+              ],
+            ),
+            content: SizedBox(
+                width: ScreenSizeConfig.getFullWidth,
+                height: 200.dw,
+                child:ValueListenableBuilder<List<StateCodeModel>>(
+                    valueListenable: listNotifier,
+                    builder: (context, list, widget){
+                      return ListView.builder(
+                          itemCount: list.length,
+                          shrinkWrap: true,
+                          itemBuilder: (context, index) {
+                            return Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                InkWell(
+                                  onTap: () {
+                                    state.value = list[index].name;
+                                    stateCode.value = list[index].code;
+
+                                    Navigator.pop(context);
+                                  },
+                                  child: Padding(
+                                    padding: EdgeInsets.all(5.0.dw),
+                                    child: Text(list[index].name,style: TextStyle(fontSize: 15.dw),),
+                                  ),
+                                ),
+                                Padding(
+                                  padding: EdgeInsets.all(5.0.dw),
+                                  child: Divider(
+                                    height: 0.8.dh,
+                                    thickness: 1.dw,
+                                    color: AppColors.grey,
+                                  ),
+                                )
+                              ],
+                            );
+                          });
+                    }
+                )
+            ),
+            actionsPadding: EdgeInsets.symmetric(vertical: 0.dw),
+            actions: [
+              Align(
+                alignment: Alignment.centerRight,
+                child: TextButton(
+                  onPressed: () {
+                    Navigator.pop(context);
+                  },
+                  child: Text(
+                    "close",
+                    style: TextStyle(color: AppColors.black, fontSize: 18.dw),
+                  ),
+                ),
+              )
+            ],
+          );
+        });
+  }
+
+  _buildBusinessType(){
+    return InkWell(
+      onTap: (){
+        _buildBusinessListDialog();
+      },
+      child: Container(
+        alignment: Alignment.centerLeft,
+        // height: 60.dh,
+        padding: EdgeInsets.all(10.dw),
+        width: double.infinity,
+        decoration: BoxDecoration(
+            color: AppColors.white,
+            borderRadius: BorderRadius.circular(8.0),
+            border: Border.all(width: 1.dw,color: AppColors.grey)
+        ),
+        child: ValueListenableBuilder<String>(
+          valueListenable: businessType,
+          builder: (context, value, child) => Text(
+            businessType.value,
+            style: TextStyle(
+                color: (businessType.value ==
+                    "Select Business Type")
+                    ? AppColors.grey
+                    : AppColors.black),
+          ),
+        ),
+      ),
+    );
+  }
+
+  _buildBusinessListDialog(){
+    return showDialog(
+        context: context,
+        builder: (context) {
+          return AlertDialog(
+            // actionsPadding: EdgeInsets.all(5.dw),
+            shape: const RoundedRectangleBorder(
+                borderRadius: BorderRadius.all(Radius.circular(10))),
+            // contentPadding: EdgeInsets.all(10.dw),
+            content: SizedBox(
+                width: ScreenSizeConfig.getFullWidth,
+                height: 150.dw,
+                child:ListView.builder(
+                    itemCount: businessList.length,
+                    shrinkWrap: true,
+                    itemBuilder: (context, index) {
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          InkWell(
+                            onTap: () {
+                              businessType.value = businessList[index];
+
+                              Navigator.pop(context);
+                            },
+                            child: Padding(
+                              padding: EdgeInsets.all(5.0.dw),
+                              child: Text(businessList[index],style: TextStyle(fontSize: 15.dw),),
+                            ),
+                          ),
+                          Padding(
+                            padding: EdgeInsets.all(5.0.dw),
+                            child: Divider(
+                              height: 0.8.dh,
+                              thickness: 1.dw,
+                              color: AppColors.grey,
+                            ),
+                          )
+                        ],
+                      );
+                    })
+            ),
+            actionsPadding: EdgeInsets.symmetric(vertical: 0.dw),
+            actions: [
+              Align(
+                alignment: Alignment.centerRight,
+                child: TextButton(
+                  onPressed: () {
+                    Navigator.pop(context);
+                  },
+                  child: Text(
+                    "close",
+                    style: TextStyle(color: AppColors.black, fontSize: 18.dw),
+                  ),
+                ),
+              )
+            ],
+          );
+        });
+  }
+
+  _buildImageRow(){
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceAround,
+      children: [
+        Expanded(
+          child: Column(
+            children: [
+              ElevatedButton(onPressed: showOptions, child: const Text("Shop Card Image")),
+              Text(pickedImage?.path ?? "",style: const TextStyle(overflow: TextOverflow.ellipsis),)
+            ],
+          ),
+        ),
+        SizedBox(width: 10.dw,),
+        Expanded(
+          child: Column(
+            children: [
+              ElevatedButton(onPressed: showOptions1, child: Text("Shop Image")),
+              Text(pickedImage1?.path ?? "",style: TextStyle(overflow: TextOverflow.ellipsis),)
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget buildSubmitContainer() {
+    return Center(
+      child: Container(
+          height: 70.dw,
+          width: 70.dw,
+          margin: EdgeInsets.only(top: 20.dw),
+          decoration: BoxDecoration(
+              color: AppColors.white,
+              borderRadius: BorderRadius.circular(60.dw)),
+          child: Container(
+            decoration: BoxDecoration(
+                gradient: LinearGradient(
+                    colors: [
+                      AppColors.orangeShade200,
+                      AppColors.red.shade400
+                    ],
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight),
+                borderRadius: BorderRadius.circular(60.dw),
+                boxShadow: [
+                  BoxShadow(
+                    color: AppColors.black.withOpacity(.3),
+                    spreadRadius: 1.5.dw,
+                    blurRadius: 10.dw,
+                    //  offset: const Offset(1, 2)
+                  ),
+                ]
+            ),
+            child: IconButton(
+              onPressed: () {
+                //  Navigator.pushNamed(context, AppRoutes.loginOtpPage);
+              },
+              icon:  Icon(
+                Icons.arrow_forward,
+                color: AppColors.white,
+                size: 35.dw,
+              ),
+            ),
+          )
+      ),
+    );
+  }
+
+
+  Future getImageFromGallery(int number) async {
+    final XFile? image =
+    await _picker.pickImage(source: ImageSource.gallery);
+
+    setState(() {
+      if(number == 1){
+        pickedImage = image;
+      }
+      if(number == 2){
+        pickedImage1 = image;
+      }
+    });
+  }
+
+  //Image Picker function to get image from camera
+  Future getImageFromCamera(int number) async {
+    final XFile? image =
+    await _picker.pickImage(source: ImageSource.camera);
+    setState(() {
+      if(number == 1){
+        pickedImage = image;
+      }
+      if(number == 2){
+        pickedImage1 = image;
+      }
+
+    });
+  }
+
+  //Show options to get image from camera or gallery
+  Future showOptions() async {
+    showCupertinoModalPopup(
+      context: context,
+      builder: (context) => CupertinoActionSheet(
+        actions: [
+          CupertinoActionSheetAction(
+            child: const Text('Photo Gallery'),
+            onPressed: () {
+              // close the options modal
+              Navigator.of(context).pop();
+              // get image from gallery
+              getImageFromGallery(1);
+            },
+          ),
+          CupertinoActionSheetAction(
+            child: const Text('Camera'),
+            onPressed: () {
+              // close the options modal
+              Navigator.of(context).pop();
+              // get image from camera
+              getImageFromCamera(1);
+              print(pickedImage?.path ?? "");
+            },
+          ),
+        ],
+      ),
+    );
+  }
+  Future showOptions1() async {
+    showCupertinoModalPopup(
+      context: context,
+      builder: (context) => CupertinoActionSheet(
+        actions: [
+          CupertinoActionSheetAction(
+            child: const Text('Photo Gallery'),
+            onPressed: () {
+              // close the options modal
+              Navigator.of(context).pop();
+              // get image from gallery
+              getImageFromGallery(2);
+            },
+          ),
+          CupertinoActionSheetAction(
+            child: const Text('Camera'),
+            onPressed: () {
+              // close the options modal
+              Navigator.of(context).pop();
+              // get image from camera
+              getImageFromCamera(2);
+            },
+          ),
+        ],
+      ),
+    );
+  }
+
+
+}
+
+class SearchableStateListNotifier extends ValueNotifier<List<StateCodeModel>> {
+  SearchableStateListNotifier(super.value) {
+    initialValue = value;
+    print("INITIAL VALUE WAS $value");
+  }
+
+  late List<StateCodeModel> initialValue;
+
+  void filterBasedOn(String query) {
+    if (query.isEmpty) {
+      value = initialValue;
+    } else {
+      value = initialValue.where((e) => e.name.toLowerCase().startsWith(query)).toList();
+    }
+    notifyListeners();
+  }
+}

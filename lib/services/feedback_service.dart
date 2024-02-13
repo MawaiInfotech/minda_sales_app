@@ -116,6 +116,73 @@ class FeedbackService{
 
   }
 
+  Future<String?> submitComplain(String token, String userId, String custType, String custCode, String feedback,file,file1,file2,file3)async{
+    const url = "${root}order/complaindetail";
+
+    final bytes = Io.File(file).readAsBytesSync();
+    String img64 = base64Encode(bytes);
+
+    String getBase64FileExtension(String img64) {
+      switch (img64.characters.first) {
+        case '/':
+          return 'jpeg';
+        case 'i':
+          return 'png';
+        case 'R':
+          return 'gif';
+        case 'U':
+          return 'webp';
+        case 'J':
+          return 'pdf';
+        default:
+          return 'unknown';
+      }
+    }
+    String type = getBase64FileExtension(img64);
+
+    final bytes1 = Io.File(file1).readAsBytesSync();
+    String img65 = base64Encode(bytes1);
+    String type1 = getBase64FileExtension(img65);
+
+    final bytes2 = Io.File(file2).readAsBytesSync();
+    String img66 = base64Encode(bytes2);
+    String type2 = getBase64FileExtension(img66);
+
+    final bytes3 = Io.File(file3).readAsBytesSync();
+    String img67 = base64Encode(bytes3);
+    String type3 = getBase64FileExtension(img67);
+
+
+    final body = {
+      "token" : token,
+      "user_id" : userId,
+      "cust_type" : custType,
+      "cust_code" : custCode,
+      "complain" : feedback,
+      "image1" : "data:image/$type;base64,$img64",
+      "image2" : "data:image/$type1;base64,$img65",
+      "image3" : "data:image/$type2;base64,$img66",
+      "image4" : "data:image/$type3;base64,$img67"
+    };
+    // print(body);
+    final response = await http.post(Uri.parse(url),body: json.encode(body), headers: headers);
+    try{
+      final responseBody = json.decode(response.body);
+      if(responseBody["status"] == true){
+
+        return responseBody["message"];
+      }else{
+        throw ApiError.fromResponse(responseBody["message"]);
+      }
+    }catch(e){
+      print(e);
+      _handleError(e);
+    }
+    return null;
+    // return const ApplyBiddingModel();
+
+  }
+
   _handleError(var e) {
     if (e is String) throw e;
     if (e is SocketException) throw ApiError.internet();

@@ -118,7 +118,7 @@ class _LoginPageState extends State<LoginPage> {
     return  AnimatedContainer(
       duration: const Duration(milliseconds: 500),
       curve: Curves.easeInOut,
-      padding:  EdgeInsets.all(20.dw),
+      padding:  EdgeInsets.symmetric(horizontal:20.dw,vertical: 10),
       margin: const EdgeInsets.symmetric(horizontal: 20),
       decoration: BoxDecoration(
           color: AppColors.white,
@@ -131,68 +131,28 @@ class _LoginPageState extends State<LoginPage> {
             ),
           ]),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
-            children: [
-              GestureDetector(
-                onTap: () {
-                  setState(() {
-                    isSignupScreen = false;
-                  });
-                },
-                child: Column(
-                  children: [
-                    Text(
-                      'LOGIN',
-                      style: TextStyle(
-                          fontSize: 20.dw,
-                          fontWeight: FontWeight.bold,
-                          color: !isSignupScreen
-                              ? AppColors.blue
-                              : AppColors.grey),
-                    ),
-                    if (!isSignupScreen)
-                      Container(
-                        margin:  EdgeInsets.only(top: 5.dh),
-                        height: 3.dh,
-                        width: 55.dw,
-                        color: AppColors.orange,
-                      )
-                  ],
-                ),
+          GestureDetector(
+            onTap: () {
+              setState(() {
+                isSignupScreen = false;
+              });
+            },
+            child: Padding(
+              padding:  EdgeInsets.symmetric(horizontal: 15.0.dw),
+              child: Text(
+                'LOGIN',
+                style: TextStyle(
+                    fontSize: 20.dw,
+                    fontWeight: FontWeight.bold,
+                    color: !isSignupScreen
+                        ? AppColors.blue
+                        : AppColors.grey),
               ),
-              GestureDetector(
-                onTap: () {
-                  setState(() {
-                    isSignupScreen = true;
-                  });
-                },
-                child: Column(
-                  children: [
-                    Text(
-                      'SIGNUP',
-                      style: TextStyle(
-                          fontSize: 20.dw,
-                          fontWeight: FontWeight.bold,
-                          color: isSignupScreen
-                              ? AppColors.blue
-                              : AppColors.grey),
-                    ),
-                    if (isSignupScreen)
-                      Container(
-                        margin:  EdgeInsets.only(top: 5.dh),
-                        height: 3.dh,
-                        width: 70.dw,
-                        color: AppColors.orange,
-                      )
-                  ],
-                ),
-              )
-            ],
+            ),
           ),
           if (!isSignupScreen)    buildLogInScreen(form),
-          if (isSignupScreen) buildSignupSection(),
         ],
       ),
     );
@@ -241,50 +201,11 @@ class _LoginPageState extends State<LoginPage> {
     );
   }
 
-  buildSignupSection() {
-    return Container(
-      margin:  EdgeInsets.only(top: 25.dh),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-        children: [
-          Row(
-            children: [
-              Expanded(child:  buildTextField(Icons.person_outline, 'User Name',false, userNameController),),
-              SizedBox(width: 10.dh,),
-              Expanded(child: buildTextField(Icons.person, 'Mobile Number', false,signupUserCodeController),)
 
-            ],
-          ),
-          SizedBox(height: 10.dw,),
-          Row(
-            children: [
-              Expanded(child:  buildTextField(Icons.person_outline, 'Password',false, userNameController),),
-              SizedBox(width: 10.dh,),
-              Expanded(child: buildTextField(Icons.person, 'Email', false,signupUserCodeController),)
-
-            ],
-          ),
-          SizedBox(height: 10.dw,),
-          Row(
-            children: [
-              Expanded(child:  buildTextField(Icons.person_outline, 'City',false, userNameController),),
-              SizedBox(width: 10.dh,),
-              Expanded(child: buildTextField(Icons.person, 'State', false,signupUserCodeController),)
-
-            ],
-          ),
-          SizedBox(height: 10.dw,),
-          buildTextField(Icons.person, 'Address', false,signupUserCodeController),
-          SizedBox(height: 10.dw,),
-          buildSubmitContainer()
-        ],
-      ),
-    );
-  }
 
   buildLogInScreen(LoginForm form) {
     return Container(
-      margin:   EdgeInsets.only(top: 20.dh),
+      margin:   EdgeInsets.only(top: 10.dh),
       child: Column(
         children: [
           AppTextField(
@@ -294,7 +215,7 @@ class _LoginPageState extends State<LoginPage> {
             icon: Icons.person,
           ),
          // buildTextField(Icons.person, 'Enter user code', false,userCodeController),
-           SizedBox(height: 10.dh,),
+          // SizedBox(height: 10.dh,),
           AppTextField(
             text: form.user_pass,
             isPassword: true,
@@ -305,7 +226,7 @@ class _LoginPageState extends State<LoginPage> {
          // buildTextField(Icons.lock_outline, '********', true,passwordController),
           _buildRememberRow(form),
           buildLoginButton(),
-          SizedBox(height: 20.dw,),
+         // SizedBox(height: 10.dw,),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
@@ -323,9 +244,9 @@ class _LoginPageState extends State<LoginPage> {
   buildLoginButton() {
     return Center(
       child: Container(
-          height: 70.dw,
-          width: 70.dw,
-          margin: EdgeInsets.only(top: 20.dw),
+          height: 60.dw,
+          width: 60.dw,
+         // margin: EdgeInsets.only(top: 10.dw),
           decoration: BoxDecoration(
               color: AppColors.white,
               borderRadius: BorderRadius.circular(60.dw)),

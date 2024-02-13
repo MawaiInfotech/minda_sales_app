@@ -59,17 +59,29 @@ class _FeedbackPageState extends State<FeedbackPage> {
   
   late SubmitFeedbackBloc submitFeedbackBloc;
 
+  var userType;
+
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
     feedbackService = Provider.of<FeedbackService>(context, listen: false);
     loginService = Provider.of<LoginService>(context, listen: false);
+    userType = loginService.getCurrentUser?.userType;
     locationService = Provider.of<LocationService>(context, listen: false);
     feedbackUserTypeBloc = FeedbackUserTypeBloc(feedbackService);
     feedbackUserTypeBloc.init();
     feedbackUserListBloc = FeedbackUserListBloc(feedbackService, loginService);
     submitFeedbackBloc = SubmitFeedbackBloc(feedbackService, loginService);
+  }
+
+  void clear(){
+    user.value = "Select User Type";
+    custCode.value = "";
+    subUser.value = "Select Customer";
+    subCustCode.value ="";
+    nameController.clear();
+    feedbackController.clear();
   }
 
 
@@ -239,7 +251,7 @@ class _FeedbackPageState extends State<FeedbackPage> {
         children: [
           _buildHeadingText("Feedback"),
           _buildUserTypeDropdown(),
-          isOther ? _buildCustName() : _buildEmployeeListBody(),
+          userType == "E" ? (isOther ? _buildCustName() : _buildEmployeeListBody()) : _buildCustName(),
 
           _buildDetailsTextField(),
           _buildUploadImageContainer(),
@@ -588,7 +600,7 @@ class _FeedbackPageState extends State<FeedbackPage> {
           decoration: InputDecoration(
             hintText: "Customer name",
               hintStyle: TextStyle(
-              fontSize: 14.dw
+              fontSize: 17.dw
           ),
             border: InputBorder.none,
             contentPadding: EdgeInsets.symmetric(horizontal:10.dw)
@@ -623,7 +635,7 @@ class _FeedbackPageState extends State<FeedbackPage> {
           decoration: InputDecoration(
               hintText: "Type here.......",
               hintStyle: TextStyle(
-                fontSize: 14.dw
+                fontSize: 17.dw
               ),
               border: InputBorder.none,
               contentPadding: EdgeInsets.all(10.dw)
@@ -646,13 +658,13 @@ class _FeedbackPageState extends State<FeedbackPage> {
              InkWell(
 
                onTap: showOptions,
-                 child: Image.asset("assets/images/camera.png",height: 100.dw,width: 100.dw,))
+                 child: Image.asset("assets/images/camera.png",height: 80.dw,width: 80.dw,))
                else SizedBox(height: 100.dw,width: 100.dw,child:  Image.file(File(pickedImage!.path)),),
 
             if(pickedImage1 == null)
               InkWell(
                   onTap: showOptions1,
-                  child: Image.asset("assets/images/camera.png",height: 100.dw,width: 100.dw,))
+                  child: Image.asset("assets/images/camera.png",height: 80.dw,width: 80.dw,))
             else SizedBox(height: 100.dw,width: 100.dw,child:  Image.file(File(pickedImage1!.path)),),
           ],
         ),
@@ -663,13 +675,13 @@ class _FeedbackPageState extends State<FeedbackPage> {
               if(pickedImage2 == null)
                 InkWell(
                     onTap: showOptions2,
-                    child: Image.asset("assets/images/camera.png",height: 100.dw,width: 100.dw,))
+                    child: Image.asset("assets/images/camera.png",height: 80.dw,width: 80.dw,))
               else SizedBox(height: 100.dw,width: 100.dw,child:  Image.file(File(pickedImage2!.path)),),
 
               if(pickedImage3 == null)
                 InkWell(
                     onTap: showOptions3,
-                    child: Image.asset("assets/images/camera.png",height: 100.dw,width: 100.dw,))
+                    child: Image.asset("assets/images/camera.png",height: 80.dw,width: 80.dw,))
               else Container(
                 height: 120.dw,
                 width: 120.dw,
@@ -704,7 +716,7 @@ class _FeedbackPageState extends State<FeedbackPage> {
           state.maybeWhen(
               success: (_, message) {
                 ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message ?? "Something")));
-               // clear();
+                clear();
                 Navigator.pop(context);
               },
               failed: (_, message) {
@@ -726,12 +738,12 @@ class _FeedbackPageState extends State<FeedbackPage> {
                     print(custCode.value);
                     print(nameController.text);
                     if(pickedImage == null || pickedImage1 == null || pickedImage2 == null || pickedImage3 == null ){
-                      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("Please select images")));
+                      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Please select images")));
                     }
                     else {
                       await submitFeedbackBloc.init(
                           custCode.value,
-                          custCode.value == "OT" ? nameController.text : subCustCode.value,
+                          userType == "E" ? (custCode.value == "OT" ? nameController.text : subCustCode.value) : nameController.text,
                           feedbackController.text,
                           pickedImage?.path,
                           pickedImage1?.path,

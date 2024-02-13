@@ -6,6 +6,7 @@ import 'package:minda_sales/bloc/signup_bloc.dart';
 import 'package:minda_sales/model/state_code_model.dart';
 import 'package:minda_sales/state/signup_state.dart';
 import 'package:minda_sales/state/state_code_state.dart';
+import 'package:minda_sales/widgets/app_top_bar.dart';
 import 'package:provider/provider.dart';
 
 import '../bloc/state_code_bloc.dart';
@@ -76,27 +77,17 @@ class _SignUpPageState extends State<SignUpPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SingleChildScrollView(
-        child: Container(
-          width: ScreenSizeConfig.getFullWidth,
-          height: MediaQuery.of(context).size.height*1,
-          decoration: BoxDecoration(
-              image: DecorationImage(
-                  image: AssetImage("assets/images/Red_Ground_2.jpg"),
-                  fit: BoxFit.cover
-              )
-          ),
-          child:SingleChildScrollView(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                _buildLogoImage(),
-                SizedBox(height: 20.dh,),
-                buildSignupSection()
-              ],
-            ),
-          ),
+      appBar: AppTopBar(),
+      body: Container(
+        width: ScreenSizeConfig.getFullWidth,
+        height: MediaQuery.of(context).size.height*1,
+        decoration: BoxDecoration(
+            image: DecorationImage(
+                image: AssetImage("assets/images/Red_Ground_2.jpg"),
+                fit: BoxFit.cover
+            )
         ),
+        child:buildSignupSection(),
       ),
     );
   }
@@ -111,68 +102,71 @@ class _SignUpPageState extends State<SignUpPage> {
 
 
     buildSignupSection() {
-      return Container(
-        padding:  EdgeInsets.all(15.dw),
-        margin: const EdgeInsets.symmetric(horizontal: 20),
-        decoration: BoxDecoration(
-            color: AppColors.white,
-            borderRadius: BorderRadius.circular(15.dw),
-            boxShadow: [
-              BoxShadow(
-                  color: AppColors.black.withOpacity(0.3),
-                  blurRadius: 15.dw,
-                  spreadRadius: 5.dw
-              ),
-            ]),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.start,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Padding(
-              padding:  EdgeInsets.only(bottom: 10.0.dw),
-              child: Align(
-                alignment: Alignment.center,
-                child: Text(
-                  'SIGNUP',
-                  style: TextStyle(
-                      fontSize: 20.dw,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.blue
+      return SingleChildScrollView(
+        child: Container(
+          padding:  EdgeInsets.all(15.dw),
+          margin: const EdgeInsets.symmetric(horizontal: 20,vertical: 20),
+          decoration: BoxDecoration(
+              color: AppColors.white,
+              borderRadius: BorderRadius.circular(15.dw),
+              boxShadow: [
+                BoxShadow(
+                    color: AppColors.black.withOpacity(0.3),
+                    blurRadius: 15.dw,
+                    spreadRadius: 5.dw
+                ),
+              ]),
+          child: Column(
+            //shrinkWrap: true,
+            mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Padding(
+                padding:  EdgeInsets.only(bottom: 10.0.dw),
+                child: Align(
+                  alignment: Alignment.center,
+                  child: Text(
+                    'SIGNUP',
+                    style: TextStyle(
+                        fontSize: 20.dw,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.blue
+                    ),
                   ),
                 ),
               ),
-            ),
-            _buildTitleText("Name*"),
-            _buildTextField(Icons.person, "Enter Name", false, nameController),
-            SizedBox(height: 7.dh,),
-            _buildTitleText("Mobile*"),
-            _buildTextField(Icons.phone, "Enter Mobile Number", false, phoneController),
-            SizedBox(height: 7.dh,),
-            _buildTitleText("Email"),
-            _buildTextField(Icons.email_outlined, "Enter email", false, emailController),
-            SizedBox(height: 7.dh,),
-            _buildTitleText("Address*"),
-            _buildTextField(Icons.location_city, "Enter Address", false, addressController),
-            SizedBox(height: 7.dh,),
-            _buildTitleText("City*"),
-            _buildTextField(Icons.location_city, "Enter City", false, cityController),
-            SizedBox(height: 7.dh,),
-            _buildTitleText("State*"),
-            _buildStateListBody(),
-            SizedBox(height: 7.dh,),
-            _buildTitleText("Pin code*"),
-            _buildTextField(Icons.pin_drop_outlined, "Enter Pin Code", false, pinCodeController),
-            SizedBox(height: 7.dh,),
-            _buildTitleText("Business Type*"),
-            _buildBusinessType(),
-            SizedBox(height: 7.dh,),
-            _buildTitleText("Password*"),
-            _buildTextField(Icons.key, "Enter password", false, passwordController),
-            SizedBox(height: 7.dh,),
-            _buildImageRow(),
-            SizedBox(height: 7.dh,),
-            buildSubmitContainer()
-          ],
+              _buildTitleText("Name*"),
+              _buildTextField(Icons.person, "Enter Name", false, nameController),
+              SizedBox(height: 7.dh,),
+              _buildTitleText("Mobile*"),
+              _buildTextField(Icons.phone, "Enter Mobile Number", false, phoneController),
+              SizedBox(height: 7.dh,),
+              _buildTitleText("Email"),
+              _buildTextField(Icons.email_outlined, "Enter email", false, emailController),
+              SizedBox(height: 7.dh,),
+              _buildTitleText("Address*"),
+              _buildTextField(Icons.location_city, "Enter Address", false, addressController),
+              SizedBox(height: 7.dh,),
+              _buildTitleText("City*"),
+              _buildTextField(Icons.location_city, "Enter City", false, cityController),
+              SizedBox(height: 7.dh,),
+              _buildTitleText("State*"),
+              _buildStateListBody(),
+              SizedBox(height: 7.dh,),
+              _buildTitleText("Pin code*"),
+              _buildTextField(Icons.pin_drop_outlined, "Enter Pin Code", false, pinCodeController),
+              SizedBox(height: 7.dh,),
+              _buildTitleText("Business Type*"),
+              _buildBusinessType(),
+              SizedBox(height: 7.dh,),
+              _buildTitleText("Password*"),
+              _buildTextField(Icons.key, "Enter password", false, passwordController),
+              SizedBox(height: 7.dh,),
+              _buildImageRow(),
+              SizedBox(height: 7.dh,),
+              buildSubmitContainer()
+            ],
+          ),
         ),
       );
     }

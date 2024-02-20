@@ -1,6 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
+import 'package:minda_sales/bloc/report_employee_list_bloc.dart';
+import 'package:minda_sales/model/report_employee_list_model.dart';
+import 'package:minda_sales/services/locartion_service.dart';
+import 'package:minda_sales/services/login_service.dart';
+import 'package:minda_sales/state/report_employee_list_state.dart';
 import 'package:minda_sales/widgets/app_top_bar.dart';
+import 'package:provider/provider.dart';
 
 import '../themes/app_colors.dart';
 import '../utils/screen_size_config.dart';
@@ -17,9 +24,24 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
   TextEditingController startDateInput = TextEditingController();
   TextEditingController endDateInput = TextEditingController();
 
-  List userType = ["All","Dealer","Employee","Other"];
+  ValueNotifier<String> user = ValueNotifier("Select User");
+  ValueNotifier<String> custCode = ValueNotifier("");
 
-  String user ="All";
+  late LocationService locationService;
+
+  late LoginService loginService;
+
+  late ReportEmployeeListBloc reportEmployeeListBloc;
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    locationService = Provider.of<LocationService>(context, listen: false);
+    loginService = Provider.of<LoginService>(context, listen: false);
+    reportEmployeeListBloc = ReportEmployeeListBloc(locationService, loginService);
+    reportEmployeeListBloc.init();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -34,7 +56,7 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
       child: Column(
         children: [
           _buildHeadingText("Report History"),
-          _buildUserTypeDropdown(),
+          _buildEmployeeListBody(),
           _buildDateInputRow(),
           _buildReportHistoryList()
         ],
@@ -62,50 +84,150 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
     );
   }
 
-  _buildUserTypeDropdown(){
-    return Container(
-      width: ScreenSizeConfig.getFullWidth,
-      margin: EdgeInsets.all(10.dw),
-      padding: EdgeInsets.all(1.5.dw),
-      decoration:BoxDecoration(
-          borderRadius: BorderRadius.circular(10.dw),
-          gradient: LinearGradient(
-              begin: Alignment.bottomLeft,
-              end: Alignment.topRight,
-              colors: [
-                AppColors.blue,
-                AppColors.orangeShade300
-              ])),
+  _buildEmployeeListBody(){
+    return BlocConsumer<ReportEmployeeListBloc, ReportEmployeeListState>(
+      bloc: reportEmployeeListBloc,
+      listener: (_, state){},
+      builder: (_, state){
+        return state.when(
+            loading: _buildEmployeeLoading,
+            content: _buildEmployeeContent,
+            success: _buildEmployeeContent,
+            failed: (form, __) => _buildEmployeeContent(form));
+      },
+    );
+  }
+
+  Widget _buildEmployeeLoading(List<ReportEmployeeListModel> model){
+    return const Center(child: CircularProgressIndicator(),);
+  }
+
+  Widget  _buildEmployeeContent(List<ReportEmployeeListModel> model){
+    return InkWell(
+      onTap: (){
+        _buildUserListDialog(model);
+      },
       child: Container(
-        width:double.infinity,
-        height: 50.dh,
-        padding: EdgeInsets.symmetric(horizontal:10.dw),
-        // alignment: Alignment.center,
+        width: ScreenSizeConfig.getFullWidth,
+        margin: EdgeInsets.all(10.dw),
+        padding: EdgeInsets.all(1.5.dw),
         decoration: BoxDecoration(
-
             borderRadius: BorderRadius.circular(10.dw),
-            color:AppColors.white
-        ),
-        child: DropdownButton<String>(
-          underline: Container(),
-          isExpanded: true,
-          items: userType.map((e){
-            return DropdownMenuItem<String>(
-                value: e,
-                child: Text(e)
-            );
-
-          }).toList(),
-          value: user,
-          onChanged: (val){
-            setState(() {
-              user = val!;
-              print(user);
-            });
-          },
+            gradient: LinearGradient(
+                begin: Alignment.bottomLeft,
+                end: Alignment.topRight,
+                colors: [AppColors.blue, AppColors.orangeShade300])),
+        child: Container(
+          alignment: Alignment.centerLeft,
+          // height: 60.dh,
+          padding: EdgeInsets.all(10.dw),
+          width: double.infinity,
+          decoration: BoxDecoration(
+            color: AppColors.white,
+            borderRadius: BorderRadius.circular(8.0),
+          ),
+          child: ValueListenableBuilder<String>(
+            valueListenable: user,
+            builder: (context, value, child) => Text(
+              user.value,
+              style: TextStyle(
+                  color: (user.value ==
+                      "Select User")
+                      ? AppColors.grey
+                      : AppColors.black),
+            ),
+          ),
         ),
       ),
     );
+  }
+
+  Future<void> _buildUserListDialog(List<ReportEmployeeListModel> model) {
+    final listNotifier = SearchableEmployeeListNotifier(model);
+    return showDialog(
+        context: context,
+        builder: (context) {
+          return AlertDialog(
+            // actionsPadding: EdgeInsets.all(5.dw),
+            shape: const RoundedRectangleBorder(
+                borderRadius: BorderRadius.all(Radius.circular(10))),
+            // contentPadding: EdgeInsets.all(10.dw),
+            title: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  "Select or search User",
+                  style:
+                  TextStyle(fontSize: 16.dw, fontWeight: FontWeight.w500),
+                ),
+                TextFormField(
+                  onChanged: listNotifier.filterBasedOn,
+                  decoration:  InputDecoration(
+                      hintText: "search here...",
+                      hintStyle: TextStyle(fontSize: 14.dw),
+                      prefixIcon: Icon(
+                        Icons.search,
+                        color: AppColors.black,
+                        size: 22.dw,
+                      )),
+                )
+              ],
+            ),
+            content: SizedBox(
+                width: ScreenSizeConfig.getFullWidth,
+                height: 200.dw,
+                child:ValueListenableBuilder<List<ReportEmployeeListModel>>(
+                    valueListenable: listNotifier,
+                    builder: (context, list, widget){
+                      return ListView.builder(
+                          itemCount: list.length,
+                          shrinkWrap: true,
+                          itemBuilder: (context, index) {
+                            return Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                InkWell(
+                                  onTap: () {
+                                    user.value = list[index].empName;
+                                    custCode.value = list[index].empCode;
+                                    Navigator.pop(context);
+                                  },
+                                  child: Padding(
+                                    padding: EdgeInsets.all(5.0.dw),
+                                    child: Text(list[index].empName,style: TextStyle(fontSize: 15.dw),),
+                                  ),
+                                ),
+                                Padding(
+                                  padding: EdgeInsets.all(5.0.dw),
+                                  child: Divider(
+                                    height: 0.8.dh,
+                                    thickness: 1.dw,
+                                    color: AppColors.grey,
+                                  ),
+                                )
+                              ],
+                            );
+                          });
+                    }
+                )
+            ),
+            actionsPadding: EdgeInsets.symmetric(vertical: 0.dw),
+            actions: [
+              Align(
+                alignment: Alignment.centerRight,
+                child: TextButton(
+                  onPressed: () {
+                    Navigator.pop(context);
+                  },
+                  child: Text(
+                    "close",
+                    style: TextStyle(color: AppColors.black, fontSize: 18.dw),
+                  ),
+                ),
+              )
+            ],
+          );
+        });
   }
 
   _buildDateInputRow(){
@@ -328,4 +450,22 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
   _border() => OutlineInputBorder(
       borderRadius: BorderRadius.circular(10.dh),
       borderSide: const BorderSide(color: AppColors.black));
+}
+
+class SearchableEmployeeListNotifier extends ValueNotifier<List<ReportEmployeeListModel>> {
+  SearchableEmployeeListNotifier(super.value) {
+    initialValue = value;
+    print("INITIAL VALUE WAS $value");
+  }
+
+  late List<ReportEmployeeListModel> initialValue;
+
+  void filterBasedOn(String query) {
+    if (query.isEmpty) {
+      value = initialValue;
+    } else {
+      value = initialValue.where((e) => e.empName.toLowerCase().startsWith(query)).toList();
+    }
+    notifyListeners();
+  }
 }

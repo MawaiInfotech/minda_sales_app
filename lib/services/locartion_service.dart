@@ -9,6 +9,7 @@ import 'package:http/http.dart' as http;
 import 'package:minda_sales/model/checkinout_model.dart';
 import 'package:minda_sales/model/location_details_model.dart';
 import 'package:minda_sales/model/remark_type_model.dart';
+import 'package:minda_sales/model/report_employee_list_model.dart';
 import '../error/api_error.dart';
 import '../model/employee_list_model.dart';
 import 'constant.dart';
@@ -149,6 +150,27 @@ class LocationService {
       if (responseBody['status'] == true) {
         final itemList = responseBody['data'] as List;
         return itemList.map((e) => RemarkTypeModel.fromJson(e)).toList();
+      }
+    } catch (e) {
+      _handleError(e);
+    }
+    return [];
+  }
+
+  // Report Employee List
+
+  Future<List<ReportEmployeeListModel>> getEmployeeListData(String token, String userId) async {
+    const url = '${root}dashboard/empuemp';
+    final body = {
+      "token" : token,
+      "user_id" : userId,
+    };
+    try {
+      final response = await http.post(Uri.parse(url), headers: headers, body: json.encode(body));
+      final responseBody = json.decode(response.body);
+      if (responseBody['status'] == true) {
+        final itemList = responseBody['data'] as List;
+        return itemList.map((e) => ReportEmployeeListModel.fromJson(e)).toList();
       }
     } catch (e) {
       _handleError(e);

@@ -84,8 +84,8 @@ class _ProfilePageState extends State<ProfilePage> {
 
 
          SizedBox(height: 40.dh,),
-         _buildReportContainer("assets/images/report1.png", "My Reports",1),
-         _buildReportContainer("assets/images/report.png", "Emp Reports",2),
+         _buildReportContainer("assets/images/report1.png", "Emp Reports",1),
+         _buildReportContainer("assets/images/report.png", "My Reports",2),
 
 
          // _buildButton()

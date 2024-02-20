@@ -152,7 +152,7 @@ class _HomePageState extends State<HomePage> {
                   Navigator.pushNamed(context, AppRoutes.reportHistoryPage);
                 }
                 if(homeDataModel[index].fileName == "Complaint Master"){
-                  Navigator.pushNamed(context, AppRoutes.complainPage);
+                  Navigator.pushNamed(context, AppRoutes.complainHistoryPage);
                 }
                 if(homeDataModel[index].fileName == "Feedback Master"){
                   Navigator.pushNamed(context, AppRoutes.feedbackPage);

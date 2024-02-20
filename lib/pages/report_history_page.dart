@@ -218,6 +218,7 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
                                     user.value = list[index].empName;
                                     custCode.value = list[index].empCode;
                                     Navigator.pop(context);
+                                    reportHistoryBloc.init(custCode.value, startDateInput.text, endDateInput.text);
                                   },
                                   child: Padding(
                                     padding: EdgeInsets.all(5.0.dw),
@@ -293,9 +294,11 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
               //  _buildCardRow("Mobile", model[index].),
                 _buildCardRow("Type", model[index].punchTypeMain),
                 _buildCardRow("Remark", model[index].remark),
+                _buildCardRow("Remark type", model[index].remarkType),
               //  _buildCardRow("Market/Route", model[index].),
                 _buildCardRow("Location", model[index].address),
-                _buildImageRow("Image")
+                _buildImageRow("Image",model,index),
+                SizedBox(height: 10.dh,)
               ],
             ),
           ),
@@ -321,22 +324,22 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
     );
   }
 
-  _buildImageRow(String heading){
+  _buildImageRow(String heading,List<ReportHistoryModel> model, int index){
     return Row(
       children: [
         _buildHeading(heading),
-        _buildImage()
+        _buildImage(model,index)
       ],
     );
   }
 
-  _buildImage(){
+  _buildImage(List<ReportHistoryModel> model,int index){
     return Row(
 
       children: [
-        Image.asset("assets/images/mindaIcon.png",height: 60.dw,width: 50.dw,),
-        SizedBox(width: 50.dw,),
-        Image.asset("assets/images/mindaIcon.png",height: 60.dw,width: 50.dw,),
+        Image.network(model[index].imagePath,height: 50.dw,width: 50.dw,),
+        // SizedBox(width: 50.dw,),
+        // Image.asset("assets/images/mindaIcon.png",height: 60.dw,width: 50.dw,),
 
       ],
     );
@@ -436,7 +439,7 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
                       formattedDate; //set output date to TextField value.
                 });
                 if(startDateInput.text.isNotEmpty && endDateInput.text.isNotEmpty){
-                //  newletterBloc.init(token, startDateInput.text, endDateInput.text);
+                reportHistoryBloc.init(custCode.value, startDateInput.text, endDateInput.text);
                 }
               } else {
                 // print("Date is not selected");
@@ -494,7 +497,7 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
                       formattedDate; //set output date to TextField value.
                 });
                 if(startDateInput.text.isNotEmpty && endDateInput.text.isNotEmpty){
-                 // newletterBloc.init(token, startDateInput.text, endDateInput.text);
+                  reportHistoryBloc.init(custCode.value, startDateInput.text, endDateInput.text);
                 }
               } else {
                 // print("Date is not selected");

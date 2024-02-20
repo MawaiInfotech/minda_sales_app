@@ -83,18 +83,7 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: const AppTopBar(),
-      bottomNavigationBar: BottomAppBar(
-        child: Padding(
-          padding: EdgeInsets.all(8.0.dw),
-          child: ElevatedButton(
-            onPressed: (){
-              Navigator.pushNamed(context, AppRoutes.locationDetailPage);
-            },
-            style: ElevatedButton.styleFrom(backgroundColor: AppColors.darkOrange),
-            child:  Text("Location Details", style: TextStyle(fontSize: 20.dw, fontWeight: FontWeight.bold),),
-          ),
-        ),
-      ),
+
       body: _buildBody(),
     );
   }

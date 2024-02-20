@@ -124,7 +124,7 @@ class _ProfilePageState extends State<ProfilePage> {
           Navigator.pushNamed(context, AppRoutes.reportHistoryPage);
         }
         if(index == 2){
-          Navigator.pushNamed(context, AppRoutes.employeeReportPage);
+          Navigator.pushNamed(context, AppRoutes.locationDetailPage);
         }
       },
       child: Container(

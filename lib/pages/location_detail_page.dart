@@ -29,11 +29,16 @@ class _LocationDetailsPageState extends State<LocationDetailsPage> {
 
   late LocationDetailsBloc locationDetailsBloc;
 
+  var empCode;
+  var empName;
+
   @override
   void initState() {
     super.initState();
     locationService = Provider.of<LocationService>(context, listen: false);
     loginService = Provider.of<LoginService>(context, listen: false);
+    empCode = loginService.getCurrentUser?.userId;
+    empName = loginService.getCurrentUser?.userName;
     locationDetailsBloc = LocationDetailsBloc(locationService, loginService);
     locationDetailsBloc.init("", "");
   }
@@ -68,12 +73,10 @@ class _LocationDetailsPageState extends State<LocationDetailsPage> {
   Widget _buildContent(List<LocationDetailsModel> model) {
     return  SingleChildScrollView(
       child: Column(
-        mainAxisAlignment: MainAxisAlignment.start,
-        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildBoldHeadingText("Location Details"),
+          _buildBoldHeadingText("Employee Report"),
           _buildDateInputRow(),
-          _buildLocationDetailList(model)
+          _buildReportList(model)
         ],
       ),
     );
@@ -233,65 +236,118 @@ class _LocationDetailsPageState extends State<LocationDetailsPage> {
     );
   }
 
-  _buildLocationDetailList(List<LocationDetailsModel> model){
+
+  _buildReportList(List<LocationDetailsModel> model){
     return ListView.builder(
       itemCount: model.length,
       shrinkWrap: true,
       physics: const ScrollPhysics(),
       itemBuilder: (BuildContext context, int index) {
-        return Card(
-            margin: EdgeInsets.all(10.dw),
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.dw)),
-            elevation: 4.dw,
+        return Padding(
+          padding: EdgeInsets.symmetric(vertical: 10.dw, horizontal: 10.dw),
+          child: Card(
+            color: AppColors.grey.shade100,
             child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.center,
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _buildDate(model,index),
-                Padding(padding: EdgeInsets.all(10.dw),child:  _buildAddressText(model[index].address),)
+
+                _buildCardRow("By Emp", empCode + " - " + empName),
+                _buildCardRow("Customer", model[index].name),
+                _buildCardRow("Cust. Type", model[index].custType),
+                _buildCardRow("Remark", model[index].remark),
+                _buildCardRow("Remark Type", model[index].remarkType),
+                _buildCardRow("Market", model[index].custCity),
+                _buildCardRow("Location", model[index].address),
+                _buildCardRow("Date", model[index].officePunch),
+                _buildImageRow("Image",model, index),
+                SizedBox(height: 10.dw,)
+                // Divider(
+                //   height: 5.dh,
+                //   color: AppColors.black,
+                // ),
 
               ],
-            ));
+            ),
+          ),
+        );
       },
     );
   }
 
-  _buildDate(List<LocationDetailsModel> model, int index){
-    return Container(
-      width: ScreenSizeConfig.getFullWidth,
-      padding: EdgeInsets.all(5.dw),
-      decoration: BoxDecoration(
-          color:AppColors.lightBlue,
-          borderRadius: BorderRadius.only(topLeft: Radius.circular(10.dh), topRight: Radius.circular(10.dh))
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceAround,
-        children: [
-          _buildText(model[index].punchTypeMain),
-          _buildText(model[index].date),
-          _buildText(model[index].time),
-        ],
-      )
+  _buildCardRow(String heading, String text){
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [_buildHeading(heading), _buildColon(), _buildSideText(text)],
     );
   }
 
-
-
-  _buildText(String title){
-    return Text(title,
-      maxLines: 2,
-      overflow: TextOverflow.ellipsis,
-      textAlign: TextAlign.center,
-      style: TextStyle(fontSize: 14.dw,fontWeight: FontWeight.w500,
-          color: AppColors.black),);
+  _buildImageRow(String heading,List<LocationDetailsModel> model, int index){
+    return Row(
+      children: [
+        _buildHeading(heading),
+        _buildImage(model, index)
+      ],
+    );
   }
 
-  _buildAddressText(String title){
-    return Text(title,
-      maxLines: 2,
-      overflow: TextOverflow.ellipsis,
-      textAlign: TextAlign.center,
-      style: TextStyle(fontSize: 13.dw,
-          color: AppColors.black),);
+  _buildImage(List<LocationDetailsModel> model, int index){
+    return Row(
+
+      children: [
+        Image.network(model[index].imagePath,height: 60.dw,width: 50.dw,),
+        // SizedBox(width: 50.dw,),
+        // Image.asset("assets/images/mindaIcon.png",height: 60.dw,width: 50.dw,),
+
+      ],
+    );
   }
+
+  _buildText(String title, Color color) {
+    return Padding(
+      padding: EdgeInsets.all(3.0.dw),
+      child: Text(
+        title,
+        maxLines: 4,
+        overflow: TextOverflow.ellipsis,
+        style: TextStyle(
+            fontSize: 16.dw, fontWeight: FontWeight.w600, color: color),
+      ),
+    );
+  }
+
+  _buildText1(String title, Color color) {
+    return Padding(
+      padding: EdgeInsets.all(3.0.dw),
+      child: Text(
+        title,
+        maxLines: 4,
+        overflow: TextOverflow.ellipsis,
+        style: TextStyle(
+            fontSize: 15.dw,color: color),
+      ),
+    );
+  }
+
+  _buildHeading(String heading) {
+    return SizedBox(
+      width: 130.dw,
+      child: _buildText(heading, Colors.orange),
+    );
+
+  }
+
+  _buildColon() {
+    return SizedBox(
+      width: 20.dw,
+      child: _buildText(":", AppColors.black),
+    );
+  }
+
+  _buildSideText(String text) {
+    return Expanded(child: _buildText1(text, AppColors.black));
+  }
+
+
+
 }

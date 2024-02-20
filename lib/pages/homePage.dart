@@ -148,6 +148,9 @@ class _HomePageState extends State<HomePage> {
                 if(homeDataModel[index].fileName == "Holidays Master"){
                   Navigator.pushNamed(context, AppRoutes.holidayPage);
                 }
+                if(homeDataModel[index].fileName == "Employee Report Master"){
+                  Navigator.pushNamed(context, AppRoutes.reportHistoryPage);
+                }
                 if(homeDataModel[index].fileName == "Complaint Master"){
                   Navigator.pushNamed(context, AppRoutes.complainPage);
                 }

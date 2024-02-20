@@ -10,6 +10,7 @@ import 'package:minda_sales/model/checkinout_model.dart';
 import 'package:minda_sales/model/location_details_model.dart';
 import 'package:minda_sales/model/remark_type_model.dart';
 import 'package:minda_sales/model/report_employee_list_model.dart';
+import 'package:minda_sales/model/report_history_model.dart';
 import '../error/api_error.dart';
 import '../model/employee_list_model.dart';
 import 'constant.dart';
@@ -171,6 +172,31 @@ class LocationService {
       if (responseBody['status'] == true) {
         final itemList = responseBody['data'] as List;
         return itemList.map((e) => ReportEmployeeListModel.fromJson(e)).toList();
+      }
+    } catch (e) {
+      _handleError(e);
+    }
+    return [];
+  }
+
+  //Report History Service
+
+  Future<List<ReportHistoryModel>> getReportHistoryData(String token,String userId, String empCode, String fromDate, String toDate) async {
+    const url = '${root}dashboard/empreport';
+    final body = {
+      "token" : token,
+      "user_id" : userId,
+      "emp_code" : empCode,
+      "frm_date" : fromDate,
+      "to_date" : toDate
+    };
+    try {
+      final response = await http.post(Uri.parse(url), headers: headers,body: json.encode(body));
+
+      final responseBody = json.decode(response.body);
+      if (responseBody['status'] == true) {
+        final itemList = responseBody['data'] as List;
+        return itemList.map((e) => ReportHistoryModel.fromJson(e)).toList();
       }
     } catch (e) {
       _handleError(e);

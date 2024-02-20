@@ -2,10 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 import 'package:minda_sales/bloc/report_employee_list_bloc.dart';
+import 'package:minda_sales/bloc/report_history_bloc.dart';
 import 'package:minda_sales/model/report_employee_list_model.dart';
+import 'package:minda_sales/model/report_history_model.dart';
 import 'package:minda_sales/services/locartion_service.dart';
 import 'package:minda_sales/services/login_service.dart';
 import 'package:minda_sales/state/report_employee_list_state.dart';
+import 'package:minda_sales/state/report_history_state.dart';
 import 'package:minda_sales/widgets/app_top_bar.dart';
 import 'package:provider/provider.dart';
 
@@ -33,6 +36,8 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
 
   late ReportEmployeeListBloc reportEmployeeListBloc;
 
+  late ReportHistoryBloc reportHistoryBloc;
+
   @override
   void initState() {
     // TODO: implement initState
@@ -41,6 +46,8 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
     loginService = Provider.of<LoginService>(context, listen: false);
     reportEmployeeListBloc = ReportEmployeeListBloc(locationService, loginService);
     reportEmployeeListBloc.init();
+    reportHistoryBloc = ReportHistoryBloc(locationService, loginService);
+    reportHistoryBloc.init("", "", "");
   }
 
   @override
@@ -51,18 +58,38 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
     );
   }
 
-  _buildBody(){
+  _buildBody() {
+    return BlocConsumer<ReportHistoryBloc, ReportHistoryState>(
+      bloc: reportHistoryBloc,
+      listener: (_, state) {},
+      builder: (_, state) {
+        return state.when(
+            loading: _buildLoading,
+            content: _buildContent,
+            success: _buildContent,
+            failed: (form, __) => _buildContent(form));
+      },
+    );
+  }
+
+  Widget _buildLoading(List<ReportHistoryModel> model) {
+    return const Center(child: CircularProgressIndicator());
+  }
+
+  Widget _buildContent(List<ReportHistoryModel> model){
     return SingleChildScrollView(
       child: Column(
         children: [
           _buildHeadingText("Report History"),
           _buildEmployeeListBody(),
           _buildDateInputRow(),
-          _buildReportHistoryList()
+          _buildReportHistoryList(model)
         ],
       ),
     );
   }
+
+
 
   _buildHeadingText(String title){
     return Container(
@@ -245,9 +272,9 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
     );
   }
 
-  _buildReportHistoryList(){
+  _buildReportHistoryList(List<ReportHistoryModel> model){
     return ListView.builder(
-      itemCount: 5,
+      itemCount: model.length,
       shrinkWrap: true,
       physics: const ScrollPhysics(),
       itemBuilder: (BuildContext context, int index) {
@@ -260,14 +287,14 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 _buildStatusRow(),
-                _buildCardRow("Date", "01-Dec-2023 14:51:01"),
-                _buildCardRow("Ticket No.", "6361FE5431185"),
-                _buildCardRow("Customer", "Test Firm"),
-                _buildCardRow("Mobile", "9001529900"),
-                _buildCardRow("Type", "Marketing Activity"),
-                _buildCardRow("Remark", "Test"),
-                _buildCardRow("Market/Route", "Amritsar"),
-                _buildCardRow("Location", "4, Queens Road, Crystal Chowk, INA Colony, Amritsar, Punjab 143001, India"),
+                _buildCardRow("Date", model[index].officePunch),
+                _buildCardRow("Ticket No.", model[index].appId.toString()),
+                _buildCardRow("Customer", model[index].name),
+              //  _buildCardRow("Mobile", model[index].),
+                _buildCardRow("Type", model[index].punchTypeMain),
+                _buildCardRow("Remark", model[index].remark),
+              //  _buildCardRow("Market/Route", model[index].),
+                _buildCardRow("Location", model[index].address),
                 _buildImageRow("Image")
               ],
             ),
@@ -364,84 +391,117 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
 
   _buildStartDateContainer(String hintText, TextEditingController controller){
     return  Flexible(
-      child: TextFormField(
-        cursorColor: AppColors.black,
-        controller: controller,
-        decoration: InputDecoration(
-            contentPadding: EdgeInsets.all(10.dw),
-            hintText: hintText,
-            fillColor: AppColors.white,
-            suffixIcon: const Icon(
-              Icons.calendar_month,
+      child: Container(
+        width: ScreenSizeConfig.getFullWidth,
+        padding: EdgeInsets.all(1.5.dw),
+        decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(10.dw),
+            gradient: LinearGradient(
+                begin: Alignment.bottomLeft,
+                end: Alignment.topRight,
+                colors: [AppColors.blue, AppColors.orangeShade300])),
+        child: Container(
+          decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(10.dw),
+              color: AppColors.white
+          ),
+          child: TextFormField(
+            cursorColor: AppColors.black,
+            controller: controller,
+            decoration: InputDecoration(
+              // contentPadding: EdgeInsets.all(10.dw),
+              hintText: hintText,
+              border: InputBorder.none,
+              filled: true,
+              suffixIcon: const Icon(
+                Icons.calendar_month,
+              ),
             ),
-            filled: true,
-            border: _border(),
-            enabledBorder: _border(),
-            focusedBorder: _border()),
-        readOnly: true,
-        onTap: () async {
-          DateTime? pickedDate = await showDatePicker(
-            context: context, initialDate: DateTime.now(),
-            firstDate: DateTime(2000),
-            lastDate: DateTime
-                .now(), //DateTime.now() - not to allow to choose after today.
-          );
-          if (pickedDate != null) {
-            //  print(pickedDate);  pickedDate output format => 2021-03-10 00:00:00.000
-            String formattedDate =
-            DateFormat('yyyy-MM-dd').format(pickedDate);
-            //  print(formattedDate); //formatted date output using intl package =>  2021-03-16
+            readOnly: true,
+            onTap: () async {
+              DateTime? pickedDate = await showDatePicker(
+                context: context, initialDate: DateTime.now(),
+                firstDate: DateTime(2000),
+                lastDate: DateTime
+                    .now(), //DateTime.now() - not to allow to choose after today.
+              );
+              if (pickedDate != null) {
+                //  print(pickedDate);  pickedDate output format => 2021-03-10 00:00:00.000
+                String formattedDate =
+                DateFormat('yyyy-MM-dd').format(pickedDate);
+                //  print(formattedDate); //formatted date output using intl package =>  2021-03-16
 
-            setState(() {
-              startDateInput.text =
-                  formattedDate; //set output date to TextField value.
-            });
-          } else {
-            // print("Date is not selected");
-          }
-        },
+                setState(() {
+                  startDateInput.text =
+                      formattedDate; //set output date to TextField value.
+                });
+                if(startDateInput.text.isNotEmpty && endDateInput.text.isNotEmpty){
+                //  newletterBloc.init(token, startDateInput.text, endDateInput.text);
+                }
+              } else {
+                // print("Date is not selected");
+              }
+            },
+          ),
+        ),
       ),
     );
   }
 
   _buildEndDateContainer(String hintText, TextEditingController controller){
     return  Flexible(
-      child: TextFormField(
-        cursorColor: AppColors.black,
-        controller: controller,
-        decoration: InputDecoration(
-            contentPadding: EdgeInsets.all(10.dw),
-            hintText: hintText,
-            fillColor: AppColors.white,
-            suffixIcon: const Icon(
-              Icons.calendar_month,
+      child: Container(
+        width: ScreenSizeConfig.getFullWidth,
+        padding: EdgeInsets.all(1.5.dw),
+        decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(10.dw),
+            gradient: LinearGradient(
+                begin: Alignment.bottomLeft,
+                end: Alignment.topRight,
+                colors: [AppColors.blue, AppColors.orangeShade300])),
+        child: Container(
+          decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(10.dw),
+              color: AppColors.white
+          ),
+          child: TextFormField(
+            cursorColor: AppColors.black,
+            controller: controller,
+            decoration: InputDecoration(
+                hintText: hintText,
+                suffixIcon: const Icon(
+                  Icons.calendar_month,
+                ),
+                filled: true,
+                border: InputBorder.none
             ),
-            filled: true,
-            border: _border(),
-            enabledBorder: _border(),
-            focusedBorder: _border()),
-        readOnly: true,
-        onTap: () async {
-          DateTime? pickedDate = await showDatePicker(
-            context: context, initialDate: DateTime.now(),
-            firstDate: DateTime(2000),
-            lastDate: DateTime
-                .now(), //DateTime.now() - not to allow to choose after today.
-          );
-          if (pickedDate != null) {
-            //  print(pickedDate);  pickedDate output format => 2021-03-10 00:00:00.000
-            String formattedDate =
-            DateFormat('yyyy-MM-dd').format(pickedDate);
-            //  print(formattedDate); //formatted date output using intl package =>  2021-03-16
+            readOnly: true,
+            onTap: () async {
+              DateTime? pickedDate = await showDatePicker(
+                context: context, initialDate: DateTime.now(),
+                firstDate: DateTime(2000),
+                lastDate: DateTime
+                    .now(), //DateTime.now() - not to allow to choose after today.
+              );
+              if (pickedDate != null) {
+                //  print(pickedDate);  pickedDate output format => 2021-03-10 00:00:00.000
+                String formattedDate =
+                DateFormat('yyyy-MM-dd').format(pickedDate);
+                //  print(formattedDate); //formatted date output using intl package =>  2021-03-16
 
-            setState(() {
-              endDateInput.text =
-                  formattedDate; //set output date to TextField value.
-            });
-          } else {
-            // print("Date is not selected");
-          }
-        },
+                setState(() {
+                  endDateInput.text =
+                      formattedDate; //set output date to TextField value.
+                });
+                if(startDateInput.text.isNotEmpty && endDateInput.text.isNotEmpty){
+                 // newletterBloc.init(token, startDateInput.text, endDateInput.text);
+                }
+              } else {
+                // print("Date is not selected");
+              }
+            },
+          ),
+        ),
       ),
     );
   }

@@ -127,7 +127,6 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
   }
 
   _buildContainer(OrderDetailsModel model){
-    print(model.orderNo);
     return Container(
     padding: EdgeInsets.all(10.dw),
     margin: EdgeInsets.all(10.dw),

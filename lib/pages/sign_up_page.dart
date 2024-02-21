@@ -163,7 +163,7 @@ class _SignUpPageState extends State<SignUpPage> {
               _buildTextField(Icons.key, "Enter password", false, passwordController),
               SizedBox(height: 7.dh,),
               _buildImageRow(),
-              SizedBox(height: 7.dh,),
+
               buildSubmitContainer()
             ],
           ),
@@ -438,7 +438,7 @@ class _SignUpPageState extends State<SignUpPage> {
         Expanded(
           child: Column(
             children: [
-              ElevatedButton(onPressed: showOptions, child: const Text("Shop Card Image")),
+              ElevatedButton(onPressed: showOptions, child:  Text("Shop Card Image",style: TextStyle(fontSize: 13.dw),)),
               Text(pickedImage?.name ?? "",style: const TextStyle(overflow: TextOverflow.ellipsis),)
             ],
           ),
@@ -447,8 +447,8 @@ class _SignUpPageState extends State<SignUpPage> {
         Expanded(
           child: Column(
             children: [
-              ElevatedButton(onPressed: showOptions1, child: Text("Shop Image")),
-              Text(pickedImage1?.name ?? "",style: TextStyle(overflow: TextOverflow.ellipsis),)
+              ElevatedButton(onPressed: showOptions1, child: Text("Shop Image",style: TextStyle(fontSize: 13.dw),)),
+              Text(pickedImage1?.name ?? "",style: const TextStyle(overflow: TextOverflow.ellipsis),)
             ],
           ),
         ),
@@ -478,9 +478,9 @@ class _SignUpPageState extends State<SignUpPage> {
           }, orElse: () {
             return Center(
               child: Container(
-                  height: 70.dw,
-                  width: 70.dw,
-                  margin: EdgeInsets.only(top: 20.dw),
+                  height: 60.dw,
+                  width: 60.dw,
+                 // margin: EdgeInsets.only(top: 20.dw),
                   decoration: BoxDecoration(
                       color: AppColors.white,
                       borderRadius: BorderRadius.circular(60.dw)),

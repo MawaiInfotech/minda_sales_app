@@ -139,22 +139,22 @@ class _HomePageState extends State<HomePage> {
           itemBuilder: (BuildContext context, int index){
             return InkWell(
               onTap: (){
-                if(homeDataModel[index].fileName == "Catalogue Master"){
+                if(homeDataModel[index].file_id == "MAS0000000015"){
                           Navigator.pushNamed(context, AppRoutes.cataloguePage);
                         }
-                if(homeDataModel[index].fileName == "Newsletter Master"){
+                if(homeDataModel[index].file_id == "MAS0000000016"){
                   Navigator.pushNamed(context, AppRoutes.newsletterPage);
                 }
-                if(homeDataModel[index].fileName == "Holidays Master"){
+                if(homeDataModel[index].file_id == "MAS0000000034"){
                   Navigator.pushNamed(context, AppRoutes.holidayPage);
                 }
-                if(homeDataModel[index].fileName == "Employee Report Master"){
+                if(homeDataModel[index].file_id == "MAS0000000022"){
                   Navigator.pushNamed(context, AppRoutes.reportHistoryPage);
                 }
-                if(homeDataModel[index].fileName == "Complaint Master"){
+                if(homeDataModel[index].file_id == "MAS0000000033"){
                   Navigator.pushNamed(context, AppRoutes.complainHistoryPage);
                 }
-                if(homeDataModel[index].fileName == "Feedback Master"){
+                if(homeDataModel[index].file_id == "MAS0000000035"){
                   Navigator.pushNamed(context, AppRoutes.feedbackPage);
                 }
               },
@@ -217,19 +217,24 @@ class _HomePageState extends State<HomePage> {
   }
 
   _buildBottomImage(List<BannerModel> banner){
-    return Container(
-      padding: EdgeInsets.all(20.dw),
-      width: double.infinity,
-      child: Card(
-        elevation: 5.dw,
-        child: Padding(
-          padding: EdgeInsets.all(5.0.dw),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(10),
-            child: Image.network(banner[0].imagePath,
-              scale: 5.dw,
-              fit: BoxFit.cover,
-              //width: double.infinity,
+    return InkWell(
+      onTap: (){
+      //  Navigator.pushNamed(context, AppRoutes.videoPlayPage);
+      },
+      child: Container(
+        padding: EdgeInsets.all(20.dw),
+        width: double.infinity,
+        child: Card(
+          elevation: 5.dw,
+          child: Padding(
+            padding: EdgeInsets.all(5.0.dw),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(10),
+              child: Image.network(banner[0].imagePath,
+                scale: 5.dw,
+                fit: BoxFit.cover,
+                //width: double.infinity,
+              ),
             ),
           ),
         ),

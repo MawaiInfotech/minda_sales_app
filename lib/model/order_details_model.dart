@@ -13,7 +13,7 @@ class OrderDetailsModel with _$OrderDetailsModel{
     @JsonKey(name: "customer_code") @Default("") String custCode,
     @JsonKey(name: "bill_addr") @Default("") String billingAddress,
     @JsonKey(name: "name") @Default("") String name,
-    @JsonKey(name: "totalAmount") @Default(0) int totalAmount,
+    @JsonKey(name: "totalAmount") @Default(0.0) double totalAmount,
     @Default(<OrderDetailsListModel> []) List<OrderDetailsListModel> data,
   }) = _OrderDetailsModel;
 

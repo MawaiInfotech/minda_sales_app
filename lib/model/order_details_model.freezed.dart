@@ -31,7 +31,7 @@ mixin _$OrderDetailsModel {
   @JsonKey(name: "name")
   String get name => throw _privateConstructorUsedError;
   @JsonKey(name: "totalAmount")
-  int get totalAmount => throw _privateConstructorUsedError;
+  double get totalAmount => throw _privateConstructorUsedError;
   List<OrderDetailsListModel> get data => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -52,7 +52,7 @@ abstract class $OrderDetailsModelCopyWith<$Res> {
       @JsonKey(name: "customer_code") String custCode,
       @JsonKey(name: "bill_addr") String billingAddress,
       @JsonKey(name: "name") String name,
-      @JsonKey(name: "totalAmount") int totalAmount,
+      @JsonKey(name: "totalAmount") double totalAmount,
       List<OrderDetailsListModel> data});
 }
 
@@ -101,7 +101,7 @@ class _$OrderDetailsModelCopyWithImpl<$Res, $Val extends OrderDetailsModel>
       totalAmount: null == totalAmount
           ? _value.totalAmount
           : totalAmount // ignore: cast_nullable_to_non_nullable
-              as int,
+              as double,
       data: null == data
           ? _value.data
           : data // ignore: cast_nullable_to_non_nullable
@@ -124,7 +124,7 @@ abstract class _$$OrderDetailsModelImplCopyWith<$Res>
       @JsonKey(name: "customer_code") String custCode,
       @JsonKey(name: "bill_addr") String billingAddress,
       @JsonKey(name: "name") String name,
-      @JsonKey(name: "totalAmount") int totalAmount,
+      @JsonKey(name: "totalAmount") double totalAmount,
       List<OrderDetailsListModel> data});
 }
 
@@ -171,7 +171,7 @@ class __$$OrderDetailsModelImplCopyWithImpl<$Res>
       totalAmount: null == totalAmount
           ? _value.totalAmount
           : totalAmount // ignore: cast_nullable_to_non_nullable
-              as int,
+              as double,
       data: null == data
           ? _value._data
           : data // ignore: cast_nullable_to_non_nullable
@@ -189,7 +189,7 @@ class _$OrderDetailsModelImpl implements _OrderDetailsModel {
       @JsonKey(name: "customer_code") this.custCode = "",
       @JsonKey(name: "bill_addr") this.billingAddress = "",
       @JsonKey(name: "name") this.name = "",
-      @JsonKey(name: "totalAmount") this.totalAmount = 0,
+      @JsonKey(name: "totalAmount") this.totalAmount = 0.0,
       final List<OrderDetailsListModel> data = const <OrderDetailsListModel>[]})
       : _data = data;
 
@@ -213,7 +213,7 @@ class _$OrderDetailsModelImpl implements _OrderDetailsModel {
   final String name;
   @override
   @JsonKey(name: "totalAmount")
-  final int totalAmount;
+  final double totalAmount;
   final List<OrderDetailsListModel> _data;
   @override
   @JsonKey()
@@ -280,7 +280,7 @@ abstract class _OrderDetailsModel implements OrderDetailsModel {
       @JsonKey(name: "customer_code") final String custCode,
       @JsonKey(name: "bill_addr") final String billingAddress,
       @JsonKey(name: "name") final String name,
-      @JsonKey(name: "totalAmount") final int totalAmount,
+      @JsonKey(name: "totalAmount") final double totalAmount,
       final List<OrderDetailsListModel> data}) = _$OrderDetailsModelImpl;
 
   factory _OrderDetailsModel.fromJson(Map<String, dynamic> json) =
@@ -303,7 +303,7 @@ abstract class _OrderDetailsModel implements OrderDetailsModel {
   String get name;
   @override
   @JsonKey(name: "totalAmount")
-  int get totalAmount;
+  double get totalAmount;
   @override
   List<OrderDetailsListModel> get data;
   @override

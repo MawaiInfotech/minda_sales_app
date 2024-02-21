@@ -510,9 +510,6 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
   }
 
 
-  _border() => OutlineInputBorder(
-      borderRadius: BorderRadius.circular(10.dh),
-      borderSide: const BorderSide(color: AppColors.black));
 }
 
 class SearchableEmployeeListNotifier extends ValueNotifier<List<ReportEmployeeListModel>> {

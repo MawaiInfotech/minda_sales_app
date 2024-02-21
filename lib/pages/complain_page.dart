@@ -661,13 +661,13 @@ class _ComplainPageState extends State<ComplainPage> {
 
                     onTap: showOptions,
                     child: Image.asset("assets/images/camera.png",height: 80.dw,width: 80.dw,))
-              else SizedBox(height: 100.dw,width: 100.dw,child:  Image.file(File(pickedImage!.path)),),
+              else SizedBox(height: 80.dw,width: 80.dw,child:  Image.file(File(pickedImage!.path)),),
 
               if(pickedImage1 == null)
                 InkWell(
                     onTap: showOptions1,
                     child: Image.asset("assets/images/camera.png",height: 80.dw,width: 80.dw,))
-              else SizedBox(height: 100.dw,width: 100.dw,child:  Image.file(File(pickedImage1!.path)),),
+              else SizedBox(height: 80.dw,width: 80.dw,child:  Image.file(File(pickedImage1!.path)),),
             ],
           ),
           SizedBox(height: 50.dh,),
@@ -678,7 +678,7 @@ class _ComplainPageState extends State<ComplainPage> {
                 InkWell(
                     onTap: showOptions2,
                     child: Image.asset("assets/images/camera.png",height: 80.dw,width: 80.dw,))
-              else SizedBox(height: 100.dw,width: 100.dw,child:  Image.file(File(pickedImage2!.path)),),
+              else SizedBox(height: 80.dw,width: 80.dw,child:  Image.file(File(pickedImage2!.path)),),
 
               if(pickedImage3 == null)
                 InkWell(
@@ -737,8 +737,6 @@ class _ComplainPageState extends State<ComplainPage> {
                   style: ElevatedButton.styleFrom(
                   ),
                   onPressed: () async{
-                    print(custCode.value);
-                    print(nameController.text);
                     if(pickedImage == null || pickedImage1 == null || pickedImage2 == null || pickedImage3 == null ){
                       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Please select images")));
                     }

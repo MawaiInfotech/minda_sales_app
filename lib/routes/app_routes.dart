@@ -23,6 +23,7 @@ import 'package:minda_sales/pages/product_page.dart';
 import 'package:minda_sales/pages/profile_page.dart';
 import 'package:minda_sales/pages/report_history_page.dart';
 import 'package:minda_sales/pages/sign_up_page.dart';
+import 'package:minda_sales/pages/video_play_page.dart';
 import 'package:minda_sales/widgets/drawer_screen.dart';
 import '../pages/navigation_page.dart';
 import '../pages/login_page.dart';
@@ -52,6 +53,7 @@ class AppRoutes {
   static const checkInCheckoutPage = '/checkInCheckoutPage';
   static const locationDetailPage = '/locationDetailpage';
   static const holidayPage = '/holidayPage';
+  static const videoPlayPage = '/videoPlayPage';
 
   static Map<String, Widget Function(BuildContext)> getRoutes(BuildContext _) {
     return <String, Widget Function(BuildContext)>{
@@ -78,6 +80,7 @@ class AppRoutes {
       checkInCheckoutPage: (_) => const CheckInCheckOutPage(),
       locationDetailPage: (_) => const LocationDetailsPage(),
       holidayPage: (_) => const HolidayPage(),
+      videoPlayPage: (_) => const VideoPlayPage(),
     };
   }
 }

@@ -24,17 +24,19 @@ class _ProfilePageState extends State<ProfilePage> {
   var email;
   var designation;
   var reportPerson;
+  var userType;
 
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
     loginService = Provider.of<LoginService>(context, listen: false);
+    userType = loginService.getCurrentUser?.userType;
     name = loginService.getCurrentUser!.userName!;
-    mobileNo = loginService.getCurrentUser!.employeeContactno!;
+   userType == "E" ? mobileNo = loginService.getCurrentUser!.employeeContactno! : null;
     email = loginService.getCurrentUser!.emailId!;
-    designation = loginService.getCurrentUser!.designation!;
-    reportPerson = loginService.getCurrentUser!.reportingEmployeeId!;
+   userType == "E" ? designation = loginService.getCurrentUser!.designation! : null;
+   userType == "E" ? reportPerson = loginService.getCurrentUser!.reportingEmployeeId! : null;
   }
 
   @override
@@ -77,9 +79,9 @@ class _ProfilePageState extends State<ProfilePage> {
           ),
           _buildName(),
           _buildEmailRow(Icons.email_outlined,email),
-          _buildEmailRow(Icons.person,reportPerson),
-          _buildEmailRow(Icons.phone_android,mobileNo),
-          _buildEmailRow(Icons.contact_page_outlined,designation),
+          userType == "E" ?_buildEmailRow(Icons.person,reportPerson) : const SizedBox(),
+          userType == "E" ? _buildEmailRow(Icons.phone_android,mobileNo) : const SizedBox(),
+          userType == "E" ? _buildEmailRow(Icons.contact_page_outlined,designation) : const SizedBox(),
 
 
 

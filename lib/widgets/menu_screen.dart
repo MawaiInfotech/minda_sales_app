@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:minda_sales/bloc/logout_bloc.dart';
 import 'package:minda_sales/themes/app_colors.dart';
 import 'package:minda_sales/utils/screen_size_config.dart';
 import 'package:provider/provider.dart';
@@ -19,6 +20,8 @@ class _MenuScreenState extends State<MenuScreen> {
   var name;
   var email;
 
+  late LogoutBloc logoutBloc;
+
   @override
   void initState() {
     // TODO: implement initState
@@ -26,6 +29,7 @@ class _MenuScreenState extends State<MenuScreen> {
     final loginService = Provider.of<LoginService>(context, listen: false);
     name = loginService.getCurrentUser?.userName;
     email = loginService.getCurrentUser?.emailId;
+    logoutBloc = LogoutBloc(loginService);
   }
 
   @override
@@ -148,14 +152,31 @@ class _MenuScreenState extends State<MenuScreen> {
       leading:Image.asset(image,scale: 25.dw,),
       title:  Text(text,style:  TextStyle(fontSize: 16.dw,fontWeight: FontWeight.w500),),
       onTap: () {
-        Navigator.pushAndRemoveUntil(
-            context,
-            MaterialPageRoute(
-                builder: (BuildContext context) =>
-                const LoginPage()),
-                (route) => false);
+       _applyLogout();
       },
     );
+  }
+
+  _applyLogout() async {
+
+    await logoutBloc.init();
+    final state= logoutBloc.state;
+    state.maybeWhen(
+        success: (model, message){
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message!, style: const TextStyle(color: Colors.white),)));
+          Navigator.pushAndRemoveUntil(
+              context,
+              MaterialPageRoute(
+                  builder: (BuildContext context) =>
+                  const LoginPage()),
+                  (route) => false);
+        },
+        failed: (model, message){
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
+        },
+        orElse: (){
+
+        });
   }
 
 }

@@ -262,7 +262,8 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
                                     }
                                     Navigator.pop(context);
                                   },
-                                  child: Padding(
+                                  child: Container(
+                                    width: double.infinity,
                                     padding: EdgeInsets.all(5.0.dw),
                                     child: Text(list[index].name,style: TextStyle(fontSize: 15.dw),),
                                   ),
@@ -408,7 +409,8 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
 
                                     Navigator.pop(context);
                                   },
-                                  child: Padding(
+                                  child: Container(
+                                    width: double.infinity,
                                     padding: EdgeInsets.all(5.0.dw),
                                     child: Text(list[index].meaning,style: TextStyle(fontSize: 15.dw),),
                                   ),

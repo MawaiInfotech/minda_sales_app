@@ -220,7 +220,8 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
                                     Navigator.pop(context);
                                     reportHistoryBloc.init(custCode.value, startDateInput.text, endDateInput.text);
                                   },
-                                  child: Padding(
+                                  child: Container(
+                                    width: double.infinity,
                                     padding: EdgeInsets.all(5.0.dw),
                                     child: Text(list[index].empName,style: TextStyle(fontSize: 15.dw),),
                                   ),

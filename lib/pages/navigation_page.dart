@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_zoom_drawer/flutter_zoom_drawer.dart';
 import 'package:minda_sales/bloc/homepage_bloc.dart';
+import 'package:minda_sales/bloc/logout_bloc.dart';
 import 'package:minda_sales/bloc/popup_bloc.dart';
 import 'package:minda_sales/model/popup_model.dart';
 import 'package:minda_sales/pages/cart_page.dart';
@@ -13,6 +14,7 @@ import 'package:minda_sales/pages/outstanding_page.dart';
 import 'package:minda_sales/pages/popup_details_page.dart';
 import 'package:minda_sales/pages/product_category_page.dart';
 import 'package:minda_sales/pages/wishlist_page.dart';
+import 'package:minda_sales/services/login_service.dart';
 import 'package:minda_sales/state/popup_state.dart';
 import 'package:minda_sales/utils/screen_size_config.dart';
 import 'package:minda_sales/themes/app_colors.dart';
@@ -128,16 +130,20 @@ class _NavigationPageState extends State<NavigationPage> {
 
   late PopUpBloc popUpBloc;
 
+  late LogoutBloc logoutBloc;
+
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
     pageController = PageController(initialPage: pageIndex);
     final homePageService = Provider.of<HomePageService>(context, listen: false);
+    final loginService = Provider.of<LoginService>(context, listen: false);
     homePageBloc = HomePageBloc(homePageService);
     homePageBloc.init();
     popUpBloc = PopUpBloc(homePageService);
     popUpBloc.init();
+    logoutBloc = LogoutBloc(loginService);
     _showDialog();
   }
 
@@ -234,13 +240,7 @@ class _NavigationPageState extends State<NavigationPage> {
                   onPressed: () {
                     //exit(0);
                     // SystemNavigator.pop();
-                    Navigator.pushAndRemoveUntil(
-                        context,
-                        MaterialPageRoute(
-                            builder: (BuildContext context) =>
-                            const LoginPage()),
-                            (route) => false);
-
+                   _applyLogout();
                     //Navigator.of(context).pop(true);
                   },
                   child: const Text("Yes"))
@@ -248,6 +248,28 @@ class _NavigationPageState extends State<NavigationPage> {
           );
         }) ??
         false;
+  }
+
+  _applyLogout() async {
+
+    await logoutBloc.init();
+    final state= logoutBloc.state;
+    state.maybeWhen(
+        success: (model, message){
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message!, style: const TextStyle(color: Colors.white),)));
+          Navigator.pushAndRemoveUntil(
+              context,
+              MaterialPageRoute(
+                  builder: (BuildContext context) =>
+                  const LoginPage()),
+                  (route) => false);
+        },
+        failed: (model, message){
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
+        },
+        orElse: (){
+
+        });
   }
 
   _showDialog() async{

@@ -247,7 +247,8 @@ class _WishlistPageState extends State<WishlistPage> {
                                     wishlistViewBloc.init(custCode.value);
                                  //   cartBloc.init(token, empCode, custCode.value);
                                   },
-                                  child: Padding(
+                                  child: Container(
+                                    width: double.infinity,
                                     padding: EdgeInsets.all(5.0.dw),
                                     child: Text(list[index].customerName,style: TextStyle(fontSize: 15.dw),),
                                   ),

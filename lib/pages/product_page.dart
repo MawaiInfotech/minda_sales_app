@@ -115,10 +115,10 @@ class _ProductPageState extends State<ProductPage> {
     token = loginService.getCurrentUser!.token!;
     userId = loginService.getCurrentUser!.userId!;
     userType = loginService.getCurrentUser!.userType!;
-    productListBloc = ProductListBloc(productService);
+    productListBloc = ProductListBloc(productService,loginService);
     addToCartBloc = AddToCartBloc(productService);
     addWislistBloc = AddWislistBloc(wishlistService);
-    productListBloc.init(token, userId, widget.category, widget.subCategory, "");
+    productListBloc.init( widget.category, widget.subCategory, "");
     employeeListBloc = EmployeeListBloc(productService);
     employeeListBloc.init(token, userId);
   }
@@ -215,30 +215,30 @@ class _ProductPageState extends State<ProductPage> {
                   onPressed(buttonList[index]);
                   if (index == 0) {
                     productListBloc.init(
-                        token, userId, widget.category, widget.subCategory, "");
+                         widget.category, widget.subCategory, "");
                   }
                   if (index == 1) {
-                    productListBloc.init(token, userId, widget.category,
+                    productListBloc.init(widget.category,
                         widget.subCategory, "2 WHEELER");
                   }
                   if (index == 2) {
-                    productListBloc.init(token, userId, widget.category,
+                    productListBloc.init(widget.category,
                         widget.subCategory, "3 WHEELER");
                   }
                   if (index == 3) {
-                    productListBloc.init(token, userId, widget.category,
+                    productListBloc.init( widget.category,
                         widget.subCategory, "4 WHEELER");
                   }
                   if (index == 4) {
-                    productListBloc.init(token, userId, widget.category,
+                    productListBloc.init(widget.category,
                         widget.subCategory, "DOMESTIC");
                   }
                   if (index == 5) {
-                    productListBloc.init(token, userId, widget.category,
+                    productListBloc.init(widget.category,
                         widget.subCategory, "HCV LCV");
                   }
                   if (index == 6) {
-                    productListBloc.init(token, userId, widget.category,
+                    productListBloc.init( widget.category,
                         widget.subCategory, "EXCAVATORS");
                   }
                 },

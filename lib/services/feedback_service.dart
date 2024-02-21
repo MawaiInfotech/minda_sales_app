@@ -7,6 +7,7 @@ import 'dart:io' as Io;
 import 'package:flutter/cupertino.dart';
 import 'package:http/http.dart' as http;
 import 'package:minda_sales/model/complain_employee_list_model.dart';
+import 'package:minda_sales/model/complain_history_model.dart';
 import 'package:minda_sales/model/feedback_user_type_model.dart';
 
 import '../error/api_error.dart';
@@ -196,6 +197,30 @@ class FeedbackService{
       if (responseBody['status'] == true) {
         final itemList = responseBody['data'] as List;
         return itemList.map((e) => ComplainEmployeeListModel.fromJson(e)).toList();
+      }
+    } catch (e) {
+      _handleError(e);
+    }
+    return [];
+  }
+
+  Future<List<ComplainHistoryModel>> getComplainHistoryData(String token,String userId, String custCode, String status, String fromDate, String toDate) async {
+    const url = '${root}order/complainhistory';
+    final body = {
+      "token" : token,
+      "user_id" : userId,
+      "cust_cd" : custCode,
+      "status" : status,
+      "frm_date" : fromDate,
+      "to_date" : toDate
+    };
+    try {
+      final response = await http.post(Uri.parse(url), headers: headers,body: json.encode(body));
+
+      final responseBody = json.decode(response.body);
+      if (responseBody['status'] == true) {
+        final itemList = responseBody['data'] as List;
+        return itemList.map((e) => ComplainHistoryModel.fromJson(e)).toList();
       }
     } catch (e) {
       _handleError(e);

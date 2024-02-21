@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 import 'package:minda_sales/bloc/complain_employee_list_bloc.dart';
+import 'package:minda_sales/bloc/complain_history_bloc.dart';
 import 'package:minda_sales/model/complain_employee_list_model.dart';
 import 'package:minda_sales/services/feedback_service.dart';
 import 'package:minda_sales/state/complain_employee_list_state.dart';
@@ -26,6 +27,10 @@ class ComplainHistoryPage extends StatefulWidget {
 
 class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
 
+  List statusName = ["ALL", "PENDING", "RESOLVED", "REJECTED", "CLOSED"];
+
+  late String statusValue;
+
   TextEditingController startDateInput = TextEditingController();
   TextEditingController endDateInput = TextEditingController();
 
@@ -37,6 +42,8 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
   late LoginService loginService;
 
   late ComplainEmployeeListBloc complainEmployeeListBloc;
+  
+  late ComplainHistoryBloc complainHistoryBloc;
 
   int selectedOption = 1;
 
@@ -48,6 +55,9 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
     loginService = Provider.of<LoginService>(context, listen: false);
     complainEmployeeListBloc = ComplainEmployeeListBloc(feedbackService, loginService);
     complainEmployeeListBloc.init();
+    complainHistoryBloc = ComplainHistoryBloc(feedbackService, loginService);
+    complainHistoryBloc.init("", "", "", "");
+    statusValue = "ALL";
   }
 
   @override
@@ -68,7 +78,8 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
          // _buildSearchField(),
           _buildEmployeeListBody(),
           _buildDateInputRow(),
-          _buildRadioButtonRow(),
+        _buildStatusContainer()
+        //  _buildRadioButtonRow(),
           // const Expanded(child: Center(child: Text("No Data"))),
         ],
       ),
@@ -389,82 +400,95 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
     );
   }
 
-  _buildRadioButtonRow(){
-    return Column(
-      children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-          children: [
-           Row(children: [
-             Radio<int>(
-               value: 1,
-               groupValue: selectedOption,
-               onChanged: (int? value) {
-                 setState(() {
-                   selectedOption = value!;
-                 });
-               },
-             ),
-             const Text("All")
-           ],),
-            Row(children: [
-              Radio<int>(
-                value: 2,
-                groupValue: selectedOption,
-                onChanged: (int? value) {
-                  setState(() {
-                    selectedOption = value!;
-                  });
-                },
+  Widget  _buildStatusContainer(){
+    return InkWell(
+      onTap: (){
+        _buildStatusListDialog();
+      },
+      child: Container(
+        width: ScreenSizeConfig.getFullWidth,
+        margin: EdgeInsets.all(10.dw),
+        padding: EdgeInsets.all(1.5.dw),
+        decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(10.dw),
+            gradient: LinearGradient(
+                begin: Alignment.bottomLeft,
+                end: Alignment.topRight,
+                colors: [AppColors.blue, AppColors.orangeShade300])),
+        child: Container(
+          alignment: Alignment.centerLeft,
+          // height: 60.dh,
+          padding: EdgeInsets.all(10.dw),
+          width: double.infinity,
+          decoration: BoxDecoration(
+            color: AppColors.white,
+            borderRadius: BorderRadius.circular(8.0),
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              ValueListenableBuilder<String>(
+                valueListenable: user,
+                builder: (context, value, child) => Text(
+                  statusValue,
+                  style: const TextStyle(
+                      color:  AppColors.black),
+                ),
               ),
-              const Text("Pending")
-            ],),
-            Row(children: [
-              Radio<int>(
-                value: 3,
-                groupValue: selectedOption,
-                onChanged: (int? value) {
-                  setState(() {
-                    selectedOption = value!;
-                  });
-                },
-              ),
-              const Text("Resolved")
-            ],),
-
-          ],
+              Icon(Icons.arrow_drop_down)
+            ],
+          ),
         ),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-          children: [
-            Row(children: [
-              Radio<int>(
-                value: 4,
-                groupValue: selectedOption,
-                onChanged: (int? value) {
-                  setState(() {
-                    selectedOption = value!;
-                  });
-                },
-              ),
-              const Text("Rejected")
-            ],),
-            Row(children: [
-              Radio<int>(
-                value: 5,
-                groupValue: selectedOption,
-                onChanged: (int? value) {
-                  setState(() {
-                    selectedOption = value!;
-                  });
-                },
-              ),
-              const Text("Closed")
-            ],),
-          ],
-        )
-      ],
+      ),
     );
+  }
+
+  Future<void> _buildStatusListDialog() {
+    return showDialog(
+        context: context,
+        builder: (context) {
+          return AlertDialog(
+            // actionsPadding: EdgeInsets.all(5.dw),
+            shape: const RoundedRectangleBorder(
+                borderRadius: BorderRadius.all(Radius.circular(10))),
+            // contentPadding: EdgeInsets.all(10.dw),
+
+            content: ListView.builder(
+                itemCount: statusName.length,
+                shrinkWrap: true,
+                itemBuilder: (context, index) {
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      InkWell(
+                        onTap: () {
+                          setState(() {
+                            statusValue = statusName[index];
+                          });
+                          Navigator.pop(context);
+                          //   reportHistoryBloc.init(custCode.value, startDateInput.text, endDateInput.text);
+                        },
+                        child: Container(
+                          width: double.infinity,
+                          padding: EdgeInsets.all(5.0.dw),
+                          child: Text(statusName[index],style: TextStyle(fontSize: 15.dw),),
+                        ),
+                      ),
+                      Padding(
+                        padding: EdgeInsets.all(5.0.dw),
+                        child: Divider(
+                          height: 0.8.dh,
+                          thickness: 1.dw,
+                          color: AppColors.grey,
+                        ),
+                      )
+                    ],
+                  );
+                }),
+
+
+          );
+        });
   }
 
   _buildBottomBar(){

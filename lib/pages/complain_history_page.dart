@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
+import 'package:minda_sales/bloc/complain_employee_list_bloc.dart';
+import 'package:minda_sales/model/complain_employee_list_model.dart';
+import 'package:minda_sales/services/feedback_service.dart';
+import 'package:minda_sales/state/complain_employee_list_state.dart';
 import 'package:minda_sales/widgets/app_top_bar.dart';
 import 'package:provider/provider.dart';
 
@@ -28,11 +32,11 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
   ValueNotifier<String> user = ValueNotifier("Select User");
   ValueNotifier<String> custCode = ValueNotifier("");
 
-  late LocationService locationService;
+  late FeedbackService feedbackService;
 
   late LoginService loginService;
 
-  late ReportEmployeeListBloc reportEmployeeListBloc;
+  late ComplainEmployeeListBloc complainEmployeeListBloc;
 
   int selectedOption = 1;
 
@@ -40,10 +44,10 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
   void initState() {
     // TODO: implement initState
     super.initState();
-    locationService = Provider.of<LocationService>(context, listen: false);
+     feedbackService = Provider.of<FeedbackService>(context, listen: false);
     loginService = Provider.of<LoginService>(context, listen: false);
-    reportEmployeeListBloc = ReportEmployeeListBloc(locationService, loginService);
-    reportEmployeeListBloc.init();
+    complainEmployeeListBloc = ComplainEmployeeListBloc(feedbackService, loginService);
+    complainEmployeeListBloc.init();
   }
 
   @override
@@ -91,8 +95,8 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
   }
 
   _buildEmployeeListBody(){
-    return BlocConsumer<ReportEmployeeListBloc, ReportEmployeeListState>(
-      bloc: reportEmployeeListBloc,
+    return BlocConsumer<ComplainEmployeeListBloc, ComplainEmployeeListState>(
+      bloc: complainEmployeeListBloc,
       listener: (_, state){},
       builder: (_, state){
         return state.when(
@@ -104,11 +108,11 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
     );
   }
 
-  Widget _buildEmployeeLoading(List<ReportEmployeeListModel> model){
+  Widget _buildEmployeeLoading(List<ComplainEmployeeListModel> model){
     return const Center(child: CircularProgressIndicator(),);
   }
 
-  Widget  _buildEmployeeContent(List<ReportEmployeeListModel> model){
+  Widget  _buildEmployeeContent(List<ComplainEmployeeListModel> model){
     return InkWell(
       onTap: (){
         _buildUserListDialog(model);
@@ -148,7 +152,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
     );
   }
 
-  Future<void> _buildUserListDialog(List<ReportEmployeeListModel> model) {
+  Future<void> _buildUserListDialog(List<ComplainEmployeeListModel> model) {
     final listNotifier = SearchableEmployeeListNotifier(model);
     return showDialog(
         context: context,
@@ -182,7 +186,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
             content: SizedBox(
                 width: ScreenSizeConfig.getFullWidth,
                 height: 200.dw,
-                child:ValueListenableBuilder<List<ReportEmployeeListModel>>(
+                child:ValueListenableBuilder<List<ComplainEmployeeListModel>>(
                     valueListenable: listNotifier,
                     builder: (context, list, widget){
                       return ListView.builder(
@@ -194,15 +198,15 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
                               children: [
                                 InkWell(
                                   onTap: () {
-                                    user.value = list[index].empName;
-                                    custCode.value = list[index].empCode;
+                                    user.value = list[index].name;
+                                    custCode.value = list[index].custCode;
                                     Navigator.pop(context);
                                  //   reportHistoryBloc.init(custCode.value, startDateInput.text, endDateInput.text);
                                   },
                                   child: Container(
                                     width: double.infinity,
                                     padding: EdgeInsets.all(5.0.dw),
-                                    child: Text(list[index].empName,style: TextStyle(fontSize: 15.dw),),
+                                    child: Text(list[index].name,style: TextStyle(fontSize: 15.dw),),
                                   ),
                                 ),
                                 Padding(
@@ -386,45 +390,79 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
   }
 
   _buildRadioButtonRow(){
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+    return Column(
       children: [
-       Row(children: [
-         Radio<int>(
-           value: 1,
-           groupValue: selectedOption,
-           onChanged: (int? value) {
-             setState(() {
-               selectedOption = value!;
-             });
-           },
-         ),
-         const Text("All")
-       ],),
-        Row(children: [
-          Radio<int>(
-            value: 2,
-            groupValue: selectedOption,
-            onChanged: (int? value) {
-              setState(() {
-                selectedOption = value!;
-              });
-            },
-          ),
-          const Text("Pending")
-        ],),
-        Row(children: [
-          Radio<int>(
-            value: 3,
-            groupValue: selectedOption,
-            onChanged: (int? value) {
-              setState(() {
-                selectedOption = value!;
-              });
-            },
-          ),
-          const Text("Resolved")
-        ],)
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          children: [
+           Row(children: [
+             Radio<int>(
+               value: 1,
+               groupValue: selectedOption,
+               onChanged: (int? value) {
+                 setState(() {
+                   selectedOption = value!;
+                 });
+               },
+             ),
+             const Text("All")
+           ],),
+            Row(children: [
+              Radio<int>(
+                value: 2,
+                groupValue: selectedOption,
+                onChanged: (int? value) {
+                  setState(() {
+                    selectedOption = value!;
+                  });
+                },
+              ),
+              const Text("Pending")
+            ],),
+            Row(children: [
+              Radio<int>(
+                value: 3,
+                groupValue: selectedOption,
+                onChanged: (int? value) {
+                  setState(() {
+                    selectedOption = value!;
+                  });
+                },
+              ),
+              const Text("Resolved")
+            ],),
+
+          ],
+        ),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          children: [
+            Row(children: [
+              Radio<int>(
+                value: 4,
+                groupValue: selectedOption,
+                onChanged: (int? value) {
+                  setState(() {
+                    selectedOption = value!;
+                  });
+                },
+              ),
+              const Text("Rejected")
+            ],),
+            Row(children: [
+              Radio<int>(
+                value: 5,
+                groupValue: selectedOption,
+                onChanged: (int? value) {
+                  setState(() {
+                    selectedOption = value!;
+                  });
+                },
+              ),
+              const Text("Closed")
+            ],),
+          ],
+        )
       ],
     );
   }
@@ -443,19 +481,19 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
 
 }
 
-class SearchableEmployeeListNotifier extends ValueNotifier<List<ReportEmployeeListModel>> {
+class SearchableEmployeeListNotifier extends ValueNotifier<List<ComplainEmployeeListModel>> {
   SearchableEmployeeListNotifier(super.value) {
     initialValue = value;
     print("INITIAL VALUE WAS $value");
   }
 
-  late List<ReportEmployeeListModel> initialValue;
+  late List<ComplainEmployeeListModel> initialValue;
 
   void filterBasedOn(String query) {
     if (query.isEmpty) {
       value = initialValue;
     } else {
-      value = initialValue.where((e) => e.empName.toLowerCase().startsWith(query)).toList();
+      value = initialValue.where((e) => e.name.toLowerCase().startsWith(query)).toList();
     }
     notifyListeners();
   }

@@ -685,8 +685,8 @@ class _ComplainPageState extends State<ComplainPage> {
                     onTap: showOptions3,
                     child: Image.asset("assets/images/camera.png",height: 80.dw,width: 80.dw,))
               else Container(
-                height: 120.dw,
-                width: 120.dw,
+                height: 80.dw,
+                width: 80.dw,
                 decoration: BoxDecoration(
                   //  shape: BoxShape.circle,
                     image: DecorationImage(

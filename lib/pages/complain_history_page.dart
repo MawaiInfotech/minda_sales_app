@@ -4,17 +4,15 @@ import 'package:intl/intl.dart';
 import 'package:minda_sales/bloc/complain_employee_list_bloc.dart';
 import 'package:minda_sales/bloc/complain_history_bloc.dart';
 import 'package:minda_sales/model/complain_employee_list_model.dart';
+import 'package:minda_sales/model/complain_history_model.dart';
 import 'package:minda_sales/services/feedback_service.dart';
 import 'package:minda_sales/state/complain_employee_list_state.dart';
 import 'package:minda_sales/widgets/app_top_bar.dart';
 import 'package:provider/provider.dart';
 
-import '../bloc/report_employee_list_bloc.dart';
-import '../model/report_employee_list_model.dart';
 import '../routes/app_routes.dart';
-import '../services/locartion_service.dart';
 import '../services/login_service.dart';
-import '../state/report_employee_list_state.dart';
+import '../state/complain_history_state.dart';
 import '../themes/app_colors.dart';
 import '../utils/screen_size_config.dart';
 
@@ -68,23 +66,38 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
       body: _buildBody(),
     );
   }
+  _buildBody() {
+    return BlocConsumer<ComplainHistoryBloc, ComplainHistoryState>(
+      bloc: complainHistoryBloc,
+      listener: (_, state) {},
+      builder: (_, state) {
+        return state.when(
+            loading: _buildLoading,
+            content: _buildContent,
+            success: _buildContent,
+            failed: (form, __) => _buildContent(form));
+      },
+    );
+  }
 
-  _buildBody(){
+  Widget _buildLoading(List<ComplainHistoryModel> model) {
+    return const Center(child: CircularProgressIndicator());
+  }
+
+  Widget _buildContent(List<ComplainHistoryModel> model){
     return SingleChildScrollView(
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           _buildHeadingText("Complain History"),
-         // _buildSearchField(),
           _buildEmployeeListBody(),
           _buildDateInputRow(),
-        _buildStatusContainer()
-        //  _buildRadioButtonRow(),
-          // const Expanded(child: Center(child: Text("No Data"))),
+          _buildStatusContainer()
         ],
       ),
     );
   }
+
 
   _buildHeadingText(String title){
     return Container(

@@ -92,7 +92,8 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
           _buildHeadingText("Complain History"),
           _buildEmployeeListBody(),
           _buildDateInputRow(),
-          _buildStatusContainer()
+          _buildStatusContainer(),
+          _buildComplainHistoryList(model)
         ],
       ),
     );
@@ -225,7 +226,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
                                     user.value = list[index].name;
                                     custCode.value = list[index].custCode;
                                     Navigator.pop(context);
-                                 //   reportHistoryBloc.init(custCode.value, startDateInput.text, endDateInput.text);
+                                    complainHistoryBloc.init(custCode.value, statusValue, startDateInput.text, endDateInput.text);
                                   },
                                   child: Container(
                                     width: double.infinity,
@@ -336,6 +337,11 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
                   startDateInput.text =
                       formattedDate; //set output date to TextField value.
                 });
+
+                if(startDateInput.text.isNotEmpty && endDateInput.text.isNotEmpty){
+                  complainHistoryBloc.init(custCode.value, statusValue, startDateInput.text, endDateInput.text);
+
+                }
               } else {
                 // print("Date is not selected");
               }
@@ -403,6 +409,10 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
                   endDateInput.text =
                       formattedDate; //set output date to TextField value.
                 });
+                if(startDateInput.text.isNotEmpty && endDateInput.text.isNotEmpty){
+                  complainHistoryBloc.init(custCode.value, statusValue, startDateInput.text, endDateInput.text);
+
+                }
               } else {
                 // print("Date is not selected");
               }
@@ -413,7 +423,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
     );
   }
 
-  Widget  _buildStatusContainer(){
+  _buildStatusContainer(){
     return InkWell(
       onTap: (){
         _buildStatusListDialog();
@@ -479,7 +489,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
                             statusValue = statusName[index];
                           });
                           Navigator.pop(context);
-                          //   reportHistoryBloc.init(custCode.value, startDateInput.text, endDateInput.text);
+                          complainHistoryBloc.init(custCode.value, statusValue, startDateInput.text, endDateInput.text);
                         },
                         child: Container(
                           width: double.infinity,
@@ -503,6 +513,118 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
           );
         });
   }
+
+  _buildComplainHistoryList(List<ComplainHistoryModel> model){
+    return ListView.builder(
+      itemCount: model.length,
+      shrinkWrap: true,
+      physics: const ScrollPhysics(),
+      itemBuilder: (BuildContext context, int index) {
+        return Padding(
+          padding:  EdgeInsets.symmetric(horizontal: 8.0.dw,vertical: 5.dw),
+          child: Card(
+            color: AppColors.grey.shade100,
+            child: Padding(
+              padding:  EdgeInsets.all(5.0.dw),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _buildCardRow("Complain Id", model[index].token),
+                  _buildCardRow("Name", model[index].name),
+                  _buildCardRow("Remark", model[index].remark),
+                  //  _buildCardRow("Mobile", model[index].),
+                  _buildCardRow("Status", model[index].status),
+                  _buildCardRow("Date", model[index].date),
+                  _buildImageRow("Image",model,index),
+                  SizedBox(height: 10.dh,)
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  _buildCardRow(String heading, String text){
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [_buildHeading(heading), _buildColon(), _buildSideText(text)],
+    );
+  }
+
+
+  _buildImageRow(String heading,List<ComplainHistoryModel> model, int index){
+    return Row(
+      children: [
+        _buildHeading(heading),
+        _buildColon(),
+        _buildImage(model,index)
+      ],
+    );
+  }
+
+  _buildImage(List<ComplainHistoryModel> model,int index){
+    return Expanded(
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceAround,
+        children: [
+          Image.network(model[index].image1,height: 45.dw,width: 45.dw,),
+          Image.network(model[index].image2,height: 45.dw,width: 45.dw,),
+          Image.network(model[index].image3,height: 45.dw,width: 45.dw,),
+          Image.network(model[index].image4,height: 45.dw,width: 45.dw,),
+
+        ],
+      ),
+    );
+  }
+
+  _buildText(String title, Color color) {
+    return Padding(
+      padding: EdgeInsets.all(3.0.dw),
+      child: Text(
+        title,
+        maxLines: 4,
+        overflow: TextOverflow.ellipsis,
+        style: TextStyle(
+            fontSize: 14.dw, fontWeight: FontWeight.w600, color: color),
+      ),
+    );
+  }
+
+  _buildText1(String title, Color color) {
+    return Padding(
+      padding: EdgeInsets.all(3.0.dw),
+      child: Text(
+        title,
+        maxLines: 4,
+        overflow: TextOverflow.ellipsis,
+        style: TextStyle(
+            fontSize: 13.dw,color: color),
+      ),
+    );
+  }
+
+  _buildHeading(String heading) {
+    return SizedBox(
+      width: 120.dw,
+      child: _buildText(heading, Colors.orange),
+    );
+
+  }
+
+  _buildColon() {
+    return SizedBox(
+      width: 20.dw,
+      child: _buildText(":", AppColors.black),
+    );
+  }
+
+  _buildSideText(String text) {
+    return Expanded(child: _buildText1(text, AppColors.black));
+  }
+
 
   _buildBottomBar(){
     return Container(

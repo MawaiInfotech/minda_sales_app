@@ -142,16 +142,18 @@ class _LoginOtpPageState extends State<LoginOtpPage> {
         listener: (_, state) {
           state.maybeWhen(
               success: (_, message) {
-                ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message ?? "LoggedIn Successfull")));
+                ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message ?? "Logged In Successfully")));
                 Navigator.pushNamed(context, AppRoutes.navigationPage);
               },
               failed: (_, message) {
                 ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
               },
-              orElse: () {});
+              orElse: () {}
+          );
         },
         builder: (context, state) {
-          return state.maybeWhen(loading: (_) {
+          return state.maybeWhen(
+              loading: (_) {
             return const CircularProgressIndicator();
           }, orElse: () {
             return Container(

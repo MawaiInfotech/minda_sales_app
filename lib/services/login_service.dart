@@ -107,24 +107,7 @@ class LoginService{
 
     final bytes1 = Io.File(file1).readAsBytesSync();
     String img65 = base64Encode(bytes1);
-
-    String getBase65FileExtension(String img65) {
-      switch (img65.characters.first) {
-        case '/':
-          return 'jpeg';
-        case 'i':
-          return 'png';
-        case 'R':
-          return 'gif';
-        case 'U':
-          return 'webp';
-        case 'J':
-          return 'pdf';
-        default:
-          return 'unknown';
-      }
-    }
-    String type1 = getBase65FileExtension(img65);
+    String type1 = getBase64FileExtension(img65);
 
 
     try{
@@ -142,13 +125,8 @@ class LoginService{
         "password" : password,
         "image1" :"data:image/$type;base64,$img64",
         "image2" : "data:image/$type1;base64,$img65"
-
-      //  "image" : "data:image/$type;base64,$img64",
-
       };
-      print(body);
       final response = await http.post(Uri.parse(url),body: json.encode(body), headers: headers);
-      print(response);
 
       final responseBody = json.decode(response.body);
       if(responseBody["status"] == true){
@@ -158,7 +136,6 @@ class LoginService{
         throw ApiError.fromResponse(responseBody["message"]);
       }
     }catch(e){
-      print(e);
       _handleError(e);
     }
   }
@@ -180,7 +157,6 @@ class LoginService{
         throw ApiError.fromResponse(responseBody["message"]);
       }
     }catch(e){
-      print(e);
       _handleError(e);
     }
     return null;

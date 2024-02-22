@@ -404,7 +404,7 @@ class _WishlistPageState extends State<WishlistPage> {
     state.maybeWhen(
         success: (model, message){
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message!, style: const TextStyle(color: Colors.white),)));
-          wishlistViewBloc.init(custCode.value);
+          wishlistViewBloc.init(userType == "E" ? custCode.value : empCode);
           wlEmployeeListBloc.init();
           user.value= "Select User";
           custCode.value = "";
@@ -458,7 +458,7 @@ class _WishlistPageState extends State<WishlistPage> {
     state.maybeWhen(
         success: (model, message){
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message!, style: const TextStyle(color: Colors.white),)));
-          wishlistViewBloc.init(custCode.value);
+          wishlistViewBloc.init(userType == "E" ? custCode.value : empCode);
           user.value= "Select User";
           custCode.value = "";
         },

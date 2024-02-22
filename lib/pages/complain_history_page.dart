@@ -128,7 +128,8 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
             loading: _buildEmployeeLoading,
             content: _buildEmployeeContent,
             success: _buildEmployeeContent,
-            failed: (form, __) => _buildEmployeeContent(form));
+            failed: (form, __) => _buildEmployeeContent(form)
+        );
       },
     );
   }

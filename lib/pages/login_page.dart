@@ -23,8 +23,6 @@ class _LoginPageState extends State<LoginPage> {
   TextEditingController userCodeController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
   TextEditingController userNameController = TextEditingController();
-  TextEditingController signupUserCodeController = TextEditingController();
-  TextEditingController signupPasswordController = TextEditingController();
 
   bool isSignupScreen = false;
   bool isRememberMe = false;
@@ -175,7 +173,8 @@ class _LoginPageState extends State<LoginPage> {
                           AppColors.red.shade400
                         ],
                         begin: Alignment.topLeft,
-                        end: Alignment.bottomRight),
+                        end: Alignment.bottomRight
+                    ),
                     borderRadius: BorderRadius.circular(60.dw),
                     boxShadow: [
                       BoxShadow(

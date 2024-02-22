@@ -331,7 +331,7 @@ class _CartPageState extends State<CartPage> {
     return Expanded(
       child: Column(
         children: [
-          _buildDetailsRow("Cart No", model[index].cartNo.toString()),
+          _buildDetailsRow("Cart Id", model[index].cartNo.toString()),
           _buildDetailsRow("Desc", model[index].description),
           _buildDetailsRow("MOQ", "${model[index].moq} (per box)"),
           _buildDetailsRow("Billing Price", "INR ${model[index].netRate} + GST(per piece)"),

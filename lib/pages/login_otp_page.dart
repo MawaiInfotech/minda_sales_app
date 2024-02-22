@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:minda_sales/bloc/login_bloc.dart';
 import 'package:minda_sales/bloc/login_otp_bloc.dart';
 import 'package:minda_sales/state/login_otp_state.dart';
 import 'package:pinput/pinput.dart';
@@ -210,10 +209,10 @@ class _LoginOtpPageState extends State<LoginOtpPage> {
               separatorBuilder: (index) =>  SizedBox(width: 8.dw),
               hapticFeedbackType: HapticFeedbackType.lightImpact,
               onCompleted: (pin) {
-                print('onCompleted: $pin');
+              //  print('onCompleted: $pin');
               },
               onChanged: (value) {
-                print('onChanged: $value');
+              //  print('onChanged: $value');
               },
               cursor: Column(
                 mainAxisAlignment: MainAxisAlignment.end,
@@ -251,7 +250,7 @@ class _LoginOtpPageState extends State<LoginOtpPage> {
   }
 
   void _submitOTP() async {
-    print(pinController.text);
+   // print(pinController.text);
     final data = {
       'user_id': loginService.getUserCode,
       'otp': pinController.text,

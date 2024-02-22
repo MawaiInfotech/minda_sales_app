@@ -64,7 +64,6 @@ class _PopupDetailsPageState extends State<PopupDetailsPage> with SingleTickerPr
   }
 
   Widget _buildContent(PopUpDetailModel model){
-    print(model.description);
     return Column(
       children: [
         _buildImage(),
@@ -83,8 +82,8 @@ class _PopupDetailsPageState extends State<PopupDetailsPage> with SingleTickerPr
           padding:  EdgeInsets.symmetric(vertical: 10.0.dw,horizontal: 15.dw),
           child:  Row(
             children: [
-              Expanded(flex:1,child: Text("Billing Price")),
-              Expanded(flex:2,child: Text("INR ${model.mainPrice} + GST(per piece)",style: TextStyle(color: Colors.orange),)),
+              const Expanded(flex:1,child: Text("Billing Price")),
+              Expanded(flex:2,child: Text("INR ${model.mainPrice} + GST(per piece)",style: const TextStyle(color: Colors.orange),)),
             ],
           ),
         ),

@@ -32,8 +32,6 @@ mixin _$CartListModel {
   String get rate => throw _privateConstructorUsedError;
   @JsonKey(name: "ammount")
   String get ammount => throw _privateConstructorUsedError;
-  @JsonKey(name: "order_qty")
-  String get orderQty => throw _privateConstructorUsedError;
   @JsonKey(name: "moq")
   String get moq => throw _privateConstructorUsedError;
   @JsonKey(name: "cust_code")
@@ -70,7 +68,6 @@ abstract class $CartListModelCopyWith<$Res> {
       @JsonKey(name: "quantity") String quantity,
       @JsonKey(name: "rate") String rate,
       @JsonKey(name: "ammount") String ammount,
-      @JsonKey(name: "order_qty") String orderQty,
       @JsonKey(name: "moq") String moq,
       @JsonKey(name: "cust_code") String custCode,
       @JsonKey(name: "net_rate") String netRate,
@@ -100,7 +97,6 @@ class _$CartListModelCopyWithImpl<$Res, $Val extends CartListModel>
     Object? quantity = null,
     Object? rate = null,
     Object? ammount = null,
-    Object? orderQty = null,
     Object? moq = null,
     Object? custCode = null,
     Object? netRate = null,
@@ -134,10 +130,6 @@ class _$CartListModelCopyWithImpl<$Res, $Val extends CartListModel>
       ammount: null == ammount
           ? _value.ammount
           : ammount // ignore: cast_nullable_to_non_nullable
-              as String,
-      orderQty: null == orderQty
-          ? _value.orderQty
-          : orderQty // ignore: cast_nullable_to_non_nullable
               as String,
       moq: null == moq
           ? _value.moq
@@ -190,7 +182,6 @@ abstract class _$$CartListModelImplCopyWith<$Res>
       @JsonKey(name: "quantity") String quantity,
       @JsonKey(name: "rate") String rate,
       @JsonKey(name: "ammount") String ammount,
-      @JsonKey(name: "order_qty") String orderQty,
       @JsonKey(name: "moq") String moq,
       @JsonKey(name: "cust_code") String custCode,
       @JsonKey(name: "net_rate") String netRate,
@@ -218,7 +209,6 @@ class __$$CartListModelImplCopyWithImpl<$Res>
     Object? quantity = null,
     Object? rate = null,
     Object? ammount = null,
-    Object? orderQty = null,
     Object? moq = null,
     Object? custCode = null,
     Object? netRate = null,
@@ -252,10 +242,6 @@ class __$$CartListModelImplCopyWithImpl<$Res>
       ammount: null == ammount
           ? _value.ammount
           : ammount // ignore: cast_nullable_to_non_nullable
-              as String,
-      orderQty: null == orderQty
-          ? _value.orderQty
-          : orderQty // ignore: cast_nullable_to_non_nullable
               as String,
       moq: null == moq
           ? _value.moq
@@ -303,7 +289,6 @@ class _$CartListModelImpl implements _CartListModel {
       @JsonKey(name: "quantity") this.quantity = "",
       @JsonKey(name: "rate") this.rate = "",
       @JsonKey(name: "ammount") this.ammount = "",
-      @JsonKey(name: "order_qty") this.orderQty = "",
       @JsonKey(name: "moq") this.moq = "",
       @JsonKey(name: "cust_code") this.custCode = "",
       @JsonKey(name: "net_rate") this.netRate = "",
@@ -335,9 +320,6 @@ class _$CartListModelImpl implements _CartListModel {
   @JsonKey(name: "ammount")
   final String ammount;
   @override
-  @JsonKey(name: "order_qty")
-  final String orderQty;
-  @override
   @JsonKey(name: "moq")
   final String moq;
   @override
@@ -364,7 +346,7 @@ class _$CartListModelImpl implements _CartListModel {
 
   @override
   String toString() {
-    return 'CartListModel(cartNo: $cartNo, productCode: $productCode, description: $description, quantity: $quantity, rate: $rate, ammount: $ammount, orderQty: $orderQty, moq: $moq, custCode: $custCode, netRate: $netRate, orderDate: $orderDate, leadTime: $leadTime, empCode: $empCode, cartDate: $cartDate, imagePath: $imagePath)';
+    return 'CartListModel(cartNo: $cartNo, productCode: $productCode, description: $description, quantity: $quantity, rate: $rate, ammount: $ammount, moq: $moq, custCode: $custCode, netRate: $netRate, orderDate: $orderDate, leadTime: $leadTime, empCode: $empCode, cartDate: $cartDate, imagePath: $imagePath)';
   }
 
   @override
@@ -381,8 +363,6 @@ class _$CartListModelImpl implements _CartListModel {
                 other.quantity == quantity) &&
             (identical(other.rate, rate) || other.rate == rate) &&
             (identical(other.ammount, ammount) || other.ammount == ammount) &&
-            (identical(other.orderQty, orderQty) ||
-                other.orderQty == orderQty) &&
             (identical(other.moq, moq) || other.moq == moq) &&
             (identical(other.custCode, custCode) ||
                 other.custCode == custCode) &&
@@ -408,7 +388,6 @@ class _$CartListModelImpl implements _CartListModel {
       quantity,
       rate,
       ammount,
-      orderQty,
       moq,
       custCode,
       netRate,
@@ -440,7 +419,6 @@ abstract class _CartListModel implements CartListModel {
           @JsonKey(name: "quantity") final String quantity,
           @JsonKey(name: "rate") final String rate,
           @JsonKey(name: "ammount") final String ammount,
-          @JsonKey(name: "order_qty") final String orderQty,
           @JsonKey(name: "moq") final String moq,
           @JsonKey(name: "cust_code") final String custCode,
           @JsonKey(name: "net_rate") final String netRate,
@@ -472,9 +450,6 @@ abstract class _CartListModel implements CartListModel {
   @override
   @JsonKey(name: "ammount")
   String get ammount;
-  @override
-  @JsonKey(name: "order_qty")
-  String get orderQty;
   @override
   @JsonKey(name: "moq")
   String get moq;

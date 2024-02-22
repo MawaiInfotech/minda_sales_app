@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:minda_sales/bloc/add_to_cart_bloc.dart';
-import 'package:minda_sales/bloc/addwishtlist_bloc.dart';
 import 'package:minda_sales/bloc/removewishlist_bloc.dart';
 import 'package:minda_sales/bloc/wishlist_view_bloc.dart';
 import 'package:minda_sales/model/wishlist_view_model.dart';
@@ -11,12 +10,9 @@ import 'package:minda_sales/state/wishlist_view_state.dart';
 import 'package:minda_sales/state/wl_employee_list_state.dart';
 import 'package:provider/provider.dart';
 
-import '../bloc/cart_employee_list_bloc.dart';
 import '../bloc/wl_employee_list_bloc.dart';
-import '../model/cart_employee_list_model.dart';
 import '../model/wl_employee_list_model.dart';
 import '../services/login_service.dart';
-import '../state/cart_employee_list_state.dart';
 import '../themes/app_colors.dart';
 import '../utils/screen_size_config.dart';
 
@@ -62,7 +58,7 @@ class _WishlistPageState extends State<WishlistPage> {
     userType = loginService.getCurrentUser!.userType!;
 
     wishlistViewBloc = WishlistViewBloc(wishlistService, loginService);
-    userType == "E" ?null: wishlistViewBloc.init(empCode);
+    userType == "E" ? null: wishlistViewBloc.init(empCode);
     removeWishlistBloc = RemoveWishlistBloc(wishlistService);
     wlEmployeeListBloc = WlEmployeeListBloc(wishlistService,loginService);
     wlEmployeeListBloc.init();
@@ -410,6 +406,8 @@ class _WishlistPageState extends State<WishlistPage> {
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message!, style: const TextStyle(color: Colors.white),)));
           wishlistViewBloc.init(custCode.value);
           wlEmployeeListBloc.init();
+          user.value= "Select User";
+          custCode.value = "";
         },
         failed: (model, message){
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
@@ -461,6 +459,8 @@ class _WishlistPageState extends State<WishlistPage> {
         success: (model, message){
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message!, style: const TextStyle(color: Colors.white),)));
           wishlistViewBloc.init(custCode.value);
+          user.value= "Select User";
+          custCode.value = "";
         },
         failed: (model, message){
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
@@ -511,7 +511,7 @@ class _WishlistPageState extends State<WishlistPage> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         _buildTitleText("Billing Price"),
-        _buildText("INR ${model[index].moq} + GST(per piece)"),
+        _buildText("INR ${model[index].main_price} + GST(per piece)"),
       ],
     );
   }

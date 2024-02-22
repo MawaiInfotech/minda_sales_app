@@ -77,9 +77,10 @@ class LocationService {
         throw ApiError.fromResponse(responseBody["message"]);
       }
     }catch(e){
-      print(e);
+     // print(e);
       _handleError(e);
     }
+    return null;
   }
 
   Future<CheckInOutModel?> getAttendanceList(String token,String userId) async {

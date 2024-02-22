@@ -56,7 +56,7 @@ class _CartPageState extends State<CartPage> {
     empCode = loginService.getCurrentUser!.userId!;
     userType = loginService.getCurrentUser!.userType!;
     cartBloc = CartBloc(productService);
-   userType == "E" ?null: cartBloc.init(token, empCode,empCode);
+   userType == "E" ? null: cartBloc.init(token, empCode,empCode);
     removeCartItemBloc = RemoveCartItemBloc(productService);
 
     cartEmployeeListBloc = CartEmployeeListBloc(productService);
@@ -316,12 +316,12 @@ class _CartPageState extends State<CartPage> {
 
   _buildImageRow(List<CartListModel> model,int index) {
     return SizedBox(
-      width: 100.dw,
-      height: 120.dw,
+      width: 120.dw,
+      height: 160.dw,
       child: Image.network(
         model[index].imagePath,
         alignment: Alignment.center,
-        fit: BoxFit.scaleDown,
+        fit: BoxFit.cover,
         //   height: 200.dw,
       ),
     );
@@ -331,53 +331,25 @@ class _CartPageState extends State<CartPage> {
     return Expanded(
       child: Column(
         children: [
-          Padding(
-            padding:  EdgeInsets.only(bottom: 6.0.dw),
-            child: Row(
-              children: [
-                Expanded(flex:2,child: _buildTitleText("Cart No")),
-                Expanded(flex:4,child: _buildText(model[index].cartNo.toString()))
-
-              ],
-            ),
-          ),
-          Padding(
-            padding:  EdgeInsets.only(bottom: 6.0.dw),
-            child: Row(
-              children: [
-                Expanded(flex:2,child: _buildTitleText("Desc")),
-                Expanded(flex:4,child: _buildText(model[index].description))
-              ],
-            ),
-          ),
-          Padding(
-            padding:  EdgeInsets.only(bottom: 6.0.dw),
-            child: Row(
-              children: [
-                Expanded(flex:2,child: _buildTitleText("MOQ")),
-                Expanded(flex:4,child: _buildText("${model[index].moq} (per box)"))
-              ],
-            ),
-          ),
-          Padding(
-            padding:  EdgeInsets.only(bottom: 6.0.dw),
-            child: Row(
-              children: [
-                Expanded(flex:2,child: _buildTitleText("Billing Price")),
-                Expanded(flex:4,child: _buildText("INR ${model[index].ammount} + GST(per piece)"))
-              ],
-            ),
-          ),
-          Padding(
-            padding:  EdgeInsets.only(bottom: 6.dw),
-            child: Row(
-              children: [
-                Expanded(flex:2,child: _buildTitleText("Piece")),
-                Expanded(flex:4,child: _buildText(model[index].orderQty))
-              ],
-            ),
-          ),
+          _buildDetailsRow("Cart No", model[index].cartNo.toString()),
+          _buildDetailsRow("Desc", model[index].description),
+          _buildDetailsRow("MOQ", "${model[index].moq} (per box)"),
+          _buildDetailsRow("Billing Price", "INR ${model[index].netRate} + GST(per piece)"),
+          _buildDetailsRow("Piece", model[index].quantity),
+          //_buildDetailsRow("Total Price", "INR ${model[index].ammount}"),
           _buildRemoveButton(model, index)
+        ],
+      ),
+    );
+  }
+
+  _buildDetailsRow(String text, String value){
+    return Padding(
+      padding:  EdgeInsets.only(bottom: 6.0.dw),
+      child: Row(
+        children: [
+          Expanded(flex:2,child: _buildTitleText(text)),
+          Expanded(flex:4,child: _buildText(value))
         ],
       ),
     );

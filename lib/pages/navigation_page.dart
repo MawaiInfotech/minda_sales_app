@@ -134,7 +134,6 @@ class _NavigationPageState extends State<NavigationPage> {
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
     pageController = PageController(initialPage: pageIndex);
     final homePageService = Provider.of<HomePageService>(context, listen: false);

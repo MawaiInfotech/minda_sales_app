@@ -12,7 +12,6 @@ import 'package:minda_sales/widgets/app_top_bar.dart';
 import 'package:provider/provider.dart';
 
 import '../model/order_details_list_model.dart';
-import '../routes/app_routes.dart';
 import '../themes/app_colors.dart';
 
 class OrderDetailsPage extends StatefulWidget {
@@ -341,7 +340,7 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
 
               children: <TextSpan>[
                 TextSpan(text: "Disclaimer",style: TextStyle(fontWeight: FontWeight.bold,color: AppColors.red,fontSize: 12.dw)),
-                TextSpan(text: ' : Prices & the availability of products are subject to change at the time of Invoicing. Management reserves the right to accept and exicute any order.',
+                TextSpan(text: ' : Prices & the availability of products are subject to change at the time of Invoicing. Management reserves the right to accept and execute any order.',
                     style: TextStyle(color: AppColors.red,fontSize: 12.dw)),
 
               ],

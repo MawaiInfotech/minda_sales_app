@@ -92,7 +92,7 @@ class _LoginPageState extends State<LoginPage> {
       child: Container(
         width: ScreenSizeConfig.getFullWidth,
         height: MediaQuery.of(context).size.height*1,
-        decoration: BoxDecoration(
+        decoration: const BoxDecoration(
           image: DecorationImage(
             image: AssetImage("assets/images/Red_Ground_2.jpg"),
             fit: BoxFit.cover
@@ -214,8 +214,6 @@ class _LoginPageState extends State<LoginPage> {
             hintText: 'User Code',
             icon: Icons.person,
           ),
-         // buildTextField(Icons.person, 'Enter user code', false,userCodeController),
-          // SizedBox(height: 10.dh,),
           AppTextField(
             text: form.user_pass,
             isPassword: true,
@@ -223,25 +221,27 @@ class _LoginPageState extends State<LoginPage> {
             hintText: 'Password',
             icon: Icons.lock,
           ),
-         // buildTextField(Icons.lock_outline, '********', true,passwordController),
           _buildRememberRow(form),
-          buildLoginButton(),
-         // SizedBox(height: 10.dw,),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text("New User? "),
-              TextButton(onPressed: (){
-                Navigator.pushNamed(context, AppRoutes.signUpPage);
-              }, child: Text("Sign Up"))
-            ],
-          )
+          _buildLoginButton(),
+          _buildSignupTextRow()
         ],
       ),
     );
   }
 
-  buildLoginButton() {
+  _buildSignupTextRow(){
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        const Text("New User? "),
+        TextButton(onPressed: (){
+          Navigator.pushNamed(context, AppRoutes.signUpPage);
+        }, child: const Text("Sign Up"))
+      ],
+    );
+  }
+
+  _buildLoginButton() {
     return Center(
       child: Container(
           height: 60.dw,

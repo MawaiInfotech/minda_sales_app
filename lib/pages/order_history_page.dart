@@ -151,7 +151,7 @@ class _OrderHistoryPageState extends State<OrderHistoryPage> {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         _buildText("Status", AppColors.black),
-        Image.asset("assets/images/pending.png", scale: 12.dw,)
+        Image.asset("assets/images/pending.png", scale: 15.dw,)
       ],
     );
   }

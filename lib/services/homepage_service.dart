@@ -69,9 +69,7 @@ class HomePageService {
   Future<String?> getFindLocation(Map<String, dynamic> data)async{
     const url = "${root}dashboard/locationfind";
     final body = data;
-    print(body);
     final response = await http.post(Uri.parse(url),body: json.encode(body), headers: headers);
-    print(response);
     try{
       final responseBody = json.decode(response.body);
       if(responseBody["status"] == true){
@@ -81,7 +79,6 @@ class HomePageService {
         throw ApiError.fromResponse(responseBody["message"]);
       }
     }catch(e){
-      print(e);
       _handleError(e);
     }
     return null;

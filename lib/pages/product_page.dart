@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:intl/intl.dart';
 import 'package:minda_sales/bloc/add_to_cart_bloc.dart';
 import 'package:minda_sales/bloc/addwishtlist_bloc.dart';
 import 'package:minda_sales/bloc/employee_list_bloc.dart';
@@ -8,7 +7,6 @@ import 'package:minda_sales/bloc/product_list_bloc.dart';
 import 'package:minda_sales/model/employee_list_model.dart';
 import 'package:minda_sales/services/product_service.dart';
 import 'package:minda_sales/services/wishlist_service.dart';
-import 'package:minda_sales/state/add_to_cart_state.dart';
 import 'package:minda_sales/state/employee_list_state.dart';
 import 'package:minda_sales/state/product_list_state.dart';
 import 'package:minda_sales/utils/screen_size_config.dart';

@@ -470,13 +470,10 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
         ),
         child: TextField(
           controller: purposeController,
-          style: TextStyle(
-              fontSize: 14.dw
-          ),
           decoration: InputDecoration(
               hintText: "Purpose of visit",
               hintStyle: TextStyle(
-                  fontSize: 14.dw
+                  fontSize: 15.dw
               ),
               border: InputBorder.none,
               contentPadding: EdgeInsets.symmetric(horizontal:10.dw)

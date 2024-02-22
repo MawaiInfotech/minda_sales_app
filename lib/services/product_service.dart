@@ -84,7 +84,6 @@ class ProductService {
         throw ApiError.fromResponse(responseBody["message"]);
       }
     }catch(e){
-      print(e);
       _handleError(e);
     }
     return null;
@@ -130,7 +129,6 @@ class ProductService {
         throw ApiError.fromResponse(responseBody["message"]);
       }
     }catch(e){
-      print(e);
       _handleError(e);
     }
     return null;
@@ -183,9 +181,7 @@ class ProductService {
       "emp_code" : empCode,
       "cust_code" : custCode
     };
-     print(body);
     final response = await http.post(Uri.parse(url),body: json.encode(body), headers: headers);
-    print(response);
     try{
       final responseBody = json.decode(response.body);
       if(responseBody["status"] == true){
@@ -195,7 +191,6 @@ class ProductService {
         throw ApiError.fromResponse(responseBody["message"]);
       }
     }catch(e){
-      print(e);
       _handleError(e);
     }
     return null;

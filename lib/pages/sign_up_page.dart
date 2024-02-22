@@ -77,11 +77,11 @@ class _SignUpPageState extends State<SignUpPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppTopBar(),
+      appBar: const AppTopBar(),
       body: Container(
         width: ScreenSizeConfig.getFullWidth,
         height: MediaQuery.of(context).size.height*1,
-        decoration: BoxDecoration(
+        decoration: const BoxDecoration(
             image: DecorationImage(
                 image: AssetImage("assets/images/Red_Ground_2.jpg"),
                 fit: BoxFit.cover
@@ -92,13 +92,6 @@ class _SignUpPageState extends State<SignUpPage> {
     );
   }
 
-  _buildLogoImage(){
-    return  Image.asset(
-      "assets/images/mindaIcon.png",
-      alignment: Alignment.topCenter,
-      scale: 6,
-    );
-  }
 
 
     buildSignupSection() {
@@ -117,24 +110,10 @@ class _SignUpPageState extends State<SignUpPage> {
                 ),
               ]),
           child: Column(
-            //shrinkWrap: true,
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Padding(
-                padding:  EdgeInsets.only(bottom: 10.0.dw),
-                child: Align(
-                  alignment: Alignment.center,
-                  child: Text(
-                    'SIGNUP',
-                    style: TextStyle(
-                        fontSize: 20.dw,
-                        fontWeight: FontWeight.bold,
-                        color: AppColors.blue
-                    ),
-                  ),
-                ),
-              ),
+              _buildTopTitleText(),
               _buildTitleText("Name*"),
               _buildTextField(Icons.person, "Enter Name", false, nameController),
               SizedBox(height: 7.dh,),
@@ -166,6 +145,23 @@ class _SignUpPageState extends State<SignUpPage> {
 
               buildSubmitContainer()
             ],
+          ),
+        ),
+      );
+    }
+
+    _buildTopTitleText() {
+      return Padding(
+        padding:  EdgeInsets.only(bottom: 10.0.dw),
+        child: Align(
+          alignment: Alignment.center,
+          child: Text(
+            'SIGNUP',
+            style: TextStyle(
+                fontSize: 20.dw,
+                fontWeight: FontWeight.bold,
+                color: AppColors.blue
+            ),
           ),
         ),
       );
@@ -506,7 +502,7 @@ class _SignUpPageState extends State<SignUpPage> {
                     child: IconButton(
                       onPressed: () async {
                         if(pickedImage == null || pickedImage1 == null ){
-                          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("Please select images")));
+                          ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Please select images")));
                         }
                         else {
                           await signupBloc.init(nameController.text, phoneController.text, emailController.text, cityController.text, stateCode.value, pinCodeController.text, addressController.text, businessType.value, passwordController.text, pickedImage?.path ,pickedImage1?.path );
@@ -579,7 +575,7 @@ class _SignUpPageState extends State<SignUpPage> {
               Navigator.of(context).pop();
               // get image from camera
               getImageFromCamera(1);
-              print(pickedImage?.path ?? "");
+            //  print(pickedImage?.path ?? "");
             },
           ),
         ],
@@ -620,7 +616,7 @@ class _SignUpPageState extends State<SignUpPage> {
 class SearchableStateListNotifier extends ValueNotifier<List<StateCodeModel>> {
   SearchableStateListNotifier(super.value) {
     initialValue = value;
-    print("INITIAL VALUE WAS $value");
+  //  print("INITIAL VALUE WAS $value");
   }
 
   late List<StateCodeModel> initialValue;

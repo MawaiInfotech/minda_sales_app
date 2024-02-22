@@ -77,39 +77,46 @@ class _HolidayPageState extends State<HolidayPage> {
           child:  Card(
             child: Row(
               children: [
-                Container(
-                    width: 3.dw,
-                    height: 70.dw,
-                    color:AppColors.blue
-                ),
-                Padding(
-                  padding:  EdgeInsets.all(8.0.dw),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Row(
-                        children: [
-                          _buildHeadingText("Date :  "),
-                          _buildText(model[index].holidayDate)
-                        ],
-                      ),
-                      Row(
-                        children: [
-                          _buildHeadingText("Name :  "),
-                          _buildText(model[index].name)
-                        ],
-                      ),
-
-                    ],
-                  ),
-                )
+                _buildColorContainer(),
+                _buildDateNameContainer(model, index),
               ],
             ),
           ),
         );
       },
+    );
+  }
+  _buildColorContainer(){
+    return Container(
+        width: 3.dw,
+        height: 70.dw,
+        color:AppColors.blue
+    );
+  }
+
+  _buildDateNameContainer(List<HolidayModel> model, int index){
+    return Padding(
+      padding:  EdgeInsets.all(8.0.dw),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Row(
+            children: [
+              _buildHeadingText("Date :  "),
+              _buildText(model[index].holidayDate)
+            ],
+          ),
+          Row(
+            children: [
+              _buildHeadingText("Name :  "),
+              _buildText(model[index].name)
+            ],
+          ),
+
+        ],
+      ),
     );
   }
 

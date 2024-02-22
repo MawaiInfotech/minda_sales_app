@@ -8,7 +8,6 @@ import 'package:image_picker/image_picker.dart';
 import 'package:minda_sales/bloc/feedback_user_type_bloc.dart';
 import 'package:minda_sales/bloc/submit_feedback_bloc.dart';
 import 'package:minda_sales/model/feedback_user_type_model.dart';
-import 'package:minda_sales/prefbox.dart';
 import 'package:minda_sales/services/feedback_service.dart';
 import 'package:minda_sales/services/locartion_service.dart';
 import 'package:minda_sales/services/login_service.dart';
@@ -18,7 +17,6 @@ import 'package:minda_sales/widgets/app_top_bar.dart';
 import 'package:provider/provider.dart';
 
 import '../bloc/feedback_user_list.dart';
-import '../bloc/location_employee_list_bloc.dart';
 import '../model/employee_list_model.dart';
 import '../state/employee_list_state.dart';
 import '../themes/app_colors.dart';
@@ -82,6 +80,7 @@ class _FeedbackPageState extends State<FeedbackPage> {
     subCustCode.value ="";
     nameController.clear();
     feedbackController.clear();
+
   }
 
 
@@ -718,6 +717,12 @@ class _FeedbackPageState extends State<FeedbackPage> {
                 ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message ?? "Something")));
                 clear();
                 Navigator.pop(context);
+               //  setState(() {
+               //    pickedImage = null;
+               //    pickedImage1 = null;
+               //    pickedImage2 = null;
+               //    pickedImage3 = null;
+               //  });
               },
               failed: (_, message) {
                 ScaffoldMessenger.of(context)

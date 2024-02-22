@@ -533,7 +533,6 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
                   _buildCardRow("Complain Id", model[index].token),
                   _buildCardRow("Name", model[index].name),
                   _buildCardRow("Remark", model[index].remark),
-                  //  _buildCardRow("Mobile", model[index].),
                   _buildCardRow("Status", model[index].status),
                   _buildCardRow("Date", model[index].date),
                   _buildImageRow("Image",model,index),

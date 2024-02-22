@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:minda_sales/bloc/forget_password_bloc.dart';
@@ -9,7 +8,6 @@ import 'package:minda_sales/state/forget_password_state.dart';
 import 'package:minda_sales/state/otp_verify_state.dart';
 import 'package:provider/provider.dart';
 
-import '../routes/app_routes.dart';
 import '../themes/app_colors.dart';
 import '../utils/screen_size_config.dart';
 
@@ -31,11 +29,9 @@ class _ForgetPasswordPageState extends State<ForgetPasswordPage> {
 
   late OtpVerifyBloc otpVerifyBloc;
 
-  bool isSent = false;
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
     forgetPasswordService = Provider.of<ForgetPasswordService>(context, listen: false);
     forgetPasswordBloc = ForgetPasswordBloc(forgetPasswordService);
@@ -140,9 +136,6 @@ class _ForgetPasswordPageState extends State<ForgetPasswordPage> {
           state.maybeWhen(
               success: (_, message) {
                 ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message ?? "Something")));
-                // setState(() {
-                //   isSent = true;
-                // });
               },
               failed: (_, message) {
                 ScaffoldMessenger.of(context)

@@ -219,7 +219,7 @@ class _HomePageState extends State<HomePage> {
   _buildBottomImage(List<BannerModel> banner){
     return InkWell(
       onTap: (){
-      //  Navigator.pushNamed(context, AppRoutes.videoPlayPage);
+        Navigator.pushNamed(context, AppRoutes.videoPlayPage);
       },
       child: Container(
         padding: EdgeInsets.all(20.dw),

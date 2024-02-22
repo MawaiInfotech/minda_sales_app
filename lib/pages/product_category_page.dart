@@ -6,7 +6,6 @@ import 'package:minda_sales/bloc/sub_category_bloc.dart';
 import 'package:minda_sales/model/category_model.dart';
 import 'package:minda_sales/model/sub_category_model.dart';
 import 'package:minda_sales/pages/product_page.dart';
-import 'package:minda_sales/routes/app_routes.dart';
 import 'package:minda_sales/services/login_service.dart';
 import 'package:minda_sales/services/product_service.dart';
 import 'package:minda_sales/state/category_state.dart';

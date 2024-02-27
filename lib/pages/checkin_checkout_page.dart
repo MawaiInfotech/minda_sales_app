@@ -506,7 +506,7 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
         child: TextField(
           controller: siteNameController,
           style: TextStyle(
-              fontSize: 14.dw
+              fontSize: 18.dw
           ),
           decoration: InputDecoration(
               hintText: "Site Name",

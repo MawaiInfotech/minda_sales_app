@@ -148,7 +148,6 @@ class _NavigationPageState extends State<NavigationPage> {
 
   @override
   void dispose() {
-    // TODO: implement dispose
     pageController.dispose();
     super.dispose();
   }
@@ -227,22 +226,40 @@ class _NavigationPageState extends State<NavigationPage> {
         builder: (context) {
           return AlertDialog(
             title: const Text("Confirm"),
-            content: const Text("Do you want to exit the App"),
+            content: const Text("Do you want to exit the App ?"),
             actions: [
-              ElevatedButton(
-                  onPressed: () {
-
-                    Navigator.of(context).pop();
-                  },
-                  child: const Text("No")),
-              ElevatedButton(
-                  onPressed: () {
-                    //exit(0);
-                    // SystemNavigator.pop();
-                   _applyLogout();
-                    //Navigator.of(context).pop(true);
-                  },
-                  child: const Text("Yes"))
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                  ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      padding: EdgeInsets.symmetric(horizontal: 40.dw),
+                      backgroundColor: AppColors.red,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(30.dw),
+                      )
+                    ),
+                      onPressed: () {
+                        Navigator.of(context).pop();
+                      },
+                      child: const Text("No")),
+                  ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                          padding: EdgeInsets.symmetric(horizontal: 40.dw),
+                          backgroundColor: AppColors.blue,
+                          shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(30.dw)
+                          )
+                      ),
+                      onPressed: () {
+                        //exit(0);
+                        // SystemNavigator.pop();
+                       _applyLogout();
+                        //Navigator.of(context).pop(true);
+                      },
+                      child: const Text("Yes")),
+                ],
+              )
             ],
           );
         }) ??
@@ -250,7 +267,6 @@ class _NavigationPageState extends State<NavigationPage> {
   }
 
   _applyLogout() async {
-
     await logoutBloc.init();
     final state= logoutBloc.state;
     state.maybeWhen(

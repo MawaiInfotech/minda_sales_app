@@ -420,7 +420,7 @@ class _CartPageState extends State<CartPage> {
             Text("Total(INR): ",style: TextStyle(fontSize: 13.dw),),
              Text(model.totalAmount,style:  TextStyle(fontWeight: FontWeight.w600,fontSize: 15.dw),),
           ],),
-           Align(alignment:Alignment.centerRight,child: Text("*Excluding GST",style: TextStyle(color: AppColors.red,fontSize: 12.dw),)),
+          Align(alignment:Alignment.centerRight,child: Text("*Excluding GST",style: TextStyle(color: AppColors.red,fontSize: 12.dw),)),
           RichText(
             text:   TextSpan(
 

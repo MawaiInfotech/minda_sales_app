@@ -253,7 +253,7 @@ class _LocationDetailsPageState extends State<LocationDetailsPage> {
               children: [
 
                 _buildCardRow("By Emp", empCode + " - " + empName),
-                _buildCardRow("Customer", model[index].name),
+                _buildCardRow("Customer", model[index].name.isEmpty ? model[index].cust_name_ns : model[index].name),
                 _buildCardRow("Cust. Type", model[index].custType),
                 _buildCardRow("Remark", model[index].remark),
                 _buildCardRow("Remark Type", model[index].remarkType),

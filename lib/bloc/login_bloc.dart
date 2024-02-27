@@ -55,9 +55,9 @@ class LoginPageBloc extends Cubit<LoginState>{
 
     final errors = <String, String?>{};
 
-    if(form.userId!.isEmpty){
+    if(form.userId.isEmpty){
       errors['User Code'] = 'User Code can\'t be empty';
-    }if(form.user_pass!.isEmpty){
+    }if(form.user_pass.isEmpty){
       errors['password'] = 'Password can\'t be empty';
     }
     //emit(LoginState.content(form.copyWith(errors: errors)));

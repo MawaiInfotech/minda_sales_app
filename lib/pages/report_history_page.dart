@@ -291,12 +291,10 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
                 _buildStatusRow(),
                 _buildCardRow("Date", model[index].officePunch),
                 _buildCardRow("Ticket No.", model[index].appId.toString()),
-                _buildCardRow("Customer", model[index].name),
-              //  _buildCardRow("Mobile", model[index].),
+                _buildCardRow("Customer",model[index].name.isEmpty ? model[index].cust_name_ns : model[index].name),
                 _buildCardRow("Type", model[index].punchTypeMain),
                 _buildCardRow("Remark", model[index].remark),
                 _buildCardRow("Remark type", model[index].remarkType),
-              //  _buildCardRow("Market/Route", model[index].),
                 _buildCardRow("Location", model[index].address),
                 _buildImageRow("Image",model,index),
                 SizedBox(height: 10.dh,)
@@ -336,7 +334,6 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
 
   _buildImage(List<ReportHistoryModel> model,int index){
     return Row(
-
       children: [
         Image.network(model[index].imagePath,height: 50.dw,width: 50.dw,),
         // SizedBox(width: 50.dw,),

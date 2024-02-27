@@ -11,5 +11,5 @@ class LoginState with _$LoginState{
   const factory LoginState.success(LoginForm loginModel) = _Success;
   const factory LoginState.failed(LoginForm loginModel, String message) = _Failed;
 
-  factory LoginState.initial() => LoginState.content(LoginForm());
+  factory LoginState.initial() => const LoginState.content(LoginForm());
 }

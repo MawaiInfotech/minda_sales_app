@@ -300,7 +300,6 @@ class _LoginPageState extends State<LoginPage> {
         controller: controller,
         obscureText: isPassword,
         decoration: InputDecoration(
-
             enabledBorder: _border(),
             focusedBorder: _border(),
             contentPadding:  EdgeInsets.all(10.dw),

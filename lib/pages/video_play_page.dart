@@ -116,7 +116,6 @@ class _VideoPlayPageState extends State<VideoPlayPage> {
                     ),
                     Text(
                       " / 00:${_controller.value.duration.inSeconds.toString()}",
-                    //  style: R.styles.titleTextStyleW500S16,
                     ),
                     const Spacer(),
                     //render Volume button

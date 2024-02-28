@@ -14,7 +14,6 @@ class ForgetPasswordService{
     final body = {
       "user_id" : userId
     };
-    // print(body);
     final response = await http.post(Uri.parse(url),body: json.encode(body), headers: headers);
     try{
       final responseBody = json.decode(response.body);
@@ -25,12 +24,9 @@ class ForgetPasswordService{
         throw ApiError.fromResponse(responseBody["message"]);
       }
     }catch(e){
-      print(e);
       _handleError(e);
     }
     return null;
-    // return const ApplyBiddingModel();
-
   }
 
   Future<String?> otpVerify(String userId,String otp)async{
@@ -39,7 +35,6 @@ class ForgetPasswordService{
       "user_id" : userId,
       "otp" : otp
     };
-    // print(body);
     final response = await http.post(Uri.parse(url),body: json.encode(body), headers: headers);
     try{
       final responseBody = json.decode(response.body);
@@ -50,12 +45,9 @@ class ForgetPasswordService{
         throw ApiError.fromResponse(responseBody["message"]);
       }
     }catch(e){
-      print(e);
       _handleError(e);
     }
     return null;
-    // return const ApplyBiddingModel();
-
   }
 
   Future<String?> updatePassword(String userId,String password, String confPassword)async{
@@ -65,23 +57,18 @@ class ForgetPasswordService{
       "newpassword" : password,
       "conpassword" : confPassword
     };
-    // print(body);
     final response = await http.post(Uri.parse(url),body: json.encode(body), headers: headers);
     try{
       final responseBody = json.decode(response.body);
       if(responseBody["status"] == true){
-
         return responseBody["message"];
       }else{
         throw ApiError.fromResponse(responseBody["message"]);
       }
     }catch(e){
-      print(e);
       _handleError(e);
     }
     return null;
-    // return const ApplyBiddingModel();
-
   }
 
   _handleError(var e) {

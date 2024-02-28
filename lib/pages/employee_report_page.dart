@@ -144,7 +144,7 @@ class _EmployeeReportPageState extends State<EmployeeReportPage> {
         maxLines: 4,
         overflow: TextOverflow.ellipsis,
         style: TextStyle(
-            fontSize: 16.dw, fontWeight: FontWeight.w600, color: color),
+            fontSize: 14.dw, fontWeight: FontWeight.w600, color: color),
       ),
     );
   }

@@ -9,7 +9,6 @@ import 'package:minda_sales/bloc/location_employee_list_bloc.dart';
 import 'package:minda_sales/bloc/remark_type_bloc.dart';
 import 'package:minda_sales/model/checkinout_model.dart';
 import 'package:minda_sales/model/remark_type_model.dart';
-import 'package:minda_sales/routes/app_routes.dart';
 import 'package:minda_sales/services/locartion_service.dart';
 import 'package:minda_sales/services/login_service.dart';
 import 'package:minda_sales/state/checkinout_state.dart';

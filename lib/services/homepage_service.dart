@@ -21,7 +21,6 @@ class HomePageService {
       final responseBody = json.decode(response.body);
       return DashboardModel.fromJson(responseBody);
     } catch (e) {
-      print(e);
       _handleError(e);
     }
     return null;
@@ -88,7 +87,7 @@ class HomePageService {
   //pop data
 
   Future<List<PopUpModel>> getPopupData() async {
-    final url = '${root}product/popdata';
+    const url = '${root}product/popdata';
     try {
       final response = await http.get(Uri.parse(url), headers: headers);
       final responseBody = json.decode(response.body);
@@ -97,7 +96,6 @@ class HomePageService {
         return itemList.map((e) => PopUpModel.fromJson(e)).toList();
       }
     } catch (e) {
-      print(e);
       _handleError(e);
     }
     return [];

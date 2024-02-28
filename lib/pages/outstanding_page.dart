@@ -37,22 +37,19 @@ class _OutstandingPageState extends State<OutstandingPage> {
   }
 
   _buildBoldHeadingText(String title){
-    return Padding(
-      padding: EdgeInsets.symmetric(vertical: 8.dw, horizontal: 8.dw),
-      child: Container(
-        width: ScreenSizeConfig.getFullWidth,
-        decoration:BoxDecoration(gradient: LinearGradient(
-            begin: Alignment.bottomLeft,
-            end: Alignment.topRight,
-            colors: [
-              AppColors.blue,
-              AppColors.orangeShade300
-            ])),
-        child: Padding(
-          padding: EdgeInsets.all(8.0.dw),
-          child: Text(title,
-            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20.dw),
-          ),
+    return Container(
+      width: ScreenSizeConfig.getFullWidth,
+      decoration:BoxDecoration(gradient: LinearGradient(
+          begin: Alignment.bottomLeft,
+          end: Alignment.topRight,
+          colors: [
+            AppColors.blue,
+            AppColors.orangeShade300
+          ])),
+      child: Padding(
+        padding: EdgeInsets.all(8.0.dw),
+        child: Text(title,
+          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20.dw),
         ),
       ),
     );
@@ -102,18 +99,12 @@ class _OutstandingPageState extends State<OutstandingPage> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // _buildHeadingText("Product Code",),
-              // _buildHeadingText("Product Name",),
               _buildOrderIdRow(),
-              SizedBox(
-                height: 10.dh,
-              ),
+              const Divider(),
               _buildPendingQtyRow(),
-              SizedBox(
-                height: 10.dw,
-              ),
+              const Divider(),
               _buildCurrentShipmentRow(),
-              SizedBox(height: 10.dw,),
+              const Divider(),
               _buildAddressRow()
             ],
           ),
@@ -122,74 +113,95 @@ class _OutstandingPageState extends State<OutstandingPage> {
 
 
   _buildOrderIdRow() {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _buildTitleText("Order Id"),
-            _buildText("754W6327D327")
-          ],
-        ),
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.end,
-          children: [
-            _buildTitleText("Price"),
-            _buildText("₹ 8300.00")
-          ],
-        ),
-      ],
+    return IntrinsicHeight(
+      child: Row(
+       // mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                _buildTitleText("Order Id"),
+                _buildText("754W6327D327")
+              ],
+            ),
+          ),
+          const VerticalDivider(),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                _buildTitleText("Price"),
+                _buildText("₹ 8300.00")
+              ],
+            ),
+          ),
+
+        ],
+      ),
     );
   }
 
   _buildPendingQtyRow() {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _buildTitleText("Qty ordered"),
-            _buildText("10"),
-          ],
-        ),
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.end,
-          children: [
-            _buildTitleText("Qty Remaining"),
-            _buildText("4")
-          ],
-        ),
-      ],
+    return IntrinsicHeight(
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                _buildTitleText("Qty ordered"),
+                _buildText("10"),
+              ],
+            ),
+          ),
+          const VerticalDivider(),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                _buildTitleText("Qty Remaining"),
+                _buildText("4")
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 
   _buildCurrentShipmentRow() {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _buildTitleText("Current Shipment"),
-           _buildText("6")
-          ],
-        ),
-        Column(
-          mainAxisAlignment: MainAxisAlignment.end,
+    return IntrinsicHeight(
+      child: Row(
         children: [
-          _buildTitleText("Order Date"),
-          _buildText("16-Oct-2023")
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                _buildTitleText("Current Shipment"),
+               _buildText("6")
+              ],
+            ),
+          ),
+          const VerticalDivider(),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              _buildTitleText("Order Date"),
+              _buildText("16-Oct-2023")
+            ],
+            ),
+          )
         ],
-        )
-      ],
+      ),
     );
   }
 
   _buildAddressRow() {
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.center,
+      mainAxisAlignment: MainAxisAlignment.center,
       children: [
         _buildTitleText("Ship to"),
         _buildText("Aman Lock House Tale Wali Gali Chowk Faizabad, Up, India Faizabad Uttar ")
@@ -211,7 +223,7 @@ class _OutstandingPageState extends State<OutstandingPage> {
     return  Text(text,style: TextStyle(
         fontSize: 13.dw,
         color: AppColors.black,
-        fontWeight: FontWeight.w500),);
+        fontWeight: FontWeight.w500),textAlign: TextAlign.center,);
   }
 
 

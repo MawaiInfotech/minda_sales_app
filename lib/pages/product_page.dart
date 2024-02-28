@@ -679,8 +679,7 @@ class _ProductPageState extends State<ProductPage> {
   _buildText(String text) {
     return Text(
       text,
-      style: TextStyle(
-          fontSize: 14.dw, color: AppColors.black, fontWeight: FontWeight.w500),
+      style: TextStyle(fontSize: 14.dw, color: AppColors.black, fontWeight: FontWeight.w500),
     );
   }
 
@@ -732,8 +731,7 @@ class SearchableListNotifier extends ValueNotifier<List<ProductListModel>> {
     if (query.isEmpty) {
       value = initialValue;
     } else {
-      value = initialValue
-          .where((e) => e.partNo.toLowerCase().startsWith(query)
+      value = initialValue.where((e) => e.partNo.toLowerCase().startsWith(query)
           || e.description.toLowerCase().startsWith(query))
           .toList();
     }

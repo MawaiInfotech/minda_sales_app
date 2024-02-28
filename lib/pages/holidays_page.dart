@@ -33,7 +33,7 @@ class _HolidayPageState extends State<HolidayPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppTopBar(),
+      appBar: const AppTopBar(),
       body: _buildBody(),
     );
   }

@@ -130,7 +130,6 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
     padding: EdgeInsets.all(10.dw),
     margin: EdgeInsets.all(10.dw),
       decoration: BoxDecoration(
-      //  color: const Color(0xffF6F1F1FF),
         borderRadius: BorderRadius.circular(10.dw)
       ),
       child: Column(

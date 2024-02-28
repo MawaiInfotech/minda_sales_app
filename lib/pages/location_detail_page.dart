@@ -251,7 +251,6 @@ class _LocationDetailsPageState extends State<LocationDetailsPage> {
               mainAxisAlignment: MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-
                 _buildCardRow("By Emp", empCode + " - " + empName),
                 _buildCardRow("Customer", model[index].name.isEmpty ? model[index].cust_name_ns : model[index].name),
                 _buildCardRow("Cust. Type", model[index].custType),
@@ -262,11 +261,6 @@ class _LocationDetailsPageState extends State<LocationDetailsPage> {
                 _buildCardRow("Date", model[index].officePunch),
                 _buildImageRow("Image",model, index),
                 SizedBox(height: 10.dw,)
-                // Divider(
-                //   height: 5.dh,
-                //   color: AppColors.black,
-                // ),
-
               ],
             ),
           ),
@@ -293,7 +287,6 @@ class _LocationDetailsPageState extends State<LocationDetailsPage> {
 
   _buildImage(List<LocationDetailsModel> model, int index){
     return Row(
-
       children: [
         Image.network(model[index].imagePath,height: 60.dw,width: 50.dw,),
         // SizedBox(width: 50.dw,),
@@ -308,10 +301,10 @@ class _LocationDetailsPageState extends State<LocationDetailsPage> {
       padding: EdgeInsets.all(3.0.dw),
       child: Text(
         title,
-        maxLines: 4,
+        maxLines: 2,
         overflow: TextOverflow.ellipsis,
         style: TextStyle(
-            fontSize: 16.dw, fontWeight: FontWeight.w600, color: color),
+            fontSize: 14.dw, fontWeight: FontWeight.w600, color: color),
       ),
     );
   }
@@ -324,7 +317,7 @@ class _LocationDetailsPageState extends State<LocationDetailsPage> {
         maxLines: 4,
         overflow: TextOverflow.ellipsis,
         style: TextStyle(
-            fontSize: 15.dw,color: color),
+            fontSize: 13.dw,color: color),
       ),
     );
   }

@@ -73,7 +73,7 @@ class _DisclaimerPageState extends State<DisclaimerPage> {
           const Divider(),
           _buildDiscPointRow("1. ", "You use any aspect of the service is your own risk."),
           _buildDiscPointRow("2. ", "Testimonial disclaimer is a statement that informs readers that the experience they’ll have when using your products or services may differ from."),
-          _buildDiscPointRow("3. ", "Your attorney advertising cannot contain false or misleading information that would deceive clients. Advertising must be based in fact, and shouldn’t promise specific results or make claims that would lead a client to have unreasonable expectations concerning a case’s outcome."),
+          _buildDiscPointRow("3. ", "Your attorney advertising cannot contain false or misleading information that would deceive clients. Advertising must be based in fact, and should’t promise specific results or make claims that would lead a client to have unreasonable expectations concerning a case’s outcome."),
           _buildDiscPointRow("4. ", "You use any aspect of the service is your own risk."),
           _buildDiscPointRow("5. ", "Testimonial disclaimer is a statement that informs readers that the experience they’ll have when using your products or services may differ from."),
         ],

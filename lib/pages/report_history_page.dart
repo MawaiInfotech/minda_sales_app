@@ -284,21 +284,24 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
           padding: EdgeInsets.symmetric(vertical: 10.dw, horizontal: 10.dw),
           child: Card(
             color: AppColors.grey.shade100,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                _buildStatusRow(),
-                _buildCardRow("Date", model[index].officePunch),
-                _buildCardRow("Ticket No.", model[index].appId.toString()),
-                _buildCardRow("Customer",model[index].name.isEmpty ? model[index].cust_name_ns : model[index].name),
-                _buildCardRow("Type", model[index].punchTypeMain),
-                _buildCardRow("Remark", model[index].remark),
-                _buildCardRow("Remark type", model[index].remarkType),
-                _buildCardRow("Location", model[index].address),
-                _buildImageRow("Image",model,index),
-                SizedBox(height: 10.dh,)
-              ],
+            child: Padding(
+              padding:  EdgeInsets.only(left: 10.0.dw,bottom: 10.dw,top: 10.dw),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _buildStatusRow(),
+                  _buildCardRow("Date", model[index].officePunch),
+                  _buildCardRow("Ticket No.", model[index].appId.toString()),
+                  _buildCardRow("Customer",model[index].name.isEmpty ? model[index].cust_name_ns : model[index].name),
+                  _buildCardRow("Type", model[index].punchTypeMain),
+                  _buildCardRow("Remark", model[index].remark),
+                  _buildCardRow("Remark type", model[index].remarkType),
+                  _buildCardRow("Location", model[index].address),
+                  _buildImageRow("Image",model,index),
+                 // SizedBox(height: 10.dh,)
+                ],
+              ),
             ),
           ),
         );
@@ -327,6 +330,7 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
     return Row(
       children: [
         _buildHeading(heading),
+        _buildColon(),
         _buildImage(model,index)
       ],
     );

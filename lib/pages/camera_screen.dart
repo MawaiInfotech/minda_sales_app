@@ -49,7 +49,6 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
       // Set and initialize the new camera
       onNewCameraSelected(cameras[1]);
     } else if(status.isDenied || status.isPermanentlyDenied || status.isRestricted){
-     // HelperUI.showCameraPermissionBottomSheet();
       log('Camera Permission: DENIED');
     }
   }
@@ -63,22 +62,19 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
     fileList.forEach((file) {
       if (file.path.contains('.jpg')) {
         allFileList.add(File(file.path));
-
         String name = file.path.split('/').last.split('.').first;
         fileNames.add({0: int.parse(name), 1: file.path.split('/').last});
       }
     });
 
     if (fileNames.isNotEmpty) {
-      final recentFile =
-      fileNames.reduce((curr, next) => curr[0] > next[0] ? curr : next);
+      final recentFile = fileNames.reduce((curr, next) => curr[0] > next[0] ? curr : next);
       String recentFileName = recentFile[1];
       if (recentFileName.contains('.mp4')) {
         _capturedImage = null;
       } else {
         _capturedImage = File('${directory.path}/$recentFileName');
       }
-
       setState(() {});
     }
   }
@@ -95,7 +91,7 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
       XFile file = await cameraController.takePicture();
       return file;
     } on CameraException catch (e) {
-      log('Error occured while taking picture: $e');
+      log('Error occurred while taking picture: $e');
       return null;
     }
   }
@@ -169,9 +165,6 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
     } else if (state == AppLifecycleState.inactive) {
       cameraController.dispose();
     } else if (state == AppLifecycleState.resumed) {
-      // if(controller!=null) {
-      //   onNewCameraSelected(cameraController.description);
-      // }
     }
   }
 

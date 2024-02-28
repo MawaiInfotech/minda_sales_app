@@ -2,13 +2,11 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:minda_sales/bloc/new_password_bloc.dart';
-import 'package:minda_sales/bloc/newletter_bloc.dart';
 import 'package:minda_sales/pages/login_page.dart';
 import 'package:minda_sales/services/forget_password_service.dart';
 import 'package:minda_sales/state/new_password_state.dart';
 import 'package:provider/provider.dart';
 
-import '../routes/app_routes.dart';
 import '../themes/app_colors.dart';
 import '../utils/screen_size_config.dart';
 

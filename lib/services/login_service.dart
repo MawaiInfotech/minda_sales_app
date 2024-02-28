@@ -44,6 +44,7 @@ class LoginService{
     } catch (e, trace) {
       _handleError(e);
     }
+    return null;
   }
 
 
@@ -63,6 +64,7 @@ class LoginService{
     } catch (e) {
       _handleError(e);
     }
+    return null;
   }
 
   Future<List<StateCodeModel>> getStateCode() async {
@@ -109,9 +111,7 @@ class LoginService{
     String img65 = base64Encode(bytes1);
     String type1 = getBase64FileExtension(img65);
 
-
     try{
-
       final body = {
         "token" : token,
         "ls_name" : name,
@@ -138,6 +138,7 @@ class LoginService{
     }catch(e){
       _handleError(e);
     }
+    return null;
   }
 
   Future<String?> logout(String token, String userId)async{
@@ -146,12 +147,10 @@ class LoginService{
       "token" : token,
       "user_id" : userId
     };
-    // print(body);
     final response = await http.post(Uri.parse(url),body: json.encode(body), headers: headers);
     try{
       final responseBody = json.decode(response.body);
       if(responseBody["status"] == true){
-
         return responseBody["message"];
       }else{
         throw ApiError.fromResponse(responseBody["message"]);

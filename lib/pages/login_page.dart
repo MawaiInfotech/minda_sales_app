@@ -181,8 +181,7 @@ class _LoginPageState extends State<LoginPage> {
                             color: AppColors.black.withOpacity(.3),
                             spreadRadius: 1.5.dw,
                             blurRadius: 10.dw,
-                          //  offset: const Offset(1, 2)
-                              ),
+                      ),
                     ]
                 ),
                 child: IconButton(

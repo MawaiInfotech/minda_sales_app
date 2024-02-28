@@ -102,7 +102,7 @@ class _PrivacyPolicyPageState extends State<PrivacyPolicyPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildHeadingText("Additional Policy"),
+          _buildHeadingText("Additional Policy "),
           _buildText("By visiting or taking action, you confirm that you are in agreement with and bound by the terms outlined below. These terms apply to the website, emails, or any other communication."),
         ],
       ),

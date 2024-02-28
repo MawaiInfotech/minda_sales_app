@@ -47,12 +47,7 @@ class LocationService {
     try{
 
       final location = await Geolocator.getCurrentPosition();
-      final results = await placemarkFromCoordinates(location.latitude, location.longitude);
-      if (results.isNotEmpty) {
-        final placemark = results.first;
-        print(placemark.toJson());
 
-      }
 
       final body = {
         "token" : token,
@@ -99,7 +94,6 @@ class LocationService {
     } catch (e) {
       _handleError(e);
     }
-    // return [];
     return const CheckInOutModel();
   }
 

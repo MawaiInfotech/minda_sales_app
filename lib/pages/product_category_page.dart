@@ -169,8 +169,7 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
                         }
                         else {
                           category = list[index].meaning;
-                          subCategoryBloc.init(
-                              token,userId ,list[index].controlCode);
+                          subCategoryBloc.init(token,userId ,list[index].controlCode);
                           _buildShowDialog(context);
                         }
                         //Navigator.pushNamed(context, AppRoutes.productDetailPage);

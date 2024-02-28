@@ -25,8 +25,6 @@ class WishlistPage extends StatefulWidget {
 
 class _WishlistPageState extends State<WishlistPage> {
 
-  List productName = ["A15001FLZ","A15001FFZ","A15001FLM","A15001FLY","A15001FLW","A15001FLX"];
-
   final List<TextEditingController> _controllers = [];
 
   late ProductService productService;
@@ -56,7 +54,6 @@ class _WishlistPageState extends State<WishlistPage> {
     token = loginService.getCurrentUser!.token!;
     empCode = loginService.getCurrentUser!.userId!;
     userType = loginService.getCurrentUser!.userType!;
-
     wishlistViewBloc = WishlistViewBloc(wishlistService, loginService);
     userType == "E" ? null: wishlistViewBloc.init(empCode);
     removeWishlistBloc = RemoveWishlistBloc(wishlistService);
@@ -68,7 +65,6 @@ class _WishlistPageState extends State<WishlistPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-
       body: _buildBody()
     );
   }

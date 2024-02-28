@@ -165,7 +165,6 @@ class FeedbackService{
       "image3" : "data:image/$type2;base64,$img66",
       "image4" : "data:image/$type3;base64,$img67"
     };
-    // print(body);
     final response = await http.post(Uri.parse(url),body: json.encode(body), headers: headers);
     try{
       final responseBody = json.decode(response.body);

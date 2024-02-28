@@ -12,7 +12,6 @@ import 'package:minda_sales/state/cart_employee_list_state.dart';
 import 'package:minda_sales/state/cart_state.dart';
 import 'package:provider/provider.dart';
 
-import '../routes/app_routes.dart';
 import '../services/login_service.dart';
 import '../themes/app_colors.dart';
 import '../utils/screen_size_config.dart';
@@ -25,8 +24,6 @@ class CartPage extends StatefulWidget {
 }
 
 class _CartPageState extends State<CartPage> {
-
- // List partNumber = <String>["CO1557PKA","CO1557PKB","CO1557PKC","CO1557PKD","CO1557PKE",];
 
   late ProductService productService;
 
@@ -45,8 +42,6 @@ class _CartPageState extends State<CartPage> {
   ValueNotifier<String> user = ValueNotifier("Select User");
   ValueNotifier<String> custCode = ValueNotifier("");
 
-
-
   @override
   void initState() {
     super.initState();
@@ -56,9 +51,8 @@ class _CartPageState extends State<CartPage> {
     empCode = loginService.getCurrentUser!.userId!;
     userType = loginService.getCurrentUser!.userType!;
     cartBloc = CartBloc(productService);
-   userType == "E" ? null: cartBloc.init(token, empCode,empCode);
+    userType == "E" ? null: cartBloc.init(token, empCode,empCode);
     removeCartItemBloc = RemoveCartItemBloc(productService);
-
     cartEmployeeListBloc = CartEmployeeListBloc(productService);
     cartEmployeeListBloc.init(token, empCode);
     orderConfirmBloc = OrderConfirmBloc(productService);

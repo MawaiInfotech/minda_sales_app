@@ -158,29 +158,4 @@ class _ProfilePageState extends State<ProfilePage> {
   }
 
 
-  _buildButton(){
-    return Container(
-      height: 100.dh,
-   //   width: double.infinity,
-      padding:  EdgeInsets.all(10.dw),
-      child:SliderButton(
-        width: double.infinity,
-        height: 90.dw,
-        buttonColor: AppColors.blue,
-
-
-        action: () {},
-
-        label: Text(
-      "Slide to day end",
-      style: TextStyle(
-          color: AppColors.black, fontWeight: FontWeight.w500, fontSize: 20.dw),
-        ),
-          alignLabel: const Alignment(0.2, 0),
-        icon: Icon(Icons.power_settings_new,size: 40.dw,color: AppColors.white,)
-
-
-      ),
-    );
-  }
 }

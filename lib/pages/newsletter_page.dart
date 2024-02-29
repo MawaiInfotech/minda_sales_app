@@ -82,7 +82,7 @@ class _NewsletterPageState extends State<NewsletterPage> {
 
   _buildHeadingText(String title){
     return Padding(
-      padding: EdgeInsets.symmetric(vertical: 8.dw, horizontal: 8.dw),
+      padding: EdgeInsets.symmetric(vertical: 8.dw,),
       child: Container(
         width: ScreenSizeConfig.getFullWidth,
         decoration:BoxDecoration(gradient: LinearGradient(

@@ -104,7 +104,7 @@ class _CartPageState extends State<CartPage> {
 
   _buildHeadingMainText(String title){
     return Padding(
-      padding: EdgeInsets.symmetric(vertical: 8.dw, horizontal: 8.dw),
+      padding: EdgeInsets.symmetric(vertical: 8.dw,),
       child: Container(
         width: ScreenSizeConfig.getFullWidth,
         decoration:BoxDecoration(gradient: LinearGradient(
@@ -384,20 +384,23 @@ class _CartPageState extends State<CartPage> {
     await removeCartItemBloc.init(token, empCode, model[index].cartNo.toString());
     final state= removeCartItemBloc.state;
     state.maybeWhen(
-        success: (model, message){
+        success: (removeModel, message){
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message!, style: const TextStyle(color: Colors.white),)));
-        },
-        failed: (model, message){
+          cartBloc.init(token,empCode, userType == "E" ? custCode.value : empCode);
+          if(model.length == 1) {
+            user.value = "Select User";
+            custCode.value = "";
+            cartEmployeeListBloc.init(token, empCode);
+          }
+          },
+        failed: (removeModel, message){
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
         },
         orElse: (){
 
         });
-    cartBloc.init(
-        token,empCode,
-        userType == "E" ? custCode.value : empCode
-    );
-    cartEmployeeListBloc.init(token, empCode);
+
+
   }
 
 

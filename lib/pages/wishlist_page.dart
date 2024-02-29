@@ -108,7 +108,7 @@ class _WishlistPageState extends State<WishlistPage> {
 
   _buildHeadingMainText(String title){
     return Padding(
-      padding: EdgeInsets.symmetric(vertical: 8.dw, horizontal: 8.dw),
+      padding: EdgeInsets.symmetric(vertical: 8.dw, ),
       child: Container(
         width: ScreenSizeConfig.getFullWidth,
         decoration:BoxDecoration(gradient: LinearGradient(
@@ -163,7 +163,6 @@ class _WishlistPageState extends State<WishlistPage> {
                 colors: [AppColors.blue, AppColors.orangeShade300])),
         child: Container(
           alignment: Alignment.centerLeft,
-          // height: 60.dh,
           padding: EdgeInsets.all(10.dw),
           width: double.infinity,
           decoration: BoxDecoration(
@@ -289,7 +288,12 @@ class _WishlistPageState extends State<WishlistPage> {
           gradient: LinearGradient(
               begin: Alignment.bottomLeft,
               end: Alignment.topRight,
-              colors: [AppColors.blue, AppColors.orangeShade300])),
+              colors: [
+                AppColors.blue,
+                AppColors.orangeShade300
+              ]
+          ),
+      ),
       child: Container(
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(5.dw), color: AppColors.white),
@@ -345,8 +349,6 @@ class _WishlistPageState extends State<WishlistPage> {
               SizedBox(
                 height: 10.dh,
               ),
-              // _buildMoqRow(model,index),
-              // SizedBox(height: 10.dw,),
               _buildPriceRow(model, index),
               SizedBox(
                 height: 10.dw,
@@ -389,10 +391,10 @@ class _WishlistPageState extends State<WishlistPage> {
     );
   }
 
-  _removeFromWishList(List<WishlistViewModel> model,int index) async {
+  _removeFromWishList(List<WishlistViewModel> wlModel,int index) async {
     final data = {
       "token" : token,
-      "wish_id" : model[index].id
+      "wish_id" :wlModel[index].id
     };
     await removeWishlistBloc.init(data);
    // _controllers[index].clear();
@@ -402,8 +404,10 @@ class _WishlistPageState extends State<WishlistPage> {
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message!, style: const TextStyle(color: Colors.white),)));
           wishlistViewBloc.init(userType == "E" ? custCode.value : empCode);
           wlEmployeeListBloc.init();
-          user.value= "Select User";
-          custCode.value = "";
+          if(wlModel.length == 1) {
+            user.value = "Select User";
+            custCode.value = "";
+          }
         },
         failed: (model, message){
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
@@ -420,7 +424,6 @@ class _WishlistPageState extends State<WishlistPage> {
           onPressed: ()  {
             if(_controllers[index].text.isEmpty){
               ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Please Enter Quantity !", style: TextStyle(color: Colors.white),)));
-
             }
             else if((int.parse(_controllers[index].text) % int.parse(model[index].moq)) == 0){
               _applyAddToCart(model,index);
@@ -428,7 +431,6 @@ class _WishlistPageState extends State<WishlistPage> {
             else{
               ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Quantity should be multiple of moq ", style: TextStyle(color: Colors.white),)));
             }
-
           },
           style: ElevatedButton.styleFrom(backgroundColor: Colors.orange),
           child: const Text("Add To Cart")),
@@ -452,11 +454,14 @@ class _WishlistPageState extends State<WishlistPage> {
     _controllers[index].clear();
     final state= addToCartBloc.state;
     state.maybeWhen(
-        success: (model, message){
+        success: (cartModel, message){
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message!, style: const TextStyle(color: Colors.white),)));
           wishlistViewBloc.init(userType == "E" ? custCode.value : empCode);
-          user.value= "Select User";
-          custCode.value = "";
+          if(model.length == 1) {
+            user.value = "Select User";
+            custCode.value = "";
+            wlEmployeeListBloc.init();
+          }
         },
         failed: (model, message){
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));

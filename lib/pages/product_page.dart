@@ -1,3 +1,5 @@
+
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:minda_sales/bloc/add_to_cart_bloc.dart';
@@ -28,6 +30,8 @@ class ProductPage extends StatefulWidget {
 
 class _ProductPageState extends State<ProductPage> {
   final List<TextEditingController> _controllers = [];
+
+  List<bool> isWishlisted = [];
 
   final scaffoldKey = GlobalKey<ScaffoldState>();
 
@@ -75,9 +79,6 @@ class _ProductPageState extends State<ProductPage> {
 
   ValueNotifier<String> user = ValueNotifier("Select User");
   ValueNotifier<String> custCode = ValueNotifier("");
-
-
-  bool isWishList = false;
 
   void onPressed(Map button) {
     setState(() {
@@ -161,6 +162,7 @@ class _ProductPageState extends State<ProductPage> {
                   shrinkWrap: true,
                   itemBuilder: (BuildContext context, int index) {
                     _controllers.add(TextEditingController());
+                    isWishlisted.add(false);
                     return _buildCard(list, index);
                   },
                 );
@@ -172,7 +174,7 @@ class _ProductPageState extends State<ProductPage> {
 
   _buildBoldHeadingText(String title) {
     return Padding(
-      padding: EdgeInsets.symmetric(vertical: 8.dw, horizontal: 8.dw),
+      padding: EdgeInsets.symmetric(vertical: 8.dw,),
       child: Container(
         width: ScreenSizeConfig.getFullWidth,
         decoration: BoxDecoration(
@@ -536,13 +538,13 @@ class _ProductPageState extends State<ProductPage> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Icon(
-                model[index].wishlistStatus? Icons.favorite :Icons.favorite_border,
-                color: model[index].wishlistStatus ? AppColors.red : AppColors.black,
+                isWishlisted[index] ? Icons.favorite :(model[index].wishlistStatus? Icons.favorite :Icons.favorite_border),
+                color: isWishlisted[index] ? AppColors.red : (model[index].wishlistStatus ? AppColors.red : AppColors.black),
                 size: 20.dw,
               ),
               Text(
-                model[index].wishlistStatus ? " WISHLISTED" : " WISHLIST",
-                style: TextStyle(color: model[index].wishlistStatus ? AppColors.red : AppColors.black, fontSize: 14.dw),
+                isWishlisted[index] ?" WISHLISTED" : (model[index].wishlistStatus ? " WISHLISTED" : " WISHLIST"),
+                style: TextStyle(color:isWishlisted[index] ? AppColors.red : (model[index].wishlistStatus ? AppColors.red : AppColors.black), fontSize: 14.dw),
               ),
             ],
           )),
@@ -561,6 +563,9 @@ class _ProductPageState extends State<ProductPage> {
     state.maybeWhen(
         success: (model, message){
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message!, style: const TextStyle(color: Colors.white),)));
+          setState(() {
+            isWishlisted[index] = true;
+          });
         },
         failed: (model, message){
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));

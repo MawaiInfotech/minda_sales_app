@@ -92,9 +92,9 @@ class _ContactUsPageState extends State<ContactUsPage> {
             children: [
               Image.asset("assets/images/location.png",scale: 25,),
               SizedBox(width: 10.dw,),
-              Flexible(child: Text("A-164 Sec 63, Mawai Infotech PVT LTD Noida 201012 UP",style: TextStyle(
+              Flexible(child: Text("A-164, Sec 63, Mawai Infotech PVT LTD Noida 201012 UP",style: TextStyle(
                   fontSize: 14.dw
-              ),))
+              ),),),
             ],
           ),
           SizedBox(width: 20.dw,),
@@ -130,7 +130,6 @@ class _ContactUsPageState extends State<ContactUsPage> {
           decoration: InputDecoration(
               hintText: hintText,
               hintStyle:  TextStyle(fontSize: 14.dw),
-
               contentPadding: EdgeInsets.symmetric(horizontal:10.dw),
               border: InputBorder.none
           ),
@@ -151,14 +150,14 @@ class _ContactUsPageState extends State<ContactUsPage> {
               end: Alignment.topRight,
               colors: [
                 AppColors.blue,
-                AppColors.orangeShade300
+                AppColors.orangeShade300,
               ])),
       child: Container(
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10.dw),
             color: AppColors.white
         ),
-        child:  TextField(
+        child: TextField(
           maxLines: 3,
           controller: messageController,
           decoration: InputDecoration(

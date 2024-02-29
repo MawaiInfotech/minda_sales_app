@@ -93,7 +93,7 @@ class _EditOrderPageState extends State<EditOrderPage> {
 
   _buildHeadingMainText(String title){
     return Padding(
-      padding: EdgeInsets.symmetric(vertical: 8.dw, horizontal: 8.dw),
+      padding: EdgeInsets.symmetric(vertical: 8.dw,),
       child: Container(
         width: ScreenSizeConfig.getFullWidth,
         decoration:BoxDecoration(gradient: LinearGradient(
@@ -128,11 +128,9 @@ class _EditOrderPageState extends State<EditOrderPage> {
               ])),
       child: Card(
         margin: EdgeInsets.all(1.5.dw),
-        //  color: AppColors.grey.shade200,
         child: Padding(
           padding: EdgeInsets.symmetric(vertical: 10.dw, horizontal: 5.dw),
           child: Column(
-            //   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
               Row(
                 crossAxisAlignment: CrossAxisAlignment.center,
@@ -171,7 +169,7 @@ class _EditOrderPageState extends State<EditOrderPage> {
           _buildDetailsRow("Part No", model[index].productCode),
           _buildDetailsRow("For", model[index].description),
           _buildDetailsRow("MOQ", model[index].moq),
-          _buildDetailsRow("Billing Price", "INR ${model[index].amount} +GST(per piece)"),
+          _buildDetailsRow("Billing Price", "INR ${model[index].rate} +GST(per piece)"),
           _buildQuantityRow(model, index),
           _buildDetailsRow("Piece", model[index].quantity),
 
@@ -225,28 +223,13 @@ class _EditOrderPageState extends State<EditOrderPage> {
   _buildButtonRow(List<OrderDetailsListModel> model,int index){
     return Row(
       children: [
-      //  _buildRemoveButton(model,index),
-        // SizedBox(width: 20.dw,),
         _buildUpdateButton(model,index)
       ],
     );
   }
 
-  _buildRemoveButton(List<OrderDetailsListModel> model,int index) {
-    return Expanded(
-      child: ElevatedButton(
-          onPressed: () {
-           removeItem(model, index);
-          },
-          style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.white,
-              side: const BorderSide(color: AppColors.grey)
-          ),
-          child:  Center(child: Text(" REMOVE ",style: TextStyle(color: AppColors.black,fontSize: 14.dw),))),
-    );
-  }
 
-  removeItem(List<OrderDetailsListModel> model,int index) async{
+  removeItem(List<OrderDetailsListModel> model,int index) async {
     await updateOrderItemBloc.init(widget.token, model[index].lineId, "D", _controllers[index].text);
     final state= updateOrderItemBloc.state;
     state.maybeWhen(
@@ -270,7 +253,6 @@ class _EditOrderPageState extends State<EditOrderPage> {
           onPressed: () {
             if(_controllers[index].text.isEmpty){
               ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Please Enter Quantity !", style: TextStyle(color: Colors.white),)));
-
             }
             else if((int.parse(_controllers[index].text) % int.parse(model[index].moq)) == 0){
               updateItem(model, index);
@@ -278,12 +260,10 @@ class _EditOrderPageState extends State<EditOrderPage> {
             else{
               ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Quantity should be multiple of moq ", style: TextStyle(color: Colors.white),)));
             }
-
           },
           style: ElevatedButton.styleFrom(
-            elevation: 02,
+            elevation: 2,
               backgroundColor: Colors.orange,
-             // side: const BorderSide(color: AppColors.grey)
           ),
           child:  Center(child: Text(" UPDATE",style: TextStyle(color: AppColors.white,fontSize: 15.dw,fontWeight: FontWeight.w500),))),
     );
@@ -304,7 +284,6 @@ class _EditOrderPageState extends State<EditOrderPage> {
         orElse: (){
 
         });
-
   }
 
 

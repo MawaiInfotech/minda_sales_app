@@ -162,9 +162,9 @@ class _LocationDetailsPageState extends State<LocationDetailsPage> {
                 //  print(formattedDate); //formatted date output using intl package =>  2021-03-16
 
                 setState(() {
-                  startDateInput.text =
-                      formattedDate; //set output date to TextField value.
+                  startDateInput.text = formattedDate; //set output date to TextField value.
                 });
+
                 if(startDateInput.text.isNotEmpty && endDateInput.text.isNotEmpty){
                   locationDetailsBloc.init(endDateInput.text, startDateInput.text);
                 }
@@ -194,6 +194,7 @@ class _LocationDetailsPageState extends State<LocationDetailsPage> {
               borderRadius: BorderRadius.circular(10.dw),
               color: AppColors.white
           ),
+
           child: TextFormField(
             cursorColor: AppColors.black,
             controller: controller,
@@ -210,8 +211,7 @@ class _LocationDetailsPageState extends State<LocationDetailsPage> {
               DateTime? pickedDate = await showDatePicker(
                 context: context, initialDate: DateTime.now(),
                 firstDate: DateTime(2000),
-                lastDate: DateTime
-                    .now(), //DateTime.now() - not to allow to choose after today.
+                lastDate: DateTime.now(), //DateTime.now() - not to allow to choose after today.
               );
               if (pickedDate != null) {
                 //  print(pickedDate);  pickedDate output format => 2021-03-10 00:00:00.000

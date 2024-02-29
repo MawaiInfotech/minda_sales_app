@@ -113,7 +113,8 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
           ])),
       child: Padding(
         padding: EdgeInsets.all(8.0.dw),
-        child: Text(title, style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20.dw),
+        child: Text(
+          title, style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20.dw),
         ),
       ),
     );
@@ -152,10 +153,14 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
             gradient: LinearGradient(
                 begin: Alignment.bottomLeft,
                 end: Alignment.topRight,
-                colors: [AppColors.blue, AppColors.orangeShade300])),
+                colors: [
+                  AppColors.blue,
+                  AppColors.orangeShade300
+                ],
+            ),
+        ),
         child: Container(
           alignment: Alignment.centerLeft,
-          // height: 60.dh,
           padding: EdgeInsets.all(10.dw),
           width: double.infinity,
           decoration: BoxDecoration(
@@ -164,13 +169,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
           ),
           child: ValueListenableBuilder<String>(
             valueListenable: user,
-            builder: (context, value, child) => Text(
-              user.value,
-              style: TextStyle(
-                  color: (user.value ==
-                      "Select User")
-                      ? AppColors.grey
-                      : AppColors.black),
+            builder: (context, value, child) => Text(user.value, style: TextStyle(color: (user.value == "Select User") ? AppColors.grey : AppColors.black),
             ),
           ),
         ),
@@ -184,18 +183,12 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
         context: context,
         builder: (context) {
           return AlertDialog(
-            // actionsPadding: EdgeInsets.all(5.dw),
             shape: const RoundedRectangleBorder(
                 borderRadius: BorderRadius.all(Radius.circular(10))),
-            // contentPadding: EdgeInsets.all(10.dw),
             title: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  "Select or search User",
-                  style:
-                  TextStyle(fontSize: 16.dw, fontWeight: FontWeight.w500),
-                ),
+                Text("Select or search User", style: TextStyle(fontSize: 16.dw, fontWeight: FontWeight.w500),),
                 TextFormField(
                   onChanged: listNotifier.filterBasedOn,
                   decoration:  InputDecoration(
@@ -301,7 +294,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
         child: Container(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10.dw),
-            color: AppColors.white
+            color: AppColors.white,
           ),
           child: TextFormField(
             cursorColor: AppColors.black,
@@ -320,23 +313,20 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
                 ),
                 filled: true,
             ),
-                readOnly: true,
+            readOnly: true,
             onTap: () async {
-              DateTime? pickedDate = await showDatePicker(
+                DateTime? pickedDate = await showDatePicker(
                 context: context, initialDate: DateTime.now(),
                 firstDate: DateTime(2000),
-                lastDate: DateTime
-                    .now(), //DateTime.now() - not to allow to choose after today.
+                lastDate: DateTime.now(), //DateTime.now() - not to allow to choose after today.
               );
               if (pickedDate != null) {
                 //  print(pickedDate);  pickedDate output format => 2021-03-10 00:00:00.000
                 String formattedDate =
                 DateFormat('yyyy-MM-dd').format(pickedDate);
                 //  print(formattedDate); //formatted date output using intl package =>  2021-03-16
-
                 setState(() {
-                  startDateInput.text =
-                      formattedDate; //set output date to TextField value.
+                  startDateInput.text = formattedDate; //set output date to TextField value.
                 });
 
                 if(startDateInput.text.isNotEmpty && endDateInput.text.isNotEmpty){
@@ -357,7 +347,6 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
     return  Expanded(
       child: Container(
         width: ScreenSizeConfig.getFullWidth,
-
         padding: EdgeInsets.all(1.5.dw),
         decoration:BoxDecoration(
             borderRadius: BorderRadius.circular(10.dw),
@@ -376,15 +365,12 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
           child: TextFormField(
             cursorColor: AppColors.black,
             controller: controller,
-            style: TextStyle(
-              fontSize: 14.dw
-            ),
+            style: TextStyle(fontSize: 14.dw),
             decoration: InputDecoration(
-
                 hintText: hintText,
-              hintStyle: TextStyle(
+                hintStyle: TextStyle(
                   fontSize: 14.dw
-              ),
+                ),
                 border: InputBorder.none,
                 suffixIcon:  Icon(
                   Icons.calendar_month,
@@ -392,8 +378,8 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
                 ),
                 filled: true,
                ),
-            readOnly: true,
-            onTap: () async {
+              readOnly: true,
+              onTap: () async {
               DateTime? pickedDate = await showDatePicker(
                 context: context, initialDate: DateTime.now(),
                 firstDate: DateTime(2000),
@@ -405,16 +391,14 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
                 String formattedDate =
                 DateFormat('yyyy-MM-dd').format(pickedDate);
                 //  print(formattedDate); //formatted date output using intl package =>  2021-03-16
-
                 setState(() {
-                  endDateInput.text =
-                      formattedDate; //set output date to TextField value.
+                  endDateInput.text = formattedDate; //set output date to TextField value.
                 });
                 if(startDateInput.text.isNotEmpty && endDateInput.text.isNotEmpty){
                   complainHistoryBloc.init(custCode.value, statusValue, startDateInput.text, endDateInput.text);
-
                 }
-              } else {
+              } else
+              {
                 // print("Date is not selected");
               }
             },
@@ -438,10 +422,14 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
             gradient: LinearGradient(
                 begin: Alignment.bottomLeft,
                 end: Alignment.topRight,
-                colors: [AppColors.blue, AppColors.orangeShade300])),
+                colors: [
+                  AppColors.blue,
+                  AppColors.orangeShade300
+                ],
+            ),
+        ),
         child: Container(
           alignment: Alignment.centerLeft,
-          // height: 60.dh,
           padding: EdgeInsets.all(10.dw),
           width: double.infinity,
           decoration: BoxDecoration(
@@ -454,12 +442,10 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
               ValueListenableBuilder<String>(
                 valueListenable: user,
                 builder: (context, value, child) => Text(
-                  statusValue,
-                  style: const TextStyle(
-                      color:  AppColors.black),
+                  statusValue, style: const TextStyle(color:  AppColors.black),
                 ),
               ),
-              Icon(Icons.arrow_drop_down)
+              const Icon(Icons.arrow_drop_down)
             ],
           ),
         ),
@@ -472,11 +458,8 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
         context: context,
         builder: (context) {
           return AlertDialog(
-            // actionsPadding: EdgeInsets.all(5.dw),
             shape: const RoundedRectangleBorder(
-                borderRadius: BorderRadius.all(Radius.circular(10))),
-            // contentPadding: EdgeInsets.all(10.dw),
-
+                borderRadius: BorderRadius.all(Radius.circular(10),),),
             content: ListView.builder(
                 itemCount: statusName.length,
                 shrinkWrap: true,
@@ -574,7 +557,6 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
           Image.network(model[index].image2,height: 45.dw,width: 45.dw,),
           Image.network(model[index].image3,height: 45.dw,width: 45.dw,),
           Image.network(model[index].image4,height: 45.dw,width: 45.dw,),
-
         ],
       ),
     );

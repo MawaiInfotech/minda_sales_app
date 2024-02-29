@@ -96,7 +96,7 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
 
   _buildHeadingMainText(String title){
     return Padding(
-      padding: EdgeInsets.symmetric(vertical: 8.dw, horizontal: 8.dw),
+      padding: EdgeInsets.symmetric(vertical: 8.dw,),
       child: Container(
         width: ScreenSizeConfig.getFullWidth,
         decoration:BoxDecoration(gradient: LinearGradient(

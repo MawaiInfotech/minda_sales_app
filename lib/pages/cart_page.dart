@@ -7,6 +7,7 @@ import 'package:minda_sales/bloc/remove_cart_item_bloc.dart';
 import 'package:minda_sales/model/cart_employee_list_model.dart';
 import 'package:minda_sales/model/cart_list_model.dart';
 import 'package:minda_sales/model/cart_model.dart';
+import 'package:minda_sales/pages/cart_address_page.dart';
 import 'package:minda_sales/services/product_service.dart';
 import 'package:minda_sales/state/cart_employee_list_state.dart';
 import 'package:minda_sales/state/cart_state.dart';
@@ -433,7 +434,17 @@ class _CartPageState extends State<CartPage> {
           ),
           ElevatedButton(
               onPressed: (){
-             _applyOrder();
+            // _applyOrder();
+                if(custCode.value.isNotEmpty){
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) =>  CartAddressPage(token: token, userCode: custCode.value)),
+                  );
+                }
+                else{
+                  ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("No Customer found!", style: TextStyle(color: Colors.white),)));
+
+                }
               },
               child: const Center(child: Text("Proceed",)))
         ],
@@ -441,33 +452,6 @@ class _CartPageState extends State<CartPage> {
     );
   }
 
-  _applyOrder() async {
-
-    //print(data);
-    await orderConfirmBloc.init(
-        token, empCode,
-        userType == "E" ? custCode.value : empCode
-    );
-    final state= orderConfirmBloc.state;
-    state.maybeWhen(
-        success: (model, message){
-          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message!, style: const TextStyle(color: Colors.white),)));
-        },
-        failed: (model, message){
-          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
-        },
-        orElse: (){
-
-        });
-    cartBloc.init(
-        token,
-        empCode,
-        userType =="E" ?   custCode.value : empCode
-    );
-    cartEmployeeListBloc.init(token, empCode);
-    user.value= "Select User";
-    custCode.value = "";
-  }
 }
 
 class SearchableEmployeeListNotifier extends ValueNotifier<List<CartEmployeeListModel>> {

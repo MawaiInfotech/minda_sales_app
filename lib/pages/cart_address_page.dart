@@ -1,0 +1,259 @@
+import 'dart:math';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:minda_sales/bloc/cart_address_bloc.dart';
+import 'package:minda_sales/model/cart_address_model.dart';
+import 'package:minda_sales/services/login_service.dart';
+import 'package:minda_sales/services/order_service.dart';
+import 'package:minda_sales/state/cart_address_state.dart';
+import 'package:minda_sales/widgets/app_top_bar.dart';
+import 'package:provider/provider.dart';
+
+import '../bloc/order_confirm_bloc.dart';
+import '../routes/app_routes.dart';
+import '../services/product_service.dart';
+import '../themes/app_colors.dart';
+import '../utils/screen_size_config.dart';
+
+class CartAddressPage extends StatefulWidget {
+   CartAddressPage({super.key, required this.token, required this.userCode});
+
+  String token;
+  String userCode;
+
+
+  @override
+  State<CartAddressPage> createState() => _CartAddressPageState();
+}
+
+class _CartAddressPageState extends State<CartAddressPage> {
+
+  TextEditingController nameController = TextEditingController();
+  TextEditingController addressController = TextEditingController();
+  TextEditingController cityController = TextEditingController();
+  TextEditingController stateController = TextEditingController();
+  TextEditingController pinCodeController = TextEditingController();
+  TextEditingController countryController = TextEditingController();
+
+  bool rememberMe = false;
+
+  late OrderService orderService;
+
+  late ProductService productService;
+
+  late CartAddressBloc cartAddressBloc;
+
+  late OrderConfirmBloc orderConfirmBloc;
+
+  var empCode;
+  var userType;
+
+
+  @override
+  void initState() {
+    super.initState();
+    orderService = Provider.of<OrderService>(context, listen: false);
+    productService = Provider.of<ProductService>(context, listen: false);
+    final loginService =  Provider.of<LoginService>(context, listen: false);
+    empCode = loginService.getCurrentUser!.userId!;
+    userType = loginService.getCurrentUser!.userType!;
+    cartAddressBloc = CartAddressBloc(orderService);
+    cartAddressBloc.init(widget.token, widget.userCode);
+    orderConfirmBloc = OrderConfirmBloc(productService);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: const AppTopBar(),
+      body: _buildBody(),
+    );
+  }
+
+  _buildBody() {
+    return BlocConsumer<CartAddressBloc, CartAddressState>(
+      bloc: cartAddressBloc,
+      listener: (_, state) {},
+      builder: (_, state) {
+        return state.when(
+            loading: _buildLoading,
+            content: _buildContent,
+            success: _buildContent,
+            failed: (form, __) => _buildContent(form));
+      },
+    );
+  }
+
+  Widget _buildLoading(CartAddressModel model) {
+    return const Center(child: CircularProgressIndicator(
+
+    ));
+  }
+
+  Widget _buildContent(CartAddressModel model){
+    if(rememberMe == true){
+      nameController.text = model.name;
+      addressController.text = model.address;
+      cityController.text = model.city;
+      stateController.text = model.state;
+      pinCodeController.text = model.pincode;
+      countryController.text = model.country;
+    }
+    else if(rememberMe == false){
+      nameController.clear();
+      addressController.clear();
+      cityController.clear();
+      stateController.clear();
+      pinCodeController.clear();
+      countryController.clear();
+    }
+    return SingleChildScrollView(
+      child: Column(
+        children: [
+          _buildCheckBoxRow(),
+          _buildTextField("Enter Name", nameController),
+          _buildDetailsTextField(),
+          _buildTextField("Enter City", cityController),
+          _buildTextField("Enter State", stateController),
+          _buildTextField("Enter Pin Code", pinCodeController),
+          _buildTextField("Enter Country", countryController),
+          _buildButton()
+        ],
+      ),
+    );
+  }
+
+  _buildCheckBoxRow(){
+    return Row(
+      children: [
+        Checkbox(
+            value: rememberMe,
+            onChanged: (val){
+              setState(() {
+                rememberMe = val!;
+                print(rememberMe);
+              });
+            }
+        ),
+        const Text(
+          'Shopping address is same as billing address',
+          style: TextStyle(fontSize: 14, color: Colors.black),
+        )
+      ],
+    );
+  }
+
+  _buildTextField(String hintText, TextEditingController controller){
+    return Container(
+      width: ScreenSizeConfig.getFullWidth,
+      margin: EdgeInsets.all(10.dw),
+      padding: EdgeInsets.all(1.5.dw),
+      decoration:BoxDecoration(
+          borderRadius: BorderRadius.circular(10.dw),
+          gradient: LinearGradient(
+              begin: Alignment.bottomLeft,
+              end: Alignment.topRight,
+              colors: [
+                AppColors.blue,
+                AppColors.orangeShade300
+              ])),
+      child: Container(
+        height: 50.dw,
+        decoration: BoxDecoration(
+            color: AppColors.white,
+            borderRadius: BorderRadius.circular(10.dw)
+        ),
+        child: TextField(
+          controller: controller,
+          style: TextStyle(
+              fontSize: 17.dw
+          ),
+          decoration: InputDecoration(
+              hintText: hintText,
+              hintStyle: TextStyle(
+                  fontSize: 17.dw
+              ),
+              border: InputBorder.none,
+              contentPadding: EdgeInsets.symmetric(horizontal:10.dw)
+          ),
+        ),
+      ),
+    );
+  }
+
+  _buildDetailsTextField(){
+    return Container(
+      width: ScreenSizeConfig.getFullWidth,
+      margin: EdgeInsets.all(10.dw),
+      padding: EdgeInsets.all(1.5.dw),
+      decoration:BoxDecoration(
+          borderRadius: BorderRadius.circular(10.dw),
+          gradient: LinearGradient(
+              begin: Alignment.bottomLeft,
+              end: Alignment.topRight,
+              colors: [
+                AppColors.blue,
+                AppColors.orangeShade300
+              ])),
+      child: Container(
+        decoration: BoxDecoration(
+            color: AppColors.white,
+            borderRadius: BorderRadius.circular(10.dw)
+        ),
+        child: TextField(
+          controller: addressController,
+          maxLines: 2,
+          decoration: InputDecoration(
+              hintText: "Type here.......",
+              hintStyle: TextStyle(
+                  fontSize: 17.dw
+              ),
+              border: InputBorder.none,
+              contentPadding: EdgeInsets.all(10.dw)
+          ),
+        ),
+      ),
+    );
+  }
+
+  _buildButton(){
+    return Padding(
+      padding:  EdgeInsets.symmetric(horizontal: 10.dw),
+      child: ElevatedButton(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: AppColors.red,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(30.dw)
+          )
+        ),
+          onPressed: (){
+         _applyOrder();
+          },
+          child: const Center(child: Text("Place Your Order"))),
+    );
+  }
+
+  _applyOrder() async {
+
+    //print(data);
+    await orderConfirmBloc.init(
+        widget.token, empCode,
+        userType == "E" ? widget.userCode : empCode,nameController.text,addressController.text,
+      cityController.text, stateController.text,pinCodeController.text,countryController.text
+    );
+    final state= orderConfirmBloc.state;
+    state.maybeWhen(
+        success: (model, message){
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message!, style: const TextStyle(color: Colors.white),)));
+          Navigator.pushNamed(context, AppRoutes.navigationPage);
+        },
+        failed: (model, message){
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
+        },
+        orElse: (){
+
+        });
+
+  }
+}

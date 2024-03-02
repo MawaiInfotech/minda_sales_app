@@ -4,6 +4,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'package:http/http.dart' as http;
+import 'package:minda_sales/model/cart_address_model.dart';
 import 'package:minda_sales/model/order_details_model.dart';
 import 'package:minda_sales/model/order_history_model.dart';
 
@@ -73,6 +74,28 @@ class OrderService{
       _handleError(e);
     }
     return null;
+    // return const ApplyBiddingModel();
+
+  }
+
+  Future<CartAddressModel?> getAddress(String token, String custCode)async{
+    const url = "${root}order/findshipaddress";
+    final body = {
+      "token" : token,
+      "cust_code" : custCode
+    };
+    final response = await http.post(Uri.parse(url),body: json.encode(body), headers: headers);
+    try{
+      final responseBody = json.decode(response.body);
+      if(responseBody["status"] == true){
+        return CartAddressModel.fromJson(responseBody["data"]);
+      }else{
+        throw ApiError.fromResponse(responseBody["message"]);
+      }
+    }catch(e){
+      _handleError(e);
+    }
+    return const CartAddressModel();
     // return const ApplyBiddingModel();
 
   }

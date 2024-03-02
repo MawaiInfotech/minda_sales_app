@@ -174,12 +174,19 @@ class ProductService {
     return [];
   }
 
-  Future<String?> orderConfirmation(String token, String empCode, String custCode)async{
+  Future<String?> orderConfirmation(String token, String empCode, String custCode,String name, String address,
+      String city, String stateName, String pinCode, String country)async{
     const url = "${root}order/confirmation";
     final body = {
       "token" : token,
       "emp_code" : empCode,
-      "cust_code" : custCode
+      "cust_code" : custCode,
+      "ship_name": name,
+      "ship_address" : address,
+      "ship_city": city,
+      "ship_state": stateName,
+      "ship_pincode": pinCode,
+      "ship_country": country
     };
     final response = await http.post(Uri.parse(url),body: json.encode(body), headers: headers);
     try{

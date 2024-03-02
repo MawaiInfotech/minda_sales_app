@@ -107,7 +107,7 @@ class _LoginPageState extends State<LoginPage> {
       children: [
         _buildLogoImage(),
         SizedBox(height: 50.dh,),
-       _buildFormContainer(form)
+        _buildFormContainer(form)
       ],
     );
   }
@@ -155,7 +155,6 @@ class _LoginPageState extends State<LoginPage> {
       ),
     );
   }
-//Hello00207
   Widget buildSubmitContainer() {
     return Center(
       child: Container(
@@ -244,7 +243,6 @@ class _LoginPageState extends State<LoginPage> {
       child: Container(
           height: 60.dw,
           width: 60.dw,
-         // margin: EdgeInsets.only(top: 10.dw),
           decoration: BoxDecoration(
               color: AppColors.white,
               borderRadius: BorderRadius.circular(60.dw)),
@@ -258,7 +256,8 @@ class _LoginPageState extends State<LoginPage> {
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight),
                 borderRadius: BorderRadius.circular(60.dw),
-                boxShadow: [BoxShadow(
+                boxShadow: [
+                  BoxShadow(
                   color: AppColors.black.withOpacity(.3),
                   spreadRadius: 1.5.dw,
                   blurRadius: 10.dw,
@@ -291,7 +290,6 @@ class _LoginPageState extends State<LoginPage> {
    buildTextField(IconData icon, String hintText, bool isPassword,TextEditingController controller) {
     return Container(
       padding:  EdgeInsets.only(bottom: 8.0.dh),
-     // height: 60.dh,
       child: TextField(
         style: TextStyle(
           fontSize: 15.dw
@@ -303,7 +301,8 @@ class _LoginPageState extends State<LoginPage> {
             focusedBorder: _border(),
             contentPadding:  EdgeInsets.all(10.dw),
             hintText: hintText,
-            hintStyle:  TextStyle(fontSize: 16.dw, color: AppColors.grey)),
+            hintStyle:  TextStyle(fontSize: 16.dw, color: AppColors.grey),
+        ),
       ),
     );
   }

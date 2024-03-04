@@ -1,5 +1,13 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:minda_sales/bloc/profile_bloc.dart';
+import 'package:minda_sales/bloc/upload_image_bloc.dart';
+import 'package:minda_sales/model/profile_model.dart';
 import 'package:minda_sales/services/login_service.dart';
+import 'package:minda_sales/services/profile_service.dart';
+import 'package:minda_sales/state/profile_state.dart';
 import 'package:minda_sales/utils/screen_size_config.dart';
 import 'package:minda_sales/widgets/app_top_bar.dart';
 import 'package:provider/provider.dart';
@@ -17,13 +25,16 @@ class ProfilePage extends StatefulWidget {
 
 class _ProfilePageState extends State<ProfilePage> {
 
-  late LoginService loginService;
+  final ImagePicker _picker = ImagePicker();
 
-  var name;
-  var mobileNo;
-  var email;
-  var designation;
-  var reportPerson;
+
+  XFile? pickedImage;
+
+  late LoginService loginService;
+  late ProfileService profileService;
+  late ProfileBloc profileBloc;
+  late UploadImageBloc uploadImageBloc;
+
   var userType;
 
   @override
@@ -31,12 +42,59 @@ class _ProfilePageState extends State<ProfilePage> {
     // TODO: implement initState
     super.initState();
     loginService = Provider.of<LoginService>(context, listen: false);
+    profileService = Provider.of<ProfileService>(context, listen: false);
     userType = loginService.getCurrentUser?.userType;
-    name = loginService.getCurrentUser!.userName!;
-   userType == "E" ? mobileNo = loginService.getCurrentUser!.employeeContactno! : null;
-    email = loginService.getCurrentUser!.emailId!;
-   userType == "E" ? designation = loginService.getCurrentUser!.designation! : null;
-   userType == "E" ? reportPerson = loginService.getCurrentUser!.reportingEmployeeId! : null;
+   profileBloc = ProfileBloc(profileService, loginService);
+   profileBloc.init();
+   uploadImageBloc = UploadImageBloc(profileService, loginService);
+  }
+
+  Future getImageFromGallery() async {
+    final XFile? image = await _picker.pickImage(source: ImageSource.gallery);
+
+    setState(() {
+        pickedImage = image;
+    });
+    _changePhoto(pickedImage!.path);
+
+  }
+
+  Future getImageFromCamera() async {
+    final XFile? image =
+    await _picker.pickImage(source: ImageSource.camera);
+    setState(() {
+        pickedImage = image;
+    });
+    _changePhoto(pickedImage!.path);
+  }
+
+  Future showOptions() async {
+    showCupertinoModalPopup(
+      context: context,
+      builder: (context) => CupertinoActionSheet(
+        actions: [
+          CupertinoActionSheetAction(
+            child: const Text('Photo Gallery'),
+            onPressed: () {
+              // close the options modal
+              Navigator.of(context).pop();
+              // get image from gallery
+              getImageFromGallery();
+            },
+          ),
+          CupertinoActionSheetAction(
+            child: const Text('Camera'),
+            onPressed: () {
+              // close the options modal
+              Navigator.of(context).pop();
+              // get image from camera
+              getImageFromCamera();
+              // print(pickedImage?.path ?? "");
+            },
+          ),
+        ],
+      ),
+    );
   }
 
   @override
@@ -47,59 +105,97 @@ class _ProfilePageState extends State<ProfilePage> {
       body: _buildBody(),
     );
   }
-  _buildBody(){
+
+  _buildBody() {
+    return BlocConsumer<ProfileBloc, ProfileState>(
+      bloc: profileBloc,
+      listener: (_, state) {},
+      builder: (_, state) {
+        return state.when(
+            loading: _buildLoading,
+            content: _buildContent,
+            success: _buildContent,
+            failed: (form, __) => _buildContent(form));
+      },
+    );
+  }
+
+  Widget _buildLoading(ProfileModel model) {
+    return const Center(child: CircularProgressIndicator(
+
+    ));
+  }
+
+  Widget _buildContent(ProfileModel model){
     return SingleChildScrollView(
       child: Column(
-       // crossAxisAlignment: CrossAxisAlignment.center,
+        // crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Center(
-            child: Container(
-              margin: EdgeInsets.only(top: 50.dw),
-              height: 120.dw,
-              width: 120.dw,
-              padding: EdgeInsets.all(2.dw),
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                  gradient: LinearGradient(
-                      begin: Alignment.centerLeft,
-                      end: Alignment.centerRight,
-                      colors: [
-                        AppColors.orangeShade100,
-                        AppColors.lightBlue,
-                      ])
-              ),
-              child: Container(
-                decoration: const BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: AppColors.white,
-                  image: DecorationImage(image: AssetImage("assets/images/boy.png"))
-                ),
-              ),
-            ),
-          ),
-          _buildName(),
-          _buildEmailRow(Icons.email_outlined,email),
-          userType == "E" ?_buildEmailRow(Icons.person,reportPerson) : const SizedBox(),
-          userType == "E" ? _buildEmailRow(Icons.phone_android,mobileNo) : const SizedBox(),
-          userType == "E" ? _buildEmailRow(Icons.contact_page_outlined,designation) : const SizedBox(),
+          _buildImage(model),
+          _buildUploadImage(),
+          _buildName(model),
+          _buildEmailRow(Icons.email_outlined,model.email_id),
+          userType == "E" ?_buildEmailRow(Icons.person,model.reportmane_empid) : const SizedBox(),
+          userType == "E" ? _buildEmailRow(Icons.phone_android,model.mob_no) : const SizedBox(),
+          userType == "E" ? _buildEmailRow(Icons.contact_page_outlined,model.designation) : const SizedBox(),
+          SizedBox(height: 40.dh,),
+          userType == "E" ? _buildReportContainer("assets/images/report1.png", "Emp Reports",1) : const SizedBox(),
+          _buildReportContainer("assets/images/report.png", "My Reports",2),
 
 
-
-         SizedBox(height: 40.dh,),
-         userType == "E" ? _buildReportContainer("assets/images/report1.png", "Emp Reports",1) : const SizedBox(),
-         _buildReportContainer("assets/images/report.png", "My Reports",2),
-
-
-         // _buildButton()
+          // _buildButton()
         ],
       ),
     );
   }
 
-  _buildName(){
+  _buildImage(ProfileModel model){
+    return  Center(
+      child: Container(
+        margin: EdgeInsets.only(top: 50.dw),
+        height: 120.dw,
+        width: 120.dw,
+        padding: EdgeInsets.all(2.dw),
+        decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            gradient: LinearGradient(
+                begin: Alignment.centerLeft,
+                end: Alignment.centerRight,
+                colors: [
+                  AppColors.orangeShade100,
+                  AppColors.lightBlue,
+                ])
+        ),
+        child: model.img.isNotEmpty ? Container(
+          decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: AppColors.white,
+              image: DecorationImage(image:
+               NetworkImage(model.img) )
+          ),
+        ) :
+        Container(
+          decoration: const BoxDecoration(
+              shape: BoxShape.circle,
+              color: AppColors.white,
+              image: DecorationImage(image:
+              AssetImage("assets/images/silcaman.png") )
+          ),
+        ),
+      ),
+    );
+  }
+
+
+
+  _buildUploadImage(){
+    return TextButton(onPressed: showOptions, child: const Text("Upload Image"));
+  }
+
+  _buildName(ProfileModel model){
     return  Padding(
       padding: EdgeInsets.only(top: 10.dw),
-      child: Text(name,style: TextStyle(
+      child: Text(model.user_name,style: TextStyle(
           fontSize: 20.dw,
           fontWeight: FontWeight.bold
       ),),
@@ -157,5 +253,20 @@ class _ProfilePageState extends State<ProfilePage> {
     );
   }
 
+  _changePhoto(file) async {
+    await uploadImageBloc.init(file);
+    final state= uploadImageBloc.state;
+    state.maybeWhen(
+        success: (model, message){
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message!, style: const TextStyle(color: Colors.white),)));
+          profileBloc.init();
+        },
+        failed: (model, message){
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
+        },
+        orElse: (){
+
+        });
+  }
 
 }

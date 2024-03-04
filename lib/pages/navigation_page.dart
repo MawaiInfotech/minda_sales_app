@@ -132,12 +132,15 @@ class _NavigationPageState extends State<NavigationPage> {
 
   late LogoutBloc logoutBloc;
 
+  var userType;
+
   @override
   void initState() {
     super.initState();
     pageController = PageController(initialPage: pageIndex);
     final homePageService = Provider.of<HomePageService>(context, listen: false);
     final loginService = Provider.of<LoginService>(context, listen: false);
+    userType = loginService.getCurrentUser?.userType;
     homePageBloc = HomePageBloc(homePageService);
     homePageBloc.init();
     popUpBloc = PopUpBloc(homePageService);
@@ -195,11 +198,13 @@ class _NavigationPageState extends State<NavigationPage> {
               },
               icon: const Icon(Icons.menu)),
           actions: [
+            userType == "E" ?
             InkWell(
               onTap: (){
                 Navigator.pushNamed(context, AppRoutes.checkInCheckoutPage);
               },
                 child: Image.asset("assets/images/location.png",scale: 18.dw,))
+                : const SizedBox()
           ],
         ),
 
@@ -394,10 +399,10 @@ class _NavigationPageState extends State<NavigationPage> {
               ),
               ElevatedButton(
                   onPressed: (){
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (context) =>  PopupDetailsPage(partNo: model[index].partNo)),
-                    );
+                    // Navigator.push(
+                    //   context,
+                    //   MaterialPageRoute(builder: (context) =>  PopupDetailsPage(partNo: model[index].partNo)),
+                    // );
                   },
                   style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.orange,

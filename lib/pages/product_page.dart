@@ -7,6 +7,7 @@ import 'package:minda_sales/bloc/addwishtlist_bloc.dart';
 import 'package:minda_sales/bloc/employee_list_bloc.dart';
 import 'package:minda_sales/bloc/product_list_bloc.dart';
 import 'package:minda_sales/model/employee_list_model.dart';
+import 'package:minda_sales/pages/popup_details_page.dart';
 import 'package:minda_sales/services/product_service.dart';
 import 'package:minda_sales/services/wishlist_service.dart';
 import 'package:minda_sales/state/employee_list_state.dart';
@@ -124,7 +125,25 @@ class _ProductPageState extends State<ProductPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(appBar: const AppTopBar(), body: _buildBody());
+    return Scaffold(
+        appBar:  AppBar(
+          backgroundColor: AppColors.lightGrey,
+          automaticallyImplyLeading: true,
+          iconTheme: const IconThemeData(color: AppColors.black),
+          centerTitle: true,
+          elevation: 0.dw,
+          toolbarHeight: 80.dw,
+          title: Image.asset(
+            "assets/images/mindaIcon.png",
+            scale: 7.dw,
+          ),
+          actions: [
+            IconButton(onPressed: (){}, icon: Icon(Icons.favorite_border,size: 30.dw,)),
+            Image.asset("assets/images/cart.png",height: 30.dw,width:30,),
+            SizedBox(width: 10.dw,)
+          ],
+        ),
+        body: _buildBody());
   }
 
   _buildBody() {
@@ -467,14 +486,22 @@ class _ProductPageState extends State<ProductPage> {
   }
 
   _buildImageRow(List<ProductListModel> model, int index) {
-    return SizedBox(
-      width: 150.dw,
-      height: 180.dw,
-      child: Image.network(
-        model[index].imagePath,
-        alignment: Alignment.center,
-        fit: BoxFit.cover,
-        //   height: 200.dw,
+    return InkWell(
+      onTap: (){
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (context) =>  PopupDetailsPage(partNo: model[index].partNo)),
+        );
+      },
+      child: SizedBox(
+        width: 150.dw,
+        height: 180.dw,
+        child: Image.network(
+          model[index].imagePath,
+          alignment: Alignment.center,
+          fit: BoxFit.cover,
+          //   height: 200.dw,
+        ),
       ),
     );
   }

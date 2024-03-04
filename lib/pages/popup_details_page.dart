@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:full_screen_image/full_screen_image.dart';
 import 'package:minda_sales/bloc/popup_detail_bloc.dart';
 import 'package:minda_sales/model/popup_detail_model.dart';
 import 'package:minda_sales/services/homepage_service.dart';
@@ -9,6 +8,7 @@ import 'package:minda_sales/state/popup_detail_state.dart';
 import 'package:minda_sales/themes/app_colors.dart';
 import 'package:minda_sales/utils/screen_size_config.dart';
 import 'package:minda_sales/widgets/app_top_bar.dart';
+import 'package:photo_view/photo_view.dart';
 import 'package:provider/provider.dart';
 
 class PopupDetailsPage extends StatefulWidget {
@@ -68,7 +68,11 @@ class _PopupDetailsPageState extends State<PopupDetailsPage> with SingleTickerPr
       children: [
         _buildImage(),
         _buildHeaderText(model),
-        Text("Click to enlarge",style: TextStyle(fontSize: 12.dw,color: Colors.blue),),
+        TextButton(onPressed: () {
+          _buildFullImage();
+        },
+        child: const Text("Click to enlarge",
+        ),),
         Padding(
           padding:  EdgeInsets.symmetric(vertical: 10.0.dw,horizontal: 15.dw),
           child:  Row(
@@ -153,14 +157,40 @@ class _PopupDetailsPageState extends State<PopupDetailsPage> with SingleTickerPr
   }
 
   _buildImage(){
-    return FullScreenWidget(
-      disposeLevel: DisposeLevel.Medium,
-      backgroundIsTransparent: true,
+    return InkWell(
+      onTap: (){
+      //  _buildFullImage();
+      },
       child: Container(
           height: 220.dh,
         padding:  EdgeInsets.all(8.0.dw),
         child: Center(child: Image.asset("assets/images/newsletter.png",scale: 2,)),
       ),
+    );
+  }
+
+  _buildFullImage(){
+    return  showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        titlePadding:  EdgeInsets.all(0.dw),
+        contentPadding: EdgeInsets.all(20.dw),
+        insetPadding: EdgeInsets.all(20.dw),
+        title: Container(
+          alignment: Alignment.topRight,
+          child: IconButton(onPressed:(){
+            Navigator.pop(context);
+          }, icon: const Icon(Icons.close)),),
+        content:SizedBox(
+          width: double.maxFinite,
+          //height: double.maxFinite,
+          child: PhotoView(
+            tightMode: true,
+            imageProvider: const NetworkImage("https://app.mindasilca.in/images/product/T7191.jpeg",),
+
+          )
+        ),
+      )
     );
   }
 

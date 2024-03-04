@@ -440,6 +440,9 @@ class _CartPageState extends State<CartPage> {
                     context,
                     MaterialPageRoute(builder: (context) =>  CartAddressPage(token: token, userCode: custCode.value)),
                   );
+                  // user.value = "Select User";
+                  // custCode.value = "";
+                  // cartEmployeeListBloc.init(token, empCode);
                 }
                 else{
                   ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("No Customer found!", style: TextStyle(color: Colors.white),)));

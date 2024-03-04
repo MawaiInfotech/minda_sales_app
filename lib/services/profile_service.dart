@@ -1,0 +1,89 @@
+
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+import 'dart:io' as Io;
+import 'package:flutter/cupertino.dart';
+import 'package:http/http.dart' as http;
+import 'package:minda_sales/model/profile_model.dart';
+import '../error/api_error.dart';
+import 'constant.dart';
+
+class ProfileService{
+
+  Future<String?> uploadImage(String token, String userId, file)async{
+    const url = "${root}profileimg";
+
+    final bytes = Io.File(file).readAsBytesSync();
+    String img64 = base64Encode(bytes);
+
+    String getBase64FileExtension(String img64) {
+      switch (img64.characters.first) {
+        case '/':
+          return 'jpeg';
+        case 'i':
+          return 'png';
+        case 'R':
+          return 'gif';
+        case 'U':
+          return 'webp';
+        case 'J':
+          return 'pdf';
+        default:
+          return 'unknown';
+      }
+    }
+    String type = getBase64FileExtension(img64);
+
+
+    final body = {
+      "token" : token,
+      "user_id" : userId,
+      "image" : "data:image/$type;base64,$img64"
+    };
+    final response = await http.post(Uri.parse(url),body: json.encode(body), headers: headers);
+    try{
+      final responseBody = json.decode(response.body);
+      if(responseBody["status"] == true){
+
+        return responseBody["message"];
+      }else{
+        throw ApiError.fromResponse(responseBody["message"]);
+      }
+    }catch(e){
+      _handleError(e);
+    }
+    return null;
+
+  }
+
+  Future<ProfileModel?> getProfileData(String token, String userId)async{
+    const url = "${root}profiledetail";
+    final body = {
+      "token" : token,
+      "user_id" : userId
+    };
+    final response = await http.post(Uri.parse(url),body: json.encode(body), headers: headers);
+    try{
+      final responseBody = json.decode(response.body);
+      if(responseBody["status"] == true){
+        return ProfileModel.fromJson(responseBody["data"]);
+      }else{
+        throw ApiError.fromResponse(responseBody["message"]);
+      }
+    }catch(e){
+      _handleError(e);
+    }
+    return const ProfileModel();
+    // return const ApplyBiddingModel();
+
+  }
+
+  _handleError(var e) {
+    if (e is String) throw e;
+    if (e is SocketException) throw ApiError.internet();
+    if (e is TimeoutException) throw ApiError.timeOut();
+    if (e is ApiError) throw e;
+    throw ApiError.unKnown();
+  }
+}

@@ -92,26 +92,10 @@ class _CartAddressPageState extends State<CartAddressPage> {
   }
 
   Widget _buildContent(CartAddressModel model){
-    if(rememberMe == true){
-      nameController.text = model.name;
-      addressController.text = model.address;
-      cityController.text = model.city;
-      stateController.text = model.state;
-      pinCodeController.text = model.pincode;
-      countryController.text = model.country;
-    }
-    else if(rememberMe == false){
-      nameController.clear();
-      addressController.clear();
-      cityController.clear();
-      stateController.clear();
-      pinCodeController.clear();
-      countryController.clear();
-    }
     return SingleChildScrollView(
       child: Column(
         children: [
-          _buildCheckBoxRow(),
+          _buildCheckBoxRow(model),
           _buildTextField("Enter Name", nameController),
           _buildDetailsTextField(),
           _buildTextField("Enter City", cityController),
@@ -124,7 +108,7 @@ class _CartAddressPageState extends State<CartAddressPage> {
     );
   }
 
-  _buildCheckBoxRow(){
+  _buildCheckBoxRow(CartAddressModel model){
     return Row(
       children: [
         Checkbox(
@@ -132,7 +116,22 @@ class _CartAddressPageState extends State<CartAddressPage> {
             onChanged: (val){
               setState(() {
                 rememberMe = val!;
-                print(rememberMe);
+                if(rememberMe == true){
+                  nameController.text = model.name;
+                  addressController.text = model.address;
+                  cityController.text = model.city;
+                  stateController.text = model.state;
+                  pinCodeController.text = model.pincode;
+                  countryController.text = model.country;
+                }
+                else if(rememberMe == false){
+                  nameController.clear();
+                  addressController.clear();
+                  cityController.clear();
+                  stateController.clear();
+                  pinCodeController.clear();
+                  countryController.clear();
+                }
               });
             }
         ),
@@ -246,7 +245,7 @@ class _CartAddressPageState extends State<CartAddressPage> {
     state.maybeWhen(
         success: (model, message){
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message!, style: const TextStyle(color: Colors.white),)));
-          Navigator.pushNamed(context, AppRoutes.navigationPage);
+          Navigator.pushNamed(context, AppRoutes.drawerScreen);
         },
         failed: (model, message){
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));

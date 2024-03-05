@@ -69,13 +69,7 @@ class _PopupDetailsPageState extends State<PopupDetailsPage> with SingleTickerPr
       children: [
         _buildImage(model),
         _buildHeaderText(model),
-        TextButton(
-          onPressed: () {
-          _buildFullImage(model);
-        },
-        child: const Text("Click to enlarge",
-        ),
-        ),
+        _buildEnlargeText(model),
         Padding(
           padding:  EdgeInsets.symmetric(vertical: 10.0.dw,horizontal: 15.dw),
           child:  Row(
@@ -167,6 +161,16 @@ class _PopupDetailsPageState extends State<PopupDetailsPage> with SingleTickerPr
           height: 250.dh,
         padding:  EdgeInsets.all(8.0.dw),
         child: Image.network(model.image,fit: BoxFit.fill,),
+      ),
+    );
+  }
+
+  _buildEnlargeText(PopUpDetailModel model){
+    return  TextButton(
+      onPressed: () {
+        _buildFullImage(model);
+      },
+      child: const Text("Click to enlarge",
       ),
     );
   }

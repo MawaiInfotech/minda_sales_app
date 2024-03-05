@@ -40,6 +40,7 @@ class _PopupDetailsPageState extends State<PopupDetailsPage> with SingleTickerPr
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppColors.white,
       appBar: const AppTopBar(),
       body: _buildBody(),
     );
@@ -66,13 +67,15 @@ class _PopupDetailsPageState extends State<PopupDetailsPage> with SingleTickerPr
   Widget _buildContent(PopUpDetailModel model){
     return Column(
       children: [
-        _buildImage(),
+        _buildImage(model),
         _buildHeaderText(model),
-        TextButton(onPressed: () {
-          _buildFullImage();
+        TextButton(
+          onPressed: () {
+          _buildFullImage(model);
         },
         child: const Text("Click to enlarge",
-        ),),
+        ),
+        ),
         Padding(
           padding:  EdgeInsets.symmetric(vertical: 10.0.dw,horizontal: 15.dw),
           child:  Row(
@@ -93,7 +96,6 @@ class _PopupDetailsPageState extends State<PopupDetailsPage> with SingleTickerPr
         ),
         TabBar(
           unselectedLabelColor: Colors.black,
-
           labelColor: Colors.black,
           labelStyle: const TextStyle(
               fontWeight: FontWeight.w500
@@ -156,20 +158,20 @@ class _PopupDetailsPageState extends State<PopupDetailsPage> with SingleTickerPr
     );
   }
 
-  _buildImage(){
+  _buildImage(PopUpDetailModel model){
     return InkWell(
       onTap: (){
       //  _buildFullImage();
       },
       child: Container(
-          height: 220.dh,
+          height: 250.dh,
         padding:  EdgeInsets.all(8.0.dw),
-        child: Center(child: Image.asset("assets/images/newsletter.png",scale: 2,)),
+        child: Image.network(model.image,fit: BoxFit.fill,),
       ),
     );
   }
 
-  _buildFullImage(){
+  _buildFullImage(PopUpDetailModel model){
     return  showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -186,8 +188,7 @@ class _PopupDetailsPageState extends State<PopupDetailsPage> with SingleTickerPr
           //height: double.maxFinite,
           child: PhotoView(
             tightMode: true,
-            imageProvider: const NetworkImage("https://app.mindasilca.in/images/product/T7191.jpeg",),
-
+            imageProvider:  NetworkImage(model.image,),
           )
         ),
       )

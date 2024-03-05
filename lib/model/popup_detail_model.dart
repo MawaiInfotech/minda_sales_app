@@ -11,6 +11,7 @@ class PopUpDetailModel with _$PopUpDetailModel {
     @JsonKey(name: "part_no") @Default("") String partNo,
     @JsonKey(name: "description") @Default("") String description,
     @JsonKey(name: "main_price") @Default("") String mainPrice,
+    @JsonKey(name: "image") @Default("") String image,
   }) = _PopUpDetailModel;
 
   factory PopUpDetailModel.fromJson(Map<String, dynamic> json) => _$PopUpDetailModelFromJson(json);

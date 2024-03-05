@@ -14,6 +14,7 @@ _$PopUpDetailModelImpl _$$PopUpDetailModelImplFromJson(
       partNo: json['part_no'] as String? ?? "",
       description: json['description'] as String? ?? "",
       mainPrice: json['main_price'] as String? ?? "",
+      image: json['image'] as String? ?? "",
     );
 
 Map<String, dynamic> _$$PopUpDetailModelImplToJson(
@@ -24,4 +25,5 @@ Map<String, dynamic> _$$PopUpDetailModelImplToJson(
       'part_no': instance.partNo,
       'description': instance.description,
       'main_price': instance.mainPrice,
+      'image': instance.image,
     };

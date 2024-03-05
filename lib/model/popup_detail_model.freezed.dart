@@ -30,6 +30,8 @@ mixin _$PopUpDetailModel {
   String get description => throw _privateConstructorUsedError;
   @JsonKey(name: "main_price")
   String get mainPrice => throw _privateConstructorUsedError;
+  @JsonKey(name: "image")
+  String get image => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -48,7 +50,8 @@ abstract class $PopUpDetailModelCopyWith<$Res> {
       @JsonKey(name: "message") String message,
       @JsonKey(name: "part_no") String partNo,
       @JsonKey(name: "description") String description,
-      @JsonKey(name: "main_price") String mainPrice});
+      @JsonKey(name: "main_price") String mainPrice,
+      @JsonKey(name: "image") String image});
 }
 
 /// @nodoc
@@ -69,6 +72,7 @@ class _$PopUpDetailModelCopyWithImpl<$Res, $Val extends PopUpDetailModel>
     Object? partNo = null,
     Object? description = null,
     Object? mainPrice = null,
+    Object? image = null,
   }) {
     return _then(_value.copyWith(
       status: null == status
@@ -91,6 +95,10 @@ class _$PopUpDetailModelCopyWithImpl<$Res, $Val extends PopUpDetailModel>
           ? _value.mainPrice
           : mainPrice // ignore: cast_nullable_to_non_nullable
               as String,
+      image: null == image
+          ? _value.image
+          : image // ignore: cast_nullable_to_non_nullable
+              as String,
     ) as $Val);
   }
 }
@@ -108,7 +116,8 @@ abstract class _$$PopUpDetailModelImplCopyWith<$Res>
       @JsonKey(name: "message") String message,
       @JsonKey(name: "part_no") String partNo,
       @JsonKey(name: "description") String description,
-      @JsonKey(name: "main_price") String mainPrice});
+      @JsonKey(name: "main_price") String mainPrice,
+      @JsonKey(name: "image") String image});
 }
 
 /// @nodoc
@@ -127,6 +136,7 @@ class __$$PopUpDetailModelImplCopyWithImpl<$Res>
     Object? partNo = null,
     Object? description = null,
     Object? mainPrice = null,
+    Object? image = null,
   }) {
     return _then(_$PopUpDetailModelImpl(
       status: null == status
@@ -149,6 +159,10 @@ class __$$PopUpDetailModelImplCopyWithImpl<$Res>
           ? _value.mainPrice
           : mainPrice // ignore: cast_nullable_to_non_nullable
               as String,
+      image: null == image
+          ? _value.image
+          : image // ignore: cast_nullable_to_non_nullable
+              as String,
     ));
   }
 }
@@ -161,7 +175,8 @@ class _$PopUpDetailModelImpl implements _PopUpDetailModel {
       @JsonKey(name: "message") this.message = "",
       @JsonKey(name: "part_no") this.partNo = "",
       @JsonKey(name: "description") this.description = "",
-      @JsonKey(name: "main_price") this.mainPrice = ""});
+      @JsonKey(name: "main_price") this.mainPrice = "",
+      @JsonKey(name: "image") this.image = ""});
 
   factory _$PopUpDetailModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$PopUpDetailModelImplFromJson(json);
@@ -181,10 +196,13 @@ class _$PopUpDetailModelImpl implements _PopUpDetailModel {
   @override
   @JsonKey(name: "main_price")
   final String mainPrice;
+  @override
+  @JsonKey(name: "image")
+  final String image;
 
   @override
   String toString() {
-    return 'PopUpDetailModel(status: $status, message: $message, partNo: $partNo, description: $description, mainPrice: $mainPrice)';
+    return 'PopUpDetailModel(status: $status, message: $message, partNo: $partNo, description: $description, mainPrice: $mainPrice, image: $image)';
   }
 
   @override
@@ -198,13 +216,14 @@ class _$PopUpDetailModelImpl implements _PopUpDetailModel {
             (identical(other.description, description) ||
                 other.description == description) &&
             (identical(other.mainPrice, mainPrice) ||
-                other.mainPrice == mainPrice));
+                other.mainPrice == mainPrice) &&
+            (identical(other.image, image) || other.image == image));
   }
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, status, message, partNo, description, mainPrice);
+  int get hashCode => Object.hash(
+      runtimeType, status, message, partNo, description, mainPrice, image);
 
   @JsonKey(ignore: true)
   @override
@@ -223,12 +242,12 @@ class _$PopUpDetailModelImpl implements _PopUpDetailModel {
 
 abstract class _PopUpDetailModel implements PopUpDetailModel {
   const factory _PopUpDetailModel(
-          {@JsonKey(name: "status") final bool status,
-          @JsonKey(name: "message") final String message,
-          @JsonKey(name: "part_no") final String partNo,
-          @JsonKey(name: "description") final String description,
-          @JsonKey(name: "main_price") final String mainPrice}) =
-      _$PopUpDetailModelImpl;
+      {@JsonKey(name: "status") final bool status,
+      @JsonKey(name: "message") final String message,
+      @JsonKey(name: "part_no") final String partNo,
+      @JsonKey(name: "description") final String description,
+      @JsonKey(name: "main_price") final String mainPrice,
+      @JsonKey(name: "image") final String image}) = _$PopUpDetailModelImpl;
 
   factory _PopUpDetailModel.fromJson(Map<String, dynamic> json) =
       _$PopUpDetailModelImpl.fromJson;
@@ -248,6 +267,9 @@ abstract class _PopUpDetailModel implements PopUpDetailModel {
   @override
   @JsonKey(name: "main_price")
   String get mainPrice;
+  @override
+  @JsonKey(name: "image")
+  String get image;
   @override
   @JsonKey(ignore: true)
   _$$PopUpDetailModelImplCopyWith<_$PopUpDetailModelImpl> get copyWith =>

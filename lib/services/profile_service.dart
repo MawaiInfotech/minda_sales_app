@@ -79,6 +79,31 @@ class ProfileService{
 
   }
 
+  Future<String?> addMarketRoute(String token, String empCode, String date,String route, )async{
+    const url = "${root}dashboard/emproutepln";
+    final body = {
+      "token" : token,
+      "user_id" : empCode,
+      "date" : date,
+      "route" : route
+    };
+    final response = await http.post(Uri.parse(url),body: json.encode(body), headers: headers);
+    try{
+      final responseBody = json.decode(response.body);
+      if(responseBody["status"] == true){
+
+        return responseBody["message"];
+      }else{
+        throw ApiError.fromResponse(responseBody["message"]);
+      }
+    }catch(e){
+      _handleError(e);
+    }
+    return null;
+    // return const ApplyBiddingModel();
+
+  }
+
   _handleError(var e) {
     if (e is String) throw e;
     if (e is SocketException) throw ApiError.internet();

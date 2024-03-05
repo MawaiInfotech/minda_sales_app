@@ -101,7 +101,27 @@ class _ProfilePageState extends State<ProfilePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.white,
-      appBar: const AppTopBar(),
+      appBar:  AppBar(
+        backgroundColor: AppColors.lightGrey,
+        automaticallyImplyLeading: true,
+        iconTheme: const IconThemeData(color: AppColors.black),
+        centerTitle: true,
+        elevation: 0.dw,
+        toolbarHeight: 80.dw,
+        title: Image.asset(
+          "assets/images/mindaIcon.png",
+          scale: 7.dw,
+        ),
+        actions: [
+
+          InkWell
+            (
+            onTap: (){},
+              child: Image.asset("assets/images/add_user.png",height: 30.dw,width:30,)
+          ),
+          SizedBox(width: 10.dw,)
+        ],
+      ),
       body: _buildBody(),
     );
   }
@@ -139,8 +159,9 @@ class _ProfilePageState extends State<ProfilePage> {
           userType == "E" ? _buildEmailRow(Icons.phone_android,model.mob_no) : const SizedBox(),
           userType == "E" ? _buildEmailRow(Icons.contact_page_outlined,model.designation) : const SizedBox(),
           SizedBox(height: 40.dh,),
-          userType == "E" ? _buildReportContainer("assets/images/report1.png", "Emp Reports",1) : const SizedBox(),
-          _buildReportContainer("assets/images/report.png", "My Reports",2),
+          userType == "E" ? _buildReportContainer("assets/images/report1.png", "Emp Details Report",1) : const SizedBox(),
+          userType == "E" ? _buildReportContainer("assets/images/report.png", "My Reports",2) : const SizedBox(),
+          _buildMarketButton()
 
 
           // _buildButton()
@@ -250,6 +271,21 @@ class _ProfilePageState extends State<ProfilePage> {
           ],
         ),
       ),
+    );
+  }
+
+  _buildMarketButton(){
+    return ElevatedButton(
+      style: ElevatedButton.styleFrom(
+        backgroundColor: AppColors.red,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(30.dw)
+        )
+      ),
+        onPressed: (){
+          Navigator.pushNamed(context, AppRoutes.addMarketPage);
+        },
+        child: const Text("Add Market/Route")
     );
   }
 

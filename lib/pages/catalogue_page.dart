@@ -5,6 +5,7 @@ import 'package:minda_sales/model/catalogue_model.dart';
 import 'package:minda_sales/services/homepage_service.dart';
 import 'package:minda_sales/state/catalogue_state.dart';
 import 'package:minda_sales/widgets/app_top_bar.dart';
+import 'package:photo_view/photo_view.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../themes/app_colors.dart';
@@ -110,10 +111,15 @@ class _CataloguePageState extends State<CataloguePage> {
               padding: EdgeInsets.all(8.0.dw),
               child: Row(
                 children: [
-                  Image.network(
-                    catalogueModel[index].imagePath,
-                    height: 50.dw,
-                    width: 50.dw,
+                  InkWell(
+                    onTap: (){
+                      _buildFullImage(catalogueModel, index);
+                    },
+                    child: Image.network(
+                      catalogueModel[index].imagePath,
+                      height: 50.dw,
+                      width: 50.dw,
+                    ),
                   ),
                   Expanded(
                     child: Padding(
@@ -150,4 +156,30 @@ class _CataloguePageState extends State<CataloguePage> {
       },
     );
   }
+
+
+  _buildFullImage(List<CatalogueModel> model, int index){
+    return  showDialog(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          titlePadding:  EdgeInsets.all(0.dw),
+          contentPadding: EdgeInsets.all(20.dw),
+          insetPadding: EdgeInsets.all(20.dw),
+          title: Container(
+            alignment: Alignment.topRight,
+            child: IconButton(onPressed:(){
+              Navigator.pop(context);
+            }, icon: const Icon(Icons.close)),),
+          content:SizedBox(
+              width: double.maxFinite,
+              //height: double.maxFinite,
+              child: PhotoView(
+                tightMode: true,
+                imageProvider:  NetworkImage(model[index].imagePath,),
+              )
+          ),
+        )
+    );
+  }
+
 }

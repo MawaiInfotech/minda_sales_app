@@ -201,8 +201,6 @@ class ProductService {
       _handleError(e);
     }
     return null;
-    // return const ApplyBiddingModel();
-
   }
 
   _handleError(var e) {

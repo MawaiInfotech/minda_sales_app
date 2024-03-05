@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:minda_sales/bloc/newletter_bloc.dart';
 import 'package:minda_sales/model/newletter_model.dart';
 import 'package:minda_sales/state/newletter_state.dart';
+import 'package:photo_view/photo_view.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../services/homepage_service.dart';
@@ -256,14 +257,19 @@ class _NewsletterPageState extends State<NewsletterPage> {
               padding: EdgeInsets.all(8.0.dw),
               child: Row(
                 children: [
-                  Image.network(
-                  model[index].imagePath,
-                  width: 40.dw,
-                  height: 40.dw,
-                  errorBuilder: (BuildContext context, Object exception,
-                      StackTrace? stackTrace) {
-                    return  Image.asset("assets/images/silcaman.jpg",width: 40.dw, height: 40.dw,scale: 2,);
-                  },),
+                  InkWell(
+                    onTap: (){
+                      _buildFullImage(model, index);
+                    },
+                    child: Image.network(
+                    model[index].imagePath,
+                    width: 40.dw,
+                    height: 40.dw,
+                    errorBuilder: (BuildContext context, Object exception,
+                        StackTrace? stackTrace) {
+                      return  Image.asset("assets/images/silcaman.jpg",width: 40.dw, height: 40.dw,scale: 2,);
+                    },),
+                  ),
                   Expanded(
                     child: Padding(
                       padding: EdgeInsets.only(left: 8.0.dw),
@@ -297,5 +303,28 @@ class _NewsletterPageState extends State<NewsletterPage> {
     );
   }
 
+  _buildFullImage(List<NewletterModel> model, int index){
+    return  showDialog(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          titlePadding:  EdgeInsets.all(0.dw),
+          contentPadding: EdgeInsets.all(20.dw),
+          insetPadding: EdgeInsets.all(20.dw),
+          title: Container(
+            alignment: Alignment.topRight,
+            child: IconButton(onPressed:(){
+              Navigator.pop(context);
+            }, icon: const Icon(Icons.close)),),
+          content:SizedBox(
+              width: double.maxFinite,
+              //height: double.maxFinite,
+              child: PhotoView(
+                tightMode: true,
+                imageProvider:  NetworkImage(model[index].imagePath,),
+              )
+          ),
+        )
+    );
+  }
 
 }

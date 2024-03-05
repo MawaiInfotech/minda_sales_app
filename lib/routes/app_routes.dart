@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:minda_sales/app.dart';
+import 'package:minda_sales/pages/add_market_page.dart';
 import 'package:minda_sales/pages/catalogue_page.dart';
 import 'package:minda_sales/pages/checkin_checkout_page.dart';
 import 'package:minda_sales/pages/complain_history_page.dart';
@@ -54,6 +55,7 @@ class AppRoutes {
   static const locationDetailPage = '/locationDetailpage';
   static const holidayPage = '/holidayPage';
   static const videoPlayPage = '/videoPlayPage';
+  static const addMarketPage = '/addMarketPage';
 
   static Map<String, Widget Function(BuildContext)> getRoutes(BuildContext _) {
     return <String, Widget Function(BuildContext)>{
@@ -81,6 +83,7 @@ class AppRoutes {
       locationDetailPage: (_) => const LocationDetailsPage(),
       holidayPage: (_) => const HolidayPage(),
       videoPlayPage: (_) => const VideoPlayPage(),
+      addMarketPage: (_) => const AddMarketPage(),
     };
   }
 }

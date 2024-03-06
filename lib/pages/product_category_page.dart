@@ -325,20 +325,26 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
                   itemBuilder: (BuildContext context, int index) {
                     return InkWell(
                       onTap: () {
-                        if(list[index].meaning == "ALL"){
-                          Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                  builder: (context) => ProductPage(
-                                      list[index].meaning,
-                                    "ALL",custCode.value
-                                  )));
+                        if(custCode.value.isNotEmpty){
+                          if(list[index].meaning == "ALL"){
+                            Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                    builder: (context) => ProductPage(
+                                        list[index].meaning,
+                                        "ALL",custCode.value
+                                    )));
+                          }
+                          else {
+                            category = list[index].meaning;
+                            subCategoryBloc.init(token,userId ,list[index].controlCode);
+                            _buildShowDialog(context);
+                          }
                         }
-                        else {
-                          category = list[index].meaning;
-                          subCategoryBloc.init(token,userId ,list[index].controlCode);
-                          _buildShowDialog(context);
+                        else{
+                          ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Please select customer first")));
                         }
+
                         //Navigator.pushNamed(context, AppRoutes.productDetailPage);
                       },
                       child: Container(

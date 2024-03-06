@@ -1,12 +1,14 @@
 
 
 import 'package:flutter/material.dart';
+import 'package:badges/badges.dart' as badges;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:minda_sales/bloc/add_to_cart_bloc.dart';
 import 'package:minda_sales/bloc/addwishtlist_bloc.dart';
 import 'package:minda_sales/bloc/employee_list_bloc.dart';
 import 'package:minda_sales/bloc/product_list_bloc.dart';
 import 'package:minda_sales/model/employee_list_model.dart';
+import 'package:minda_sales/pages/cart_page.dart';
 import 'package:minda_sales/pages/popup_details_page.dart';
 import 'package:minda_sales/services/product_service.dart';
 import 'package:minda_sales/services/wishlist_service.dart';
@@ -133,9 +135,21 @@ class _ProductPageState extends State<ProductPage> {
             scale: 7.dw,
           ),
           actions: [
-            IconButton(onPressed: (){}, icon: Icon(Icons.favorite_border,size: 30.dw,)),
-            Image.asset("assets/images/cart.png",height: 30.dw,width:30,),
-            SizedBox(width: 10.dw,)
+            InkWell(
+              onTap: (){
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) =>  CartPage(2)),
+                );
+              },
+                child: Center(
+                  child: badges.Badge(
+                    badgeContent: Text("0",style: TextStyle(color: AppColors.white,fontSize: 12.dw),),
+                      child: Image.asset("assets/images/cart.png",height: 30.dw,width:30,)
+                  ),
+                ),
+            ),
+            SizedBox(width: 20.dw,)
           ],
         ),
         body: _buildBody());

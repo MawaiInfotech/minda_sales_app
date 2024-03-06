@@ -11,6 +11,7 @@ import 'package:minda_sales/pages/cart_address_page.dart';
 import 'package:minda_sales/services/product_service.dart';
 import 'package:minda_sales/state/cart_employee_list_state.dart';
 import 'package:minda_sales/state/cart_state.dart';
+import 'package:minda_sales/widgets/app_top_bar.dart';
 import 'package:provider/provider.dart';
 
 import '../services/login_service.dart';
@@ -18,7 +19,9 @@ import '../themes/app_colors.dart';
 import '../utils/screen_size_config.dart';
 
 class CartPage extends StatefulWidget {
-  const CartPage({super.key});
+   CartPage(this.count,{super.key});
+
+  int count;
 
   @override
   State<CartPage> createState() => _CartPageState();
@@ -85,6 +88,7 @@ class _CartPageState extends State<CartPage> {
   Widget _buildContent(CartModel model){
     return Scaffold(
       bottomNavigationBar: _bottomNavContainer(model),
+      appBar: widget.count == 2 ? const AppTopBar(): null,
       body:  Column(
         children: [
           _buildHeadingMainText("My Cart"),

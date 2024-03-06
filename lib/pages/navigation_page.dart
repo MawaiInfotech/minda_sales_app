@@ -123,7 +123,7 @@ class _NavigationPageState extends State<NavigationPage> {
     const OrderHistoryPage(),
     const OutstandingPage(),
     const WishlistPage(),
-    const CartPage(),
+     CartPage(1),
   ];
 
   late HomePageBloc homePageBloc;

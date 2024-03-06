@@ -76,27 +76,28 @@ class _HomePageState extends State<HomePage> {
   }
 
   Widget _buildContent(DashboardModel dashboardModel){
-    return SingleChildScrollView(
-      child: Column(
-        children: [
-          _buildBanner(dashboardModel.banner_data),
-          _buildTiles(dashboardModel.data),
-          _buildBottomImage(dashboardModel.banner_data),
-        ],
-      ),
+    return Column(
+    //  mainAxisSize: MainAxisSize.min,
+      children: [
+        _buildBanner(dashboardModel.banner_data),
+        _buildTiles(dashboardModel.data),
+        _buildElevatedButton(),
+        SizedBox(height: 10.dh,),
+        _buildBottomImage(dashboardModel.banner_data),
+      ],
     );
   }
 
   _buildBanner(List<BannerModel> banner) {
-    return Padding(
-      padding: EdgeInsets.all(8.0.dw),
+    return Expanded(
       child: CarouselSlider.builder(
         carouselController: carouselController,
         options: CarouselOptions(
             autoPlay: true,
             scrollPhysics: const BouncingScrollPhysics(),
-            aspectRatio: 2 / 1,
-            viewportFraction: 0.9.dw,
+           aspectRatio: 2,
+           viewportFraction: 1,
+            autoPlayInterval: const Duration(seconds: 5),
             onPageChanged: (index, reason) {
               setState(() {
                 currentIndex = index;
@@ -104,16 +105,32 @@ class _HomePageState extends State<HomePage> {
             }),
         itemCount: banner.length,
         itemBuilder: (BuildContext context, int index, int realIndex) {
-          return Card(
-            elevation: 5.dw,
-            child: Padding(
-              padding: EdgeInsets.all(5.0.dw),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(10),
-                child: Image.network(banner[index].imagePath,
-                  scale: 5.dw,
-                  fit: BoxFit.scaleDown,
-                  //width: double.infinity,
+          return Container(
+            margin: EdgeInsets.all(10.dw),
+            decoration:BoxDecoration(
+                borderRadius: BorderRadius.circular(10.dw),
+                gradient: LinearGradient(
+                    begin: Alignment.bottomLeft,
+                    end: Alignment.topRight,
+                    colors: [
+                      AppColors.blue,
+                      AppColors.orangeShade300
+                    ])),
+            child: Card(
+              margin: EdgeInsets.all(2.dw),
+              elevation: 2.dw,
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10.dw)),
+              child: Padding(
+                padding: EdgeInsets.all(5.0.dw),
+               
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(10.dw),
+                  child: Image.network(banner[index].imagePath,
+                    scale: 5.dw,
+                    fit: BoxFit.cover,
+                    width: double.infinity,
+                  ),
                 ),
               ),
             ),
@@ -124,18 +141,15 @@ class _HomePageState extends State<HomePage> {
   }
 
   _buildTiles(List<HomeDataModel> homeDataModel) {
-    return Padding(
+    return Container(
+      height: 160.dh,
+      alignment: Alignment.center,
       padding:  EdgeInsets.all(10.0.dw),
-      child: GridView.builder(
+      child: ListView.builder(
         shrinkWrap: true,
         physics: const ScrollPhysics(),
         itemCount: homeDataModel.length,
-          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 4,
-            mainAxisSpacing: 15.dw,
-            childAspectRatio: 2/3,
-            crossAxisSpacing: 15.dw,
-          ),
+          scrollDirection: Axis.horizontal,
           itemBuilder: (BuildContext context, int index){
             return InkWell(
               onTap: (){
@@ -159,6 +173,8 @@ class _HomePageState extends State<HomePage> {
                 }
               },
               child: Column(
+                mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Container(
                     decoration:BoxDecoration(
@@ -170,34 +186,24 @@ class _HomePageState extends State<HomePage> {
                               AppColors.blue,
                               AppColors.orangeShade300
                             ])),
-                    child: Container(
-                      decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(10.dw),
-                          gradient: LinearGradient(
-                              begin: Alignment.bottomLeft,
-                              end: Alignment.topRight,
-                              colors: [
-                                AppColors.blue,
-                                AppColors.orangeShade300
-                              ])),
-                      child: Card(
-                        margin: EdgeInsets.all(2.dw),
-                        color: AppColors.white,
-                        elevation: 5.dw,
-                        shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(10.dw)),
-                        child: Padding(
-                          padding: EdgeInsets.all(10.dw),
-                            child: Image.asset(
-                              images[index],
-                              fit: BoxFit.cover,
-                              scale: 15.dw,
-                            )),
-                      ),
+                    child: Card(
+                      margin: EdgeInsets.all(2.dw),
+                      color: AppColors.white,
+                      elevation: 5.dw,
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10.dw)),
+                      child: Padding(
+                        padding: EdgeInsets.all(10.dw),
+                          child: Image.asset(
+                            images[index],
+                            fit: BoxFit.cover,
+                            scale: 19.dw,
+                          )),
                     ),
                   ),
-                  Padding(
+                  Container(
                     padding: EdgeInsets.all(10.0.dw),
+                    width: 80.dw,
                     child: Text(
                       homeDataModel[index].fileName,
                       maxLines: 2,
@@ -205,7 +211,7 @@ class _HomePageState extends State<HomePage> {
                       style: TextStyle(
                           fontWeight: FontWeight.bold,
                           color: AppColors.black,
-                          fontSize: 11.dw),
+                          fontSize: 9.dw),
                     ),
                   ),
                 ],
@@ -215,29 +221,58 @@ class _HomePageState extends State<HomePage> {
     );
 
   }
+  
+  _buildElevatedButton(){
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal:20.dw),
+      height: 50.dh,
+      child: ElevatedButton(
+        style: ElevatedButton.styleFrom(
+
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(5.dw)
+          )
+        ),
+          onPressed: (){
+            Navigator.pushNamed(context, AppRoutes.mindaNetworkPage);
+          },
+          child: const Center(child: Text("Minda Silca Network"))),
+    );
+  }
 
   _buildBottomImage(List<BannerModel> banner){
-    return InkWell(
-      onTap: (){
-        Navigator.pushNamed(context, AppRoutes.videoPlayPage);
-      },
-      child: Container(
-        padding: EdgeInsets.all(20.dw),
-        width: double.infinity,
-        child: Card(
-          elevation: 5.dw,
-          child: Padding(
-            padding: EdgeInsets.all(5.0.dw),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(10),
-              child: Image.network(banner[0].imagePath,
-                scale: 5.dw,
-                fit: BoxFit.cover,
-                //width: double.infinity,
+    return Expanded(
+
+      child: CarouselSlider.builder(
+        carouselController: carouselController,
+        options: CarouselOptions(
+            autoPlay: true,
+            autoPlayCurve: Curves.easeInOutQuart,
+            scrollPhysics: const BouncingScrollPhysics(),
+            aspectRatio: 2,
+            viewportFraction: 0.9,
+            onPageChanged: (index, reason) {
+              setState(() {
+                currentIndex = index;
+              });
+            }),
+        itemCount: banner.length,
+        itemBuilder: (BuildContext context, int index, int realIndex) {
+          return Card(
+            elevation: 2.dw,
+            child: Padding(
+              padding: EdgeInsets.all(5.0.dw),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(10.dw),
+                child: Image.network(banner[index].imagePath,
+                  scale: 5.dw,
+                  fit: BoxFit.cover,
+                  width: double.infinity,
+                ),
               ),
             ),
-          ),
-        ),
+          );
+        },
       ),
     );
   }

@@ -15,6 +15,7 @@ import 'package:minda_sales/pages/holidays_page.dart';
 import 'package:minda_sales/pages/homePage.dart';
 import 'package:minda_sales/pages/location_detail_page.dart';
 import 'package:minda_sales/pages/login_otp_page.dart';
+import 'package:minda_sales/pages/minda_network_page.dart';
 import 'package:minda_sales/pages/new_enrollment_page.dart';
 import 'package:minda_sales/pages/newsletter_page.dart';
 import 'package:minda_sales/pages/order_details_page.dart';
@@ -58,6 +59,7 @@ class AppRoutes {
   static const videoPlayPage = '/videoPlayPage';
   static const addMarketPage = '/addMarketPage';
   static const newEnrollmentPage = '/newEnrollmentPage';
+  static const mindaNetworkPage = '/mindaNetworkPage';
 
   static Map<String, Widget Function(BuildContext)> getRoutes(BuildContext _) {
     return <String, Widget Function(BuildContext)>{
@@ -87,6 +89,7 @@ class AppRoutes {
       videoPlayPage: (_) => const VideoPlayPage(),
       addMarketPage: (_) => const AddMarketPage(),
       newEnrollmentPage: (_) => const NewEnrollmentPage(),
+      mindaNetworkPage: (_) => const MindaNetworkPage(),
     };
   }
 }

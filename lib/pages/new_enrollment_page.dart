@@ -567,7 +567,22 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
                           ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Please select images")));
                         }
                         else {
-                          await signupBloc.init(token,userId,nameController.text, phoneController.text, emailController.text, cityController.text, stateCode.value, pinCodeController.text, addressController.text, businessType.value,shopController.text,"", remarkController.text, pickedImage?.path ,pickedImage1?.path );
+                          await signupBloc.init(
+                              token,
+                              userId,
+                              nameController.text,
+                              phoneController.text,
+                              emailController.text,
+                              cityController.text,
+                              stateCode.value,
+                              pinCodeController.text,
+                              addressController.text,
+                              businessType.value,
+                              shopController.text,
+                              "",
+                              remarkController.text,
+                              pickedImage?.path ,
+                              pickedImage1?.path );
                         }
                       },
                       icon:  Icon(

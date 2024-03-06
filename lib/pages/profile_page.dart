@@ -116,7 +116,9 @@ class _ProfilePageState extends State<ProfilePage> {
 
           InkWell
             (
-            onTap: (){},
+            onTap: (){
+              Navigator.pushNamed(context, AppRoutes.newEnrollmentPage);
+            },
               child: Image.asset("assets/images/add_user.png",height: 30.dw,width:30,)
           ),
           SizedBox(width: 10.dw,)

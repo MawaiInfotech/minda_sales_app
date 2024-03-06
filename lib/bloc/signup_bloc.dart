@@ -10,12 +10,12 @@ class SignupBloc extends Cubit<SignupState>{
 
   LoginService loginService;
 
-  Future<void> init(String name, String mobileNo, String email, String city, String stateName, String pinCode, String address, String busType,String password,file,file1)async{
+  Future<void> init(String token, String userId, String name, String mobileNo, String email, String city, String stateName, String pinCode, String address, String busType,String shopName,String password,String remark,file,file1)async{
     try{
-      final token = loginService.getCurrentUser?.token;
+
       emit(SignupState.loading(state.signupModel));
 
-      final message = await loginService.getSignUp(token!, name, mobileNo, email, city, stateName, pinCode, address, busType, password, file, file1);
+      final message = await loginService.getSignUp(token, userId, name, mobileNo, email, city, stateName, pinCode, address, busType,shopName, password,remark, file, file1);
       emit(SignupState.success(state.signupModel, message));
     }on ApiError catch(error){
       emit(SignupState.failed(state.signupModel,  error.message));

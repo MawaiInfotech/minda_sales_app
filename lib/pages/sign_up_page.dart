@@ -2,8 +2,12 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:minda_sales/bloc/customer_category_bloc.dart';
 import 'package:minda_sales/bloc/signup_bloc.dart';
+import 'package:minda_sales/model/customer_category_model.dart';
 import 'package:minda_sales/model/state_code_model.dart';
+import 'package:minda_sales/services/profile_service.dart';
+import 'package:minda_sales/state/customer_category_state.dart';
 import 'package:minda_sales/state/signup_state.dart';
 import 'package:minda_sales/state/state_code_state.dart';
 import 'package:minda_sales/widgets/app_top_bar.dart';
@@ -23,13 +27,6 @@ class SignUpPage extends StatefulWidget {
 
 class _SignUpPageState extends State<SignUpPage> {
 
-  List businessList = [
-    "KEYCUTTER",
-    "MECHANIC",
-    "CAR ACCESSORY SHOP",
-    "OTHERS"
-  ];
-
   TextEditingController nameController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
   TextEditingController emailController = TextEditingController();
@@ -42,6 +39,12 @@ class _SignUpPageState extends State<SignUpPage> {
   ValueNotifier<String> stateCode = ValueNotifier("");
   ValueNotifier<String> businessType = ValueNotifier("Select Business Type");
 
+  late LoginService loginService;
+
+  late ProfileService profileService;
+
+  late CustomerCategoryBloc customerCategoryBloc;
+
   late StateCodeBloc stateCodeBloc;
 
   late SignupBloc signupBloc;
@@ -53,7 +56,10 @@ class _SignUpPageState extends State<SignUpPage> {
 
   @override
   void initState() {
-    final loginService = Provider.of<LoginService>(context, listen: false);
+    loginService = Provider.of<LoginService>(context, listen: false);
+    profileService = Provider.of<ProfileService>(context, listen: false);
+    customerCategoryBloc = CustomerCategoryBloc(profileService);
+    customerCategoryBloc.init();
     stateCodeBloc = StateCodeBloc(loginService);
     stateCodeBloc.init();
     signupBloc = SignupBloc(loginService);
@@ -136,7 +142,7 @@ class _SignUpPageState extends State<SignUpPage> {
               _buildTextField(Icons.pin_drop_outlined, "Enter Pin Code", false, pinCodeController),
               SizedBox(height: 7.dh,),
               _buildTitleText("Business Type*"),
-              _buildBusinessType(),
+              _buildBusinessTypeBody(),
               SizedBox(height: 7.dh,),
               _buildTitleText("Password*"),
               _buildTextField(Icons.key, "Enter password", false, passwordController),
@@ -168,7 +174,7 @@ class _SignUpPageState extends State<SignUpPage> {
     }
 
     _buildTitleText(String text){
-    return Text(text);
+    return Text(text,style: const TextStyle(color: AppColors.blue),);
     }
 
 
@@ -240,7 +246,7 @@ class _SignUpPageState extends State<SignUpPage> {
                 color: (stateName.value ==
                     "Select State")
                     ? AppColors.grey
-                    : AppColors.black),
+                    : AppColors.black,fontSize: 15.dw),
           ),
         ),
       ),
@@ -336,10 +342,28 @@ class _SignUpPageState extends State<SignUpPage> {
         });
   }
 
-  _buildBusinessType(){
+  _buildBusinessTypeBody(){
+    return BlocConsumer<CustomerCategoryBloc, CustomerCategoryState>(
+      bloc: customerCategoryBloc,
+      listener: (_, state){},
+      builder: (_, state){
+        return state.when(
+            loading: _buildBusinessTypeLoading,
+            content: _buildBusinessTypeContent,
+            success: _buildBusinessTypeContent,
+            failed: (form, __) => _buildBusinessTypeContent(form));
+      },
+    );
+  }
+
+  Widget _buildBusinessTypeLoading(List<CustomerCategoryModel> model){
+    return const Center(child: CircularProgressIndicator(),);
+  }
+
+  Widget  _buildBusinessTypeContent(List<CustomerCategoryModel> model){
     return InkWell(
       onTap: (){
-        _buildBusinessListDialog();
+        _buildBusinessListDialog(model);
       },
       child: Container(
         alignment: Alignment.centerLeft,
@@ -359,14 +383,14 @@ class _SignUpPageState extends State<SignUpPage> {
                 color: (businessType.value ==
                     "Select Business Type")
                     ? AppColors.grey
-                    : AppColors.black),
+                    : AppColors.black,fontSize: 15.dw),
           ),
         ),
       ),
     );
   }
 
-  _buildBusinessListDialog(){
+  Future<void> _buildBusinessListDialog(List<CustomerCategoryModel> model) {
     return showDialog(
         context: context,
         builder: (context) {
@@ -377,9 +401,9 @@ class _SignUpPageState extends State<SignUpPage> {
             // contentPadding: EdgeInsets.all(10.dw),
             content: SizedBox(
                 width: ScreenSizeConfig.getFullWidth,
-                height: 150.dw,
+                height: 180.dw,
                 child:ListView.builder(
-                    itemCount: businessList.length,
+                    itemCount: model.length,
                     shrinkWrap: true,
                     itemBuilder: (context, index) {
                       return Column(
@@ -387,13 +411,13 @@ class _SignUpPageState extends State<SignUpPage> {
                         children: [
                           InkWell(
                             onTap: () {
-                              businessType.value = businessList[index];
+                              businessType.value = model[index].cust_grp_desc;
 
                               Navigator.pop(context);
                             },
                             child: Padding(
                               padding: EdgeInsets.all(5.0.dw),
-                              child: Text(businessList[index],style: TextStyle(fontSize: 15.dw),),
+                              child: Text(model[index].cust_grp_desc,style: TextStyle(fontSize: 15.dw),),
                             ),
                           ),
                           Padding(
@@ -426,6 +450,7 @@ class _SignUpPageState extends State<SignUpPage> {
           );
         });
   }
+
 
   _buildImageRow(){
     return Row(
@@ -505,7 +530,7 @@ class _SignUpPageState extends State<SignUpPage> {
                           ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Please select images")));
                         }
                         else {
-                          await signupBloc.init(nameController.text, phoneController.text, emailController.text, cityController.text, stateCode.value, pinCodeController.text, addressController.text, businessType.value, passwordController.text, pickedImage?.path ,pickedImage1?.path );
+                          await signupBloc.init("","",nameController.text, phoneController.text, emailController.text, cityController.text, stateCode.value, pinCodeController.text, addressController.text, businessType.value,"", passwordController.text,"", pickedImage?.path ,pickedImage1?.path );
                         }
                       },
                       icon:  Icon(

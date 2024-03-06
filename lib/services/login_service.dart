@@ -83,7 +83,7 @@ class LoginService{
     return [];
   }
 
-  Future<String?> getSignUp(String token, String name, String mobileNo, String email, String city, String state, String pinCode, String address, String busType,String password,file,file1)async{
+  Future<String?> getSignUp(String token, String userId, String name, String mobileNo, String email, String city, String state, String pinCode, String address, String busType,String shopName,String password,String remarks, file,file1)async{
     const url = "${root}signup";
 
     final bytes = Io.File(file).readAsBytesSync();
@@ -114,6 +114,7 @@ class LoginService{
     try{
       final body = {
         "token" : token,
+        "user_id" : userId,
         "ls_name" : name,
         "mob_no" : mobileNo,
         "email_id" : email,
@@ -122,7 +123,9 @@ class LoginService{
         "pin_code" : pinCode,
         "adress" : address,
         "busi_type" : busType,
+        "shop" : shopName,
         "password" : password,
+        "remark" : remarks,
         "image1" :"data:image/$type;base64,$img64",
         "image2" : "data:image/$type1;base64,$img65"
       };

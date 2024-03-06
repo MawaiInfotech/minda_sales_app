@@ -36,7 +36,7 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
   TextEditingController addressController = TextEditingController();
   TextEditingController phoneController = TextEditingController();
 
-  ValueNotifier<String> stateName = ValueNotifier("Select State");
+  ValueNotifier<String> stateName = ValueNotifier("SELECT STATE");
   ValueNotifier<String> stateCode = ValueNotifier("");
   ValueNotifier<String> businessType = ValueNotifier("DEALER");
 
@@ -114,7 +114,7 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
         children: [
           _buildBusinessTypeBody(),
           SizedBox(height: 8.dh,),
-          _buildTextField(Icons.person, "Enter Shop/Firm Name", false, shopController),
+          _buildTextField(Icons.shop_2, "Enter Shop/Firm Name", false, shopController),
 
           _buildTextField(Icons.person, "Enter Name", false, nameController),
 
@@ -122,7 +122,7 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
 
           _buildTextField(Icons.email_outlined, "Enter email", false, emailController),
 
-          _buildTextField(Icons.location_city, "Enter Address", false, addressController),
+          _buildTextField(Icons.location_history_outlined, "Enter Address", false, addressController),
 
           _buildTextField(Icons.location_city, "Enter City", false, cityController),
           _buildStateListBody(),
@@ -177,7 +177,7 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
           controller: controller,
           obscureText: isPassword,
           decoration: InputDecoration(
-
+            prefixIcon: Icon(icon),
               enabledBorder: _border(),
               focusedBorder: _focusedBorder(),
               contentPadding:  EdgeInsets.symmetric(horizontal:10.dw),
@@ -260,7 +260,7 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
           decoration: BoxDecoration(
               color: AppColors.white,
               borderRadius: BorderRadius.circular(8.0),
-              border: Border.all(width: 1.dw,color: AppColors.grey)
+              border: Border.all(width: 1.dw,color: AppColors.blue.shade100)
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -270,10 +270,7 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
                 builder: (context, value, child) => Text(
                   stateName.value,
                   style: TextStyle(
-                      color: (stateName.value ==
-                          "Select State")
-                          ? AppColors.grey.shade700
-                          : AppColors.black,fontSize: 15.dw),
+                      color:  AppColors.black,fontSize: 15.dw),
                 ),
               ),
               Icon(Icons.arrow_drop_down)
@@ -409,7 +406,7 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
           decoration: BoxDecoration(
               color: AppColors.white,
               borderRadius: BorderRadius.circular(8.0),
-              border: Border.all(width: 1.dw,color: AppColors.grey)
+              border: Border.all(width: 1.dw,color: AppColors.blue.shade100)
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -422,7 +419,7 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
                       color: AppColors.black,fontSize: 16.dw),
                 ),
               ),
-              Icon(Icons.arrow_drop_down)
+              const Icon(Icons.arrow_drop_down)
             ],
           ),
         ),

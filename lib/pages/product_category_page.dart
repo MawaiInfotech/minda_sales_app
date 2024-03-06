@@ -12,6 +12,9 @@ import 'package:minda_sales/state/category_state.dart';
 import 'package:minda_sales/state/sub_category_state.dart';
 import 'package:provider/provider.dart';
 
+import '../bloc/employee_list_bloc.dart';
+import '../model/employee_list_model.dart';
+import '../state/employee_list_state.dart';
 import '../themes/app_colors.dart';
 import '../utils/screen_size_config.dart';
 
@@ -23,9 +26,15 @@ class ProductCategoryPage extends StatefulWidget {
 }
 
 class _ProductCategoryPageState extends State<ProductCategoryPage> {
+
+  ValueNotifier<String> user = ValueNotifier("Select User");
+  ValueNotifier<String> custCode = ValueNotifier("");
+
   late CategoryBloc categoryBloc;
 
   late SubCategoryBloc subCategoryBloc;
+
+  late EmployeeListBloc employeeListBloc;
 
   late BuildContext mainContext;
 
@@ -33,6 +42,7 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
 
   var category;
   var userId;
+  var userType;
 
   @override
   void initState() {
@@ -41,9 +51,12 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
     final loginService = Provider.of<LoginService>(context, listen: false);
     token = loginService.getCurrentUser!.token!;
     userId = loginService.getCurrentUser!.userId!;
+    userType = loginService.getCurrentUser!.userType!;
     subCategoryBloc = SubCategoryBloc(productService);
     categoryBloc = CategoryBloc(productService);
     categoryBloc.init();
+    employeeListBloc = EmployeeListBloc(productService);
+    employeeListBloc.init(token, userId);
   }
 
   @override
@@ -79,6 +92,7 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _buildHeadingText("Category"),
+          userType == "E" ? _buildEmployeeListBody() : const SizedBox(),
           _buildSearchField(categoryModel,listNotifier),
           _buildGrid(categoryModel,listNotifier)
         ],
@@ -105,6 +119,159 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
         ),
       ),
     );
+  }
+
+  _buildEmployeeListBody(){
+    return BlocConsumer<EmployeeListBloc, EmployeeListState>(
+      bloc: employeeListBloc,
+      listener: (_, state){},
+      builder: (_, state){
+        return state.when(
+            loading: _buildEmployeeLoading,
+            content: _buildEmployeeContent,
+            success: _buildEmployeeContent,
+            failed: (form, __) => _buildEmployeeContent(form));
+      },
+    );
+  }
+
+  Widget _buildEmployeeLoading(List<EmployeeListModel> model){
+    return const Center(child: CircularProgressIndicator(),);
+  }
+
+  Widget  _buildEmployeeContent(List<EmployeeListModel> model){
+    return InkWell(
+      onTap: (){
+        _buildUserListDialog(model);
+      },
+      child: Container(
+        width: ScreenSizeConfig.getFullWidth,
+        margin: EdgeInsets.all(10.dw),
+        padding: EdgeInsets.all(1.5.dw),
+        decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(10.dw),
+            gradient: LinearGradient(
+                begin: Alignment.bottomLeft,
+                end: Alignment.topRight,
+                colors: [AppColors.blue, AppColors.orangeShade300])),
+        child: Container(
+          alignment: Alignment.centerLeft,
+          // height: 60.dh,
+          padding: EdgeInsets.all(10.dw),
+          width: double.infinity,
+          decoration: BoxDecoration(
+            color: AppColors.white,
+            borderRadius: BorderRadius.circular(8.0),
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              ValueListenableBuilder<String>(
+                valueListenable: user,
+                builder: (context, value, child) => Text(
+                  user.value,
+                  style: TextStyle(
+                      color: (user.value ==
+                          "Select User")
+                          ? AppColors.grey.shade700
+                          : AppColors.black),
+                ),
+              ),
+              const Icon(Icons.arrow_drop_down)
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _buildUserListDialog(List<EmployeeListModel> model) {
+    final listNotifier = SearchableEmployeeListNotifier(model);
+    return showDialog(
+        context: context,
+        builder: (context) {
+          return AlertDialog(
+            // actionsPadding: EdgeInsets.all(5.dw),
+            shape: const RoundedRectangleBorder(
+                borderRadius: BorderRadius.all(Radius.circular(10))),
+            // contentPadding: EdgeInsets.all(10.dw),
+            title: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  "Select or search division",
+                  style:
+                  TextStyle(fontSize: 16.dw, fontWeight: FontWeight.w500),
+                ),
+                TextFormField(
+                  onChanged: listNotifier.filterBasedOn,
+                  decoration:  InputDecoration(
+                      hintText: "search here...",
+                      hintStyle: TextStyle(fontSize: 14.dw),
+                      prefixIcon: Icon(
+                        Icons.search,
+                        color: AppColors.black,
+                        size: 22.dw,
+                      )),
+                )
+              ],
+            ),
+            content: SizedBox(
+                width: ScreenSizeConfig.getFullWidth,
+                height: 200.dw,
+                child:ValueListenableBuilder<List<EmployeeListModel>>(
+                    valueListenable: listNotifier,
+                    builder: (context, list, widget){
+                      return ListView.builder(
+                          itemCount: list.length,
+                          shrinkWrap: true,
+                          itemBuilder: (context, index) {
+                            return Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                InkWell(
+                                  onTap: () {
+                                    user.value = list[index].name;
+                                    custCode.value = list[index].custCode;
+                                    Navigator.pop(context);
+                                  },
+                                  child: Container(
+                                    width: double.infinity,
+                                    padding: EdgeInsets.all(5.0.dw),
+                                    child: Text(list[index].name,style: TextStyle(fontSize: 15.dw),),
+                                  ),
+                                ),
+                                Padding(
+                                  padding: EdgeInsets.all(5.0.dw),
+                                  child: Divider(
+                                    height: 0.8.dh,
+                                    thickness: 1.dw,
+                                    color: AppColors.grey,
+                                  ),
+                                )
+                              ],
+                            );
+                          });
+                    }
+                )
+            ),
+            actionsPadding: EdgeInsets.symmetric(vertical: 0.dw),
+            actions: [
+              Align(
+                alignment: Alignment.centerRight,
+                child: TextButton(
+                  onPressed: () {
+                    Navigator.pop(context);
+                  },
+                  child: Text(
+                    "close",
+                    style: TextStyle(color: AppColors.black, fontSize: 18.dw),
+                  ),
+                ),
+              )
+            ],
+          );
+        });
   }
 
   _buildSearchField(List<CategoryModel> model, SearchableListNotifier listNotifier) {
@@ -164,7 +331,7 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
                               MaterialPageRoute(
                                   builder: (context) => ProductPage(
                                       list[index].meaning,
-                                    "ALL",
+                                    "ALL",custCode.value
                                   )));
                         }
                         else {
@@ -280,7 +447,7 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
                             MaterialPageRoute(
                                 builder: (oldContext) => ProductPage(
                                       category,
-                                      model[index].meaning,
+                                      model[index].meaning,custCode.value
                                     )));
                       },
                       child: Container(

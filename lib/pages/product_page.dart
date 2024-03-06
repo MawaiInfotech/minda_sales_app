@@ -20,10 +20,11 @@ import '../services/login_service.dart';
 import '../themes/app_colors.dart';
 
 class ProductPage extends StatefulWidget {
-  ProductPage(this.category, this.subCategory, {super.key});
+  ProductPage(this.category, this.subCategory,this.custCode, {super.key});
 
   String category;
   String subCategory;
+  String custCode;
 
   @override
   State<ProductPage> createState() => _ProductPageState();
@@ -78,8 +79,6 @@ class _ProductPageState extends State<ProductPage> {
     },
   ];
 
-  ValueNotifier<String> user = ValueNotifier("Select User");
-  ValueNotifier<String> custCode = ValueNotifier("");
 
   void onPressed(Map button) {
     setState(() {
@@ -97,8 +96,6 @@ class _ProductPageState extends State<ProductPage> {
   late ProductService productService;
 
   late AddToCartBloc addToCartBloc;
-
-  late EmployeeListBloc employeeListBloc;
 
   late AddWislistBloc addWislistBloc;
 
@@ -119,8 +116,6 @@ class _ProductPageState extends State<ProductPage> {
     addToCartBloc = AddToCartBloc(productService);
     addWislistBloc = AddWislistBloc(wishlistService);
     productListBloc.init( widget.category, widget.subCategory, "");
-    employeeListBloc = EmployeeListBloc(productService);
-    employeeListBloc.init(token, userId);
   }
 
   @override
@@ -170,7 +165,6 @@ class _ProductPageState extends State<ProductPage> {
       children: [
         _buildBoldHeadingText("Products"),
         _buildCategoryButton(),
-        userType == "E" ? _buildEmployeeListBody() : const SizedBox(),
         _buildSearchField(model,listNotifier),
         Expanded(
           child: ValueListenableBuilder<List<ProductListModel>>(
@@ -302,152 +296,6 @@ class _ProductPageState extends State<ProductPage> {
     );
   }
 
-  _buildEmployeeListBody(){
-    return BlocConsumer<EmployeeListBloc, EmployeeListState>(
-      bloc: employeeListBloc,
-      listener: (_, state){},
-      builder: (_, state){
-        return state.when(
-            loading: _buildEmployeeLoading,
-            content: _buildEmployeeContent,
-            success: _buildEmployeeContent,
-            failed: (form, __) => _buildEmployeeContent(form));
-      },
-    );
-  }
-
-  Widget _buildEmployeeLoading(List<EmployeeListModel> model){
-    return const Center(child: CircularProgressIndicator(),);
-  }
-
- Widget  _buildEmployeeContent(List<EmployeeListModel> model){
-    return InkWell(
-      onTap: (){
-        _buildUserListDialog(model);
-      },
-      child: Container(
-        width: ScreenSizeConfig.getFullWidth,
-        margin: EdgeInsets.all(10.dw),
-        padding: EdgeInsets.all(1.5.dw),
-        decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(10.dw),
-            gradient: LinearGradient(
-                begin: Alignment.bottomLeft,
-                end: Alignment.topRight,
-                colors: [AppColors.blue, AppColors.orangeShade300])),
-        child: Container(
-          alignment: Alignment.centerLeft,
-          // height: 60.dh,
-          padding: EdgeInsets.all(10.dw),
-          width: double.infinity,
-          decoration: BoxDecoration(
-            color: AppColors.white,
-              borderRadius: BorderRadius.circular(8.0),
-          ),
-          child: ValueListenableBuilder<String>(
-            valueListenable: user,
-            builder: (context, value, child) => Text(
-              user.value,
-              style: TextStyle(
-                  color: (user.value ==
-                      "Select User")
-                      ? AppColors.grey
-                      : AppColors.black),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Future<void> _buildUserListDialog(List<EmployeeListModel> model) {
-    final listNotifier = SearchableEmployeeListNotifier(model);
-    return showDialog(
-        context: context,
-        builder: (context) {
-          return AlertDialog(
-            // actionsPadding: EdgeInsets.all(5.dw),
-            shape: const RoundedRectangleBorder(
-                borderRadius: BorderRadius.all(Radius.circular(10))),
-            // contentPadding: EdgeInsets.all(10.dw),
-            title: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  "Select or search division",
-                  style:
-                  TextStyle(fontSize: 16.dw, fontWeight: FontWeight.w500),
-                ),
-                TextFormField(
-                  onChanged: listNotifier.filterBasedOn,
-                  decoration:  InputDecoration(
-                      hintText: "search here...",
-                      hintStyle: TextStyle(fontSize: 14.dw),
-                      prefixIcon: Icon(
-                        Icons.search,
-                        color: AppColors.black,
-                        size: 22.dw,
-                      )),
-                )
-              ],
-            ),
-            content: SizedBox(
-                width: ScreenSizeConfig.getFullWidth,
-                height: 200.dw,
-                child:ValueListenableBuilder<List<EmployeeListModel>>(
-                    valueListenable: listNotifier,
-                    builder: (context, list, widget){
-                      return ListView.builder(
-                          itemCount: list.length,
-                          shrinkWrap: true,
-                          itemBuilder: (context, index) {
-                            return Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                InkWell(
-                                  onTap: () {
-                                    user.value = list[index].name;
-                                    custCode.value = list[index].custCode;
-                                    Navigator.pop(context);
-                                  },
-                                  child: Container(
-                                    width: double.infinity,
-                                    padding: EdgeInsets.all(5.0.dw),
-                                    child: Text(list[index].name,style: TextStyle(fontSize: 15.dw),),
-                                  ),
-                                ),
-                                Padding(
-                                  padding: EdgeInsets.all(5.0.dw),
-                                  child: Divider(
-                                    height: 0.8.dh,
-                                    thickness: 1.dw,
-                                    color: AppColors.grey,
-                                  ),
-                                )
-                              ],
-                            );
-                          });
-                    }
-                )
-            ),
-            actionsPadding: EdgeInsets.symmetric(vertical: 0.dw),
-            actions: [
-              Align(
-                alignment: Alignment.centerRight,
-                child: TextButton(
-                  onPressed: () {
-                    Navigator.pop(context);
-                  },
-                  child: Text(
-                    "close",
-                    style: TextStyle(color: AppColors.black, fontSize: 18.dw),
-                  ),
-                ),
-              )
-            ],
-          );
-        });
-  }
 
   _buildCard(List<ProductListModel> model, int index) {
     return Container(
@@ -582,7 +430,7 @@ class _ProductPageState extends State<ProductPage> {
     final data = {
       "token" : token,
       "user_id" : userId,
-      "cust_code" : userType == "E" ? custCode.value : userId,
+      "cust_code" : userType == "E" ? widget.custCode : userId,
       "product_code" : model[index].partNo
     };
     await addWislistBloc.init(data);
@@ -628,7 +476,7 @@ class _ProductPageState extends State<ProductPage> {
     final data = {
       "token": token,
       "user_id": userId,
-      "cust_code" : userType == "E" ? custCode.value : userId,
+      "cust_code" : userType == "E" ? widget.custCode : userId,
       "product_code": model[index].partNo,
       "description": model[index].description,
       "quantity":_controllers[index].text,

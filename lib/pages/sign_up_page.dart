@@ -145,7 +145,7 @@ class _SignUpPageState extends State<SignUpPage> {
               _buildBusinessTypeBody(),
               SizedBox(height: 7.dh,),
               _buildTitleText("Password*"),
-              _buildTextField(Icons.key, "Enter password", false, passwordController),
+              _buildTextField(Icons.key, "Enter password", true, passwordController),
               SizedBox(height: 7.dh,),
               _buildImageRow(),
 

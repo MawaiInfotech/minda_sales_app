@@ -5,6 +5,7 @@ import 'package:minda_sales/model/catalogue_model.dart';
 import 'package:minda_sales/model/city_list_model.dart';
 import 'package:minda_sales/model/dashboard_model.dart';
 import 'package:minda_sales/model/holiday_model.dart';
+import 'package:minda_sales/model/network_details_model.dart';
 import 'package:minda_sales/model/newletter_model.dart';
 import 'package:minda_sales/model/popup_detail_model.dart';
 import 'package:minda_sales/model/popup_model.dart';
@@ -152,6 +153,27 @@ class HomePageService {
       if (responseBody['status'] == true) {
         final itemList = responseBody['data'] as List;
         return itemList.map((e) => CityListModel.fromJson(e)).toList();
+      }
+    } catch (e) {
+      _handleError(e);
+    }
+    return [];
+  }
+
+  Future<List<NetworkDetailsModel>> getNetworkDetails(String token, String userType, String stateCode, String cityCode) async {
+    const url = '${root}dashboard/networkdetails';
+    final body = {
+      "token" : token,
+      "type" : userType,
+      "state_cd" : stateCode,
+      "city_cd" : cityCode
+    };
+    try {
+      final response = await http.post(Uri.parse(url), headers: headers, body: json.encode(body));
+      final responseBody = json.decode(response.body);
+      if (responseBody['status'] == true) {
+        final itemList = responseBody['data'] as List;
+        return itemList.map((e) => NetworkDetailsModel.fromJson(e)).toList();
       }
     } catch (e) {
       _handleError(e);

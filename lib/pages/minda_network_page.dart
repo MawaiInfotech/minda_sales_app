@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:minda_sales/bloc/city_list_bloc.dart';
 import 'package:minda_sales/model/city_list_model.dart';
+import 'package:minda_sales/pages/network_details_page.dart';
 import 'package:minda_sales/services/homepage_service.dart';
 import 'package:minda_sales/state/city_list_state.dart';
 import 'package:minda_sales/widgets/app_top_bar.dart';
@@ -24,10 +25,12 @@ class MindaNetworkPage extends StatefulWidget {
 class _MindaNetworkPageState extends State<MindaNetworkPage> {
 
   List user= ["Dealer","Silca Point"];
+  List userCodeList= ["DE","SP"];
 
-  ValueNotifier<String> stateName = ValueNotifier("SELECT STATE");
-  ValueNotifier<String> stateCode = ValueNotifier("");
+  ValueNotifier<String> stateName = ValueNotifier("UTTAR PRADESH");
+  ValueNotifier<String> stateCode = ValueNotifier("UTPR");
   ValueNotifier<String> usertype = ValueNotifier("Dealer");
+  ValueNotifier<String> userCode = ValueNotifier("DE");
 
   late LoginService loginService;
   
@@ -57,6 +60,7 @@ class _MindaNetworkPageState extends State<MindaNetworkPage> {
           _buildBoldHeadingText("Near-by City"),
           _buildStateListBody(),
           _buildUserTypeContent(),
+          Divider(color: AppColors.blue,),
           _buildCityListBody()
       ],
     ),
@@ -128,7 +132,7 @@ class _MindaNetworkPageState extends State<MindaNetworkPage> {
                   builder: (context, value, child) => Text(
                     stateName.value,
                     style: TextStyle(
-                        color:  AppColors.grey.shade700,fontSize: 15.dw),
+                        color:  AppColors.black,fontSize: 15.dw),
                   ),
                 ),
                 const Icon(Icons.arrow_drop_down)
@@ -188,8 +192,8 @@ class _MindaNetworkPageState extends State<MindaNetworkPage> {
                                   onTap: () {
                                     stateName.value = list[index].name;
                                     stateCode.value = list[index].code;
-
                                     Navigator.pop(context);
+                                    cityListBloc.init(stateCode.value);
                                   },
                                   child: Padding(
                                     padding: EdgeInsets.all(5.0.dw),
@@ -295,7 +299,7 @@ class _MindaNetworkPageState extends State<MindaNetworkPage> {
                           InkWell(
                             onTap: () {
                               usertype.value = user[index];
-
+                              userCode.value = userCodeList[index];
                               Navigator.pop(context);
                             },
                             child: Padding(
@@ -345,17 +349,25 @@ class _MindaNetworkPageState extends State<MindaNetworkPage> {
         shrinkWrap: true,
         physics: const ScrollPhysics(),
         itemBuilder: (BuildContext context, int index) {
-          return Container(
-            padding: EdgeInsets.symmetric(horizontal: 20.dw,vertical: 15.dh),
-            decoration: BoxDecoration(
-              color: (index % 2 == 0) ? Colors.grey.shade50: AppColors.blue.shade50
-            ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(model[index].name,style: TextStyle(fontSize: 15.dw,fontWeight: FontWeight.w400),),
-                Icon(Icons.arrow_forward,size: 22.dw,)
-              ],
+          return InkWell(
+            onTap: (){
+              Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                      builder: (context) => NetworkDetailsPage(userCode.value, stateCode.value, model[index].code)));
+            },
+            child: Container(
+              padding: EdgeInsets.symmetric(horizontal: 20.dw,vertical: 15.dh),
+              decoration: BoxDecoration(
+                color: (index % 2 == 0) ? Colors.grey.shade50: AppColors.blue.shade50
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(model[index].name,style: TextStyle(fontSize: 15.dw,fontWeight: FontWeight.w400),),
+                  Icon(Icons.arrow_forward,size: 22.dw,)
+                ],
+              ),
             ),
           );
 

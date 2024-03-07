@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'package:minda_sales/model/catalogue_model.dart';
+import 'package:minda_sales/model/city_list_model.dart';
 import 'package:minda_sales/model/dashboard_model.dart';
 import 'package:minda_sales/model/holiday_model.dart';
 import 'package:minda_sales/model/newletter_model.dart';
@@ -132,6 +133,25 @@ class HomePageService {
       if (responseBody['status'] == true) {
         final itemList = responseBody['data'] as List;
         return itemList.map((e) => HolidayModel.fromJson(e)).toList();
+      }
+    } catch (e) {
+      _handleError(e);
+    }
+    return [];
+  }
+
+  Future<List<CityListModel>> getCityList(String token, String stateCode) async {
+    const url = '${root}statetocity';
+    final body = {
+      "token" : token,
+      "state_cd" : stateCode
+    };
+    try {
+      final response = await http.post(Uri.parse(url), headers: headers, body: json.encode(body));
+      final responseBody = json.decode(response.body);
+      if (responseBody['status'] == true) {
+        final itemList = responseBody['data'] as List;
+        return itemList.map((e) => CityListModel.fromJson(e)).toList();
       }
     } catch (e) {
       _handleError(e);

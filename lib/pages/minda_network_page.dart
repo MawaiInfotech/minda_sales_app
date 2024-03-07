@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:minda_sales/bloc/city_list_bloc.dart';
+import 'package:minda_sales/model/city_list_model.dart';
+import 'package:minda_sales/services/homepage_service.dart';
+import 'package:minda_sales/state/city_list_state.dart';
 import 'package:minda_sales/widgets/app_top_bar.dart';
 import 'package:provider/provider.dart';
 
@@ -19,10 +23,17 @@ class MindaNetworkPage extends StatefulWidget {
 
 class _MindaNetworkPageState extends State<MindaNetworkPage> {
 
+  List user= ["Dealer","Silca Point"];
+
   ValueNotifier<String> stateName = ValueNotifier("SELECT STATE");
   ValueNotifier<String> stateCode = ValueNotifier("");
+  ValueNotifier<String> usertype = ValueNotifier("Dealer");
 
   late LoginService loginService;
+  
+  late HomePageService homePageService;
+  
+  late CityListBloc cityListBloc;
 
   late StateCodeBloc stateCodeBloc;
 
@@ -30,8 +41,11 @@ class _MindaNetworkPageState extends State<MindaNetworkPage> {
   void initState() {
     super.initState();
     loginService = Provider.of<LoginService>(context, listen: false);
+    homePageService = Provider.of<HomePageService>(context, listen: false);
     stateCodeBloc = StateCodeBloc(loginService);
     stateCodeBloc.init();
+    cityListBloc = CityListBloc(homePageService, loginService);
+    cityListBloc.init("UTPR");
   }
 
   @override
@@ -41,7 +55,9 @@ class _MindaNetworkPageState extends State<MindaNetworkPage> {
       body: Column(
         children: [
           _buildBoldHeadingText("Near-by City"),
-          _buildStateListBody()
+          _buildStateListBody(),
+          _buildUserTypeContent(),
+          _buildCityListBody()
       ],
     ),
     );
@@ -89,7 +105,7 @@ class _MindaNetworkPageState extends State<MindaNetworkPage> {
         _buildStateListDialog(model);
       },
       child: Padding(
-        padding:  EdgeInsets.symmetric(vertical: 10.0.dh,horizontal: 10.dw),
+        padding:  EdgeInsets.symmetric(vertical: 5.0.dh,horizontal: 10.dw),
         child: Card(
           shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(10.dw)
@@ -115,7 +131,7 @@ class _MindaNetworkPageState extends State<MindaNetworkPage> {
                         color:  AppColors.grey.shade700,fontSize: 15.dw),
                   ),
                 ),
-                Icon(Icons.arrow_drop_down)
+                const Icon(Icons.arrow_drop_down)
               ],
             ),
           ),
@@ -212,6 +228,142 @@ class _MindaNetworkPageState extends State<MindaNetworkPage> {
           );
         });
   }
+
+  Widget  _buildUserTypeContent(){
+    return InkWell(
+      onTap: (){
+        _buildUserListDialog();
+      },
+      child: Padding(
+        padding:  EdgeInsets.symmetric(vertical: 10.0.dh,horizontal: 10.dw),
+        child: Card(
+          shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(10.dw)
+          ),
+          child: Container(
+            alignment: Alignment.centerLeft,
+            height: 60.dh,
+            padding: EdgeInsets.all(10.dw),
+            width: double.infinity,
+            decoration: BoxDecoration(
+                color: AppColors.white,
+                borderRadius: BorderRadius.circular(8.0),
+                border: Border.all(width: 1.dw,color: AppColors.blue.shade100)
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                ValueListenableBuilder<String>(
+                  valueListenable: usertype,
+                  builder: (context, value, child) => Text(
+                    usertype.value,
+                    style: TextStyle(
+                        color:  AppColors.black,fontSize: 15.dw),
+                  ),
+                ),
+                const Icon(Icons.arrow_drop_down)
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _buildUserListDialog() {
+    return showDialog(
+        context: context,
+        builder: (context) {
+          return AlertDialog(
+            // actionsPadding: EdgeInsets.all(5.dw),
+            shape: const RoundedRectangleBorder(
+                borderRadius: BorderRadius.all(Radius.circular(10))),
+            // contentPadding: EdgeInsets.all(10.dw),
+
+            content: Container(
+                width: ScreenSizeConfig.getFullWidth,
+                height: 100.dw,
+                alignment: Alignment.center,
+                child:ListView.builder(
+                    itemCount: user.length,
+                    shrinkWrap: true,
+                    itemBuilder: (context, index) {
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          InkWell(
+                            onTap: () {
+                              usertype.value = user[index];
+
+                              Navigator.pop(context);
+                            },
+                            child: Padding(
+                              padding: EdgeInsets.all(5.0.dw),
+                              child: Text(user[index],style: TextStyle(fontSize: 15.dw),),
+                            ),
+                          ),
+                          Padding(
+                            padding: EdgeInsets.all(5.0.dw),
+                            child: Divider(
+                              height: 0.8.dh,
+                              thickness: 1.dw,
+                              color: AppColors.grey,
+                            ),
+                          )
+                        ],
+                      );
+                    })
+            ),
+
+          );
+        });
+  }
+
+  _buildCityListBody() {
+    return BlocConsumer<CityListBloc, CityListState>(
+      bloc: cityListBloc,
+      listener: (_, state) {},
+      builder: (_, state) {
+        return state.when(
+            loading: _buildCityListLoading,
+            content: _buildCityListContent,
+            success: _buildCityListContent,
+            failed: (form, __) => _buildCityListContent(form));
+      },
+    );
+  }
+
+  Widget _buildCityListLoading(List<CityListModel> model) {
+    return const Center(child: CircularProgressIndicator());
+  }
+
+  Widget _buildCityListContent(List<CityListModel> model) {
+    return Expanded(
+      child: ListView.builder(
+        itemCount: model.length,
+        shrinkWrap: true,
+        physics: const ScrollPhysics(),
+        itemBuilder: (BuildContext context, int index) {
+          return Container(
+            padding: EdgeInsets.symmetric(horizontal: 20.dw,vertical: 15.dh),
+            decoration: BoxDecoration(
+              color: (index % 2 == 0) ? Colors.grey.shade50: AppColors.blue.shade50
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(model[index].name,style: TextStyle(fontSize: 15.dw,fontWeight: FontWeight.w400),),
+                Icon(Icons.arrow_forward,size: 22.dw,)
+              ],
+            ),
+          );
+
+        },
+      ),
+    );
+  }
+
 }
 
 

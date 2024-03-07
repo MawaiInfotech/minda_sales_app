@@ -5,13 +5,16 @@ import 'package:badges/badges.dart' as badges;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:minda_sales/bloc/add_to_cart_bloc.dart';
 import 'package:minda_sales/bloc/addwishtlist_bloc.dart';
+import 'package:minda_sales/bloc/cart_count_bloc.dart';
 import 'package:minda_sales/bloc/employee_list_bloc.dart';
 import 'package:minda_sales/bloc/product_list_bloc.dart';
+import 'package:minda_sales/model/cart_count_model.dart';
 import 'package:minda_sales/model/employee_list_model.dart';
 import 'package:minda_sales/pages/cart_page.dart';
 import 'package:minda_sales/pages/popup_details_page.dart';
 import 'package:minda_sales/services/product_service.dart';
 import 'package:minda_sales/services/wishlist_service.dart';
+import 'package:minda_sales/state/cart_count_state.dart';
 import 'package:minda_sales/state/employee_list_state.dart';
 import 'package:minda_sales/state/product_list_state.dart';
 import 'package:minda_sales/utils/screen_size_config.dart';
@@ -101,6 +104,8 @@ class _ProductPageState extends State<ProductPage> {
 
   late AddWislistBloc addWislistBloc;
 
+  late CartCountBloc cartCountBloc;
+
   var token;
   var userId;
   var userType;
@@ -118,6 +123,8 @@ class _ProductPageState extends State<ProductPage> {
     addToCartBloc = AddToCartBloc(productService);
     addWislistBloc = AddWislistBloc(wishlistService);
     productListBloc.init( widget.category, widget.subCategory, "");
+    cartCountBloc = CartCountBloc(productService, loginService);
+    cartCountBloc.init(widget.custCode);
   }
 
   @override
@@ -144,7 +151,7 @@ class _ProductPageState extends State<ProductPage> {
               },
                 child: Center(
                   child: badges.Badge(
-                    badgeContent: Text("0",style: TextStyle(color: AppColors.white,fontSize: 12.dw),),
+                    badgeContent: _buildCountBody(),
                       child: Image.asset("assets/images/cart.png",height: 30.dw,width:30,)
                   ),
                 ),
@@ -154,6 +161,29 @@ class _ProductPageState extends State<ProductPage> {
         ),
         body: _buildBody());
   }
+
+  _buildCountBody(){
+    return BlocConsumer<CartCountBloc, CartCountState>(
+      bloc: cartCountBloc,
+      listener: (_, state) {},
+      builder: (_, state) {
+        return state.when(
+            loading: _buildCartCountLoading,
+            content: _buildCartCountContent,
+            success: _buildCartCountContent,
+            failed: (form, __) => _buildCartCountContent(form));
+      },
+    );
+  }
+
+  Widget _buildCartCountLoading(CartCountModel model) {
+    return Text(model.data.toString(),style: TextStyle(color: AppColors.white,fontSize: 12.dw),);
+  }
+
+  Widget _buildCartCountContent(CartCountModel model) {
+    return Text(model.data.toString(),style: TextStyle(color: AppColors.white,fontSize: 12.dw),);
+  }
+
 
   _buildBody() {
     return BlocConsumer<ProductListBloc, ProductListState>(
@@ -505,6 +535,7 @@ class _ProductPageState extends State<ProductPage> {
     state.maybeWhen(
         success: (model, message){
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message!, style: const TextStyle(color: Colors.white),)));
+          cartCountBloc.init(widget.custCode);
         },
         failed: (model, message){
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));

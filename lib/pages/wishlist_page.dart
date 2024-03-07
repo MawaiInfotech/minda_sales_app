@@ -8,6 +8,7 @@ import 'package:minda_sales/services/product_service.dart';
 import 'package:minda_sales/services/wishlist_service.dart';
 import 'package:minda_sales/state/wishlist_view_state.dart';
 import 'package:minda_sales/state/wl_employee_list_state.dart';
+import 'package:minda_sales/widgets/app_top_bar.dart';
 import 'package:provider/provider.dart';
 
 import '../bloc/wl_employee_list_bloc.dart';
@@ -65,6 +66,7 @@ class _WishlistPageState extends State<WishlistPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppTopBar(),
       body: _buildBody()
     );
   }

@@ -159,6 +159,9 @@ class _HomePageState extends State<HomePage> {
                 if(homeDataModel[index].file_id == "MAS0000000016"){
                   Navigator.pushNamed(context, AppRoutes.newsletterPage);
                 }
+                if(homeDataModel[index].file_id == "MAS0000000026"){
+                  Navigator.pushNamed(context, AppRoutes.wishlistPage);
+                }
                 if(homeDataModel[index].file_id == "MAS0000000034"){
                   Navigator.pushNamed(context, AppRoutes.holidayPage);
                 }

@@ -325,7 +325,7 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
                   itemBuilder: (BuildContext context, int index) {
                     return InkWell(
                       onTap: () {
-                        if(custCode.value.isNotEmpty){
+                        if(custCode.value.isNotEmpty || userType != "E"){
                           if(list[index].meaning == "ALL"){
                             Navigator.push(
                                 context,
@@ -495,6 +495,25 @@ class SearchableListNotifier extends ValueNotifier<List<CategoryModel>> {
       value = initialValue
           .where((e) => e.meaning.toLowerCase().startsWith(query))
           .toList();
+    }
+    notifyListeners();
+  }
+}
+
+
+class SearchableEmployeeListNotifier extends ValueNotifier<List<EmployeeListModel>> {
+  SearchableEmployeeListNotifier(super.value) {
+    initialValue = value;
+    print("INITIAL VALUE WAS $value");
+  }
+
+  late List<EmployeeListModel> initialValue;
+
+  void filterBasedOn(String query) {
+    if (query.isEmpty) {
+      value = initialValue;
+    } else {
+      value = initialValue.where((e) => e.name.toLowerCase().startsWith(query)).toList();
     }
     notifyListeners();
   }

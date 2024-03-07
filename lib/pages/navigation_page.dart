@@ -5,24 +5,30 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_zoom_drawer/flutter_zoom_drawer.dart';
 import 'package:minda_sales/bloc/homepage_bloc.dart';
 import 'package:minda_sales/bloc/logout_bloc.dart';
+import 'package:minda_sales/bloc/pending_qty_count_bloc.dart';
 import 'package:minda_sales/bloc/popup_bloc.dart';
 import 'package:minda_sales/model/popup_model.dart';
 import 'package:minda_sales/pages/cart_page.dart';
 import 'package:minda_sales/pages/login_page.dart';
 import 'package:minda_sales/pages/order_history_page.dart';
 import 'package:minda_sales/pages/outstanding_page.dart';
+import 'package:minda_sales/pages/pending_order_page.dart';
 import 'package:minda_sales/pages/popup_details_page.dart';
 import 'package:minda_sales/pages/product_category_page.dart';
 import 'package:minda_sales/pages/wishlist_page.dart';
 import 'package:minda_sales/services/login_service.dart';
+import 'package:minda_sales/services/order_service.dart';
 import 'package:minda_sales/state/popup_state.dart';
 import 'package:minda_sales/utils/screen_size_config.dart';
 import 'package:minda_sales/themes/app_colors.dart';
 import 'package:minda_sales/pages/homePage.dart';
 import 'package:provider/provider.dart';
+import 'package:badges/badges.dart' as badges;
 
+import '../model/cart_count_model.dart';
 import '../routes/app_routes.dart';
 import '../services/homepage_service.dart';
+import '../state/cart_count_state.dart';
 
 class NavigationPage extends StatefulWidget {
   const NavigationPage({Key? key}) : super(key: key);
@@ -48,81 +54,14 @@ class _NavigationPageState extends State<NavigationPage> {
     "assets/images/catalogue.png",
   ];
 
-  var items = [
-    Column(
-      mainAxisAlignment: MainAxisAlignment.spaceAround,
-      children: [
-        Image.asset(
-          'assets/images/house.png',
-          scale: 17.dw,
-        ),
-        Text("Home",style: TextStyle(fontSize: 11.dw),textAlign: TextAlign.center,)
-      ],
-    ),
 
-    Column(
-      mainAxisAlignment: MainAxisAlignment.spaceAround,
-      children: [
-        Image.asset(
-          'assets/images/order.png',
-          scale: 16.dw,
-        ),
-        Text("Products",style: TextStyle(fontSize: 11.dw),textAlign: TextAlign.center,)
-
-      ],
-    ),
-    Column(
-      mainAxisAlignment: MainAxisAlignment.spaceAround,
-      children: [
-        Image.asset(
-          'assets/images/order_history.png',
-          scale: 20.dw,
-        ),
-        Text("Order History",style: TextStyle(fontSize: 11.dw),textAlign: TextAlign.center,)
-
-      ],
-    ),
-    Column(
-      mainAxisAlignment: MainAxisAlignment.spaceAround,
-      children: [
-        Image.asset(
-          'assets/images/outstanding.png',
-          scale: 16.dw,
-        ),
-        Text("Outstanding",style: TextStyle(fontSize: 11.dw),textAlign: TextAlign.center,)
-
-      ],
-    ),
-    Column(
-      mainAxisAlignment: MainAxisAlignment.spaceAround,
-      children: [
-        Image.asset(
-          'assets/images/wishlist.png',
-          scale: 20.dw,
-        ),
-        Text("Wishlist",style: TextStyle(fontSize: 11.dw),textAlign: TextAlign.center,)
-
-      ],
-    ),
-    Column(
-      mainAxisAlignment: MainAxisAlignment.spaceAround,
-      children: [
-        Image.asset(
-          'assets/images/cart.png',
-          scale: 16.dw,
-        ),
-        Text("Cart",style: TextStyle(fontSize: 11.dw),textAlign: TextAlign.center,)
-
-      ],
-    ),
-  ];
 
   List<Widget> tabPages = [
     const HomePage(),
     const ProductCategoryPage(),
     const OrderHistoryPage(),
     const OutstandingPage(),
-    const WishlistPage(),
+    const PendingOrderPage(),
      CartPage(1),
   ];
 
@@ -132,6 +71,8 @@ class _NavigationPageState extends State<NavigationPage> {
 
   late LogoutBloc logoutBloc;
 
+  late OrderService orderService;
+  late PendingQtyCountBloc pendingQtyCountBloc;
   var userType;
 
   @override
@@ -140,12 +81,15 @@ class _NavigationPageState extends State<NavigationPage> {
     pageController = PageController(initialPage: pageIndex);
     final homePageService = Provider.of<HomePageService>(context, listen: false);
     final loginService = Provider.of<LoginService>(context, listen: false);
+    orderService = Provider.of<OrderService>(context, listen: false);
     userType = loginService.getCurrentUser?.userType;
     homePageBloc = HomePageBloc(homePageService);
     homePageBloc.init();
     popUpBloc = PopUpBloc(homePageService);
     popUpBloc.init();
     logoutBloc = LogoutBloc(loginService);
+    pendingQtyCountBloc = PendingQtyCountBloc(orderService, loginService);
+    pendingQtyCountBloc.init();
     _showDialog();
   }
 
@@ -207,12 +151,79 @@ class _NavigationPageState extends State<NavigationPage> {
                 : const SizedBox()
           ],
         ),
-
-
         bottomNavigationBar: CurvedNavigationBar(
         //  height: 50.dw,
           backgroundColor: Colors.transparent,
-          items: items,
+          items: [
+            Column(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [
+                Image.asset(
+                  'assets/images/house.png',
+                  scale: 17.dw,
+                ),
+                Text("Home",style: TextStyle(fontSize: 11.dw),textAlign: TextAlign.center,)
+              ],
+            ),
+            Column(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [
+                Image.asset(
+                  'assets/images/order.png',
+                  scale: 16.dw,
+                ),
+                Text("Products",style: TextStyle(fontSize: 11.dw),textAlign: TextAlign.center,)
+
+              ],
+            ),
+            Column(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [
+                Image.asset(
+                  'assets/images/order_history.png',
+                  scale: 20.dw,
+                ),
+                Text("Order History",style: TextStyle(fontSize: 11.dw),textAlign: TextAlign.center,)
+
+              ],
+            ),
+            Column(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [
+                Image.asset(
+                  'assets/images/outstanding.png',
+                  scale: 16.dw,
+                ),
+                Text("Outstanding",style: TextStyle(fontSize: 11.dw),textAlign: TextAlign.center,)
+
+              ],
+            ),
+            Column(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [
+                badges.Badge(
+                  badgeContent: _buildCountBody(),
+                  child: Image.asset(
+                    'assets/images/pending_order.png',
+                    scale: 20.dw,
+                  ),
+                ),
+                Text("Pending Order",style: TextStyle(fontSize: 11.dw),textAlign: TextAlign.center,)
+
+              ],
+            ),
+            Column(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [
+                Image.asset(
+                  'assets/images/cart.png',
+                  scale: 16.dw,
+                ),
+                Text("Cart",style: TextStyle(fontSize: 11.dw),textAlign: TextAlign.center,)
+
+              ],
+            ),
+          ],
           index: pageIndex,
           onTap: onTabTapped,
         ),
@@ -417,6 +428,28 @@ class _NavigationPageState extends State<NavigationPage> {
         },
       ),
     );
+  }
+
+  _buildCountBody(){
+    return BlocConsumer<PendingQtyCountBloc, CartCountState>(
+      bloc: pendingQtyCountBloc,
+      listener: (_, state) {},
+      builder: (_, state) {
+        return state.when(
+            loading: _buildCartCountLoading,
+            content: _buildCartCountContent,
+            success: _buildCartCountContent,
+            failed: (form, __) => _buildCartCountContent(form));
+      },
+    );
+  }
+
+  Widget _buildCartCountLoading(CartCountModel model) {
+    return Text(model.data.toString(),style: TextStyle(color: AppColors.white,fontSize: 12.dw),);
+  }
+
+  Widget _buildCartCountContent(CartCountModel model) {
+    return Text(model.data.toString(),style: TextStyle(color: AppColors.white,fontSize: 12.dw),);
   }
 
 }

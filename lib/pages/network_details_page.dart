@@ -43,7 +43,7 @@ class _NetworkDetailsPageState extends State<NetworkDetailsPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppTopBar(),
+      appBar: const AppTopBar(),
       body: _buildBody(),
     );
   }

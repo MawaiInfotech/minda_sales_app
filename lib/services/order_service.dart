@@ -3,15 +3,18 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'package:flutter/cupertino.dart';
 import 'package:http/http.dart' as http;
 import 'package:minda_sales/model/cart_address_model.dart';
 import 'package:minda_sales/model/order_details_model.dart';
 import 'package:minda_sales/model/order_history_model.dart';
+import 'package:minda_sales/model/pending_qty_model.dart';
 
 import '../error/api_error.dart';
+import '../model/cart_count_model.dart';
 import 'constant.dart';
 
-class OrderService{
+class OrderService extends ChangeNotifier{
 
   Future<List<OrderHistoryModel>> getOrderHistoryData(String token, String userId) async {
     const url = '${root}order/orderview';
@@ -98,6 +101,46 @@ class OrderService{
     return const CartAddressModel();
     // return const ApplyBiddingModel();
 
+  }
+
+  Future<CartCountModel?> getPendingOrderQtyData(String token,String userId) async {
+    const url = '${root}order/pendordercount';
+    final body = {
+      "token" : token,
+      "user_id" : userId
+    };
+    final response = await http.post(Uri.parse(url), headers: headers, body: json.encode(body));
+    final responseBody = json.decode(response.body);
+    try {
+
+      if (responseBody['status'] == true) {
+        return CartCountModel.fromJson(responseBody);
+      }
+    } catch (e) {
+      _handleError(e);
+    }
+    // return [];
+    return const CartCountModel();
+  }
+
+  Future<List<PendingQtyModel>> getPendingQtyList(String token, String userId, String custCode) async {
+    const url = '${root}order/pendorderdet';
+    final body = {
+      "token" : token,
+      "user_id" : userId,
+      "cust_cd" : custCode
+    };
+    try {
+      final response = await http.post(Uri.parse(url), headers: headers, body: json.encode(body));
+      final responseBody = json.decode(response.body);
+      if (responseBody['status'] == true) {
+        final itemList = responseBody['data'] as List;
+        return itemList.map((e) => PendingQtyModel.fromJson(e)).toList();
+      }
+    } catch (e) {
+      _handleError(e);
+    }
+    return [];
   }
 
   _handleError(var e) {

@@ -185,6 +185,7 @@ class _ProductPageState extends State<ProductPage> {
   }
 
 
+
   _buildBody() {
     return BlocConsumer<ProductListBloc, ProductListState>(
       bloc: productListBloc,
@@ -664,21 +665,4 @@ class SearchableListNotifier extends ValueNotifier<List<ProductListModel>> {
   }
 }
 
-class SearchableEmployeeListNotifier extends ValueNotifier<List<EmployeeListModel>> {
-  SearchableEmployeeListNotifier(super.value) {
-    initialValue = value;
-    print("INITIAL VALUE WAS $value");
-  }
-
-  late List<EmployeeListModel> initialValue;
-
-  void filterBasedOn(String query) {
-    if (query.isEmpty) {
-      value = initialValue;
-    } else {
-      value = initialValue.where((e) => e.name.toLowerCase().startsWith(query)).toList();
-    }
-    notifyListeners();
-  }
-}
 

@@ -68,19 +68,43 @@ class _NetworkDetailsPageState extends State<NetworkDetailsPage> {
 
   Widget _buildContent(List<NetworkDetailsModel> model){
     return SingleChildScrollView(
-      child: _buildReportHistoryList(model),
+      child: Column(
+        children: [
+          _buildBoldHeadingText("Customer List"),
+          _buildCustomerList(model),
+        ],
+      )
+
+    );
+  }
+
+  _buildBoldHeadingText(String title) {
+    return Container(
+      width: ScreenSizeConfig.getFullWidth,
+      decoration: BoxDecoration(
+          gradient: LinearGradient(
+              begin: Alignment.bottomLeft,
+              end: Alignment.topRight,
+              colors: [AppColors.blue, AppColors.orangeShade300])),
+      child: Padding(
+        padding: EdgeInsets.all(8.0.dw),
+        child: Text(
+          title,
+          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20.dw),
+        ),
+      ),
     );
   }
 
 
-  _buildReportHistoryList(List<NetworkDetailsModel> model){
+  _buildCustomerList(List<NetworkDetailsModel> model){
     return ListView.builder(
       itemCount: model.length,
       shrinkWrap: true,
       physics: const ScrollPhysics(),
       itemBuilder: (BuildContext context, int index) {
         return Padding(
-          padding: EdgeInsets.symmetric(vertical: 10.dw, horizontal: 10.dw),
+          padding: EdgeInsets.symmetric(vertical: 5.dw, horizontal: 10.dw),
           child: Card(
             color: AppColors.grey.shade100,
             child: Padding(

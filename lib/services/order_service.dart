@@ -14,7 +14,7 @@ import '../error/api_error.dart';
 import '../model/cart_count_model.dart';
 import 'constant.dart';
 
-class OrderService extends ChangeNotifier{
+class OrderService{
 
   Future<List<OrderHistoryModel>> getOrderHistoryData(String token, String userId) async {
     const url = '${root}order/orderview';

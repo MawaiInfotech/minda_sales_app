@@ -7,6 +7,7 @@ import 'package:minda_sales/model/dashboard_model.dart';
 import 'package:minda_sales/model/holiday_model.dart';
 import 'package:minda_sales/model/network_details_model.dart';
 import 'package:minda_sales/model/newletter_model.dart';
+import 'package:minda_sales/model/outstanding_model.dart';
 import 'package:minda_sales/model/popup_detail_model.dart';
 import 'package:minda_sales/model/popup_model.dart';
 import 'package:minda_sales/prefbox.dart';
@@ -179,6 +180,26 @@ class HomePageService {
       _handleError(e);
     }
     return [];
+  }
+
+  Future<OutstandingModel?> getOutStandingData(String token,String userId,) async {
+    const url = '${root}dashboard/outstandingdetails';
+    final body = {
+      "token" : token,
+      "user_id" : userId
+    };
+    final response = await http.post(Uri.parse(url), headers: headers, body: json.encode(body));
+    final responseBody = json.decode(response.body);
+    try {
+
+      if (responseBody['status'] == true) {
+        return OutstandingModel.fromJson(responseBody);
+      }
+    } catch (e) {
+      _handleError(e);
+    }
+    // return [];
+    return const OutstandingModel();
   }
 
   _handleError(var e) {

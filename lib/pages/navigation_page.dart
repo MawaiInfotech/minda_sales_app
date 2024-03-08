@@ -81,7 +81,7 @@ class _NavigationPageState extends State<NavigationPage> {
     pageController = PageController(initialPage: pageIndex);
     final homePageService = Provider.of<HomePageService>(context, listen: false);
     final loginService = Provider.of<LoginService>(context, listen: false);
-    orderService = Provider.of<OrderService>(context, listen: false);
+    orderService = Provider.of<OrderService>(context,listen: false);
     userType = loginService.getCurrentUser?.userType;
     homePageBloc = HomePageBloc(homePageService);
     homePageBloc.init();

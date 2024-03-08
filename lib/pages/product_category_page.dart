@@ -332,7 +332,7 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
                                 MaterialPageRoute(
                                     builder: (context) => ProductPage(
                                         list[index].meaning,
-                                        "ALL",custCode.value
+                                        "ALL",userType == "E" ? custCode.value: userId
                                     )));
                           }
                           else {

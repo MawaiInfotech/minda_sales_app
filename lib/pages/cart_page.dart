@@ -439,10 +439,10 @@ class _CartPageState extends State<CartPage> {
           ElevatedButton(
               onPressed: (){
             // _applyOrder();
-                if(custCode.value.isNotEmpty){
+                if(custCode.value.isNotEmpty || userType != "E"){
                   Navigator.push(
                     context,
-                    MaterialPageRoute(builder: (context) =>  CartAddressPage(token: token, userCode: custCode.value)),
+                    MaterialPageRoute(builder: (context) =>  CartAddressPage(token: token, userCode: userType == "E" ? custCode.value: empCode)),
                   );
                   // user.value = "Select User";
                   // custCode.value = "";

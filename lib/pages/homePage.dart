@@ -2,11 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:minda_sales/bloc/homepage_bloc.dart';
+import 'package:minda_sales/bloc/outstanding_bloc.dart';
 import 'package:minda_sales/model/banner_model.dart';
 import 'package:minda_sales/model/dashboard_model.dart';
 import 'package:minda_sales/model/home_data_model.dart';
+import 'package:minda_sales/model/outstanding_model.dart';
 import 'package:minda_sales/services/homepage_service.dart';
+import 'package:minda_sales/services/login_service.dart';
 import 'package:minda_sales/state/homepage_state.dart';
+import 'package:minda_sales/state/outstanding_state.dart';
 import 'package:minda_sales/utils/screen_size_config.dart';
 import 'package:minda_sales/themes/app_colors.dart';
 import 'package:provider/provider.dart';
@@ -27,14 +31,19 @@ class _HomePageState extends State<HomePage> {
 
   late HomePageBloc homePageBloc;
 
+  late LoginService loginService;
+  late HomePageService homePageService;
+
+  late OutstandingBloc outstandingBloc;
+
   List images = [
     "assets/images/catalogue.png",
     "assets/images/newsletter.png",
-    "assets/images/order.png",
+    "assets/images/wishlist.png",
     "assets/images/boy.png",
-    "assets/images/catalogue.png",
-    "assets/images/catalogue.png",
-    "assets/images/catalogue.png",
+    "assets/images/holiday.png",
+    "assets/images/complain.png",
+    "assets/images/feedback.png",
     "assets/images/catalogue.png",
 
   ];
@@ -43,9 +52,12 @@ class _HomePageState extends State<HomePage> {
   @override
   void initState() {
     super.initState();
-    final homePageService = Provider.of<HomePageService>(context, listen: false);
+    homePageService = Provider.of<HomePageService>(context, listen: false);
+    loginService = Provider.of<LoginService>(context, listen: false);
     homePageBloc = HomePageBloc(homePageService);
     homePageBloc.init();
+    outstandingBloc = OutstandingBloc(homePageService, loginService);
+    outstandingBloc.init();
   }
 
 
@@ -174,6 +186,10 @@ class _HomePageState extends State<HomePage> {
                 if(homeDataModel[index].file_id == "MAS0000000035"){
                   Navigator.pushNamed(context, AppRoutes.feedbackPage);
                 }
+                if(homeDataModel[index].file_id == "MAS0000000030"){
+                 // Navigator.pushNamed(context, AppRoutes.feedbackPage);
+                  _buildOutstandingDialog();
+                }
               },
               child: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -206,7 +222,7 @@ class _HomePageState extends State<HomePage> {
                   ),
                   Container(
                     padding: EdgeInsets.all(10.0.dw),
-                    width: 80.dw,
+                    width: 75.dw,
                     child: Text(
                       homeDataModel[index].fileName,
                       maxLines: 2,
@@ -280,7 +296,47 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
+  _buildOutstandingDialog() async{
+    await Future.delayed(const Duration(milliseconds: 50));
+    return showDialog(
+      context: context,
+      builder: (ctx) => _buildDialogBody(),
+    );
+  }
 
+  _buildDialogBody(){
+    return BlocConsumer<OutstandingBloc, OutstandingState>(
+      bloc: outstandingBloc,
+      listener: (_, state) {},
+      builder: (_, state) {
+        return state.when(
+            loading: _buildDialogLoading,
+            content: _buildDialogContent,
+            success: _buildDialogContent,
+            failed: (form, __) => _buildDialogContent(form));
+      },
+    );
+  }
 
+  Widget _buildDialogLoading(OutstandingModel model) {
+    return const Center(child: CircularProgressIndicator());
+  }
+
+  Widget _buildDialogContent(OutstandingModel model) {
+    return AlertDialog(
+      titlePadding:  EdgeInsets.all(0.dw),
+      contentPadding: EdgeInsets.all(0.dw),
+      insetPadding: EdgeInsets.all(20.dw),
+      title: Container(
+        alignment: Alignment.topRight,
+        child: IconButton(onPressed:(){
+          Navigator.pop(context);
+        }, icon: const Icon(Icons.close)),),
+      content:Container(),
+      actions: [
+
+      ],
+    );
+  }
 
 }

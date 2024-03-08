@@ -176,12 +176,13 @@ class LocationService {
 
   //Report History Service
 
-  Future<List<ReportHistoryModel>> getReportHistoryData(String token,String userId, String empCode, String fromDate, String toDate) async {
+  Future<List<ReportHistoryModel>> getReportHistoryData(String token,String userId, String empCode,String type, String fromDate, String toDate) async {
     const url = '${root}dashboard/empreport';
     final body = {
       "token" : token,
       "user_id" : userId,
       "emp_code" : empCode,
+      "remark_type" : type,
       "frm_date" : fromDate,
       "to_date" : toDate
     };

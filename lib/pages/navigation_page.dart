@@ -60,8 +60,8 @@ class _NavigationPageState extends State<NavigationPage> {
     const HomePage(),
     const ProductCategoryPage(),
     const OrderHistoryPage(),
-    const OutstandingPage(),
     const PendingOrderPage(),
+    const WishlistPage(),
      CartPage(1),
   ];
 
@@ -190,17 +190,6 @@ class _NavigationPageState extends State<NavigationPage> {
             Column(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
-                Image.asset(
-                  'assets/images/outstanding.png',
-                  scale: 16.dw,
-                ),
-                Text("Outstanding",style: TextStyle(fontSize: 11.dw),textAlign: TextAlign.center,)
-
-              ],
-            ),
-            Column(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: [
                 badges.Badge(
                   badgeContent: _buildCountBody(),
                   child: Image.asset(
@@ -209,6 +198,17 @@ class _NavigationPageState extends State<NavigationPage> {
                   ),
                 ),
                 Text("Pending Order",style: TextStyle(fontSize: 11.dw),textAlign: TextAlign.center,)
+
+              ],
+            ),
+            Column(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [
+                Image.asset(
+                  'assets/images/wishlist.png',
+                  scale: 16.dw,
+                ),
+                Text("Wishlist",style: TextStyle(fontSize: 11.dw),textAlign: TextAlign.center,)
 
               ],
             ),

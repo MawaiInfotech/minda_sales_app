@@ -66,7 +66,7 @@ class _WishlistPageState extends State<WishlistPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppTopBar(),
+     // appBar: AppTopBar(),
       body: _buildBody()
     );
   }

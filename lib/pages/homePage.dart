@@ -39,12 +39,17 @@ class _HomePageState extends State<HomePage> {
   List images = [
     "assets/images/catalogue.png",
     "assets/images/newsletter.png",
-    "assets/images/wishlist.png",
     "assets/images/boy.png",
-    "assets/images/holiday.png",
-    "assets/images/complain.png",
-    "assets/images/feedback.png",
-    "assets/images/catalogue.png",
+    "assets/images/newsletter.png",
+    "assets/images/newsletter.png",
+    "assets/images/newsletter.png",
+    "assets/images/newsletter.png",
+    "assets/images/newsletter.png",
+
+    // "assets/images/holiday.png",
+    // "assets/images/complain.png",
+    // "assets/images/feedback.png",
+    // "assets/images/catalogue.png",
 
   ];
 
@@ -178,7 +183,7 @@ class _HomePageState extends State<HomePage> {
                   Navigator.pushNamed(context, AppRoutes.holidayPage);
                 }
                 if(homeDataModel[index].file_id == "MAS0000000022"){
-                  Navigator.pushNamed(context, AppRoutes.reportHistoryPage);
+                  Navigator.pushNamed(context, AppRoutes.profilePage);
                 }
                 if(homeDataModel[index].file_id == "MAS0000000033"){
                   Navigator.pushNamed(context, AppRoutes.complainHistoryPage);
@@ -329,7 +334,7 @@ class _HomePageState extends State<HomePage> {
       insetPadding: EdgeInsets.all(20.dw),
       title: Container(
         //alignment: Alignment.topRight,
-        color: AppColors.green.shade700,
+        color: model.status_t == "G" ? AppColors.green.shade700 : AppColors.red,
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
@@ -358,7 +363,7 @@ class _HomePageState extends State<HomePage> {
                   _buildRow("Total Outstanding", model.outstanding),
                   _buildRow("Current Month Invoice value", model.invoice),
                   _buildRow("Available Credit Limit", model.avl_limit),
-                  _buildDialogButton()
+                  _buildDialogButton(model)
                 ],
               ),
             ),
@@ -384,10 +389,10 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
-  _buildDialogButton(){
+  _buildDialogButton(OutstandingModel model){
     return ElevatedButton(
       style: ElevatedButton.styleFrom(
-        backgroundColor: Colors.green.shade700,
+        backgroundColor: model.status_t == "G" ? Colors.green.shade700 : AppColors.red,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(30.dw)
         )

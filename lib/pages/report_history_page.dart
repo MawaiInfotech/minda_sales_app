@@ -12,6 +12,12 @@ import 'package:minda_sales/state/report_history_state.dart';
 import 'package:minda_sales/widgets/app_top_bar.dart';
 import 'package:provider/provider.dart';
 
+import '../bloc/location_employee_list_bloc.dart';
+import '../bloc/remark_type_bloc.dart';
+import '../model/employee_list_model.dart';
+import '../model/remark_type_model.dart';
+import '../state/employee_list_state.dart';
+import '../state/remark_type_state.dart';
 import '../themes/app_colors.dart';
 import '../utils/screen_size_config.dart';
 
@@ -29,6 +35,7 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
 
   ValueNotifier<String> user = ValueNotifier("Select User");
   ValueNotifier<String> custCode = ValueNotifier("");
+  ValueNotifier<String> remarkType = ValueNotifier("ALL");
 
   late LocationService locationService;
 
@@ -37,6 +44,10 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
   late ReportEmployeeListBloc reportEmployeeListBloc;
 
   late ReportHistoryBloc reportHistoryBloc;
+
+  late LocationEmployeeListBloc locationEmployeeListBloc;
+
+  late RemarkTypeBloc remarkTypeBloc;
 
   @override
   void initState() {
@@ -47,7 +58,11 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
     reportEmployeeListBloc = ReportEmployeeListBloc(locationService, loginService);
     reportEmployeeListBloc.init();
     reportHistoryBloc = ReportHistoryBloc(locationService, loginService);
-    reportHistoryBloc.init("", "", "");
+    reportHistoryBloc.init("", "","", "");
+    locationEmployeeListBloc = LocationEmployeeListBloc(locationService, loginService);
+    locationEmployeeListBloc.init();
+    remarkTypeBloc = RemarkTypeBloc(locationService);
+    remarkTypeBloc.init();
   }
 
   @override
@@ -82,6 +97,7 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
         children: [
           _buildHeadingText("Report History"),
           _buildEmployeeListBody(),
+          _buildRemarkTypeBody(),
           _buildDateInputRow(),
           _buildReportHistoryList(model)
         ],
@@ -112,8 +128,8 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
   }
 
   _buildEmployeeListBody(){
-    return BlocConsumer<ReportEmployeeListBloc, ReportEmployeeListState>(
-      bloc: reportEmployeeListBloc,
+    return BlocConsumer<LocationEmployeeListBloc, EmployeeListState>(
+      bloc: locationEmployeeListBloc,
       listener: (_, state){},
       builder: (_, state){
         return state.when(
@@ -125,11 +141,11 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
     );
   }
 
-  Widget _buildEmployeeLoading(List<ReportEmployeeListModel> model){
+  Widget _buildEmployeeLoading(List<EmployeeListModel> model){
     return const Center(child: CircularProgressIndicator(),);
   }
 
-  Widget  _buildEmployeeContent(List<ReportEmployeeListModel> model){
+  Widget  _buildEmployeeContent(List<EmployeeListModel> model){
     return InkWell(
       onTap: (){
         _buildUserListDialog(model);
@@ -169,7 +185,7 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
     );
   }
 
-  Future<void> _buildUserListDialog(List<ReportEmployeeListModel> model) {
+  Future<void> _buildUserListDialog(List<EmployeeListModel> model) {
     final listNotifier = SearchableEmployeeListNotifier(model);
     return showDialog(
         context: context,
@@ -203,7 +219,7 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
             content: SizedBox(
                 width: ScreenSizeConfig.getFullWidth,
                 height: 200.dw,
-                child:ValueListenableBuilder<List<ReportEmployeeListModel>>(
+                child:ValueListenableBuilder<List<EmployeeListModel>>(
                     valueListenable: listNotifier,
                     builder: (context, list, widget){
                       return ListView.builder(
@@ -215,15 +231,20 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
                               children: [
                                 InkWell(
                                   onTap: () {
-                                    user.value = list[index].empName;
-                                    custCode.value = list[index].empCode;
+                                    user.value = list[index].name;
+                                    custCode.value = list[index].custCode;
                                     Navigator.pop(context);
-                                    reportHistoryBloc.init(custCode.value, startDateInput.text, endDateInput.text);
+                                    reportHistoryBloc.init(
+                                        custCode.value,
+                                        remarkType.value ==  "ALL" ? "" : remarkType.value,
+                                        startDateInput.text,
+                                        endDateInput.text
+                                    );
                                   },
                                   child: Container(
                                     width: double.infinity,
                                     padding: EdgeInsets.all(5.0.dw),
-                                    child: Text(list[index].empName,style: TextStyle(fontSize: 15.dw),),
+                                    child: Text(list[index].name,style: TextStyle(fontSize: 15.dw),),
                                   ),
                                 ),
                                 Padding(
@@ -255,6 +276,114 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
                 ),
               )
             ],
+          );
+        });
+  }
+
+  _buildRemarkTypeBody(){
+    return BlocConsumer<RemarkTypeBloc, RemarkTypeState>(
+      bloc: remarkTypeBloc,
+      listener: (_, state){},
+      builder: (_, state){
+        return state.when(
+            loading: _buildRemarkTypeLoading,
+            content: _buildRemarkTypeContent,
+            success: _buildRemarkTypeContent,
+            failed: (form, __) => _buildRemarkTypeContent(form));
+      },
+    );
+  }
+
+  Widget _buildRemarkTypeLoading(List<RemarkTypeModel> model){
+    return const Center(child: CircularProgressIndicator(),);
+  }
+
+  Widget  _buildRemarkTypeContent(List<RemarkTypeModel> model){
+    return InkWell(
+      onTap: (){
+        _buildRemarkTypeDialog(model);
+      },
+      child: Container(
+        width: ScreenSizeConfig.getFullWidth,
+        margin: EdgeInsets.all(10.dw),
+        padding: EdgeInsets.all(1.5.dw),
+        decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(10.dw),
+            gradient: LinearGradient(
+                begin: Alignment.bottomLeft,
+                end: Alignment.topRight,
+                colors: [AppColors.blue, AppColors.orangeShade300])),
+        child: Container(
+          alignment: Alignment.centerLeft,
+          // height: 60.dh,
+          padding: EdgeInsets.all(10.dw),
+          width: double.infinity,
+          decoration: BoxDecoration(
+            color: AppColors.white,
+            borderRadius: BorderRadius.circular(8.0),
+          ),
+          child: ValueListenableBuilder<String>(
+            valueListenable: remarkType,
+            builder: (context, value, child) => Text(
+              remarkType.value,
+              style: const TextStyle(
+                  color:  AppColors.black),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _buildRemarkTypeDialog(List<RemarkTypeModel> model) {
+    return showDialog(
+        context: context,
+        builder: (context) {
+          return AlertDialog(
+            // actionsPadding: EdgeInsets.all(5.dw),
+            shape: const RoundedRectangleBorder(
+                borderRadius: BorderRadius.all(Radius.circular(10))),
+            // contentPadding: EdgeInsets.all(10.dw),
+
+            content: SizedBox(
+                width: ScreenSizeConfig.getFullWidth,
+                height: 170.dw,
+                child:ListView.builder(
+                    itemCount: model.length,
+                    shrinkWrap: true,
+                    itemBuilder: (context, index) {
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          InkWell(
+                            onTap: () {
+                              remarkType.value = model[index].meaning;
+                              Navigator.pop(context);
+                              reportHistoryBloc.init(
+                                  custCode.value,
+                                  remarkType.value ==  "ALL" ? "" : remarkType.value,
+                                  startDateInput.text,
+                                  endDateInput.text);
+                            },
+                            child: Container(
+                              width: double.infinity,
+                              padding: EdgeInsets.all(5.0.dw),
+                              child: Text(model[index].meaning,style: TextStyle(fontSize: 15.dw),),
+                            ),
+                          ),
+                          Padding(
+                            padding: EdgeInsets.all(5.0.dw),
+                            child: Divider(
+                              height: 0.8.dh,
+                              thickness: 1.dw,
+                              color: AppColors.grey,
+                            ),
+                          )
+                        ],
+                      );
+                    })
+            ),
+
           );
         });
   }
@@ -294,9 +423,10 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
                   _buildCardRow("Date", model[index].officePunch),
                   _buildCardRow("Ticket No.", model[index].appId.toString()),
                   _buildCardRow("Customer",model[index].name.isEmpty ? model[index].cust_name_ns : model[index].name),
-                  _buildCardRow("Type", model[index].punchTypeMain),
+                  _buildCardRow("Mobile", model[index].mobile),
+                  _buildCardRow("Type", model[index].remarkType),
                   _buildCardRow("Remark", model[index].remark),
-                  _buildCardRow("Remark type", model[index].remarkType),
+                 // _buildCardRow("Remark type", model[index].remarkType),
                   _buildCardRow("Location", model[index].address),
                   _buildImageRow("Image",model,index),
                  // SizedBox(height: 10.dh,)
@@ -441,7 +571,11 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
                       formattedDate; //set output date to TextField value.
                 });
                 if(startDateInput.text.isNotEmpty && endDateInput.text.isNotEmpty){
-                reportHistoryBloc.init(custCode.value, startDateInput.text, endDateInput.text);
+                reportHistoryBloc.init(
+                    custCode.value,
+                    remarkType.value ==  "ALL" ? "" : remarkType.value,
+                    startDateInput.text,
+                    endDateInput.text);
                 }
               } else {
                 // print("Date is not selected");
@@ -499,7 +633,12 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
                       formattedDate; //set output date to TextField value.
                 });
                 if(startDateInput.text.isNotEmpty && endDateInput.text.isNotEmpty){
-                  reportHistoryBloc.init(custCode.value, startDateInput.text, endDateInput.text);
+                  reportHistoryBloc.init(
+                      custCode.value,
+                      remarkType.value,
+                      startDateInput.text,
+                      endDateInput.text
+                  );
                 }
               } else {
                 // print("Date is not selected");
@@ -514,19 +653,19 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
 
 }
 
-class SearchableEmployeeListNotifier extends ValueNotifier<List<ReportEmployeeListModel>> {
+class SearchableEmployeeListNotifier extends ValueNotifier<List<EmployeeListModel>> {
   SearchableEmployeeListNotifier(super.value) {
     initialValue = value;
-    //print("INITIAL VALUE WAS $value");
+    print("INITIAL VALUE WAS $value");
   }
 
-  late List<ReportEmployeeListModel> initialValue;
+  late List<EmployeeListModel> initialValue;
 
   void filterBasedOn(String query) {
     if (query.isEmpty) {
       value = initialValue;
     } else {
-      value = initialValue.where((e) => e.empName.toLowerCase().startsWith(query)).toList();
+      value = initialValue.where((e) => e.name.toLowerCase().startsWith(query)).toList();
     }
     notifyListeners();
   }

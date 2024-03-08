@@ -17,6 +17,7 @@ class ReportHistoryModel with _$ReportHistoryModel{
     @JsonKey(name: "cust_name_ns") @Default("") String cust_name_ns,
     @JsonKey(name: "remark_type") @Default("") String remarkType,
     @JsonKey(name: "name") @Default("") String name,
+    @JsonKey(name: "mobile") @Default("") String  mobile,
     @JsonKey(name: "dateFormatted") @Default("") String dateFormatted,
     @JsonKey(name: "timeFormatted") @Default("") String timeFormatted,
     @JsonKey(name: "imagepath") @Default("") String imagePath,

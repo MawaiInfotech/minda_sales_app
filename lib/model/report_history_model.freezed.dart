@@ -42,6 +42,8 @@ mixin _$ReportHistoryModel {
   String get remarkType => throw _privateConstructorUsedError;
   @JsonKey(name: "name")
   String get name => throw _privateConstructorUsedError;
+  @JsonKey(name: "mobile")
+  String get mobile => throw _privateConstructorUsedError;
   @JsonKey(name: "dateFormatted")
   String get dateFormatted => throw _privateConstructorUsedError;
   @JsonKey(name: "timeFormatted")
@@ -75,6 +77,7 @@ abstract class $ReportHistoryModelCopyWith<$Res> {
       @JsonKey(name: "cust_name_ns") String cust_name_ns,
       @JsonKey(name: "remark_type") String remarkType,
       @JsonKey(name: "name") String name,
+      @JsonKey(name: "mobile") String mobile,
       @JsonKey(name: "dateFormatted") String dateFormatted,
       @JsonKey(name: "timeFormatted") String timeFormatted,
       @JsonKey(name: "imagepath") String imagePath,
@@ -105,6 +108,7 @@ class _$ReportHistoryModelCopyWithImpl<$Res, $Val extends ReportHistoryModel>
     Object? cust_name_ns = null,
     Object? remarkType = null,
     Object? name = null,
+    Object? mobile = null,
     Object? dateFormatted = null,
     Object? timeFormatted = null,
     Object? imagePath = null,
@@ -155,6 +159,10 @@ class _$ReportHistoryModelCopyWithImpl<$Res, $Val extends ReportHistoryModel>
           ? _value.name
           : name // ignore: cast_nullable_to_non_nullable
               as String,
+      mobile: null == mobile
+          ? _value.mobile
+          : mobile // ignore: cast_nullable_to_non_nullable
+              as String,
       dateFormatted: null == dateFormatted
           ? _value.dateFormatted
           : dateFormatted // ignore: cast_nullable_to_non_nullable
@@ -195,6 +203,7 @@ abstract class _$$ReportHistoryModelImplCopyWith<$Res>
       @JsonKey(name: "cust_name_ns") String cust_name_ns,
       @JsonKey(name: "remark_type") String remarkType,
       @JsonKey(name: "name") String name,
+      @JsonKey(name: "mobile") String mobile,
       @JsonKey(name: "dateFormatted") String dateFormatted,
       @JsonKey(name: "timeFormatted") String timeFormatted,
       @JsonKey(name: "imagepath") String imagePath,
@@ -223,6 +232,7 @@ class __$$ReportHistoryModelImplCopyWithImpl<$Res>
     Object? cust_name_ns = null,
     Object? remarkType = null,
     Object? name = null,
+    Object? mobile = null,
     Object? dateFormatted = null,
     Object? timeFormatted = null,
     Object? imagePath = null,
@@ -273,6 +283,10 @@ class __$$ReportHistoryModelImplCopyWithImpl<$Res>
           ? _value.name
           : name // ignore: cast_nullable_to_non_nullable
               as String,
+      mobile: null == mobile
+          ? _value.mobile
+          : mobile // ignore: cast_nullable_to_non_nullable
+              as String,
       dateFormatted: null == dateFormatted
           ? _value.dateFormatted
           : dateFormatted // ignore: cast_nullable_to_non_nullable
@@ -308,6 +322,7 @@ class _$ReportHistoryModelImpl implements _ReportHistoryModel {
       @JsonKey(name: "cust_name_ns") this.cust_name_ns = "",
       @JsonKey(name: "remark_type") this.remarkType = "",
       @JsonKey(name: "name") this.name = "",
+      @JsonKey(name: "mobile") this.mobile = "",
       @JsonKey(name: "dateFormatted") this.dateFormatted = "",
       @JsonKey(name: "timeFormatted") this.timeFormatted = "",
       @JsonKey(name: "imagepath") this.imagePath = "",
@@ -350,6 +365,9 @@ class _$ReportHistoryModelImpl implements _ReportHistoryModel {
   @JsonKey(name: "name")
   final String name;
   @override
+  @JsonKey(name: "mobile")
+  final String mobile;
+  @override
   @JsonKey(name: "dateFormatted")
   final String dateFormatted;
   @override
@@ -364,7 +382,7 @@ class _$ReportHistoryModelImpl implements _ReportHistoryModel {
 
   @override
   String toString() {
-    return 'ReportHistoryModel(empCode: $empCode, appId: $appId, officePunch: $officePunch, address: $address, punchType: $punchType, cust_cd: $cust_cd, remark: $remark, purpose: $purpose, cust_name_ns: $cust_name_ns, remarkType: $remarkType, name: $name, dateFormatted: $dateFormatted, timeFormatted: $timeFormatted, imagePath: $imagePath, punchTypeMain: $punchTypeMain)';
+    return 'ReportHistoryModel(empCode: $empCode, appId: $appId, officePunch: $officePunch, address: $address, punchType: $punchType, cust_cd: $cust_cd, remark: $remark, purpose: $purpose, cust_name_ns: $cust_name_ns, remarkType: $remarkType, name: $name, mobile: $mobile, dateFormatted: $dateFormatted, timeFormatted: $timeFormatted, imagePath: $imagePath, punchTypeMain: $punchTypeMain)';
   }
 
   @override
@@ -387,6 +405,7 @@ class _$ReportHistoryModelImpl implements _ReportHistoryModel {
             (identical(other.remarkType, remarkType) ||
                 other.remarkType == remarkType) &&
             (identical(other.name, name) || other.name == name) &&
+            (identical(other.mobile, mobile) || other.mobile == mobile) &&
             (identical(other.dateFormatted, dateFormatted) ||
                 other.dateFormatted == dateFormatted) &&
             (identical(other.timeFormatted, timeFormatted) ||
@@ -412,6 +431,7 @@ class _$ReportHistoryModelImpl implements _ReportHistoryModel {
       cust_name_ns,
       remarkType,
       name,
+      mobile,
       dateFormatted,
       timeFormatted,
       imagePath,
@@ -445,6 +465,7 @@ abstract class _ReportHistoryModel implements ReportHistoryModel {
           @JsonKey(name: "cust_name_ns") final String cust_name_ns,
           @JsonKey(name: "remark_type") final String remarkType,
           @JsonKey(name: "name") final String name,
+          @JsonKey(name: "mobile") final String mobile,
           @JsonKey(name: "dateFormatted") final String dateFormatted,
           @JsonKey(name: "timeFormatted") final String timeFormatted,
           @JsonKey(name: "imagepath") final String imagePath,
@@ -487,6 +508,9 @@ abstract class _ReportHistoryModel implements ReportHistoryModel {
   @override
   @JsonKey(name: "name")
   String get name;
+  @override
+  @JsonKey(name: "mobile")
+  String get mobile;
   @override
   @JsonKey(name: "dateFormatted")
   String get dateFormatted;

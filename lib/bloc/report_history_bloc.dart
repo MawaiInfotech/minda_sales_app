@@ -11,12 +11,12 @@ class ReportHistoryBloc extends Cubit<ReportHistoryState>{
 
   LoginService loginService;
 
-  void init(String empCode, String fromDate, String toDate)async{
+  void init(String empCode, String type, String fromDate, String toDate)async{
     emit(ReportHistoryState.loading(state.reportHistoryModel));
     try{
       final token = loginService.getCurrentUser?.token;
       final userId = loginService.getCurrentUser?.userId;
-      final reportHistoryList = await locationService.getReportHistoryData(token!, userId!, empCode, fromDate, toDate);
+      final reportHistoryList = await locationService.getReportHistoryData(token!, userId!, empCode,type, fromDate, toDate);
       emit(ReportHistoryState.content(reportHistoryList));
     }on ApiError catch(error){
       emit(ReportHistoryState.failed(state.reportHistoryModel,  error.message));

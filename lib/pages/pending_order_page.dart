@@ -36,6 +36,7 @@ class _PendingOrderPageState extends State<PendingOrderPage> {
 
   var token;
   var userId;
+  var userType;
 
   @override
   void initState() {
@@ -46,6 +47,7 @@ class _PendingOrderPageState extends State<PendingOrderPage> {
      final loginService = Provider.of<LoginService>(context, listen: false);
      token = loginService.getCurrentUser!.token!;
      userId = loginService.getCurrentUser!.userId!;
+     userType = loginService.getCurrentUser!.userType!;
      employeeListBloc = EmployeeListBloc(productService);
      employeeListBloc.init(token, userId);
      pendingQtyBloc = PendingQtyBloc(orderService, loginService);
@@ -58,7 +60,7 @@ class _PendingOrderPageState extends State<PendingOrderPage> {
       body: Column(
         children: [
           _buildHeadingMainText("Pending Order"),
-          _buildEmployeeListBody(),
+          userType == "E" ? _buildEmployeeListBody() : const SizedBox(),
           _buildTableHeadingRow(),
           _buildPendingQtyBody()
         ],

@@ -114,13 +114,13 @@ class _ProfilePageState extends State<ProfilePage> {
         ),
         actions: [
 
-          InkWell
+         userType == "E" ? InkWell
             (
             onTap: (){
               Navigator.pushNamed(context, AppRoutes.newEnrollmentPage);
             },
               child: Image.asset("assets/images/add_user.png",height: 30.dw,width:30,)
-          ),
+          ) : SizedBox(),
           SizedBox(width: 10.dw,)
         ],
       ),
@@ -161,8 +161,8 @@ class _ProfilePageState extends State<ProfilePage> {
           userType == "E" ? _buildEmailRow(Icons.phone_android,model.mob_no) : const SizedBox(),
           userType == "E" ? _buildEmailRow(Icons.contact_page_outlined,model.designation) : const SizedBox(),
           SizedBox(height: 40.dh,),
-          userType == "E" ? _buildReportContainer("assets/images/report1.png", "Emp Details Report",1) : const SizedBox(),
-          userType == "E" ? _buildReportContainer("assets/images/report.png", "My Reports",2) : const SizedBox(),
+          userType == "E" ? _buildReportContainer("assets/images/report1.png", "My Reports",1) : const SizedBox(),
+          userType == "E" ? _buildReportContainer("assets/images/report.png", "Emp Details Report",2) : const SizedBox(),
           _buildMarketButton()
 
 

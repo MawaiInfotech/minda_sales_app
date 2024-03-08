@@ -29,6 +29,7 @@ mixin _$OutstandingModel {
   String get payment => throw _privateConstructorUsedError;
   String get avl_limit => throw _privateConstructorUsedError;
   String get remark => throw _privateConstructorUsedError;
+  String get date => throw _privateConstructorUsedError;
   String get status_t => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -53,6 +54,7 @@ abstract class $OutstandingModelCopyWith<$Res> {
       String payment,
       String avl_limit,
       String remark,
+      String date,
       String status_t});
 }
 
@@ -78,6 +80,7 @@ class _$OutstandingModelCopyWithImpl<$Res, $Val extends OutstandingModel>
     Object? payment = null,
     Object? avl_limit = null,
     Object? remark = null,
+    Object? date = null,
     Object? status_t = null,
   }) {
     return _then(_value.copyWith(
@@ -117,6 +120,10 @@ class _$OutstandingModelCopyWithImpl<$Res, $Val extends OutstandingModel>
           ? _value.remark
           : remark // ignore: cast_nullable_to_non_nullable
               as String,
+      date: null == date
+          ? _value.date
+          : date // ignore: cast_nullable_to_non_nullable
+              as String,
       status_t: null == status_t
           ? _value.status_t
           : status_t // ignore: cast_nullable_to_non_nullable
@@ -143,6 +150,7 @@ abstract class _$$OutstandingModelImplCopyWith<$Res>
       String payment,
       String avl_limit,
       String remark,
+      String date,
       String status_t});
 }
 
@@ -166,6 +174,7 @@ class __$$OutstandingModelImplCopyWithImpl<$Res>
     Object? payment = null,
     Object? avl_limit = null,
     Object? remark = null,
+    Object? date = null,
     Object? status_t = null,
   }) {
     return _then(_$OutstandingModelImpl(
@@ -205,6 +214,10 @@ class __$$OutstandingModelImplCopyWithImpl<$Res>
           ? _value.remark
           : remark // ignore: cast_nullable_to_non_nullable
               as String,
+      date: null == date
+          ? _value.date
+          : date // ignore: cast_nullable_to_non_nullable
+              as String,
       status_t: null == status_t
           ? _value.status_t
           : status_t // ignore: cast_nullable_to_non_nullable
@@ -226,6 +239,7 @@ class _$OutstandingModelImpl implements _OutstandingModel {
       this.payment = "",
       this.avl_limit = "",
       this.remark = "",
+      this.date = "",
       this.status_t = ""});
 
   factory _$OutstandingModelImpl.fromJson(Map<String, dynamic> json) =>
@@ -260,11 +274,14 @@ class _$OutstandingModelImpl implements _OutstandingModel {
   final String remark;
   @override
   @JsonKey()
+  final String date;
+  @override
+  @JsonKey()
   final String status_t;
 
   @override
   String toString() {
-    return 'OutstandingModel(status: $status, message: $message, data: $data, firm: $firm, outstanding: $outstanding, invoice: $invoice, payment: $payment, avl_limit: $avl_limit, remark: $remark, status_t: $status_t)';
+    return 'OutstandingModel(status: $status, message: $message, data: $data, firm: $firm, outstanding: $outstanding, invoice: $invoice, payment: $payment, avl_limit: $avl_limit, remark: $remark, date: $date, status_t: $status_t)';
   }
 
   @override
@@ -283,6 +300,7 @@ class _$OutstandingModelImpl implements _OutstandingModel {
             (identical(other.avl_limit, avl_limit) ||
                 other.avl_limit == avl_limit) &&
             (identical(other.remark, remark) || other.remark == remark) &&
+            (identical(other.date, date) || other.date == date) &&
             (identical(other.status_t, status_t) ||
                 other.status_t == status_t));
   }
@@ -290,7 +308,7 @@ class _$OutstandingModelImpl implements _OutstandingModel {
   @JsonKey(ignore: true)
   @override
   int get hashCode => Object.hash(runtimeType, status, message, data, firm,
-      outstanding, invoice, payment, avl_limit, remark, status_t);
+      outstanding, invoice, payment, avl_limit, remark, date, status_t);
 
   @JsonKey(ignore: true)
   @override
@@ -318,6 +336,7 @@ abstract class _OutstandingModel implements OutstandingModel {
       final String payment,
       final String avl_limit,
       final String remark,
+      final String date,
       final String status_t}) = _$OutstandingModelImpl;
 
   factory _OutstandingModel.fromJson(Map<String, dynamic> json) =
@@ -341,6 +360,8 @@ abstract class _OutstandingModel implements OutstandingModel {
   String get avl_limit;
   @override
   String get remark;
+  @override
+  String get date;
   @override
   String get status_t;
   @override

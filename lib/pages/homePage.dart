@@ -328,14 +328,73 @@ class _HomePageState extends State<HomePage> {
       contentPadding: EdgeInsets.all(0.dw),
       insetPadding: EdgeInsets.all(20.dw),
       title: Container(
-        alignment: Alignment.topRight,
-        child: IconButton(onPressed:(){
-          Navigator.pop(context);
-        }, icon: const Icon(Icons.close)),),
-      content:Container(),
+        //alignment: Alignment.topRight,
+        color: AppColors.green.shade700,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text("   ALERT!",style: TextStyle(fontSize: 16.dw,color: AppColors.white),),
+            IconButton(onPressed:(){
+              Navigator.pop(context);
+            }, icon:  Icon(Icons.close,color: AppColors.white,size: 23.dw,)),
+          ],
+        ),),
+      content:Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(flex: 1,
+              child: Image.asset("assets/images/silcaman.png")),
+          Expanded(
+            flex: 3,
+            child: Padding(
+              padding:  EdgeInsets.symmetric(vertical: 10.dw,horizontal: 5.dw),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text("Dear Business Partner,",style: TextStyle(fontSize: 16.dw,fontWeight: FontWeight.w500),),
+                  _buildRow("As on Date", model.date),
+                  _buildRow("Total Outstanding", model.outstanding),
+                  _buildRow("Current Month Invoice value", model.invoice),
+                  _buildRow("Available Credit Limit", model.avl_limit),
+                  _buildDialogButton()
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
       actions: [
 
       ],
+    );
+  }
+
+  _buildRow(String text, String value){
+    return Padding(
+      padding:  EdgeInsets.symmetric(vertical:5.dh),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(flex: 4,child: Text(text,style: TextStyle(fontSize: 13.dw,fontWeight:FontWeight.w500),)),
+          Expanded(flex: 3,child: Text(":  $value",style: TextStyle(fontSize: 13.dw),)),
+        ],
+      ),
+    );
+  }
+
+  _buildDialogButton(){
+    return ElevatedButton(
+      style: ElevatedButton.styleFrom(
+        backgroundColor: Colors.green.shade700,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(30.dw)
+        )
+      ),
+        onPressed: (){
+          Navigator.pop(context);
+        }, child: const Center(child: Text("OK"),)
     );
   }
 

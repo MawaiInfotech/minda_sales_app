@@ -18,6 +18,7 @@ _$OutstandingModelImpl _$$OutstandingModelImplFromJson(
       payment: json['payment'] as String? ?? "",
       avl_limit: json['avl_limit'] as String? ?? "",
       remark: json['remark'] as String? ?? "",
+      date: json['date'] as String? ?? "",
       status_t: json['status_t'] as String? ?? "",
     );
 
@@ -33,5 +34,6 @@ Map<String, dynamic> _$$OutstandingModelImplToJson(
       'payment': instance.payment,
       'avl_limit': instance.avl_limit,
       'remark': instance.remark,
+      'date': instance.date,
       'status_t': instance.status_t,
     };

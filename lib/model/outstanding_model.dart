@@ -15,6 +15,7 @@ class OutstandingModel with _$OutstandingModel{
     @Default("") String payment,
     @Default("") String avl_limit,
     @Default("") String remark,
+    @Default("") String date,
     @Default("") String status_t,
   }) = _OutstandingModel;
 

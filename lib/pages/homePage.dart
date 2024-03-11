@@ -124,7 +124,6 @@ class _HomePageState extends State<HomePage> {
                   borderRadius: BorderRadius.circular(10.dw)),
               child: Padding(
                 padding: EdgeInsets.all(5.0.dw),
-               
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(10.dw),
                   child: Image.network(banner[index].imagePath,
@@ -354,9 +353,6 @@ class _HomePageState extends State<HomePage> {
           ),
         ],
       ),
-      actions: [
-
-      ],
     );
   }
 
@@ -376,7 +372,7 @@ class _HomePageState extends State<HomePage> {
   _buildDialogButton(OutstandingModel model){
     return ElevatedButton(
       style: ElevatedButton.styleFrom(
-        backgroundColor: model.status_t == "G" ? Colors.green.shade700 : AppColors.red,
+        backgroundColor: model.status_t == "G" ? AppColors.green.shade700 : AppColors.red,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(30.dw)
         )

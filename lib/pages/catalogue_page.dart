@@ -117,8 +117,13 @@ class _CataloguePageState extends State<CataloguePage> {
                     },
                     child: Image.network(
                       catalogueModel[index].imagePath,
-                      height: 50.dw,
-                      width: 50.dw,
+                      height: 40.dw,
+                      width: 70.dw,
+                      fit: BoxFit.cover,
+                        errorBuilder: (BuildContext context, Object exception,
+                            StackTrace? stackTrace) {
+                          return  Image.asset("assets/images/silcaman.jpg",width: 40.dw, height: 40.dw,scale: 2,fit: BoxFit.cover,);
+                        }
                     ),
                   ),
                   Expanded(
@@ -133,8 +138,11 @@ class _CataloguePageState extends State<CataloguePage> {
                   ),
                   ElevatedButton(
                     style: ElevatedButton.styleFrom(
+                      padding: EdgeInsets.zero,
+                        minimumSize: Size.zero,
                         backgroundColor: AppColors.blue,
-                        fixedSize: Size(30.dw, 30.dh)),
+                        fixedSize: Size(40.dw, 40.dh)
+                    ),
                     onPressed: () async {
                       final url = catalogueModel[index].pdfPath;
                       if (await canLaunchUrl(Uri.parse(url))) {
@@ -143,10 +151,7 @@ class _CataloguePageState extends State<CataloguePage> {
                         throw 'Could not launch : $url';
                       }
                     },
-                    child: Image.asset(
-                      "assets/images/download.png",
-                      scale: 20.dw,
-                    ),
+                    child: const Icon(Icons.arrow_downward_outlined)
                   ),
                 ],
               ),

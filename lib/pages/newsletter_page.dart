@@ -263,11 +263,12 @@ class _NewsletterPageState extends State<NewsletterPage> {
                     },
                     child: Image.network(
                     model[index].imagePath,
-                    width: 40.dw,
+                    width: 70.dw,
                     height: 40.dw,
+                    fit: BoxFit.cover,
                     errorBuilder: (BuildContext context, Object exception,
                         StackTrace? stackTrace) {
-                      return  Image.asset("assets/images/silcaman.jpg",width: 40.dw, height: 40.dw,scale: 2,);
+                      return  Image.asset("assets/images/silcaman.jpg",width: 40.dw, height: 40.dw,scale: 2,fit: BoxFit.cover,);
                     },),
                   ),
                   Expanded(
@@ -282,8 +283,10 @@ class _NewsletterPageState extends State<NewsletterPage> {
                   ),
                   ElevatedButton(
                     style: ElevatedButton.styleFrom(
+                        padding: EdgeInsets.zero,
+                        minimumSize: Size.zero,
                         backgroundColor: AppColors.blue,
-                        fixedSize: Size(30.dw, 30.dh)),
+                        fixedSize: Size(40.dw, 40.dh)),
                     onPressed: () async {
                       final url = model[index].pdfPath;
                       if (await canLaunchUrl(Uri.parse(url))) {

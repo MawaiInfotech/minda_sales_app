@@ -36,22 +36,6 @@ class _HomePageState extends State<HomePage> {
 
   late OutstandingBloc outstandingBloc;
 
-  List images = [
-    "assets/images/catalogue.png",
-    "assets/images/newsletter.png",
-    "assets/images/boy.png",
-    "assets/images/newsletter.png",
-    "assets/images/newsletter.png",
-    "assets/images/newsletter.png",
-    "assets/images/newsletter.png",
-    "assets/images/newsletter.png",
-
-    // "assets/images/holiday.png",
-    // "assets/images/complain.png",
-    // "assets/images/feedback.png",
-    // "assets/images/catalogue.png",
-
-  ];
 
 
   @override
@@ -218,11 +202,11 @@ class _HomePageState extends State<HomePage> {
                           borderRadius: BorderRadius.circular(10.dw)),
                       child: Padding(
                         padding: EdgeInsets.all(10.dw),
-                          child: Image.asset(
-                            images[index],
+                          child: homeDataModel[index].iconImage.isNotEmpty ? Image.network(
+                            homeDataModel[index].iconImage,
                             fit: BoxFit.cover,
                             scale: 19.dw,
-                          )),
+                          ) : Image.asset("assets/images/catalogue.png")),
                     ),
                   ),
                   Container(

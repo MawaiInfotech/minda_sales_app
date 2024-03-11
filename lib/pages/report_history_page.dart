@@ -10,6 +10,7 @@ import 'package:minda_sales/services/login_service.dart';
 import 'package:minda_sales/state/report_employee_list_state.dart';
 import 'package:minda_sales/state/report_history_state.dart';
 import 'package:minda_sales/widgets/app_top_bar.dart';
+import 'package:photo_view/photo_view.dart';
 import 'package:provider/provider.dart';
 
 import '../bloc/location_employee_list_bloc.dart';
@@ -469,11 +470,37 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
   _buildImage(List<ReportHistoryModel> model,int index){
     return Row(
       children: [
-        Image.network(model[index].imagePath,height: 50.dw,width: 50.dw,),
+        InkWell(
+          onTap: (){
+            _buildFullImage(model, index);
+          },
+            child: Image.network(model[index].imagePath,height: 50.dw,width: 50.dw,)),
         // SizedBox(width: 50.dw,),
         // Image.asset("assets/images/mindaIcon.png",height: 60.dw,width: 50.dw,),
 
       ],
+    );
+  }
+
+  _buildFullImage(List<ReportHistoryModel> model, int index){
+    return  showDialog(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          titlePadding:  EdgeInsets.all(0.dw),
+          contentPadding: EdgeInsets.all(20.dw),
+          insetPadding: EdgeInsets.all(20.dw),
+          title: Container(
+            alignment: Alignment.topRight,
+            child: IconButton(onPressed:(){
+              Navigator.pop(context);
+            }, icon: const Icon(Icons.close)),),
+          content:SizedBox(
+              width: double.maxFinite,
+              //height: double.maxFinite,
+              child:  Image.network(model[index].imagePath,),
+
+          ),
+        )
     );
   }
 

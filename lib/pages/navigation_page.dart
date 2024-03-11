@@ -45,17 +45,6 @@ class _NavigationPageState extends State<NavigationPage> {
 
   int currentIndex = 0;
 
-  List images = [
-    "assets/images/catalogue.png",
-    "assets/images/newsletter.png",
-    "assets/images/order.png",
-    "assets/images/boy.png",
-    "assets/images/catalogue.png",
-    "assets/images/catalogue.png",
-  ];
-
-
-
   List<Widget> tabPages = [
     const HomePage(),
     const ProductCategoryPage(),

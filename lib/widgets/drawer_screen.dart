@@ -11,7 +11,9 @@ import '../themes/app_colors.dart';
 import 'menu_screen.dart';
 
 class DrawerScreen extends StatefulWidget {
-  const DrawerScreen({super.key});
+   DrawerScreen(this.isLogin, {super.key});
+
+  bool isLogin;
 
   @override
   State<DrawerScreen> createState() => _DrawerScreenState();
@@ -31,7 +33,7 @@ class _DrawerScreenState extends State<DrawerScreen> {
         controller: zoomDrawerController,
         style: DrawerStyle.defaultStyle,
         menuScreen: const MenuScreen(),
-        mainScreen: const NavigationPage(),
+        mainScreen:  NavigationPage(widget.isLogin),
         borderRadius: 40.0.dw,
         menuBackgroundColor: Colors.orange.shade50,
         showShadow: true,

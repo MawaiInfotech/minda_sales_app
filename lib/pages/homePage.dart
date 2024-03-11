@@ -85,6 +85,7 @@ class _HomePageState extends State<HomePage> {
         _buildElevatedButton(),
         SizedBox(height: 10.dh,),
         _buildBottomImage(dashboardModel.banner_data),
+        SizedBox(height: 20.dh,)
       ],
     );
   }

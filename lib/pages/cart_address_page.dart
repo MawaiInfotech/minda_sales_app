@@ -8,6 +8,7 @@ import 'package:minda_sales/services/login_service.dart';
 import 'package:minda_sales/services/order_service.dart';
 import 'package:minda_sales/state/cart_address_state.dart';
 import 'package:minda_sales/widgets/app_top_bar.dart';
+import 'package:minda_sales/widgets/drawer_screen.dart';
 import 'package:provider/provider.dart';
 
 import '../bloc/order_confirm_bloc.dart';
@@ -234,8 +235,6 @@ class _CartAddressPageState extends State<CartAddressPage> {
   }
 
   _applyOrder() async {
-
-    //print(data);
     await orderConfirmBloc.init(
         widget.token, empCode,
         userType == "E" ? widget.userCode : empCode,nameController.text,addressController.text,
@@ -245,7 +244,10 @@ class _CartAddressPageState extends State<CartAddressPage> {
     state.maybeWhen(
         success: (model, message){
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message!, style: const TextStyle(color: Colors.white),)));
-          Navigator.pushNamed(context, AppRoutes.drawerScreen);
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) =>  DrawerScreen(false)),
+          );
         },
         failed: (model, message){
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));

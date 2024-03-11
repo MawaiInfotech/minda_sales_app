@@ -37,7 +37,7 @@ class AppRoutes {
   static const loginPage = '/login_page';
   static const signUpPage = '/signUpPage';
   static const homePage = '/home_page';
-  static const navigationPage = '/navigationPage';
+ // static const navigationPage = '/navigationPage';
   static const splashScreenPage = '/splashScreenPage';
   static const forgetPasswordPage = '/forgetPasswordPage';
   static const loginOtpPage = '/loginOtpPage';
@@ -50,7 +50,6 @@ class AppRoutes {
   static const employeeReportPage = '/employeeReportPage';
   static const reportHistoryPage = '/reportHistoryPage';
   static const profilePage = '/profilePage';
-  static const drawerScreen = '/drawerScreen';
   static const contactUsScreen = '/contactUsScreen';
   static const disclaimerPage = '/disclaimerPage';
   static const privacyPolicyPage = '/privacyPolicyPage';
@@ -68,7 +67,6 @@ class AppRoutes {
       loginPage: (_) => const LoginPage(),
       signUpPage: (_) => const SignUpPage(),
       homePage: (_) => const HomePage(),
-      navigationPage: (_) => const NavigationPage(),
       splashScreenPage: (_) => const SplashScreen(),
       forgetPasswordPage: (_) => const ForgetPasswordPage(),
       loginOtpPage: (_) => const LoginOtpPage(),
@@ -81,7 +79,6 @@ class AppRoutes {
       employeeReportPage: (_) => const EmployeeReportPage(),
       reportHistoryPage: (_) => const ReportHistoryPage(),
       profilePage: (_) => const ProfilePage(),
-      drawerScreen: (_) => const DrawerScreen(),
       contactUsScreen: (_) => const ContactUsPage(),
       disclaimerPage: (_) => const DisclaimerPage(),
       privacyPolicyPage: (_) => const PrivacyPolicyPage(),

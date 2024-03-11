@@ -31,7 +31,9 @@ import '../services/homepage_service.dart';
 import '../state/cart_count_state.dart';
 
 class NavigationPage extends StatefulWidget {
-  const NavigationPage({Key? key}) : super(key: key);
+   NavigationPage(this.isLogin,{Key? key}) : super(key: key);
+
+  bool isLogin;
 
   @override
   _NavigationPageState createState() => _NavigationPageState();
@@ -79,7 +81,7 @@ class _NavigationPageState extends State<NavigationPage> {
     logoutBloc = LogoutBloc(loginService);
     pendingQtyCountBloc = PendingQtyCountBloc(orderService, loginService);
     pendingQtyCountBloc.init();
-    _showDialog();
+    widget.isLogin ? _showDialog() : null;
   }
 
   @override

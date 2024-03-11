@@ -4,6 +4,7 @@ import 'package:minda_sales/bloc/state_code_bloc.dart';
 import 'package:minda_sales/routes/app_routes.dart';
 import 'package:minda_sales/themes/app_colors.dart';
 import 'package:minda_sales/utils/screen_size_config.dart';
+import 'package:minda_sales/widgets/drawer_screen.dart';
 import 'package:provider/provider.dart';
 import '../bloc/login_bloc.dart';
 import '../model/login_form.dart';
@@ -53,7 +54,10 @@ class _LoginPageState extends State<LoginPage> {
               content: Text("Login Successfully"),
               duration: Duration(milliseconds: 500),
             ));
-            Navigator.popAndPushNamed(context, AppRoutes.drawerScreen);
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) =>  DrawerScreen(true)),
+            );
           }
           final hasFailed =
           state.maybeWhen(failed: (_, __) => true, orElse: () => false);

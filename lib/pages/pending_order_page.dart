@@ -115,7 +115,7 @@ class _PendingOrderPageState extends State<PendingOrderPage> {
       },
       child: Container(
         width: ScreenSizeConfig.getFullWidth,
-        margin: EdgeInsets.all(10.dw),
+        margin: EdgeInsets.symmetric(vertical:10.dw,horizontal: 5.dw),
         padding: EdgeInsets.all(1.5.dw),
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10.dw),
@@ -292,27 +292,45 @@ class _PendingOrderPageState extends State<PendingOrderPage> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Expanded(flex:3,child: Padding(
+                Expanded(flex:3,child: Container(
                     padding: EdgeInsets.all(2.dw),
+                    decoration: BoxDecoration(
+                      border: Border.all(color: AppColors.grey.shade200,width: 0.5)
+                    ),
                     child: Text(model[index].orderNo,style: TextStyle(fontSize: 10.dw),))),
-                Expanded(flex:3,child: Padding(
+                Expanded(flex:3,child: Container(
                   padding: EdgeInsets.all(2.dw),
+                  decoration: BoxDecoration(
+                      border: Border.all(color: AppColors.grey.shade200,width: 0.5)
+                  ),
                   child: Text(model[index].orderDate,style: TextStyle(fontSize: 10.dw),),
                 )),
-                Expanded(flex:2,child: Padding(
+                Expanded(flex:2,child: Container(
                   padding:  EdgeInsets.all(2.dw),
+                  decoration: BoxDecoration(
+                      border: Border.all(color: AppColors.grey.shade200,width: 0.5)
+                  ),
                   child: Text(model[index].productCode,style: TextStyle(fontSize: 10.dw),),
                 )),
-                Expanded(flex:2,child: Padding(
+                Expanded(flex:2,child: Container(
                   padding: EdgeInsets.all(2.dw),
+                  decoration: BoxDecoration(
+                      border: Border.all(color: AppColors.grey.shade200,width: 0.5)
+                  ),
                   child: Text(model[index].orderQty,style: TextStyle(fontSize: 10.dw),),
                 )),
-                Expanded(flex:2,child: Padding(
+                Expanded(flex:2,child: Container(
                   padding: EdgeInsets.all(2.dw),
+                  decoration: BoxDecoration(
+                      border: Border.all(color: AppColors.grey.shade200,width: 0.5)
+                  ),
                   child: Text(model[index].invoiceQty,style: TextStyle(fontSize: 10.dw),),
                 )),
-                Expanded(flex:2,child: Padding(
+                Expanded(flex:2,child: Container(
                   padding: EdgeInsets.all(2.dw),
+                  decoration: BoxDecoration(
+                      border: Border.all(color: AppColors.grey.shade200,width: 0.5)
+                  ),
                   child: Text(model[index].balanceQty,style: TextStyle(fontSize: 10.dw),),
                 )),
               ],

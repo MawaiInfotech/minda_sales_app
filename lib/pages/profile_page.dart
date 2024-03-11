@@ -287,7 +287,10 @@ class _ProfilePageState extends State<ProfilePage> {
         onPressed: (){
           Navigator.pushNamed(context, AppRoutes.addMarketPage);
         },
-        child: const Text("Add Market/Route")
+        child: Padding(
+          padding:  EdgeInsets.all(15.0.dw),
+          child: const Text("Add Market/Route"),
+        )
     );
   }
 

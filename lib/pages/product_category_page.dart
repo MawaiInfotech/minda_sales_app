@@ -93,7 +93,7 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
         children: [
           _buildHeadingText("Category"),
           userType == "E" ? _buildEmployeeListBody() : const SizedBox(),
-          _buildSearchField(categoryModel,listNotifier),
+        //  _buildSearchField(categoryModel,listNotifier),
           _buildGrid(categoryModel,listNotifier)
         ],
       ),
@@ -191,15 +191,15 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
         context: context,
         builder: (context) {
           return AlertDialog(
-            // actionsPadding: EdgeInsets.all(5.dw),
             shape: const RoundedRectangleBorder(
-                borderRadius: BorderRadius.all(Radius.circular(10))),
-            // contentPadding: EdgeInsets.all(10.dw),
+                borderRadius: BorderRadius.all(Radius.circular(10),
+                ),
+            ),
             title: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  "Select or search division",
+                  "Select or search Customer",
                   style:
                   TextStyle(fontSize: 16.dw, fontWeight: FontWeight.w500),
                 ),
@@ -207,12 +207,23 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
                   onChanged: listNotifier.filterBasedOn,
                   decoration:  InputDecoration(
                       hintText: "search here...",
+                      contentPadding: EdgeInsets.all(5.dw),
                       hintStyle: TextStyle(fontSize: 14.dw),
                       prefixIcon: Icon(
                         Icons.search,
                         color: AppColors.black,
                         size: 22.dw,
-                      )),
+                      ),
+                    enabledBorder: OutlineInputBorder(
+                      borderSide: BorderSide(color: AppColors.grey.shade300,),
+                      borderRadius: BorderRadius.circular(30.dw)
+                    ),
+                    focusedBorder:  OutlineInputBorder(
+                        borderSide: BorderSide(color: AppColors.grey.shade300),
+                        borderRadius: BorderRadius.circular(30.dw)
+                    ),
+
+                  ),
                 )
               ],
             ),
@@ -284,10 +295,17 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
           gradient: LinearGradient(
               begin: Alignment.bottomLeft,
               end: Alignment.topRight,
-              colors: [AppColors.blue, AppColors.orangeShade300])),
+              colors: [
+                AppColors.blue,
+                AppColors.orangeShade300
+              ],
+          ),
+      ),
       child: Container(
         decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(10.dw), color: AppColors.white),
+            borderRadius: BorderRadius.circular(10.dw),
+            color: AppColors.white
+        ),
         child: TextField(
           style: TextStyle(fontSize: 14.dw),
           onChanged: listNotifier.filterBasedOn,
@@ -317,7 +335,7 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
                   shrinkWrap: true,
                   itemCount: list.length,
                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 2,
+                    crossAxisCount: 3,
                     mainAxisSpacing: 22.dw,
                     childAspectRatio: 7.dh / 8.dw,
                     crossAxisSpacing: 20.dw,
@@ -333,7 +351,7 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
                                     builder: (context) => ProductPage(
                                         list[index].meaning,
                                         "ALL",userType == "E" ? custCode.value: userId
-                                    )));
+                                    ),),);
                           }
                           else {
                             category = list[index].meaning;
@@ -341,11 +359,11 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
                             _buildShowDialog(context);
                           }
                         }
-                        else{
+                        else
+                        {
                           ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Please select customer first")));
                         }
-
-                        //Navigator.pushNamed(context, AppRoutes.productDetailPage);
+                        // Navigator.pushNamed(context, AppRoutes.productDetailPage);
                       },
                       child: Container(
                         decoration: BoxDecoration(
@@ -380,8 +398,8 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
                                   textAlign: TextAlign.center,
                                   style: TextStyle(
                                       fontWeight: FontWeight.bold,
-                                      color: AppColors.black,
-                                      fontSize: 14.dw),
+                                      color: AppColors.blue,
+                                      fontSize: 11.dw),
                                 ),
                               ),
                             ],
@@ -454,7 +472,7 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
                                 builder: (oldContext) => ProductPage(
                                       category,
                                       model[index].meaning,custCode.value
-                                    )));
+                                    ),),);
                       },
                       child: Container(
                         width: double.infinity,
@@ -462,7 +480,8 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
                       //  color: index % 2 == 0 ? Colors.blue.shade50 : AppColors.white,
                         child: Text(model[index].meaning,style: TextStyle(
                           fontSize: 15.dw
-                        ),),
+                        ),
+                        ),
                       ),
                     ),
                     Padding(

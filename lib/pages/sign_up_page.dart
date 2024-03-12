@@ -189,9 +189,9 @@ class _SignUpPageState extends State<SignUpPage> {
         controller: controller,
         obscureText: isPassword,
         decoration: InputDecoration(
-
+          prefixIcon: Icon(icon,size: 25.dw,),
             enabledBorder: _border(),
-            focusedBorder: _border(),
+            focusedBorder: _focusBorder(),
             contentPadding:  EdgeInsets.symmetric(horizontal:10.dw),
             hintText: hintText,
             hintStyle:  TextStyle(fontSize: 16.dw, color: AppColors.grey)),
@@ -201,7 +201,12 @@ class _SignUpPageState extends State<SignUpPage> {
 
   _border(){
     return OutlineInputBorder(
-        borderSide:  BorderSide(color: AppColors.grey, width: 1.dw),
+        borderSide:  BorderSide(color: AppColors.blue.shade100, width: 1.dw),
+        borderRadius: BorderRadius.circular(10.dw));
+  }
+  _focusBorder(){
+    return OutlineInputBorder(
+        borderSide:  BorderSide(color: AppColors.blue, width: 1.dw),
         borderRadius: BorderRadius.circular(10.dw));
   }
 
@@ -230,13 +235,13 @@ class _SignUpPageState extends State<SignUpPage> {
       },
       child: Container(
         alignment: Alignment.centerLeft,
-        // height: 60.dh,
+         height: 60.dh,
         padding: EdgeInsets.all(10.dw),
         width: double.infinity,
         decoration: BoxDecoration(
           color: AppColors.white,
           borderRadius: BorderRadius.circular(8.0),
-          border: Border.all(width: 1.dw,color: AppColors.grey)
+          border: Border.all(width: 1.dw,color: AppColors.blue.shade100)
         ),
         child: ValueListenableBuilder<String>(
           valueListenable: stateName,
@@ -367,13 +372,13 @@ class _SignUpPageState extends State<SignUpPage> {
       },
       child: Container(
         alignment: Alignment.centerLeft,
-        // height: 60.dh,
+         height: 60.dh,
         padding: EdgeInsets.all(10.dw),
         width: double.infinity,
         decoration: BoxDecoration(
             color: AppColors.white,
             borderRadius: BorderRadius.circular(8.0),
-            border: Border.all(width: 1.dw,color: AppColors.grey)
+            border: Border.all(width: 1.dw,color: AppColors.blue.shade100)
         ),
         child: ValueListenableBuilder<String>(
           valueListenable: businessType,

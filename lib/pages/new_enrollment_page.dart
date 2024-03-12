@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
-
 import '../bloc/customer_category_bloc.dart';
 import '../bloc/signup_bloc.dart';
 import '../bloc/state_code_bloc.dart';
@@ -115,15 +114,10 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
           _buildBusinessTypeBody(),
           SizedBox(height: 8.dh,),
           _buildTextField(Icons.shop_2, "Enter Shop/Firm Name", false, shopController),
-
-          _buildTextField(Icons.person, "Enter Name", false, nameController),
-
-          _buildTextField(Icons.phone, "Enter Mobile Number", false, phoneController),
-
+          _buildTextField(Icons.person_outline_outlined, "Enter Name", false, nameController),
+          _buildTextField(Icons.phone_outlined, "Enter Mobile Number", false, phoneController),
           _buildTextField(Icons.email_outlined, "Enter email", false, emailController),
-
           _buildTextField(Icons.location_history_outlined, "Enter Address", false, addressController),
-
           _buildTextField(Icons.location_city, "Enter City", false, cityController),
           _buildStateListBody(),
           SizedBox(height: 8.dh,),
@@ -131,7 +125,6 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
           _buildRemarkTextField(),
           SizedBox(height: 7.dh,),
           _buildImageRow(),
-
           buildSubmitContainer()
         ],
       ),
@@ -304,11 +297,21 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
                   decoration:  InputDecoration(
                       hintText: "search here...",
                       hintStyle: TextStyle(fontSize: 14.dw),
+                      contentPadding: EdgeInsets.all(1.dw),
                       prefixIcon: Icon(
                         Icons.search,
                         color: AppColors.black,
                         size: 22.dw,
-                      )),
+                      ),
+                    enabledBorder: OutlineInputBorder(
+                        borderSide: BorderSide(color: AppColors.grey.shade300,),
+                        borderRadius: BorderRadius.circular(30.dw)
+                    ),
+                    focusedBorder:  OutlineInputBorder(
+                        borderSide: BorderSide(color: AppColors.grey.shade300),
+                        borderRadius: BorderRadius.circular(30.dw)
+                    ),
+                  ),
                 )
               ],
             ),

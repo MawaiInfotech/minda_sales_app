@@ -7,10 +7,8 @@ import 'package:minda_sales/model/report_employee_list_model.dart';
 import 'package:minda_sales/model/report_history_model.dart';
 import 'package:minda_sales/services/locartion_service.dart';
 import 'package:minda_sales/services/login_service.dart';
-import 'package:minda_sales/state/report_employee_list_state.dart';
 import 'package:minda_sales/state/report_history_state.dart';
 import 'package:minda_sales/widgets/app_top_bar.dart';
-import 'package:photo_view/photo_view.dart';
 import 'package:provider/provider.dart';
 
 import '../bloc/location_employee_list_bloc.dart';
@@ -209,11 +207,21 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
                   decoration:  InputDecoration(
                       hintText: "search here...",
                       hintStyle: TextStyle(fontSize: 14.dw),
+                      contentPadding: EdgeInsets.all(1.dw),
                       prefixIcon: Icon(
                         Icons.search,
                         color: AppColors.black,
                         size: 22.dw,
-                      )),
+                      ),
+                    enabledBorder: OutlineInputBorder(
+                        borderSide: BorderSide(color: AppColors.grey.shade300,),
+                        borderRadius: BorderRadius.circular(30.dw)
+                    ),
+                    focusedBorder:  OutlineInputBorder(
+                        borderSide: BorderSide(color: AppColors.grey.shade300),
+                        borderRadius: BorderRadius.circular(30.dw)
+                    ),
+                  ),
                 )
               ],
             ),

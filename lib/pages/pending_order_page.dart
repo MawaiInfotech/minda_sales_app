@@ -57,16 +57,42 @@ class _PendingOrderPageState extends State<PendingOrderPage> {
   @override
   Widget build(BuildContext context) {
     return  Scaffold(
-      body: Column(
-        children: [
-          _buildHeadingMainText("Pending Order"),
-          userType == "E" ? _buildEmployeeListBody() : const SizedBox(),
-          _buildTableHeadingRow(),
-          _buildPendingQtyBody()
-        ],
-      ),
+      body: _buildPendingQtyBody()
     );
   }
+
+
+  _buildPendingQtyBody() {
+    return BlocConsumer<PendingQtyBloc, PendingQtyState>(
+      bloc: pendingQtyBloc,
+      listener: (_, state) {},
+      builder: (_, state) {
+        return state.when(
+            loading: _buildPendingQtyLoading,
+            content: _buildPendingQtyContent,
+            success: _buildPendingQtyContent,
+            failed: (form, __) => _buildPendingQtyContent(form));
+      },
+    );
+  }
+
+  Widget _buildPendingQtyLoading(List<PendingQtyModel> model) {
+    return const Center(child: CircularProgressIndicator());
+  }
+
+  Widget _buildPendingQtyContent(List<PendingQtyModel> model) {
+    return Column(
+      children: [
+        _buildHeadingMainText("Pending Order"),
+        userType == "E" ? _buildEmployeeListBody() : const SizedBox(),
+        _buildTableHeadingRow(),
+        _buildPendingQtyList(model)
+      ],
+    );
+
+
+  }
+
 
   _buildHeadingMainText(String title){
     return Padding(
@@ -168,20 +194,33 @@ class _PendingOrderPageState extends State<PendingOrderPage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  "Select or search division",
+                  "Select or search Customer",
                   style:
                   TextStyle(fontSize: 16.dw, fontWeight: FontWeight.w500),
                 ),
                 TextFormField(
                   onChanged: listNotifier.filterBasedOn,
                   decoration:  InputDecoration(
+                    contentPadding: EdgeInsets.all(5.dw),
                       hintText: "search here...",
                       hintStyle: TextStyle(fontSize: 14.dw),
                       prefixIcon: Icon(
                         Icons.search,
                         color: AppColors.black,
                         size: 22.dw,
-                      )),
+                      ),
+                    enabledBorder: OutlineInputBorder(
+                        borderSide: BorderSide(
+                          color: AppColors.grey.shade300,
+                        ),
+                        borderRadius: BorderRadius.circular(30.dw)
+                    ),
+                    focusedBorder:  OutlineInputBorder(
+                        borderSide: BorderSide(color: AppColors.grey.shade300),
+                        borderRadius: BorderRadius.circular(30.dw)
+
+                    ),
+                  ),
                 )
               ],
             ),
@@ -243,7 +282,7 @@ class _PendingOrderPageState extends State<PendingOrderPage> {
           );
         });
   }
-  
+
   _buildTableHeadingRow(){
     return Padding(
       padding:  EdgeInsets.symmetric(vertical: 5.dh),
@@ -261,25 +300,7 @@ class _PendingOrderPageState extends State<PendingOrderPage> {
     );
   }
 
-  _buildPendingQtyBody() {
-    return BlocConsumer<PendingQtyBloc, PendingQtyState>(
-      bloc: pendingQtyBloc,
-      listener: (_, state) {},
-      builder: (_, state) {
-        return state.when(
-            loading: _buildPendingQtyLoading,
-            content: _buildPendingQtyContent,
-            success: _buildPendingQtyContent,
-            failed: (form, __) => _buildPendingQtyContent(form));
-      },
-    );
-  }
-
-  Widget _buildPendingQtyLoading(List<PendingQtyModel> model) {
-    return const Center(child: CircularProgressIndicator());
-  }
-
-  Widget _buildPendingQtyContent(List<PendingQtyModel> model) {
+  _buildPendingQtyList(List<PendingQtyModel> model){
     return Expanded(
       child: Container(
         color: AppColors.white,
@@ -295,7 +316,7 @@ class _PendingOrderPageState extends State<PendingOrderPage> {
                 Expanded(flex:3,child: Container(
                     padding: EdgeInsets.all(2.dw),
                     decoration: BoxDecoration(
-                      border: Border.all(color: AppColors.grey.shade200,width: 0.5)
+                        border: Border.all(color: AppColors.grey.shade200,width: 0.5)
                     ),
                     child: Text(model[index].orderNo,style: TextStyle(fontSize: 10.dw),))),
                 Expanded(flex:3,child: Container(
@@ -341,7 +362,6 @@ class _PendingOrderPageState extends State<PendingOrderPage> {
       ),
     );
   }
-
 
 }
 

@@ -173,13 +173,19 @@ class _WishlistPageState extends State<WishlistPage> {
           ),
           child: ValueListenableBuilder<String>(
             valueListenable: user,
-            builder: (context, value, child) => Text(
-              user.value,
-              style: TextStyle(
-                  color: (user.value ==
-                      "Select User")
-                      ? AppColors.grey.shade700
-                      : AppColors.black),
+            builder: (context, value, child) => Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  user.value,
+                  style: TextStyle(
+                      color: (user.value ==
+                          "Select User")
+                          ? AppColors.grey.shade700
+                          : AppColors.black),
+                ),
+                const Icon(Icons.arrow_drop_down)
+              ],
             ),
           ),
         ),
@@ -202,20 +208,33 @@ class _WishlistPageState extends State<WishlistPage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  "Select or search division",
+                  "Select or search User",
                   style:
                   TextStyle(fontSize: 16.dw, fontWeight: FontWeight.w500),
                 ),
                 TextFormField(
                   onChanged: listNotifier.filterBasedOn,
                   decoration:  InputDecoration(
+                      contentPadding: EdgeInsets.all(5.dw),
                       hintText: "search here...",
                       hintStyle: TextStyle(fontSize: 14.dw),
                       prefixIcon: Icon(
                         Icons.search,
                         color: AppColors.black,
                         size: 22.dw,
-                      )),
+                      ),
+                    enabledBorder: OutlineInputBorder(
+                        borderSide: BorderSide(
+                          color: AppColors.grey.shade300,
+                        ),
+                        borderRadius: BorderRadius.circular(30.dw)
+                    ),
+                    focusedBorder:  OutlineInputBorder(
+                        borderSide: BorderSide(color: AppColors.grey.shade300),
+                        borderRadius: BorderRadius.circular(30.dw)
+
+                    ),
+                  ),
                 )
               ],
             ),

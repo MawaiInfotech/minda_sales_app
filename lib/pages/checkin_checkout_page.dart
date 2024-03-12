@@ -224,11 +224,21 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
                   decoration:  InputDecoration(
                       hintText: "search here...",
                       hintStyle: TextStyle(fontSize: 14.dw),
+                      contentPadding: EdgeInsets.all(5.dw),
                       prefixIcon: Icon(
                         Icons.search,
                         color: AppColors.black,
                         size: 22.dw,
-                      )),
+                      ),
+                    enabledBorder: OutlineInputBorder(
+                        borderSide: BorderSide(color: AppColors.grey.shade300,),
+                        borderRadius: BorderRadius.circular(30.dw)
+                    ),
+                    focusedBorder:  OutlineInputBorder(
+                        borderSide: BorderSide(color: AppColors.grey.shade300),
+                        borderRadius: BorderRadius.circular(30.dw)
+                    ),
+                  ),
                 )
               ],
             ),

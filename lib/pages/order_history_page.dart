@@ -61,7 +61,6 @@ class _OrderHistoryPageState extends State<OrderHistoryPage> {
     );
   }
 
-
   Widget _buildLoading(List<OrderHistoryModel> model) {
     return const Center(child: CircularProgressIndicator());
   }

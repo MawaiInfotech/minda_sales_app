@@ -4,7 +4,6 @@ import 'package:minda_sales/bloc/login_otp_bloc.dart';
 import 'package:minda_sales/state/login_otp_state.dart';
 import 'package:pinput/pinput.dart';
 import 'package:provider/provider.dart';
-import '../routes/app_routes.dart';
 import '../services/login_service.dart';
 import '../themes/app_colors.dart';
 import '../utils/screen_size_config.dart';
@@ -33,8 +32,8 @@ class _LoginOtpPageState extends State<LoginOtpPage> {
       color: AppColors.otpFontColor
     ),
     decoration: BoxDecoration(
-      borderRadius: BorderRadius.circular(19.dw),
-      border: Border.all(color: AppColors.grey),
+      borderRadius: BorderRadius.circular(10.dw),
+      border: Border.all(color: const Color(0xff801911)),
     ),
   );
 
@@ -57,14 +56,15 @@ class _LoginOtpPageState extends State<LoginOtpPage> {
     return Scaffold(
       appBar: AppBar(
         elevation: 0,
+        backgroundColor: Colors.transparent,
         leading: IconButton(
           icon:  const Icon(Icons.arrow_back, color: AppColors.black,),
           onPressed: () => Navigator.of(context).pop(),
         ),
-        flexibleSpace:  Container(
+        flexibleSpace:  SizedBox(
         width: ScreenSizeConfig.getFullWidth,
         height: MediaQuery.of(context).size.height*1,
-        decoration: BoxDecoration(color: AppColors.orangeShade100),
+
         ),
       ),
       body: _buildBody(),
@@ -72,20 +72,12 @@ class _LoginOtpPageState extends State<LoginOtpPage> {
   }
 
   _buildBody(){
-    return  Container(
-      width: ScreenSizeConfig.getFullWidth,
-      height: MediaQuery.of(context).size.height*1,
-      decoration: BoxDecoration(gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [
-            AppColors.orangeShade100,
-            AppColors.lightBlue,
-
-          ])),
-      child: SingleChildScrollView(
+    return  SingleChildScrollView(
+      child: Padding(
+        padding:  EdgeInsets.all(25.dw),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             _buildLogoImage(),
             SizedBox(height:50.dh),
@@ -106,7 +98,7 @@ class _LoginOtpPageState extends State<LoginOtpPage> {
       child: Image.asset(
         "assets/images/mindaIcon.png",
         alignment: Alignment.topCenter,
-        scale: 4,
+        scale: 5,
       ),
     );
   }
@@ -156,36 +148,24 @@ class _LoginOtpPageState extends State<LoginOtpPage> {
               loading: (_) {
             return const CircularProgressIndicator();
           }, orElse: () {
-            return Container(
-              height: 60.dh,
-              margin: EdgeInsets.only(top: 30.dh),
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                    colors: [
-                      AppColors.orangeShade200,
-                      AppColors.red.shade400
-                    ],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight),
-                borderRadius: BorderRadius.circular(10.dw),
+            return ElevatedButton(
+              onPressed: () {
+                _submitOTP();
+              },
+              style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.red,
+                  elevation: 0,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(30.dw)
+                )
               ),
-              child:ElevatedButton(
-                onPressed: () {
-                  _submitOTP();
-                  // Navigator.pushNamed(context, AppRoutes.navigationPage);
-                },
-                style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.transparent,
-                    elevation: 0
-                ),
-                child: Padding(
-                  padding:  EdgeInsets.symmetric(horizontal: 20.0.dw),
-                  child: Text("Verify",style: TextStyle(
-                      color: AppColors.black,fontSize: 18.dw,
-                      fontWeight: FontWeight.bold
-                  ),),
+              child: Padding(
+                padding:  EdgeInsets.symmetric(horizontal: 30.0.dw,vertical: 10.dw),
+                child: Text("Verify",style: TextStyle(
+                    color: AppColors.white,fontSize: 18.dw,
+                    fontWeight: FontWeight.bold
                 ),),
-            );
+              ),);
           });
         });
   }
@@ -208,7 +188,7 @@ class _LoginOtpPageState extends State<LoginOtpPage> {
               AndroidSmsAutofillMethod.smsUserConsentApi,
               listenForMultipleSmsOnAndroid: true,
               defaultPinTheme: defaultPinTheme,
-              separatorBuilder: (index) =>  SizedBox(width: 8.dw),
+              separatorBuilder: (index) =>  SizedBox(width: 15.dw),
               hapticFeedbackType: HapticFeedbackType.lightImpact,
               onCompleted: (pin) {
               //  print('onCompleted: $pin');
@@ -229,14 +209,14 @@ class _LoginOtpPageState extends State<LoginOtpPage> {
               ),
               focusedPinTheme: defaultPinTheme.copyWith(
                 decoration: defaultPinTheme.decoration!.copyWith(
-                  borderRadius: BorderRadius.circular(8.dw),
+                  borderRadius: BorderRadius.circular(10.dw),
                   border: Border.all(color: Colors.blue),
                 ),
               ),
               submittedPinTheme: defaultPinTheme.copyWith(
                 decoration: defaultPinTheme.decoration!.copyWith(
                   color: AppColors.otpFillColor,
-                  borderRadius: BorderRadius.circular(19.dw),
+                  borderRadius: BorderRadius.circular(10.dw),
                   border: Border.all(color: AppColors.otpBorderColor),
                 ),
               ),
@@ -245,6 +225,7 @@ class _LoginOtpPageState extends State<LoginOtpPage> {
               ),
             ),
           ),
+          SizedBox(height: 20.dh,),
           buildSubmitContainer()
         ],
       ),

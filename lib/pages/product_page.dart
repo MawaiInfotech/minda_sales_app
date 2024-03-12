@@ -416,8 +416,6 @@ class _ProductPageState extends State<ProductPage> {
               SizedBox(
                 height: 10.dh,
               ),
-              // _buildMoqRow(model,index),
-              // SizedBox(height: 10.dw,),
               _buildPriceRow(model, index),
               SizedBox(
                 height: 10.dw,
@@ -642,7 +640,7 @@ class _ProductPageState extends State<ProductPage> {
 
   _border() => OutlineInputBorder(
       borderRadius: BorderRadius.circular(10.dh),
-      borderSide: const BorderSide(color: AppColors.black));
+      borderSide: const BorderSide(color: AppColors.black),);
 }
 
 class SearchableListNotifier extends ValueNotifier<List<ProductListModel>> {

@@ -77,6 +77,7 @@ class _AddMarketPageState extends State<AddMarketPage> {
               // contentPadding: EdgeInsets.all(10.dw),
               hintText: hintText,
               border: InputBorder.none,
+
               filled: true,
               suffixIcon: const Icon(
                 Icons.calendar_month,
@@ -99,11 +100,7 @@ class _AddMarketPageState extends State<AddMarketPage> {
                   startDateInput.text =
                       formattedDate; //set output date to TextField value.
                 });
-                // if(startDateInput.text.isNotEmpty && endDateInput.text.isNotEmpty){
-                //   newletterBloc.init(token, startDateInput.text, endDateInput.text);
-                // }
               } else {
-                // print("Date is not selected");
               }
             },
           ),

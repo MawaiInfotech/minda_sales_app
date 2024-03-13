@@ -57,7 +57,7 @@ class _DisclaimerPageState extends State<DisclaimerPage> {
   _buildImage(){
     return SizedBox(
       width: double.infinity,
-      height: 160.dh,
+      height: 140.dh,
       child: Center(child: Image.asset("assets/images/warning.png",scale: 3,)),
     );
   }
@@ -67,26 +67,25 @@ class _DisclaimerPageState extends State<DisclaimerPage> {
       padding:  EdgeInsets.all(10.0.dw),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.start,
         //mainAxisSize: MainAxisSize.min,
         children: [
           Text("Disclaimer",style: TextStyle(fontSize: 20.dw),),
           const Divider(),
-          _buildDiscPointRow("1. ", "You use any aspect of the service is your own risk."),
-          _buildDiscPointRow("2. ", "Testimonial disclaimer is a statement that informs readers that the experience they’ll have when using your products or services may differ from."),
-          _buildDiscPointRow("3. ", "Your attorney advertising cannot contain false or misleading information that would deceive clients. Advertising must be based in fact, and should’t promise specific results or make claims that would lead a client to have unreasonable expectations concerning a case’s outcome."),
-          _buildDiscPointRow("4. ", "You use any aspect of the service is your own risk."),
-          _buildDiscPointRow("5. ", "Testimonial disclaimer is a statement that informs readers that the experience they’ll have when using your products or services may differ from."),
+          _buildDiscPointRow(Icons.rectangle, "In compliance with current regulations relating to industrial property, we hereby state that the trade-mark or trade names mentioned in our catalogue are the exclusive property of authorized manufacturer of Locks/OEM/ Users. Said trade-marks or trade names are nominated only for the purpose of information so that any lock for which our keys are made can be rapidly identified. This catalogue is reserved exclusively for professional key cutters who use Minda Silca products. All information and illustration in this catalogue are for guidance only. Minda Silca reserves the right to alter designs, dimensions or prices without prior notice. The content of this catalogue are fully protected by copyright and may not be copied or reproduced in any form, without written permission from Minda Silca. Any infringement will be dealt with under Indian law."),
         ],
       ),
     );
   }
 
-  _buildDiscPointRow(String number, String text){
+  _buildDiscPointRow(IconData icon,String text){
     return   Row(
       crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Text(number,style: const TextStyle(fontWeight: FontWeight.bold),),
-        Flexible(child: Text(text)),
+        Icon(icon,size: 10.dw,color: AppColors.red,),
+        SizedBox(width: 10.dw,),
+        Flexible(child: Text(text,style: TextStyle(fontSize: 14.dw),)),
       ],
     );
   }

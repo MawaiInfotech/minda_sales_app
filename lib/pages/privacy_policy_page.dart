@@ -26,8 +26,9 @@ class _PrivacyPolicyPageState extends State<PrivacyPolicyPage> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _buildBoldHeadingText("Privacy & Policy"),
-          _buildImage(),
+        //  _buildImage(),
           _buildTopText(),
+          _buildTopPoints(),
           _buildContainer(),
           _buildContainer1()
         ],
@@ -63,12 +64,28 @@ class _PrivacyPolicyPageState extends State<PrivacyPolicyPage> {
       child: Image.asset("assets/images/privacy_policy.png",scale: 3,),
     );
   }
+  
+  _buildTopPoints(){
+    return Padding(
+      padding: EdgeInsets.only(left: 30.dw,top: 20.dh,bottom: 20.dh,right: 10.dw),
+      child: Column(
+        children: [
+          _buildRow("What information we collect and why we collect it."),
+          SizedBox(height: 10.dh,),
+          _buildRow("How we use that information."),
+          SizedBox(height: 10.dh,),
+
+          _buildRow("The choices we offer, including how to access and update Information."),
+        ],
+      )
+    );
+  }
 
   _buildTopText(){
     return Padding(
       padding: EdgeInsets.all(10.dw),
-      child: const Text("Below are our Privacy & Policy, which outline a lot of legal goodies, It.s our"
-          "aim to always take care of both you, as a customer, as a seller in our platform"),
+      child:  Text("When you use Minda Silca Engineering Pvt. Ltd. services, you trust us with your information. This Privacy Policy is meant to help you understand what data we collect, why we collect it, and what we do with it. This is important; we hope you will take time to read it carefully. As you use our services, we want you to be clear "
+          "how we're using information and the ways in which you can protect your privacy. Our Privacy Policy explains",style: TextStyle(fontSize: 14.dw),),
     );
   }
 
@@ -80,8 +97,8 @@ class _PrivacyPolicyPageState extends State<PrivacyPolicyPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildHeadingText("Licensing Policy"),
-          _buildText("By visiting or taking action, you confirm that you are in agreement with and bound by the terms outlined below. These terms apply to the website, emails, or any other communication."),
+          _buildHeadingText("Information we collect"),
+          _buildText("We collect information to provide better services to all of our users. We collect information in the following ways:"),
           _buildSubHeadingText("Here are terms of our standard licence:"),
           _buildRow("The Standard License grants you a non-exclusive right to make us you have purchased."),
           SizedBox(height: 10.dw,),

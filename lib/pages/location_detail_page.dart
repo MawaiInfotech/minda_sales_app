@@ -244,24 +244,27 @@ class _LocationDetailsPageState extends State<LocationDetailsPage> {
       physics: const ScrollPhysics(),
       itemBuilder: (BuildContext context, int index) {
         return Padding(
-          padding: EdgeInsets.symmetric(vertical: 10.dw, horizontal: 10.dw),
+          padding: EdgeInsets.symmetric(vertical: 5.dw, horizontal: 10.dw),
           child: Card(
-            color: AppColors.grey.shade100,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                _buildCardRow("By Emp", empCode + " - " + empName),
-                _buildCardRow("Customer", model[index].name.isEmpty ? model[index].cust_name_ns : model[index].name),
-                _buildCardRow("Cust. Type", model[index].custType),
-                _buildCardRow("Remark", model[index].remark),
-                _buildCardRow("Remark Type", model[index].remarkType),
-                _buildCardRow("Market", model[index].custCity),
-                _buildCardRow("Location", model[index].address),
-                _buildCardRow("Date", model[index].officePunch),
-                _buildImageRow("Image",model, index),
-                SizedBox(height: 10.dw,)
-              ],
+            color: AppColors.grey.shade50,
+            child: Padding(
+              padding:  EdgeInsets.all(10.0.dw),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _buildCardRow("By Emp", empCode + " - " + empName),
+                  _buildCardRow("Customer", model[index].name.isEmpty ? model[index].cust_name_ns : model[index].name),
+                  _buildCardRow("Cust. Type", model[index].custType),
+                  _buildCardRow("Remark", model[index].remark),
+                  _buildCardRow("Remark Type", model[index].remarkType),
+                  _buildCardRow("Market", model[index].custCity),
+                  _buildCardRow("Location", model[index].address),
+                  _buildCardRow("Date", model[index].officePunch),
+                  _buildImageRow("Image",model, index),
+                  SizedBox(height: 10.dw,)
+                ],
+              ),
             ),
           ),
         );
@@ -298,26 +301,26 @@ class _LocationDetailsPageState extends State<LocationDetailsPage> {
 
   _buildText(String title, Color color) {
     return Padding(
-      padding: EdgeInsets.all(3.0.dw),
+      padding: EdgeInsets.all(2.0.dw),
       child: Text(
         title,
         maxLines: 2,
         overflow: TextOverflow.ellipsis,
         style: TextStyle(
-            fontSize: 14.dw, fontWeight: FontWeight.w600, color: color),
+            fontSize: 13.dw, fontWeight: FontWeight.w600, color: color),
       ),
     );
   }
 
   _buildText1(String title, Color color) {
     return Padding(
-      padding: EdgeInsets.all(3.0.dw),
+      padding: EdgeInsets.all(2.0.dw),
       child: Text(
         title,
         maxLines: 4,
         overflow: TextOverflow.ellipsis,
         style: TextStyle(
-            fontSize: 13.dw,color: color),
+            fontSize: 12.dw,color: color),
       ),
     );
   }

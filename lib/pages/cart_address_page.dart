@@ -12,7 +12,6 @@ import 'package:minda_sales/widgets/drawer_screen.dart';
 import 'package:provider/provider.dart';
 
 import '../bloc/order_confirm_bloc.dart';
-import '../routes/app_routes.dart';
 import '../services/product_service.dart';
 import '../themes/app_colors.dart';
 import '../utils/screen_size_config.dart';
@@ -97,12 +96,12 @@ class _CartAddressPageState extends State<CartAddressPage> {
       child: Column(
         children: [
           _buildCheckBoxRow(model),
-          _buildTextField("Enter Name", nameController),
+          _buildTextField(Icons.person_outline_outlined,"Enter Name", nameController),
           _buildDetailsTextField(),
-          _buildTextField("Enter City", cityController),
-          _buildTextField("Enter State", stateController),
-          _buildTextField("Enter Pin Code", pinCodeController),
-          _buildTextField("Enter Country", countryController),
+          _buildTextField(Icons.location_city_outlined,"Enter City", cityController),
+          _buildTextField(Icons.location_city_sharp,"Enter State", stateController),
+          _buildTextField(Icons.location_on_outlined,"Enter Pin Code", pinCodeController),
+          _buildTextField(Icons.location_searching_outlined,"Enter Country", countryController),
           _buildButton()
         ],
       ),
@@ -144,7 +143,7 @@ class _CartAddressPageState extends State<CartAddressPage> {
     );
   }
 
-  _buildTextField(String hintText, TextEditingController controller){
+  _buildTextField(IconData icon,String hintText, TextEditingController controller){
     return Container(
       width: ScreenSizeConfig.getFullWidth,
       margin: EdgeInsets.all(10.dw),
@@ -167,15 +166,16 @@ class _CartAddressPageState extends State<CartAddressPage> {
         child: TextField(
           controller: controller,
           style: TextStyle(
-              fontSize: 17.dw
+              fontSize: 15.dw
           ),
           decoration: InputDecoration(
               hintText: hintText,
               hintStyle: TextStyle(
-                  fontSize: 17.dw
+                  fontSize: 16.dw
               ),
+              prefixIcon: Icon(icon),
               border: InputBorder.none,
-              contentPadding: EdgeInsets.symmetric(horizontal:10.dw)
+             // contentPadding: EdgeInsets.symmetric(horizontal:10.dw)
           ),
         ),
       ),
@@ -204,13 +204,17 @@ class _CartAddressPageState extends State<CartAddressPage> {
         child: TextField(
           controller: addressController,
           maxLines: 2,
+          style: TextStyle(
+              fontSize: 15.dw
+          ),
           decoration: InputDecoration(
               hintText: "Type here.......",
               hintStyle: TextStyle(
-                  fontSize: 17.dw
+                  fontSize: 16.dw
               ),
+              prefixIcon: Icon(Icons.location_history_outlined),
               border: InputBorder.none,
-              contentPadding: EdgeInsets.all(10.dw)
+             // contentPadding: EdgeInsets.all(10.dw)
           ),
         ),
       ),

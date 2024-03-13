@@ -421,9 +421,9 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
         return Padding(
           padding: EdgeInsets.symmetric(vertical: 10.dw, horizontal: 10.dw),
           child: Card(
-            color: AppColors.grey.shade100,
+            color: AppColors.grey.shade50,
             child: Padding(
-              padding:  EdgeInsets.only(left: 10.0.dw,bottom: 10.dw,top: 10.dw),
+              padding:  EdgeInsets.only(left: 5.0.dw,bottom: 10.dw,top: 10.dw),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.start,
                 crossAxisAlignment: CrossAxisAlignment.start,

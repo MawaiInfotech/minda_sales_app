@@ -2,6 +2,9 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:minda_sales/bloc/signup_address_bloc.dart';
+import 'package:minda_sales/model/signup_address_model.dart';
+import 'package:minda_sales/state/signup_address_state.dart';
 import 'package:provider/provider.dart';
 import '../bloc/customer_category_bloc.dart';
 import '../bloc/signup_bloc.dart';
@@ -49,6 +52,8 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
 
   late SignupBloc signupBloc;
 
+  late SignupAddressBloc signupAddressBloc;
+
   final ImagePicker _picker = ImagePicker();
 
   XFile? pickedImage;
@@ -56,6 +61,8 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
 
   var token;
   var userId;
+
+  var cAddress;
 
   @override
   void initState() {
@@ -68,6 +75,8 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
     stateCodeBloc = StateCodeBloc(loginService);
     stateCodeBloc.init();
     signupBloc = SignupBloc(loginService);
+    signupAddressBloc = SignupAddressBloc(loginService);
+    signupAddressBloc.init();
     super.initState();
   }
 
@@ -124,6 +133,8 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
           _buildTextField(Icons.pin_drop_outlined, "Enter Pin Code", false, pinCodeController),
           _buildRemarkTextField(),
           SizedBox(height: 7.dh,),
+          _buildCurrentAddressBody(),
+          SizedBox(height: 7.dh,),
           _buildImageRow(),
           buildSubmitContainer()
         ],
@@ -152,8 +163,6 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
       ),
     );
   }
-
-
 
   _buildTextField(IconData icon, String hintText, bool isPassword,TextEditingController controller) {
     return Padding(
@@ -491,6 +500,53 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
         });
   }
 
+  _buildCurrentAddressBody(){
+    return BlocConsumer<SignupAddressBloc, SignupAddressState>(
+      bloc: signupAddressBloc,
+      listener: (_, state){},
+      builder: (_, state){
+        return state.when(
+            loading: _buildCurrentAddressLoading,
+            content: _buildCurrentAddressContent,
+            success: _buildCurrentAddressContent,
+            failed: (form, __) => _buildCurrentAddressContent(form));
+      },
+    );
+  }
+
+  Widget _buildCurrentAddressLoading(SignupAddressModel model){
+    return const Center(child: CircularProgressIndicator(),);
+  }
+
+  Widget  _buildCurrentAddressContent(SignupAddressModel model){
+    cAddress = model.address;
+    return Card(
+      shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(10.dw)
+      ),
+      child: Container(
+      //  height: 60.dh,
+        alignment: Alignment.centerLeft,
+        // height: 60.dh,
+        padding: EdgeInsets.all(10.dw),
+        width: double.infinity,
+        decoration: BoxDecoration(
+            color: AppColors.white,
+            borderRadius: BorderRadius.circular(8.0),
+            border: Border.all(width: 1.dw,color: AppColors.blue.shade100)
+        ),
+        child: Column(
+         // mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+           Text("Current Address : ",style: TextStyle(fontSize: 14.dw,fontWeight: FontWeight.w500,color: AppColors.blue),),
+            Text(model.address,style: TextStyle(fontSize: 14.dw),)
+          ],
+        ),
+      ),
+    );
+  }
+
 
   _buildImageRow(){
     return Row(
@@ -584,6 +640,7 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
                               shopController.text,
                               "",
                               remarkController.text,
+                              cAddress,
                               pickedImage?.path ,
                               pickedImage1?.path );
                         }

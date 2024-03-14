@@ -58,7 +58,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
     complainEmployeeListBloc = ComplainEmployeeListBloc(feedbackService, loginService);
     complainEmployeeListBloc.init();
     complainHistoryBloc = ComplainHistoryBloc(feedbackService, loginService);
-    complainHistoryBloc.init("", "", "", "");
+    complainHistoryBloc.init(userType == "E"?"" : userId, "", "", "");
     statusValue = "ALL";
   }
 

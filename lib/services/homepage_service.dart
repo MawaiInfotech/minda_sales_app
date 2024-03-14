@@ -12,6 +12,7 @@ import 'package:minda_sales/model/popup_detail_model.dart';
 import 'package:minda_sales/model/popup_model.dart';
 import 'package:minda_sales/prefbox.dart';
 import '../error/api_error.dart';
+import '../model/state_code_model.dart';
 import 'constant.dart';
 import 'package:http/http.dart' as http;
 
@@ -200,6 +201,22 @@ class HomePageService {
     }
     // return [];
     return const OutstandingModel();
+  }
+
+  Future<List<StateCodeModel>> getStateCode() async {
+    const url = '${root}statecdfrNetwork';
+    try {
+      final response = await http.get(Uri.parse(url), headers: headers);
+
+      final responseBody = json.decode(response.body);
+      if (responseBody['status'] == true) {
+        final itemList = responseBody['data'] as List;
+        return itemList.map((e) => StateCodeModel.fromJson(e)).toList();
+      }
+    } catch (e) {
+      _handleError(e);
+    }
+    return [];
   }
 
   _handleError(var e) {

@@ -11,7 +11,7 @@ class CartAddressModel with _$CartAddressModel{
     @Default("") String city,
     @Default("") String state,
     @Default("") String pincode,
-    @Default("") String country,
+    @Default("") String mob_no,
   }) = _CartAddressModel;
 
   factory CartAddressModel.fromJson(Map<String, dynamic> json) => _$CartAddressModelFromJson(json);

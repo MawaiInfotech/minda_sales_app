@@ -14,7 +14,7 @@ _$CartAddressModelImpl _$$CartAddressModelImplFromJson(
       city: json['city'] as String? ?? "",
       state: json['state'] as String? ?? "",
       pincode: json['pincode'] as String? ?? "",
-      country: json['country'] as String? ?? "",
+      mob_no: json['mob_no'] as String? ?? "",
     );
 
 Map<String, dynamic> _$$CartAddressModelImplToJson(
@@ -25,5 +25,5 @@ Map<String, dynamic> _$$CartAddressModelImplToJson(
       'city': instance.city,
       'state': instance.state,
       'pincode': instance.pincode,
-      'country': instance.country,
+      'mob_no': instance.mob_no,
     };

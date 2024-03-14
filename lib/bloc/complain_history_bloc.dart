@@ -16,7 +16,8 @@ class ComplainHistoryBloc extends Cubit<ComplainHistoryState>{
     try{
       final token = loginService.getCurrentUser?.token;
       final userId = loginService.getCurrentUser?.userId;
-      final reportHistoryList = await feedbackService.getComplainHistoryData(token!, userId!, custCode, status, fromDate, toDate);
+      final userType = loginService.getCurrentUser?.userType;
+      final reportHistoryList = await feedbackService.getComplainHistoryData(token!,userType!, userId!, custCode, status, fromDate, toDate);
       emit(ComplainHistoryState.content(reportHistoryList));
     }on ApiError catch(error){
       emit(ComplainHistoryState.failed(state.complainHistoryModel,  error.message));

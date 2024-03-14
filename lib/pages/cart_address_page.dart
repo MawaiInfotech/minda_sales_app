@@ -122,7 +122,7 @@ class _CartAddressPageState extends State<CartAddressPage> {
                   cityController.text = model.city;
                   stateController.text = model.state;
                   pinCodeController.text = model.pincode;
-                  phoneController.text = model.country;
+                  phoneController.text = model.mob_no;
                 }
                 else if(rememberMe == false){
                   nameController.clear();
@@ -251,11 +251,11 @@ class _CartAddressPageState extends State<CartAddressPage> {
               fontSize: 15.dw
           ),
           decoration: InputDecoration(
-              hintText: "Enter Address",
+              hintText: "Enter Full Address",
               hintStyle: TextStyle(
                   fontSize: 16.dw
               ),
-              prefixIcon: Icon(Icons.location_history_outlined),
+              prefixIcon: const Icon(Icons.location_history_outlined),
               border: InputBorder.none,
              // contentPadding: EdgeInsets.all(10.dw)
           ),

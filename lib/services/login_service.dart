@@ -3,7 +3,9 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:io' as Io;
 import 'package:flutter/cupertino.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:hive/hive.dart';
+import 'package:minda_sales/model/signup_address_model.dart';
 import 'package:minda_sales/model/state_code_model.dart';
 import 'package:minda_sales/services/constant.dart';
 import '../error/api_error.dart';
@@ -83,7 +85,7 @@ class LoginService{
     return [];
   }
 
-  Future<String?> getSignUp(String token, String userId, String name, String mobileNo, String email, String city, String state, String pinCode, String address, String busType,String shopName,String password,String remarks, file,file1)async{
+  Future<String?> getSignUp(String token, String userId, String name, String mobileNo, String email, String city, String state, String pinCode, String address, String busType,String shopName,String password,String remarks,String currentAdd, file,file1)async{
     const url = "${root}signup";
 
     final bytes = Io.File(file).readAsBytesSync();
@@ -126,6 +128,7 @@ class LoginService{
         "shop" : shopName,
         "password" : password,
         "remark" : remarks,
+        "curr_location" : currentAdd,
         "image1" :"data:image/$type;base64,$img64",
         "image2" : "data:image/$type1;base64,$img65"
       };
@@ -164,6 +167,29 @@ class LoginService{
     return null;
 
   }
+
+  Future<SignupAddressModel?> getCurrentAddress(String token,) async {
+    const url = '${root}dashboard/findgeolocation';
+    final location = await Geolocator.getCurrentPosition();
+    final body = {
+      "token" : token,
+      "latitude" : location.latitude,
+      "longitude" : location.longitude
+    };
+    final response = await http.post(Uri.parse(url), headers: headers, body: json.encode(body));
+    final responseBody = json.decode(response.body);
+    try {
+
+      if (responseBody['status'] == true) {
+        return SignupAddressModel.fromJson(responseBody);
+      }
+    } catch (e) {
+      _handleError(e);
+    }
+    // return [];
+    return const SignupAddressModel();
+  }
+
 
   _handleError(var e) {
     if (e is String) throw e;

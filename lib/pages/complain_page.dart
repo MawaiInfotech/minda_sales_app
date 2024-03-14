@@ -58,6 +58,7 @@ class _ComplainPageState extends State<ComplainPage> {
   late SubmitComplainBloc submitComplainBloc;
 
   var userType;
+  var userId;
 
   @override
   void initState() {
@@ -65,6 +66,7 @@ class _ComplainPageState extends State<ComplainPage> {
     super.initState();
     feedbackService = Provider.of<FeedbackService>(context, listen: false);
     loginService = Provider.of<LoginService>(context, listen: false);
+    userId = loginService.getCurrentUser?.userId;
     userType = loginService.getCurrentUser?.userType;
     locationService = Provider.of<LocationService>(context, listen: false);
     feedbackUserTypeBloc = FeedbackUserTypeBloc(feedbackService);
@@ -247,9 +249,8 @@ class _ComplainPageState extends State<ComplainPage> {
       child: Column(
         children: [
           _buildHeadingText("Complaint"),
-          _buildUserTypeDropdown(),
-          userType == "E" ? (isOther ? _buildCustName() : _buildEmployeeListBody()) : _buildCustName(),
-
+          userType == "E"?_buildUserTypeDropdown(): const SizedBox(),
+          userType == "E" ? (isOther ? _buildCustName() : _buildEmployeeListBody()) : const SizedBox(),
           _buildDetailsTextField(),
           _buildUploadImageContainer(),
           _buildCameraText(),
@@ -737,8 +738,8 @@ class _ComplainPageState extends State<ComplainPage> {
                     }
                     else {
                       await submitComplainBloc.init(
-                          custCode.value,
-                          userType == "E" ? (custCode.value == "OT" ? nameController.text : subCustCode.value) : nameController.text,
+                          userType == "E" ? custCode.value : "",
+                          userType == "E" ? (custCode.value == "OT" ? nameController.text : subCustCode.value) : userId,
                           feedbackController.text,
                           pickedImage?.path,
                           pickedImage1?.path,

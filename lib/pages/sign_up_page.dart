@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:minda_sales/bloc/customer_category_bloc.dart';
+import 'package:minda_sales/bloc/signup_address_bloc.dart';
 import 'package:minda_sales/bloc/signup_bloc.dart';
 import 'package:minda_sales/model/customer_category_model.dart';
 import 'package:minda_sales/model/state_code_model.dart';
@@ -14,7 +15,9 @@ import 'package:minda_sales/widgets/app_top_bar.dart';
 import 'package:provider/provider.dart';
 
 import '../bloc/state_code_bloc.dart';
+import '../model/signup_address_model.dart';
 import '../services/login_service.dart';
+import '../state/signup_address_state.dart';
 import '../themes/app_colors.dart';
 import '../utils/screen_size_config.dart';
 
@@ -49,13 +52,18 @@ class _SignUpPageState extends State<SignUpPage> {
 
   late SignupBloc signupBloc;
 
+  late SignupAddressBloc signupAddressBloc;
+
   final ImagePicker _picker = ImagePicker();
 
   XFile? pickedImage;
   XFile? pickedImage1;
 
+  var cAddress;
+
   @override
   void initState() {
+    super.initState();
     loginService = Provider.of<LoginService>(context, listen: false);
     profileService = Provider.of<ProfileService>(context, listen: false);
     customerCategoryBloc = CustomerCategoryBloc(profileService);
@@ -63,7 +71,9 @@ class _SignUpPageState extends State<SignUpPage> {
     stateCodeBloc = StateCodeBloc(loginService);
     stateCodeBloc.init();
     signupBloc = SignupBloc(loginService);
-    super.initState();
+    signupAddressBloc = SignupAddressBloc(loginService);
+    signupAddressBloc.init();
+
   }
 
   void clear(){
@@ -146,6 +156,8 @@ class _SignUpPageState extends State<SignUpPage> {
               SizedBox(height: 7.dh,),
               _buildTitleText("Password*"),
               _buildTextField(Icons.key, "Enter password", true, passwordController),
+              SizedBox(height: 7.dh,),
+              _buildCurrentAddressBody(),
               SizedBox(height: 7.dh,),
               _buildImageRow(),
 
@@ -456,6 +468,53 @@ class _SignUpPageState extends State<SignUpPage> {
         });
   }
 
+  _buildCurrentAddressBody(){
+    return BlocConsumer<SignupAddressBloc, SignupAddressState>(
+      bloc: signupAddressBloc,
+      listener: (_, state){},
+      builder: (_, state){
+        return state.when(
+            loading: _buildCurrentAddressLoading,
+            content: _buildCurrentAddressContent,
+            success: _buildCurrentAddressContent,
+            failed: (form, __) => _buildCurrentAddressContent(form));
+      },
+    );
+  }
+
+  Widget _buildCurrentAddressLoading(SignupAddressModel model){
+    return const Center(child: CircularProgressIndicator(),);
+  }
+
+  Widget  _buildCurrentAddressContent(SignupAddressModel model){
+    cAddress = model.address;
+    return Card(
+      shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(10.dw)
+      ),
+      child: Container(
+        //  height: 60.dh,
+        alignment: Alignment.centerLeft,
+        // height: 60.dh,
+        padding: EdgeInsets.all(10.dw),
+        width: double.infinity,
+        decoration: BoxDecoration(
+            color: AppColors.white,
+            borderRadius: BorderRadius.circular(8.0),
+            border: Border.all(width: 1.dw,color: AppColors.blue.shade100)
+        ),
+        child: Column(
+          // mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Text("Current Address : ",style: TextStyle(fontSize: 14.dw,fontWeight: FontWeight.w500,color: AppColors.blue),),
+            Text(model.address,style: TextStyle(fontSize: 14.dw),)
+          ],
+        ),
+      ),
+    );
+  }
+
 
   _buildImageRow(){
     return Row(
@@ -535,7 +594,7 @@ class _SignUpPageState extends State<SignUpPage> {
                           ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Please select images")));
                         }
                         else {
-                          await signupBloc.init("","",nameController.text, phoneController.text, emailController.text, cityController.text, stateCode.value, pinCodeController.text, addressController.text, businessType.value,"", passwordController.text,"", pickedImage?.path ,pickedImage1?.path );
+                          await signupBloc.init("","",nameController.text, phoneController.text, emailController.text, cityController.text, stateCode.value, pinCodeController.text, addressController.text, businessType.value,"", passwordController.text,"",cAddress, pickedImage?.path ,pickedImage1?.path );
                         }
                       },
                       icon:  Icon(

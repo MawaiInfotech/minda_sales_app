@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:minda_sales/bloc/city_list_bloc.dart';
+import 'package:minda_sales/bloc/network_state_bloc.dart';
 import 'package:minda_sales/model/city_list_model.dart';
 import 'package:minda_sales/pages/network_details_page.dart';
 import 'package:minda_sales/services/homepage_service.dart';
@@ -38,15 +39,15 @@ class _MindaNetworkPageState extends State<MindaNetworkPage> {
   
   late CityListBloc cityListBloc;
 
-  late StateCodeBloc stateCodeBloc;
+  late NetworkStateBloc networkStateBloc;
 
   @override
   void initState() {
     super.initState();
     loginService = Provider.of<LoginService>(context, listen: false);
     homePageService = Provider.of<HomePageService>(context, listen: false);
-    stateCodeBloc = StateCodeBloc(loginService);
-    stateCodeBloc.init();
+    networkStateBloc = NetworkStateBloc(homePageService);
+    networkStateBloc.init();
     cityListBloc = CityListBloc(homePageService, loginService);
     cityListBloc.init("UTPR");
   }
@@ -60,7 +61,7 @@ class _MindaNetworkPageState extends State<MindaNetworkPage> {
           _buildBoldHeadingText("Near-by City"),
           _buildStateListBody(),
           _buildUserTypeContent(),
-          Divider(color: AppColors.blue,),
+          const Divider(color: AppColors.blue,),
           _buildCityListBody()
       ],
     ),
@@ -86,8 +87,8 @@ class _MindaNetworkPageState extends State<MindaNetworkPage> {
   }
 
   _buildStateListBody(){
-    return BlocConsumer<StateCodeBloc, StateCodeState>(
-      bloc: stateCodeBloc,
+    return BlocConsumer<NetworkStateBloc, StateCodeState>(
+      bloc: networkStateBloc,
       listener: (_, state){},
       builder: (_, state){
         return state.when(

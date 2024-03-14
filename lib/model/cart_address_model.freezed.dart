@@ -25,7 +25,7 @@ mixin _$CartAddressModel {
   String get city => throw _privateConstructorUsedError;
   String get state => throw _privateConstructorUsedError;
   String get pincode => throw _privateConstructorUsedError;
-  String get country => throw _privateConstructorUsedError;
+  String get mob_no => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -45,7 +45,7 @@ abstract class $CartAddressModelCopyWith<$Res> {
       String city,
       String state,
       String pincode,
-      String country});
+      String mob_no});
 }
 
 /// @nodoc
@@ -66,7 +66,7 @@ class _$CartAddressModelCopyWithImpl<$Res, $Val extends CartAddressModel>
     Object? city = null,
     Object? state = null,
     Object? pincode = null,
-    Object? country = null,
+    Object? mob_no = null,
   }) {
     return _then(_value.copyWith(
       name: null == name
@@ -89,9 +89,9 @@ class _$CartAddressModelCopyWithImpl<$Res, $Val extends CartAddressModel>
           ? _value.pincode
           : pincode // ignore: cast_nullable_to_non_nullable
               as String,
-      country: null == country
-          ? _value.country
-          : country // ignore: cast_nullable_to_non_nullable
+      mob_no: null == mob_no
+          ? _value.mob_no
+          : mob_no // ignore: cast_nullable_to_non_nullable
               as String,
     ) as $Val);
   }
@@ -111,7 +111,7 @@ abstract class _$$CartAddressModelImplCopyWith<$Res>
       String city,
       String state,
       String pincode,
-      String country});
+      String mob_no});
 }
 
 /// @nodoc
@@ -130,7 +130,7 @@ class __$$CartAddressModelImplCopyWithImpl<$Res>
     Object? city = null,
     Object? state = null,
     Object? pincode = null,
-    Object? country = null,
+    Object? mob_no = null,
   }) {
     return _then(_$CartAddressModelImpl(
       name: null == name
@@ -153,9 +153,9 @@ class __$$CartAddressModelImplCopyWithImpl<$Res>
           ? _value.pincode
           : pincode // ignore: cast_nullable_to_non_nullable
               as String,
-      country: null == country
-          ? _value.country
-          : country // ignore: cast_nullable_to_non_nullable
+      mob_no: null == mob_no
+          ? _value.mob_no
+          : mob_no // ignore: cast_nullable_to_non_nullable
               as String,
     ));
   }
@@ -170,7 +170,7 @@ class _$CartAddressModelImpl implements _CartAddressModel {
       this.city = "",
       this.state = "",
       this.pincode = "",
-      this.country = ""});
+      this.mob_no = ""});
 
   factory _$CartAddressModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$CartAddressModelImplFromJson(json);
@@ -192,11 +192,11 @@ class _$CartAddressModelImpl implements _CartAddressModel {
   final String pincode;
   @override
   @JsonKey()
-  final String country;
+  final String mob_no;
 
   @override
   String toString() {
-    return 'CartAddressModel(name: $name, address: $address, city: $city, state: $state, pincode: $pincode, country: $country)';
+    return 'CartAddressModel(name: $name, address: $address, city: $city, state: $state, pincode: $pincode, mob_no: $mob_no)';
   }
 
   @override
@@ -209,13 +209,13 @@ class _$CartAddressModelImpl implements _CartAddressModel {
             (identical(other.city, city) || other.city == city) &&
             (identical(other.state, state) || other.state == state) &&
             (identical(other.pincode, pincode) || other.pincode == pincode) &&
-            (identical(other.country, country) || other.country == country));
+            (identical(other.mob_no, mob_no) || other.mob_no == mob_no));
   }
 
   @JsonKey(ignore: true)
   @override
   int get hashCode =>
-      Object.hash(runtimeType, name, address, city, state, pincode, country);
+      Object.hash(runtimeType, name, address, city, state, pincode, mob_no);
 
   @JsonKey(ignore: true)
   @override
@@ -239,7 +239,7 @@ abstract class _CartAddressModel implements CartAddressModel {
       final String city,
       final String state,
       final String pincode,
-      final String country}) = _$CartAddressModelImpl;
+      final String mob_no}) = _$CartAddressModelImpl;
 
   factory _CartAddressModel.fromJson(Map<String, dynamic> json) =
       _$CartAddressModelImpl.fromJson;
@@ -255,7 +255,7 @@ abstract class _CartAddressModel implements CartAddressModel {
   @override
   String get pincode;
   @override
-  String get country;
+  String get mob_no;
   @override
   @JsonKey(ignore: true)
   _$$CartAddressModelImplCopyWith<_$CartAddressModelImpl> get copyWith =>

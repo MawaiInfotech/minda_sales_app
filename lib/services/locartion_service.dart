@@ -3,7 +3,6 @@ import 'dart:convert';
 import 'dart:io' as Io;
 import 'dart:io';
 import 'package:flutter/cupertino.dart';
-import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:http/http.dart' as http;
 import 'package:minda_sales/model/checkinout_model.dart';

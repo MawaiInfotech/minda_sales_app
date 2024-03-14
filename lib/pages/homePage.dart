@@ -97,7 +97,7 @@ class _HomePageState extends State<HomePage> {
         options: CarouselOptions(
             autoPlay: true,
             scrollPhysics: const BouncingScrollPhysics(),
-           aspectRatio: 2,
+           aspectRatio: 5/2,
            viewportFraction: 1,
             autoPlayInterval: const Duration(seconds: 5),
             onPageChanged: (index, reason) {

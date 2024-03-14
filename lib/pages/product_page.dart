@@ -481,9 +481,9 @@ class _ProductPageState extends State<ProductPage> {
     state.maybeWhen(
         success: (model, message){
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message!, style: const TextStyle(color: Colors.white),)));
-          setState(() {
-            isWishlisted[index] = true;
-          });
+          // setState(() {
+          //   isWishlisted[index] = true;
+          // });
         },
         failed: (model, message){
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));

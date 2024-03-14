@@ -93,7 +93,7 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
         children: [
           _buildHeadingText("Category"),
           userType == "E" ? _buildEmployeeListBody() : const SizedBox(),
-        //  _buildSearchField(categoryModel,listNotifier),
+          _buildSearchField(categoryModel,listNotifier),
           _buildGrid(categoryModel,listNotifier)
         ],
       ),
@@ -101,21 +101,18 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
   }
 
   _buildHeadingText(String title) {
-    return Padding(
-      padding: EdgeInsets.symmetric(vertical: 8.dw,),
-      child: Container(
-        width: ScreenSizeConfig.getFullWidth,
-        decoration: BoxDecoration(
-            gradient: LinearGradient(
-                begin: Alignment.bottomLeft,
-                end: Alignment.topRight,
-                colors: [AppColors.blue, AppColors.orangeShade300])),
-        child: Padding(
-          padding: EdgeInsets.all(8.0.dw),
-          child: Text(
-            title,
-            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20.dw),
-          ),
+    return Container(
+      width: ScreenSizeConfig.getFullWidth,
+      decoration: BoxDecoration(
+          gradient: LinearGradient(
+              begin: Alignment.bottomLeft,
+              end: Alignment.topRight,
+              colors: [AppColors.blue, AppColors.orangeShade300])),
+      child: Padding(
+        padding: EdgeInsets.all(8.0.dw),
+        child: Text(
+          title,
+          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20.dw),
         ),
       ),
     );
@@ -153,7 +150,12 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
             gradient: LinearGradient(
                 begin: Alignment.bottomLeft,
                 end: Alignment.topRight,
-                colors: [AppColors.blue, AppColors.orangeShade300])),
+                colors: [
+                  AppColors.blue,
+                  AppColors.orangeShade300
+                ],
+            ),
+        ),
         child: Container(
           alignment: Alignment.centerLeft,
           // height: 60.dh,
@@ -288,7 +290,7 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
   _buildSearchField(List<CategoryModel> model, SearchableListNotifier listNotifier) {
     return Container(
       width: ScreenSizeConfig.getFullWidth,
-      margin: EdgeInsets.all(10.dw),
+      margin: EdgeInsets.symmetric(horizontal:10.dw,vertical: 5.dh),
       padding: EdgeInsets.all(1.5.dw),
       decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(10.dw),
@@ -313,6 +315,7 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
             hintText: "Search Category",
             border: InputBorder.none,
             hintStyle: TextStyle(fontSize: 14.dw),
+
             prefixIcon: Icon(
               Icons.search,
               color: AppColors.black,
@@ -335,7 +338,7 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
                   shrinkWrap: true,
                   itemCount: list.length,
                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 3,
+                    crossAxisCount: 2,
                     mainAxisSpacing: 22.dw,
                     childAspectRatio: 7.dh / 8.dw,
                     crossAxisSpacing: 20.dw,
@@ -378,7 +381,7 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
                         child: Card(
                           margin: EdgeInsets.all(2.dw),
                           color: AppColors.white,
-                          elevation: 20.dw,
+                          elevation: 10.dw,
                           shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(10.dw)),
                           child: Column(
@@ -399,7 +402,7 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
                                   style: TextStyle(
                                       fontWeight: FontWeight.bold,
                                       color: AppColors.blue,
-                                      fontSize: 11.dw),
+                                      fontSize: 15.dw),
                                 ),
                               ),
                             ],

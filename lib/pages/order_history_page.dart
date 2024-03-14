@@ -158,7 +158,11 @@ class _OrderHistoryPageState extends State<OrderHistoryPage> {
   _buildCardRow(String heading, String text){
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [_buildHeading(heading), _buildColon(), _buildSideText(text)],
+      children: [
+        _buildHeading(heading),
+        _buildColon(),
+        _buildSideText(text)
+      ],
     );
   }
 

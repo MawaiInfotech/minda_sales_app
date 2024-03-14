@@ -99,7 +99,7 @@ class _PrivacyPolicyPageState extends State<PrivacyPolicyPage> {
          // _buildSubHeadingText("Here are terms of our standard licence:"),
           SizedBox(height: 10.dh,),
           _buildRow1("Information you give us.",
-          " For example, many of our services require you to sign up for a Minda Silca Engineering Pvt. Ltd. "
+          "For example, many of our services require you to sign up for a Minda Silca Engineering Pvt. Ltd. "
               "account. When you do, we'll ask for personal information, like your name, email address, "
               "telephone number or credit card to store with your account."),
           SizedBox(height: 10.dh,),

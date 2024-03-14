@@ -45,12 +45,16 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
 
   int selectedOption = 1;
 
+  var userType;
+  var userId;
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
      feedbackService = Provider.of<FeedbackService>(context, listen: false);
     loginService = Provider.of<LoginService>(context, listen: false);
+    userId = loginService.getCurrentUser?.userId;
+    userType = loginService.getCurrentUser?.userType;
     complainEmployeeListBloc = ComplainEmployeeListBloc(feedbackService, loginService);
     complainEmployeeListBloc.init();
     complainHistoryBloc = ComplainHistoryBloc(feedbackService, loginService);
@@ -90,7 +94,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
         mainAxisSize: MainAxisSize.min,
         children: [
           _buildHeadingText("Complain History"),
-          _buildEmployeeListBody(),
+          userType == "E" ?_buildEmployeeListBody() : SizedBox(),
           _buildDateInputRow(),
           _buildStatusContainer(),
           _buildComplainHistoryList(model)
@@ -220,7 +224,11 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
                                     user.value = list[index].name;
                                     custCode.value = list[index].custCode;
                                     Navigator.pop(context);
-                                    complainHistoryBloc.init(custCode.value, statusValue, startDateInput.text, endDateInput.text);
+                                    complainHistoryBloc.init(
+                                        userType == "E" ? custCode.value : userId,
+                                        statusValue,
+                                        startDateInput.text,
+                                        endDateInput.text);
                                   },
                                   child: Container(
                                     width: double.infinity,
@@ -330,7 +338,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
                 });
 
                 if(startDateInput.text.isNotEmpty && endDateInput.text.isNotEmpty){
-                  complainHistoryBloc.init(custCode.value, statusValue, startDateInput.text, endDateInput.text);
+                  complainHistoryBloc.init(userType == "E" ? custCode.value : userId, statusValue, startDateInput.text, endDateInput.text);
 
                 }
               } else {
@@ -395,7 +403,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
                   endDateInput.text = formattedDate; //set output date to TextField value.
                 });
                 if(startDateInput.text.isNotEmpty && endDateInput.text.isNotEmpty){
-                  complainHistoryBloc.init(custCode.value, statusValue, startDateInput.text, endDateInput.text);
+                  complainHistoryBloc.init(userType == "E" ? custCode.value : userId, statusValue, startDateInput.text, endDateInput.text);
                 }
               } else
               {
@@ -473,7 +481,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
                             statusValue = statusName[index];
                           });
                           Navigator.pop(context);
-                          complainHistoryBloc.init(custCode.value, statusValue, startDateInput.text, endDateInput.text);
+                          complainHistoryBloc.init(userType == "E" ? custCode.value : userId, statusValue, startDateInput.text, endDateInput.text);
                         },
                         child: Container(
                           width: double.infinity,

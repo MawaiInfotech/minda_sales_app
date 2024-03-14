@@ -163,7 +163,7 @@ class _ProfilePageState extends State<ProfilePage> {
           SizedBox(height: 40.dh,),
           userType == "E" ? _buildReportContainer("assets/images/report1.png", "My Reports",1) : const SizedBox(),
           userType == "E" ? _buildReportContainer("assets/images/report.png", "Emp Details Report",2) : const SizedBox(),
-          _buildMarketButton()
+          userType == "E" ?_buildMarketButton() : SizedBox()
 
 
           // _buildButton()

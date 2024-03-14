@@ -34,7 +34,7 @@ class _CartAddressPageState extends State<CartAddressPage> {
   TextEditingController cityController = TextEditingController();
   TextEditingController stateController = TextEditingController();
   TextEditingController pinCodeController = TextEditingController();
-  TextEditingController countryController = TextEditingController();
+  TextEditingController phoneController = TextEditingController();
 
   bool rememberMe = false;
 
@@ -101,7 +101,7 @@ class _CartAddressPageState extends State<CartAddressPage> {
           _buildTextField(Icons.location_city_outlined,"Enter City", cityController),
           _buildTextField(Icons.location_city_sharp,"Enter State", stateController),
           _buildTextField(Icons.location_on_outlined,"Enter Pin Code", pinCodeController),
-          _buildTextField(Icons.location_searching_outlined,"Enter Country", countryController),
+          _buildPhoneTextField("Enter Mobile Number", phoneController),
           _buildButton()
         ],
       ),
@@ -122,7 +122,7 @@ class _CartAddressPageState extends State<CartAddressPage> {
                   cityController.text = model.city;
                   stateController.text = model.state;
                   pinCodeController.text = model.pincode;
-                  countryController.text = model.country;
+                  phoneController.text = model.country;
                 }
                 else if(rememberMe == false){
                   nameController.clear();
@@ -130,7 +130,7 @@ class _CartAddressPageState extends State<CartAddressPage> {
                   cityController.clear();
                   stateController.clear();
                   pinCodeController.clear();
-                  countryController.clear();
+                  phoneController.clear();
                 }
               });
             }
@@ -158,7 +158,7 @@ class _CartAddressPageState extends State<CartAddressPage> {
                 AppColors.orangeShade300
               ])),
       child: Container(
-        height: 50.dw,
+       // height: 50.dw,
         decoration: BoxDecoration(
             color: AppColors.white,
             borderRadius: BorderRadius.circular(10.dw)
@@ -176,6 +176,49 @@ class _CartAddressPageState extends State<CartAddressPage> {
               prefixIcon: Icon(icon),
               border: InputBorder.none,
              // contentPadding: EdgeInsets.symmetric(horizontal:10.dw)
+          ),
+        ),
+      ),
+    );
+  }
+
+  _buildPhoneTextField(String hintText, TextEditingController controller){
+    return Container(
+      width: ScreenSizeConfig.getFullWidth,
+      margin: EdgeInsets.all(10.dw),
+      padding: EdgeInsets.all(1.5.dw),
+      decoration:BoxDecoration(
+          borderRadius: BorderRadius.circular(10.dw),
+          gradient: LinearGradient(
+              begin: Alignment.bottomLeft,
+              end: Alignment.topRight,
+              colors: [
+                AppColors.blue,
+                AppColors.orangeShade300
+              ])),
+      child: Container(
+       // height: 50.dw,
+        decoration: BoxDecoration(
+            color: AppColors.white,
+            borderRadius: BorderRadius.circular(10.dw)
+        ),
+        child: TextField(
+          controller: controller,
+          style: TextStyle(
+              fontSize: 15.dw
+          ),
+          decoration: InputDecoration(
+            hintText: hintText,
+            hintStyle: TextStyle(
+                fontSize: 16.dw
+            ),
+            prefixIcon: Padding(
+              padding:  EdgeInsets.symmetric(horizontal: 8.0.dw),
+              child: Text("+91",),
+            ),
+            prefixIconConstraints: BoxConstraints(),
+            border: InputBorder.none,
+            // contentPadding: EdgeInsets.symmetric(horizontal:10.dw)
           ),
         ),
       ),
@@ -208,7 +251,7 @@ class _CartAddressPageState extends State<CartAddressPage> {
               fontSize: 15.dw
           ),
           decoration: InputDecoration(
-              hintText: "Type here.......",
+              hintText: "Enter Address",
               hintStyle: TextStyle(
                   fontSize: 16.dw
               ),
@@ -242,7 +285,7 @@ class _CartAddressPageState extends State<CartAddressPage> {
     await orderConfirmBloc.init(
         widget.token, empCode,
         userType == "E" ? widget.userCode : empCode,nameController.text,addressController.text,
-      cityController.text, stateController.text,pinCodeController.text,countryController.text
+      cityController.text, stateController.text,pinCodeController.text,phoneController.text
     );
     final state= orderConfirmBloc.state;
     state.maybeWhen(

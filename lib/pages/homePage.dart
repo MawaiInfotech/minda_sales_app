@@ -281,10 +281,16 @@ class _HomePageState extends State<HomePage> {
                 padding: EdgeInsets.all(5.0.dw),
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(10.dw),
-                  child: Image.network(banner[index].image_path,
-                    scale: 5.dw,
-                    fit: BoxFit.cover,
+                  child: FadeInImage(
+                    image: NetworkImage(banner[index].image_path,
+                      scale: 5.dw,
+                    ),
+                    fit: BoxFit.fill,
                     width: double.infinity,
+                    placeholder: NetworkImage(banner[index].image_path,),
+                    imageErrorBuilder: (context, error, stackTrace) {
+                      return Image.asset("assets/images/error.jpg",fit: BoxFit.fill,);
+                    },
                   ),
                 ),
               ),

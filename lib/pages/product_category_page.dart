@@ -392,7 +392,11 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
                                 list[index].image,
                                 fit: BoxFit.cover,
                                 scale: 8.dw,
-                              ))),
+                                          errorBuilder: (BuildContext context, Object exception,
+                                              StackTrace? stackTrace) {
+                                            return  Image.asset("assets/images/silcaman.jpg",fit: BoxFit.fill,);
+                                          }
+                              ),),),
                               Padding(
                                 padding: EdgeInsets.all(10.0.dw),
                                 child: Text(

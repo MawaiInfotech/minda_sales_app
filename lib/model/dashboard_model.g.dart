@@ -16,6 +16,10 @@ _$DashboardModelImpl _$$DashboardModelImplFromJson(Map<String, dynamic> json) =>
               ?.map((e) => BannerModel.fromJson(e as Map<String, dynamic>))
               .toList() ??
           const <BannerModel>[],
+      videobanner: (json['videobanner'] as List<dynamic>?)
+              ?.map((e) => VideoBannerModel.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          const <VideoBannerModel>[],
     );
 
 Map<String, dynamic> _$$DashboardModelImplToJson(
@@ -23,4 +27,5 @@ Map<String, dynamic> _$$DashboardModelImplToJson(
     <String, dynamic>{
       'data': instance.data,
       'banner_data': instance.banner_data,
+      'videobanner': instance.videobanner,
     };

@@ -6,7 +6,9 @@ import 'package:video_player/video_player.dart';
 
 
 class VideoPlayPage extends StatefulWidget {
-  const VideoPlayPage({super.key});
+   VideoPlayPage(this.link,{super.key});
+
+  String link;
 
   @override
   State<VideoPlayPage> createState() => _VideoPlayPageState();
@@ -22,7 +24,7 @@ class _VideoPlayPageState extends State<VideoPlayPage> {
     super.initState();
     _controller = VideoPlayerController.networkUrl(
       Uri.parse(
-        'https://flutter.github.io/assets-for-api-docs/assets/videos/butterfly.mp4',
+        widget.link,
       ),
     );
 
@@ -31,6 +33,7 @@ class _VideoPlayPageState extends State<VideoPlayPage> {
 
     // Use the controller to loop the video.
     _controller.setLooping(true);
+    _controller.play();
   }
 
   @override
@@ -90,6 +93,7 @@ class _VideoPlayPageState extends State<VideoPlayPage> {
                             videoPlayerValue.isPlaying
                                 ? Icons.pause_circle_outline_rounded
                                 : Icons.play_circle_outline_rounded,
+                              size:35.dw,color: AppColors.blue,
                           );
                         },
                       ),
@@ -101,7 +105,7 @@ class _VideoPlayPageState extends State<VideoPlayPage> {
                             .seekTo(const Duration(seconds: 0));
                         _controller.pause();
                       },
-                      child: const Icon(Icons.stop_circle_outlined),
+                      child:  Icon(Icons.stop_circle_outlined,size: 35.dw,color: AppColors.blue,),
                     ),
                     SizedBox(width: 5.dw),
                     // render duration video with current position / total video duration
@@ -109,13 +113,18 @@ class _VideoPlayPageState extends State<VideoPlayPage> {
                       valueListenable: _controller,
                       builder: (_, videoPlayerValue, __) {
                         return Text(
-                          "00:${videoPlayerValue.position.inSeconds.toString().padLeft(2, '0')}",
+                          "00:${videoPlayerValue.position.inMinutes.toString().padLeft(2, '0')}"
+                              ":${(videoPlayerValue.position.inSeconds % 60).toString().padLeft(2, '0')}",
+                          style: TextStyle(fontSize: 20.dw),
                           //style: R.styles.titleTextStyleW500S16,
                         );
                       },
                     ),
                     Text(
-                      " / 00:${_controller.value.duration.inSeconds.toString()}",
+                      " / 00:${_controller.value.duration.inMinutes.toString().padLeft(2,"0")}"
+                          ":${(_controller.value.duration.inSeconds % 60).toString().padLeft(2,"0")}",
+                      style: TextStyle(fontSize: 20.dw),
+
                     ),
                     const Spacer(),
                     //render Volume button

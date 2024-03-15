@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:minda_sales/bloc/state_code_bloc.dart';
 import 'package:minda_sales/routes/app_routes.dart';
 import 'package:minda_sales/themes/app_colors.dart';
@@ -34,12 +35,13 @@ class _LoginPageState extends State<LoginPage> {
 
   @override
   void initState() {
+    super.initState();
     final loginService = Provider.of<LoginService>(context, listen: false);
     bloc = LoginPageBloc(loginService);
     bloc.init();
     stateCodeBloc = StateCodeBloc(loginService);
     stateCodeBloc.init();
-    super.initState();
+    Geolocator.requestPermission();
   }
 
   @override

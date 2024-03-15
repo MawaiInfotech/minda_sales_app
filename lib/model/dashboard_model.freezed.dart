@@ -22,6 +22,7 @@ DashboardModel _$DashboardModelFromJson(Map<String, dynamic> json) {
 mixin _$DashboardModel {
   List<HomeDataModel> get data => throw _privateConstructorUsedError;
   List<BannerModel> get banner_data => throw _privateConstructorUsedError;
+  List<VideoBannerModel> get videobanner => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -35,7 +36,10 @@ abstract class $DashboardModelCopyWith<$Res> {
           DashboardModel value, $Res Function(DashboardModel) then) =
       _$DashboardModelCopyWithImpl<$Res, DashboardModel>;
   @useResult
-  $Res call({List<HomeDataModel> data, List<BannerModel> banner_data});
+  $Res call(
+      {List<HomeDataModel> data,
+      List<BannerModel> banner_data,
+      List<VideoBannerModel> videobanner});
 }
 
 /// @nodoc
@@ -53,6 +57,7 @@ class _$DashboardModelCopyWithImpl<$Res, $Val extends DashboardModel>
   $Res call({
     Object? data = null,
     Object? banner_data = null,
+    Object? videobanner = null,
   }) {
     return _then(_value.copyWith(
       data: null == data
@@ -63,6 +68,10 @@ class _$DashboardModelCopyWithImpl<$Res, $Val extends DashboardModel>
           ? _value.banner_data
           : banner_data // ignore: cast_nullable_to_non_nullable
               as List<BannerModel>,
+      videobanner: null == videobanner
+          ? _value.videobanner
+          : videobanner // ignore: cast_nullable_to_non_nullable
+              as List<VideoBannerModel>,
     ) as $Val);
   }
 }
@@ -75,7 +84,10 @@ abstract class _$$DashboardModelImplCopyWith<$Res>
       __$$DashboardModelImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({List<HomeDataModel> data, List<BannerModel> banner_data});
+  $Res call(
+      {List<HomeDataModel> data,
+      List<BannerModel> banner_data,
+      List<VideoBannerModel> videobanner});
 }
 
 /// @nodoc
@@ -91,6 +103,7 @@ class __$$DashboardModelImplCopyWithImpl<$Res>
   $Res call({
     Object? data = null,
     Object? banner_data = null,
+    Object? videobanner = null,
   }) {
     return _then(_$DashboardModelImpl(
       data: null == data
@@ -101,6 +114,10 @@ class __$$DashboardModelImplCopyWithImpl<$Res>
           ? _value._banner_data
           : banner_data // ignore: cast_nullable_to_non_nullable
               as List<BannerModel>,
+      videobanner: null == videobanner
+          ? _value._videobanner
+          : videobanner // ignore: cast_nullable_to_non_nullable
+              as List<VideoBannerModel>,
     ));
   }
 }
@@ -110,9 +127,11 @@ class __$$DashboardModelImplCopyWithImpl<$Res>
 class _$DashboardModelImpl implements _DashboardModel {
   const _$DashboardModelImpl(
       {final List<HomeDataModel> data = const <HomeDataModel>[],
-      final List<BannerModel> banner_data = const <BannerModel>[]})
+      final List<BannerModel> banner_data = const <BannerModel>[],
+      final List<VideoBannerModel> videobanner = const <VideoBannerModel>[]})
       : _data = data,
-        _banner_data = banner_data;
+        _banner_data = banner_data,
+        _videobanner = videobanner;
 
   factory _$DashboardModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$DashboardModelImplFromJson(json);
@@ -135,9 +154,18 @@ class _$DashboardModelImpl implements _DashboardModel {
     return EqualUnmodifiableListView(_banner_data);
   }
 
+  final List<VideoBannerModel> _videobanner;
+  @override
+  @JsonKey()
+  List<VideoBannerModel> get videobanner {
+    if (_videobanner is EqualUnmodifiableListView) return _videobanner;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_videobanner);
+  }
+
   @override
   String toString() {
-    return 'DashboardModel(data: $data, banner_data: $banner_data)';
+    return 'DashboardModel(data: $data, banner_data: $banner_data, videobanner: $videobanner)';
   }
 
   @override
@@ -147,7 +175,9 @@ class _$DashboardModelImpl implements _DashboardModel {
             other is _$DashboardModelImpl &&
             const DeepCollectionEquality().equals(other._data, _data) &&
             const DeepCollectionEquality()
-                .equals(other._banner_data, _banner_data));
+                .equals(other._banner_data, _banner_data) &&
+            const DeepCollectionEquality()
+                .equals(other._videobanner, _videobanner));
   }
 
   @JsonKey(ignore: true)
@@ -155,7 +185,8 @@ class _$DashboardModelImpl implements _DashboardModel {
   int get hashCode => Object.hash(
       runtimeType,
       const DeepCollectionEquality().hash(_data),
-      const DeepCollectionEquality().hash(_banner_data));
+      const DeepCollectionEquality().hash(_banner_data),
+      const DeepCollectionEquality().hash(_videobanner));
 
   @JsonKey(ignore: true)
   @override
@@ -175,7 +206,8 @@ class _$DashboardModelImpl implements _DashboardModel {
 abstract class _DashboardModel implements DashboardModel {
   const factory _DashboardModel(
       {final List<HomeDataModel> data,
-      final List<BannerModel> banner_data}) = _$DashboardModelImpl;
+      final List<BannerModel> banner_data,
+      final List<VideoBannerModel> videobanner}) = _$DashboardModelImpl;
 
   factory _DashboardModel.fromJson(Map<String, dynamic> json) =
       _$DashboardModelImpl.fromJson;
@@ -184,6 +216,8 @@ abstract class _DashboardModel implements DashboardModel {
   List<HomeDataModel> get data;
   @override
   List<BannerModel> get banner_data;
+  @override
+  List<VideoBannerModel> get videobanner;
   @override
   @JsonKey(ignore: true)
   _$$DashboardModelImplCopyWith<_$DashboardModelImpl> get copyWith =>

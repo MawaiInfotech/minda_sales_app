@@ -56,7 +56,6 @@ class AppRoutes {
   static const checkInCheckoutPage = '/checkInCheckoutPage';
   static const locationDetailPage = '/locationDetailpage';
   static const holidayPage = '/holidayPage';
-  static const videoPlayPage = '/videoPlayPage';
   static const addMarketPage = '/addMarketPage';
   static const newEnrollmentPage = '/newEnrollmentPage';
   static const mindaNetworkPage = '/mindaNetworkPage';
@@ -85,7 +84,6 @@ class AppRoutes {
       checkInCheckoutPage: (_) => const CheckInCheckOutPage(),
       locationDetailPage: (_) => const LocationDetailsPage(),
       holidayPage: (_) => const HolidayPage(),
-      videoPlayPage: (_) => const VideoPlayPage(),
       addMarketPage: (_) => const AddMarketPage(),
       newEnrollmentPage: (_) => const NewEnrollmentPage(),
       mindaNetworkPage: (_) => const MindaNetworkPage(),

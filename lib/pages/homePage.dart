@@ -7,6 +7,8 @@ import 'package:minda_sales/model/banner_model.dart';
 import 'package:minda_sales/model/dashboard_model.dart';
 import 'package:minda_sales/model/home_data_model.dart';
 import 'package:minda_sales/model/outstanding_model.dart';
+import 'package:minda_sales/model/video_banner_model.dart';
+import 'package:minda_sales/pages/video_play_page.dart';
 import 'package:minda_sales/services/homepage_service.dart';
 import 'package:minda_sales/services/login_service.dart';
 import 'package:minda_sales/state/homepage_state.dart';
@@ -84,7 +86,7 @@ class _HomePageState extends State<HomePage> {
         _buildTiles(dashboardModel.data),
         _buildElevatedButton(),
         SizedBox(height: 10.dh,),
-        _buildBottomImage(dashboardModel.banner_data),
+        _buildBottomImage(dashboardModel.videobanner),
         SizedBox(height: 20.dh,)
       ],
     );
@@ -248,7 +250,7 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
-  _buildBottomImage(List<BannerModel> banner){
+  _buildBottomImage(List<VideoBannerModel> banner){
     return Expanded(
 
       child: CarouselSlider.builder(
@@ -266,16 +268,24 @@ class _HomePageState extends State<HomePage> {
             }),
         itemCount: banner.length,
         itemBuilder: (BuildContext context, int index, int realIndex) {
-          return Card(
-            elevation: 2.dw,
-            child: Padding(
-              padding: EdgeInsets.all(5.0.dw),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(10.dw),
-                child: Image.network(banner[index].imagePath,
-                  scale: 5.dw,
-                  fit: BoxFit.cover,
-                  width: double.infinity,
+          return InkWell(
+            onTap: (){
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) =>  VideoPlayPage(banner[index].video_path)),
+              );
+            },
+            child: Card(
+              elevation: 2.dw,
+              child: Padding(
+                padding: EdgeInsets.all(5.0.dw),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(10.dw),
+                  child: Image.network(banner[index].image_path,
+                    scale: 5.dw,
+                    fit: BoxFit.cover,
+                    width: double.infinity,
+                  ),
                 ),
               ),
             ),

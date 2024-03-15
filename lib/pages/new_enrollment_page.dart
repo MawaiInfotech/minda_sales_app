@@ -76,7 +76,7 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
     stateCodeBloc.init();
     signupBloc = SignupBloc(loginService);
     signupAddressBloc = SignupAddressBloc(loginService);
-    signupAddressBloc.init();
+    signupAddressBloc.init(token);
     super.initState();
   }
 

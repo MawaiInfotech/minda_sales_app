@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:minda_sales/bloc/customer_category_bloc.dart';
 import 'package:minda_sales/bloc/signup_address_bloc.dart';
@@ -72,7 +73,8 @@ class _SignUpPageState extends State<SignUpPage> {
     stateCodeBloc.init();
     signupBloc = SignupBloc(loginService);
     signupAddressBloc = SignupAddressBloc(loginService);
-    signupAddressBloc.init();
+    signupAddressBloc.init("");
+
 
   }
 
@@ -146,7 +148,7 @@ class _SignUpPageState extends State<SignUpPage> {
               _buildTextField(Icons.location_city, "Enter City", false, cityController),
               SizedBox(height: 7.dh,),
               _buildTitleText("State*"),
-              _buildStateListBody(),
+              _buildStateListContainer(),
               SizedBox(height: 7.dh,),
               _buildTitleText("Pin code*"),
               _buildTextField(Icons.pin_drop_outlined, "Enter Pin Code", false, pinCodeController),
@@ -222,6 +224,36 @@ class _SignUpPageState extends State<SignUpPage> {
         borderRadius: BorderRadius.circular(10.dw));
   }
 
+  _buildStateListContainer(){
+    return InkWell(
+      onTap: (){
+        _buildStateListDialog();
+      },
+      child: Container(
+        alignment: Alignment.centerLeft,
+        height: 60.dh,
+        padding: EdgeInsets.all(10.dw),
+        width: double.infinity,
+        decoration: BoxDecoration(
+            color: AppColors.white,
+            borderRadius: BorderRadius.circular(8.0),
+            border: Border.all(width: 1.dw,color: AppColors.blue.shade100)
+        ),
+        child: ValueListenableBuilder<String>(
+          valueListenable: stateName,
+          builder: (context, value, child) => Text(
+            stateName.value,
+            style: TextStyle(
+                color: (stateName.value ==
+                    "Select State")
+                    ? AppColors.grey
+                    : AppColors.black,fontSize: 15.dw),
+          ),
+        ),
+      ),
+    );
+  }
+
   _buildStateListBody(){
     return BlocConsumer<StateCodeBloc, StateCodeState>(
       bloc: stateCodeBloc,
@@ -241,121 +273,96 @@ class _SignUpPageState extends State<SignUpPage> {
   }
 
   Widget  _buildStateCodeContent(List<StateCodeModel> model){
-    return InkWell(
-      onTap: (){
-        _buildStateListDialog(model);
-      },
-      child: Container(
-        alignment: Alignment.centerLeft,
-         height: 60.dh,
-        padding: EdgeInsets.all(10.dw),
-        width: double.infinity,
-        decoration: BoxDecoration(
-          color: AppColors.white,
-          borderRadius: BorderRadius.circular(8.0),
-          border: Border.all(width: 1.dw,color: AppColors.blue.shade100)
-        ),
-        child: ValueListenableBuilder<String>(
-          valueListenable: stateName,
-          builder: (context, value, child) => Text(
-            stateName.value,
-            style: TextStyle(
-                color: (stateName.value ==
-                    "Select State")
-                    ? AppColors.grey
-                    : AppColors.black,fontSize: 15.dw),
+    final listNotifier = SearchableStateListNotifier(model);
+    return AlertDialog(
+      // actionsPadding: EdgeInsets.all(5.dw),
+      shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.all(Radius.circular(10))),
+      // contentPadding: EdgeInsets.all(10.dw),
+      title: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            "Select or search User",
+            style:
+            TextStyle(fontSize: 16.dw, fontWeight: FontWeight.w500),
           ),
-        ),
+          TextFormField(
+            onChanged: listNotifier.filterBasedOn,
+            decoration:  InputDecoration(
+                hintText: "search here...",
+                hintStyle: TextStyle(fontSize: 14.dw),
+                prefixIcon: Icon(
+                  Icons.search,
+                  color: AppColors.black,
+                  size: 22.dw,
+                )),
+          )
+        ],
       ),
+      content: SizedBox(
+          width: ScreenSizeConfig.getFullWidth,
+          height: 200.dw,
+          child:ValueListenableBuilder<List<StateCodeModel>>(
+              valueListenable: listNotifier,
+              builder: (context, list, widget){
+                return ListView.builder(
+                    itemCount: list.length,
+                    shrinkWrap: true,
+                    itemBuilder: (context, index) {
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          InkWell(
+                            onTap: () {
+                              stateName.value = list[index].name;
+                              stateCode.value = list[index].code;
+
+                              Navigator.pop(context);
+                            },
+                            child: Padding(
+                              padding: EdgeInsets.all(5.0.dw),
+                              child: Text(list[index].name,style: TextStyle(fontSize: 15.dw),),
+                            ),
+                          ),
+                          Padding(
+                            padding: EdgeInsets.all(5.0.dw),
+                            child: Divider(
+                              height: 0.8.dh,
+                              thickness: 1.dw,
+                              color: AppColors.grey,
+                            ),
+                          )
+                        ],
+                      );
+                    });
+              }
+          )
+      ),
+      actionsPadding: EdgeInsets.symmetric(vertical: 0.dw),
+      actions: [
+        Align(
+          alignment: Alignment.centerRight,
+          child: TextButton(
+            onPressed: () {
+              Navigator.pop(context);
+            },
+            child: Text(
+              "close",
+              style: TextStyle(color: AppColors.black, fontSize: 18.dw),
+            ),
+          ),
+        )
+      ],
     );
   }
 
-  Future<void> _buildStateListDialog(List<StateCodeModel> model) {
-    final listNotifier = SearchableStateListNotifier(model);
+  Future<void> _buildStateListDialog() {
+
     return showDialog(
         context: context,
         builder: (context) {
-          return AlertDialog(
-            // actionsPadding: EdgeInsets.all(5.dw),
-            shape: const RoundedRectangleBorder(
-                borderRadius: BorderRadius.all(Radius.circular(10))),
-            // contentPadding: EdgeInsets.all(10.dw),
-            title: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  "Select or search User",
-                  style:
-                  TextStyle(fontSize: 16.dw, fontWeight: FontWeight.w500),
-                ),
-                TextFormField(
-                  onChanged: listNotifier.filterBasedOn,
-                  decoration:  InputDecoration(
-                      hintText: "search here...",
-                      hintStyle: TextStyle(fontSize: 14.dw),
-                      prefixIcon: Icon(
-                        Icons.search,
-                        color: AppColors.black,
-                        size: 22.dw,
-                      )),
-                )
-              ],
-            ),
-            content: SizedBox(
-                width: ScreenSizeConfig.getFullWidth,
-                height: 200.dw,
-                child:ValueListenableBuilder<List<StateCodeModel>>(
-                    valueListenable: listNotifier,
-                    builder: (context, list, widget){
-                      return ListView.builder(
-                          itemCount: list.length,
-                          shrinkWrap: true,
-                          itemBuilder: (context, index) {
-                            return Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                InkWell(
-                                  onTap: () {
-                                    stateName.value = list[index].name;
-                                    stateCode.value = list[index].code;
-
-                                    Navigator.pop(context);
-                                  },
-                                  child: Padding(
-                                    padding: EdgeInsets.all(5.0.dw),
-                                    child: Text(list[index].name,style: TextStyle(fontSize: 15.dw),),
-                                  ),
-                                ),
-                                Padding(
-                                  padding: EdgeInsets.all(5.0.dw),
-                                  child: Divider(
-                                    height: 0.8.dh,
-                                    thickness: 1.dw,
-                                    color: AppColors.grey,
-                                  ),
-                                )
-                              ],
-                            );
-                          });
-                    }
-                )
-            ),
-            actionsPadding: EdgeInsets.symmetric(vertical: 0.dw),
-            actions: [
-              Align(
-                alignment: Alignment.centerRight,
-                child: TextButton(
-                  onPressed: () {
-                    Navigator.pop(context);
-                  },
-                  child: Text(
-                    "close",
-                    style: TextStyle(color: AppColors.black, fontSize: 18.dw),
-                  ),
-                ),
-              )
-            ],
-          );
+          return _buildStateListBody();
         });
   }
 

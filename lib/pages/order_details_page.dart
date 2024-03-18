@@ -84,7 +84,7 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _buildHeadingMainText("Order History Details"),
+            _buildHeadingMainText("Order History Details",model),
             _buildContainer(model),
             _buildListCard(model.data)
           ],
@@ -94,12 +94,15 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
   }
 
 
-  _buildHeadingMainText(String title){
+  _buildHeadingMainText(String title,OrderDetailsModel model){
     return Padding(
       padding: EdgeInsets.symmetric(vertical: 8.dw,),
       child: Container(
         width: ScreenSizeConfig.getFullWidth,
-        decoration:BoxDecoration(gradient: LinearGradient(
+        height: 50.dh,
+        decoration:BoxDecoration(
+            gradient:
+            LinearGradient(
             begin: Alignment.bottomLeft,
             end: Alignment.topRight,
             colors: [
@@ -111,13 +114,14 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(title,
+              Text(
+                title,
                 style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20.dw),
               ),
-              IconButton(onPressed: (){
+              model.orderStatus == "Pending" ? IconButton(onPressed: (){
                 Navigator.push(context, CupertinoPageRoute(
                     builder: (context) =>  EditOrderPage(token: token, orderId: widget.orderId,))).whenComplete(() => orderDetailsBloc.init(token, widget.orderId));
-              }, icon: const Icon(Icons.edit)),
+              }, icon: const Icon(Icons.edit)) : const SizedBox(),
             ],
           ),
         ),

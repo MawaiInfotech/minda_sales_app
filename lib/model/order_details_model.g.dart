@@ -14,6 +14,7 @@ _$OrderDetailsModelImpl _$$OrderDetailsModelImplFromJson(
       custCode: json['customer_code'] as String? ?? "",
       billingAddress: json['bill_addr'] as String? ?? "",
       name: json['name'] as String? ?? "",
+      orderStatus: json['order_status'] as String? ?? "",
       totalAmount: (json['totalAmount'] as num?)?.toDouble() ?? 0.0,
       data: (json['data'] as List<dynamic>?)
               ?.map((e) =>
@@ -30,6 +31,7 @@ Map<String, dynamic> _$$OrderDetailsModelImplToJson(
       'customer_code': instance.custCode,
       'bill_addr': instance.billingAddress,
       'name': instance.name,
+      'order_status': instance.orderStatus,
       'totalAmount': instance.totalAmount,
       'data': instance.data,
     };

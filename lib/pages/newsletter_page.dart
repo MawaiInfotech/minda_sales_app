@@ -151,13 +151,11 @@ class _NewsletterPageState extends State<NewsletterPage> {
               DateTime? pickedDate = await showDatePicker(
                 context: context, initialDate: DateTime.now(),
                 firstDate: DateTime(2000),
-                lastDate: DateTime
-                    .now(), //DateTime.now() - not to allow to choose after today.
+                lastDate: DateTime.now(), //DateTime.now() - not to allow to choose after today.
               );
               if (pickedDate != null) {
                 //  print(pickedDate);  pickedDate output format => 2021-03-10 00:00:00.000
-                String formattedDate =
-                DateFormat('yyyy-MM-dd').format(pickedDate);
+                String formattedDate = DateFormat('yyyy-MM-dd').format(pickedDate);
                 //  print(formattedDate); //formatted date output using intl package =>  2021-03-16
 
                 setState(() {
@@ -249,7 +247,12 @@ class _NewsletterPageState extends State<NewsletterPage> {
               gradient: LinearGradient(
                   begin: Alignment.bottomLeft,
                   end: Alignment.topRight,
-                  colors: [AppColors.blue, AppColors.orangeShade300])),
+                  colors: [
+                    AppColors.blue,
+                    AppColors.orangeShade300,
+                  ],
+              ),
+          ),
           child: Card(
             margin: EdgeInsets.all(1.5.dw),
             color: AppColors.grey.shade100,
@@ -276,8 +279,7 @@ class _NewsletterPageState extends State<NewsletterPage> {
                       padding: EdgeInsets.only(left: 8.0.dw),
                       child: Text(
                         model[index].name,
-                        style:
-                        TextStyle(color: AppColors.black, fontSize: 13.dw),
+                        style: TextStyle(color: AppColors.black, fontSize: 13.dw),
                       ),
                     ),
                   ),
@@ -323,7 +325,7 @@ class _NewsletterPageState extends State<NewsletterPage> {
               //height: double.maxFinite,
               child: PhotoView(
                 tightMode: true,
-                imageProvider:  NetworkImage(model[index].imagePath,),
+                imageProvider: NetworkImage(model[index].imagePath,),
               )
           ),
         )

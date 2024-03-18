@@ -166,14 +166,11 @@ class _ForgetPasswordPageState extends State<ForgetPasswordPage> {
           state.maybeWhen(
               success: (_, message) {
                 ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message ?? "Something")));
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) =>  NewPasswordPage(userId: userCodeController.text)),
+                Navigator.push(context, MaterialPageRoute(builder: (context) =>  NewPasswordPage(userId: userCodeController.text)),
                 );
               },
               failed: (_, message) {
-                ScaffoldMessenger.of(context)
-                    .showSnackBar(SnackBar(content: Text(message)));
+                ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
               },
               orElse: () {});
         },

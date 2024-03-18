@@ -11,6 +11,7 @@ class OrderHistoryModel with _$OrderHistoryModel {
     @JsonKey(name: "customer_code") @Default("") String custCode,
     @JsonKey(name: "totalAmount") @Default("") String totalAmount,
     @JsonKey(name: "customer_name") @Default("") String custName,
+    @JsonKey(name: "order_status") @Default("") String orderStatus,
   }) = _OrderHistoryModel;
 
   factory OrderHistoryModel.fromJson(Map<String, dynamic> json) => _$OrderHistoryModelFromJson(json);

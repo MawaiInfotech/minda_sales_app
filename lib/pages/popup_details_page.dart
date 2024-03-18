@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:minda_sales/bloc/popup_detail_bloc.dart';
 import 'package:minda_sales/model/popup_detail_model.dart';
+import 'package:minda_sales/pages/popup_media_page.dart';
 import 'package:minda_sales/services/homepage_service.dart';
 import 'package:minda_sales/services/login_service.dart';
 import 'package:minda_sales/state/popup_detail_state.dart';
@@ -89,8 +90,8 @@ class _PopupDetailsPageState extends State<PopupDetailsPage> with SingleTickerPr
           ),
         ),
         TabBar(
-          unselectedLabelColor: Colors.black,
-          labelColor: Colors.black,
+          unselectedLabelColor: AppColors.black,
+          labelColor: AppColors.black,
           labelStyle: const TextStyle(
               fontWeight: FontWeight.w500
           ),
@@ -126,14 +127,22 @@ class _PopupDetailsPageState extends State<PopupDetailsPage> with SingleTickerPr
                         )
                       ],
                     ),
-                    Column(
-                      children: [
-                        Image.asset("assets/images/media.png",scale: 8,),
-                        Padding(
-                          padding:  EdgeInsets.symmetric(vertical: 8.0.dw),
-                          child: const Text("Media"),
-                        )
-                      ],
+                    InkWell(
+                      onTap: (){
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (context) =>  const PopupMediaPage()),
+                        );
+                      },
+                      child: Column(
+                        children: [
+                          Image.asset("assets/images/media.png",scale: 8,),
+                          Padding(
+                            padding:  EdgeInsets.symmetric(vertical: 8.0.dw),
+                            child: const Text("Media"),
+                          )
+                        ],
+                      ),
                     ),
                     Column(
                       children: [
@@ -186,7 +195,10 @@ class _PopupDetailsPageState extends State<PopupDetailsPage> with SingleTickerPr
           alignment: Alignment.topRight,
           child: IconButton(onPressed:(){
             Navigator.pop(context);
-          }, icon: const Icon(Icons.close)),),
+          },
+            icon: const Icon(Icons.close),
+          ),
+        ),
         content:SizedBox(
           width: double.maxFinite,
           //height: double.maxFinite,

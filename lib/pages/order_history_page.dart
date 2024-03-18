@@ -83,13 +83,14 @@ class _OrderHistoryPageState extends State<OrderHistoryPage> {
       padding: EdgeInsets.symmetric(vertical: 8.dw,),
       child: Container(
         width: ScreenSizeConfig.getFullWidth,
-        decoration:BoxDecoration(gradient: LinearGradient(
+        decoration:BoxDecoration(
+            gradient: LinearGradient(
             begin: Alignment.bottomLeft,
             end: Alignment.topRight,
             colors: [
               AppColors.blue,
               AppColors.orangeShade300
-            ])),
+            ],),),
         child: Padding(
           padding: EdgeInsets.all(8.0.dw),
           child: Text(title,
@@ -125,7 +126,7 @@ class _OrderHistoryPageState extends State<OrderHistoryPage> {
                 mainAxisAlignment: MainAxisAlignment.start,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                 _buildStatusRow(),
+                 _buildStatusRow(model,index),
                  _buildCardRow("Order id", model[index].orderNo),
                  _buildCardRow("Total Amount", model[index].totalAmount),
                  _buildCardRow("Distributor", model[index].custName),
@@ -145,12 +146,12 @@ class _OrderHistoryPageState extends State<OrderHistoryPage> {
     );
   }
 
-  _buildStatusRow(){
+  _buildStatusRow(List<OrderHistoryModel> model,int index){
     return  Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         _buildText("Status", AppColors.black),
-        Image.asset("assets/images/pending.png", scale: 15.dw,)
+        Image.asset("assets/images/${model[index].orderStatus}.png", scale: 20.dw,)
       ],
     );
   }

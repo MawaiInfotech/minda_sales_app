@@ -93,7 +93,7 @@ class _VideoPlayPageState extends State<VideoPlayPage> {
                             videoPlayerValue.isPlaying
                                 ? Icons.pause_circle_outline_rounded
                                 : Icons.play_circle_outline_rounded,
-                              size:35.dw,color: AppColors.blue,
+                              size:35.dw,color: AppColors.black,
                           );
                         },
                       ),
@@ -105,7 +105,7 @@ class _VideoPlayPageState extends State<VideoPlayPage> {
                             .seekTo(const Duration(seconds: 0));
                         _controller.pause();
                       },
-                      child:  Icon(Icons.stop_circle_outlined,size: 35.dw,color: AppColors.blue,),
+                      child:  Icon(Icons.stop_circle_outlined,size: 35.dw,color: AppColors.black,),
                     ),
                     SizedBox(width: 5.dw),
                     // render duration video with current position / total video duration

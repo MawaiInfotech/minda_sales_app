@@ -95,10 +95,8 @@ class _AddMarketPageState extends State<AddMarketPage> {
                 String formattedDate =
                 DateFormat('yyyy-MM-dd').format(pickedDate);
                 //  print(formattedDate); //formatted date output using intl package =>  2021-03-16
-
                 setState(() {
-                  startDateInput.text =
-                      formattedDate; //set output date to TextField value.
+                  startDateInput.text = formattedDate; //set output date to TextField value.
                 });
               } else {
               }

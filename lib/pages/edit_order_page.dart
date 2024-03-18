@@ -125,7 +125,7 @@ class _EditOrderPageState extends State<EditOrderPage> {
               colors: [
                 AppColors.blue,
                 AppColors.orangeShade300
-              ])),
+              ],),),
       child: Card(
         margin: EdgeInsets.all(1.5.dw),
         child: Padding(
@@ -243,8 +243,8 @@ class _EditOrderPageState extends State<EditOrderPage> {
         },
         orElse: (){
 
-        });
-
+        },
+    );
   }
 
   _buildUpdateButton(List<OrderDetailsListModel> model,int index) {

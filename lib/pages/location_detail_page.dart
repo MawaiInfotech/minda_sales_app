@@ -194,7 +194,6 @@ class _LocationDetailsPageState extends State<LocationDetailsPage> {
               borderRadius: BorderRadius.circular(10.dw),
               color: AppColors.white
           ),
-
           child: TextFormField(
             cursorColor: AppColors.black,
             controller: controller,
@@ -215,13 +214,11 @@ class _LocationDetailsPageState extends State<LocationDetailsPage> {
               );
               if (pickedDate != null) {
                 //  print(pickedDate);  pickedDate output format => 2021-03-10 00:00:00.000
-                String formattedDate =
-                DateFormat('yyyy-MM-dd').format(pickedDate);
+                String formattedDate = DateFormat('yyyy-MM-dd').format(pickedDate);
                 //  print(formattedDate); //formatted date output using intl package =>  2021-03-16
 
                 setState(() {
-                  endDateInput.text =
-                      formattedDate; //set output date to TextField value.
+                  endDateInput.text = formattedDate; //set output date to TextField value.
                 });
                 if(startDateInput.text.isNotEmpty && endDateInput.text.isNotEmpty){
                   locationDetailsBloc.init(endDateInput.text, startDateInput.text);
@@ -275,7 +272,11 @@ class _LocationDetailsPageState extends State<LocationDetailsPage> {
   _buildCardRow(String heading, String text){
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [_buildHeading(heading), _buildColon(), _buildSideText(text)],
+      children: [
+        _buildHeading(heading),
+        _buildColon(),
+        _buildSideText(text)
+      ],
     );
   }
 
@@ -307,7 +308,10 @@ class _LocationDetailsPageState extends State<LocationDetailsPage> {
         maxLines: 2,
         overflow: TextOverflow.ellipsis,
         style: TextStyle(
-            fontSize: 13.dw, fontWeight: FontWeight.w600, color: color),
+            fontSize: 13.dw,
+            fontWeight: FontWeight.w600,
+            color: color
+        ),
       ),
     );
   }
@@ -320,7 +324,9 @@ class _LocationDetailsPageState extends State<LocationDetailsPage> {
         maxLines: 4,
         overflow: TextOverflow.ellipsis,
         style: TextStyle(
-            fontSize: 12.dw,color: color),
+            fontSize: 12.dw,
+            color: color
+        ),
       ),
     );
   }

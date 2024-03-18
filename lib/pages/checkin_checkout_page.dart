@@ -175,7 +175,10 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
             gradient: LinearGradient(
                 begin: Alignment.bottomLeft,
                 end: Alignment.topRight,
-                colors: [AppColors.blue, AppColors.orangeShade300])),
+                colors: [
+                  AppColors.blue,
+                  AppColors.orangeShade300
+                ],),),
         child: Container(
           alignment: Alignment.centerLeft,
           // height: 60.dh,
@@ -342,7 +345,12 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
             gradient: LinearGradient(
                 begin: Alignment.bottomLeft,
                 end: Alignment.topRight,
-                colors: [AppColors.blue, AppColors.orangeShade300])),
+                colors: [
+                  AppColors.blue,
+                  AppColors.orangeShade300
+                ],
+            ),
+        ),
         child: Container(
           alignment: Alignment.centerLeft,
           // height: 60.dh,
@@ -376,25 +384,25 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
           return AlertDialog(
             // actionsPadding: EdgeInsets.all(5.dw),
             shape: const RoundedRectangleBorder(
-                borderRadius: BorderRadius.all(Radius.circular(10))),
+                borderRadius: BorderRadius.all(
+                  Radius.circular(10),
+                ),
+            ),
             // contentPadding: EdgeInsets.all(10.dw),
             title: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  "Select or search Remark Type",
-                  style:
-                  TextStyle(fontSize: 16.dw, fontWeight: FontWeight.w500),
+                Text("Select or search Remark Type",
+                  style: TextStyle(fontSize: 16.dw, fontWeight: FontWeight.w500),
                 ),
                 TextFormField(
-                  onChanged: listNotifier.filterBasedOn,
-                  decoration:  InputDecoration(
-                      hintText: "search here...",
-                      hintStyle: TextStyle(fontSize: 14.dw),
-                      prefixIcon: Icon(
-                        Icons.search,
-                        color: AppColors.black,
-                        size: 22.dw,
+                  onChanged       :  listNotifier.filterBasedOn,
+                  decoration      :  InputDecoration(
+                      hintText    : "search here...",
+                      hintStyle   : TextStyle(fontSize: 14.dw),
+                      prefixIcon  : Icon(Icons.search,
+                        color     : AppColors.black,
+                        size      : 22.dw,
                       )),
                 )
               ],
@@ -589,7 +597,9 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
               },
               failed: (_, message) {
                 ScaffoldMessenger.of(context)
-                    .showSnackBar(SnackBar(content: Text(message)));
+                    .showSnackBar(SnackBar(content: Text(message),
+                ),
+                );
               },
               orElse: () {});
         },

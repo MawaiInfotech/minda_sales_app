@@ -20,13 +20,13 @@ class _DisclaimerPageState extends State<DisclaimerPage> {
     );
   }
 
-  _buildBody(){
+  _buildBody() {
     return SingleChildScrollView(
       child: Column(
         children: [
           _buildBoldHeadingText("Disclaimer"),
           _buildImage(),
-          SizedBox(height:20.dw),
+          SizedBox(height: 20.dw),
           _buildDisclaimerColumn()
         ],
       ),
@@ -35,7 +35,9 @@ class _DisclaimerPageState extends State<DisclaimerPage> {
 
   _buildBoldHeadingText(String title) {
     return Padding(
-      padding: EdgeInsets.symmetric(vertical: 8.dw,),
+      padding: EdgeInsets.symmetric(
+        vertical: 8.dw,
+      ),
       child: Container(
         width: ScreenSizeConfig.getFullWidth,
         decoration: BoxDecoration(
@@ -54,40 +56,57 @@ class _DisclaimerPageState extends State<DisclaimerPage> {
     );
   }
 
-  _buildImage(){
+  _buildImage() {
     return SizedBox(
       width: double.infinity,
       height: 140.dh,
-      child: Center(child: Image.asset("assets/images/warning.png",scale: 3,)),
+      child: Center(
+          child: Image.asset(
+        "assets/images/warning.png",
+        scale: 3,
+      )),
     );
   }
 
-  _buildDisclaimerColumn(){
+  _buildDisclaimerColumn() {
     return Padding(
-      padding:  EdgeInsets.all(10.0.dw),
+      padding: EdgeInsets.all(10.0.dw),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisAlignment: MainAxisAlignment.start,
         //mainAxisSize: MainAxisSize.min,
         children: [
-          Text("Disclaimer",style: TextStyle(fontSize: 20.dw),),
+          Text(
+            "Disclaimer",
+            style: TextStyle(fontSize: 20.dw),
+          ),
           const Divider(),
-          _buildDiscPointRow(Icons.rectangle, "In compliance with current regulations relating to industrial property, we hereby state that the trade-mark or trade names mentioned in our catalogue are the exclusive property of authorized manufacturer of Locks/OEM/ Users. Said trade-marks or trade names are nominated only for the purpose of information so that any lock for which our keys are made can be rapidly identified. This catalogue is reserved exclusively for professional key cutters who use Minda Silca products. All information and illustration in this catalogue are for guidance only. Minda Silca reserves the right to alter designs, dimensions or prices without prior notice. The content of this catalogue are fully protected by copyright and may not be copied or reproduced in any form, without written permission from Minda Silca. Any infringement will be dealt with under Indian law."),
+          _buildDiscPointRow(Icons.rectangle,
+              "In compliance with current regulations relating to industrial property, we hereby state that the trade-mark or trade names mentioned in our catalogue are the exclusive property of authorized manufacturer of Locks/OEM/ Users. Said trade-marks or trade names are nominated only for the purpose of information so that any lock for which our keys are made can be rapidly identified. This catalogue is reserved exclusively for professional key cutters who use Minda Silca products. All information and illustration in this catalogue are for guidance only. Minda Silca reserves the right to alter designs, dimensions or prices without prior notice. The content of this catalogue are fully protected by copyright and may not be copied or reproduced in any form, without written permission from Minda Silca. Any infringement will be dealt with under Indian law."),
         ],
       ),
     );
   }
 
-  _buildDiscPointRow(IconData icon,String text){
-    return   Row(
+  _buildDiscPointRow(IconData icon, String text) {
+    return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Icon(icon,size: 10.dw,color: AppColors.red,),
-        SizedBox(width: 10.dw,),
-        Flexible(child: Text(text,style: TextStyle(fontSize: 14.dw),)),
+        Icon(
+          icon,
+          size: 10.dw,
+          color: AppColors.red,
+        ),
+        SizedBox(
+          width: 10.dw,
+        ),
+        Flexible(
+            child: Text(
+          text,
+          style: TextStyle(fontSize: 14.dw),
+        )),
       ],
     );
   }
 }
-

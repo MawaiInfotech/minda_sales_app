@@ -310,7 +310,7 @@ class _CartPageState extends State<CartPage> {
               colors: [
                 AppColors.blue,
                 AppColors.orangeShade300
-              ])),
+              ],),),
       child: Card(
         margin: EdgeInsets.all(1.5.dw),
         child: Padding(
@@ -444,15 +444,12 @@ class _CartPageState extends State<CartPage> {
           ],),
           Align(alignment:Alignment.centerRight,child: Text("*Excluding GST",style: TextStyle(color: AppColors.red,fontSize: 12.dw),)),
           RichText(
-            text:   TextSpan(
-
+            text:TextSpan(
               children: <TextSpan>[
-                TextSpan(text: "Disclaimer"
-                    ,style: TextStyle(fontWeight: FontWeight.bold,color: AppColors.red,fontSize: 12.dw)),
+                TextSpan(text: "Disclaimer",style: TextStyle(fontWeight: FontWeight.bold,color: AppColors.red,fontSize: 12.dw)),
                 TextSpan(text: ' : Prices & the availability of products are subject to change at the time of Invoicing. Management reserves the right to accept and exicute any order.',
                     style: TextStyle(color: AppColors.red,fontSize: 12.dw),
                 ),
-
               ],
             ),
           ),

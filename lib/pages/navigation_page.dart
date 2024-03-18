@@ -249,7 +249,8 @@ class _NavigationPageState extends State<NavigationPage> {
                       onPressed: () {
                         Navigator.of(context).pop();
                       },
-                      child: const Text("No")),
+                      child: const Text("No"),
+                  ),
                   ElevatedButton(
                       style: ElevatedButton.styleFrom(
                           padding: EdgeInsets.symmetric(horizontal: 40.dw),
@@ -352,10 +353,11 @@ class _NavigationPageState extends State<NavigationPage> {
                   shape:const CircleBorder(),
                   backgroundColor: AppColors.black.withOpacity(0.2),
                 ),
-                child: const Icon(Icons.arrow_back_ios_new_outlined)),
-            ElevatedButton(onPressed: (){
-              carouselController.nextPage();
-            },
+                child: const Icon(Icons.arrow_back_ios_new_outlined),),
+            ElevatedButton(
+                onPressed: (){
+                  carouselController.nextPage();
+                },
                 style: ElevatedButton.styleFrom(
                   shape:const CircleBorder(),
                   backgroundColor: AppColors.black.withOpacity(0.2),
@@ -380,7 +382,8 @@ class _NavigationPageState extends State<NavigationPage> {
             onPageChanged: (index, reason) {
               setState(() {
                 currentIndex = index;
-              });
+              },
+              );
             }),
         itemCount: model.length,
         itemBuilder: (BuildContext context, int index, int realIndex) {

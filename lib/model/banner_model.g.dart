@@ -8,10 +8,10 @@ part of 'banner_model.dart';
 
 _$BannerModelImpl _$$BannerModelImplFromJson(Map<String, dynamic> json) =>
     _$BannerModelImpl(
-      imagePath: json['imagepath'] as String? ?? "",
+      imagePath: json['image_path'] as String? ?? "",
     );
 
 Map<String, dynamic> _$$BannerModelImplToJson(_$BannerModelImpl instance) =>
     <String, dynamic>{
-      'imagepath': instance.imagePath,
+      'image_path': instance.imagePath,
     };

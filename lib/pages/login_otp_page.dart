@@ -16,7 +16,6 @@ class LoginOtpPage extends StatefulWidget {
 }
 
 class _LoginOtpPageState extends State<LoginOtpPage> {
-
   final pinController = TextEditingController();
   final focusNode = FocusNode();
   final formKey = GlobalKey<FormState>();
@@ -27,10 +26,7 @@ class _LoginOtpPageState extends State<LoginOtpPage> {
   final defaultPinTheme = PinTheme(
     width: 50.dw,
     height: 50.dw,
-    textStyle:  TextStyle(
-      fontSize: 20.dw,
-      color: AppColors.otpFontColor
-    ),
+    textStyle: TextStyle(fontSize: 20.dw, color: AppColors.otpFontColor),
     decoration: BoxDecoration(
       borderRadius: BorderRadius.circular(10.dw),
       border: Border.all(color: const Color(0xff801911)),
@@ -58,43 +54,47 @@ class _LoginOtpPageState extends State<LoginOtpPage> {
         elevation: 0,
         backgroundColor: Colors.transparent,
         leading: IconButton(
-          icon:  const Icon(Icons.arrow_back, color: AppColors.black,),
+          icon: const Icon(
+            Icons.arrow_back,
+            color: AppColors.black,
+          ),
           onPressed: () => Navigator.of(context).pop(),
         ),
-        flexibleSpace:  SizedBox(
-        width: ScreenSizeConfig.getFullWidth,
-        height: MediaQuery.of(context).size.height*1,
-
+        flexibleSpace: SizedBox(
+          width: ScreenSizeConfig.getFullWidth,
+          height: MediaQuery.of(context).size.height * 1,
         ),
       ),
       body: _buildBody(),
     );
   }
 
-  _buildBody(){
-    return  SingleChildScrollView(
+  _buildBody() {
+    return SingleChildScrollView(
       child: Padding(
-        padding:  EdgeInsets.all(25.dw),
+        padding: EdgeInsets.all(25.dw),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             _buildLogoImage(),
-            SizedBox(height:50.dh),
+            SizedBox(height: 50.dh),
             _buildHeaderText(),
             _buildText(),
             _buildMobileText(),
             _buildFormContainer(),
-            SizedBox(height: 100.dh,)
+            SizedBox(
+              height: 100.dh,
+            )
           ],
         ),
       ),
     );
   }
 
-  _buildLogoImage(){
-    return  Padding(
-      padding:  EdgeInsets.only(bottom: 40.0.dh),
+  _buildLogoImage() {
+    return Padding(
+      padding: EdgeInsets.only(bottom: 40.0.dh),
       child: Image.asset(
         "assets/images/mindaIcon.png",
         alignment: Alignment.topCenter,
@@ -103,49 +103,54 @@ class _LoginOtpPageState extends State<LoginOtpPage> {
     );
   }
 
-  _buildHeaderText(){
-    return  Padding(
-      padding:  EdgeInsets.only(bottom: 30.0.dh),
-      child: Text("OTP Verification",style: TextStyle(
-          fontSize: 22.dw,
-          fontWeight: FontWeight.bold
-      ),),
+  _buildHeaderText() {
+    return Padding(
+      padding: EdgeInsets.only(bottom: 30.0.dh),
+      child: Text(
+        "OTP Verification",
+        style: TextStyle(fontSize: 22.dw, fontWeight: FontWeight.bold),
+      ),
     );
   }
 
-  _buildText(){
-    return  Padding(padding: EdgeInsets.only(bottom: 20.dh),
-      child: Text("Enter the code sent to the number",style: TextStyle(
-          color: AppColors.grey.shade800
-      ),),
+  _buildText() {
+    return Padding(
+      padding: EdgeInsets.only(bottom: 20.dh),
+      child: Text(
+        "Enter the code sent to the number",
+        style: TextStyle(color: AppColors.grey.shade800),
+      ),
     );
   }
 
-  _buildMobileText(){
-    return Padding(padding: EdgeInsets.only(bottom: 40.dh),
-      child: const Text("+919001529900",style: TextStyle(
-          fontWeight: FontWeight.bold
-      ),),);
+  _buildMobileText() {
+    return Padding(
+      padding: EdgeInsets.only(bottom: 40.dh),
+      child: const Text(
+        "+919001529900",
+        style: TextStyle(fontWeight: FontWeight.bold),
+      ),
+    );
   }
 
   Widget buildSubmitContainer() {
-    return  BlocConsumer<LoginOTPBloc, LoginOtpState>(
+    return BlocConsumer<LoginOTPBloc, LoginOtpState>(
         bloc: loginOTPBloc,
         listener: (_, state) {
           state.maybeWhen(
               success: (_, message) {
-                ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message ?? "Logged In Successfully")));
-              //  Navigator.pushNamed(context, AppRoutes.navigationPage);
+                ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                    content: Text(message ?? "Logged In Successfully")));
+                //  Navigator.pushNamed(context, AppRoutes.navigationPage);
               },
               failed: (_, message) {
-                ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
+                ScaffoldMessenger.of(context)
+                    .showSnackBar(SnackBar(content: Text(message)));
               },
-              orElse: () {}
-          );
+              orElse: () {});
         },
         builder: (context, state) {
-          return state.maybeWhen(
-              loading: (_) {
+          return state.maybeWhen(loading: (_) {
             return const CircularProgressIndicator();
           }, orElse: () {
             return ElevatedButton(
@@ -155,23 +160,26 @@ class _LoginOtpPageState extends State<LoginOtpPage> {
               style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.red,
                   elevation: 0,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(30.dw)
-                )
-              ),
+                  shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(30.dw))),
               child: Padding(
-                padding:  EdgeInsets.symmetric(horizontal: 30.0.dw,vertical: 10.dw),
-                child: Text("Verify",style: TextStyle(
-                    color: AppColors.white,fontSize: 18.dw,
-                    fontWeight: FontWeight.bold
-                ),),
-              ),);
+                padding:
+                    EdgeInsets.symmetric(horizontal: 30.0.dw, vertical: 10.dw),
+                child: Text(
+                  "Verify",
+                  style: TextStyle(
+                      color: AppColors.white,
+                      fontSize: 18.dw,
+                      fontWeight: FontWeight.bold),
+                ),
+              ),
+            );
           });
         });
   }
 
-  _buildFormContainer(){
-    return  Form(
+  _buildFormContainer() {
+    return Form(
       key: formKey,
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -185,22 +193,22 @@ class _LoginOtpPageState extends State<LoginOtpPage> {
               controller: pinController,
               focusNode: focusNode,
               androidSmsAutofillMethod:
-              AndroidSmsAutofillMethod.smsUserConsentApi,
+                  AndroidSmsAutofillMethod.smsUserConsentApi,
               listenForMultipleSmsOnAndroid: true,
               defaultPinTheme: defaultPinTheme,
-              separatorBuilder: (index) =>  SizedBox(width: 15.dw),
+              separatorBuilder: (index) => SizedBox(width: 15.dw),
               hapticFeedbackType: HapticFeedbackType.lightImpact,
               onCompleted: (pin) {
-              //  print('onCompleted: $pin');
+                //  print('onCompleted: $pin');
               },
               onChanged: (value) {
-              //  print('onChanged: $value');
+                //  print('onChanged: $value');
               },
               cursor: Column(
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
                   Container(
-                    margin:  EdgeInsets.only(bottom: 9.dh),
+                    margin: EdgeInsets.only(bottom: 9.dh),
                     width: 22.dw,
                     height: 1.dh,
                     color: AppColors.otpFocusedBorderColor,
@@ -225,7 +233,9 @@ class _LoginOtpPageState extends State<LoginOtpPage> {
               ),
             ),
           ),
-          SizedBox(height: 20.dh,),
+          SizedBox(
+            height: 20.dh,
+          ),
           buildSubmitContainer()
         ],
       ),
@@ -233,12 +243,11 @@ class _LoginOtpPageState extends State<LoginOtpPage> {
   }
 
   void _submitOTP() async {
-   // print(pinController.text);
+    // print(pinController.text);
     final data = {
       'user_id': loginService.getUserCode,
       'otp': pinController.text,
     };
     await loginOTPBloc.loginOTP(data);
   }
-
 }

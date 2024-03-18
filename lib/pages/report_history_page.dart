@@ -460,7 +460,7 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         _buildHeading("Status"),
-        Image.asset("assets/images/pending.png", scale: 14.dw,)
+        Image.asset("assets/images/Pending.png", scale: 14.dw,)
       ],
     );
   }

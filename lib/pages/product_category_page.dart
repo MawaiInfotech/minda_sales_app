@@ -26,7 +26,6 @@ class ProductCategoryPage extends StatefulWidget {
 }
 
 class _ProductCategoryPageState extends State<ProductCategoryPage> {
-
   ValueNotifier<String> user = ValueNotifier("Select User");
   ValueNotifier<String> custCode = ValueNotifier("");
 
@@ -93,8 +92,8 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
         children: [
           _buildHeadingText("Category"),
           userType == "E" ? _buildEmployeeListBody() : const SizedBox(),
-          _buildSearchField(categoryModel,listNotifier),
-          _buildGrid(categoryModel,listNotifier)
+          _buildSearchField(categoryModel, listNotifier),
+          _buildGrid(categoryModel, listNotifier)
         ],
       ),
     );
@@ -107,7 +106,12 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
           gradient: LinearGradient(
               begin: Alignment.bottomLeft,
               end: Alignment.topRight,
-              colors: [AppColors.blue, AppColors.orangeShade300])),
+              colors: [
+                AppColors.blue,
+                AppColors.orangeShade300
+              ],
+          ),
+      ),
       child: Padding(
         padding: EdgeInsets.all(8.0.dw),
         child: Text(
@@ -118,11 +122,11 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
     );
   }
 
-  _buildEmployeeListBody(){
+  _buildEmployeeListBody() {
     return BlocConsumer<EmployeeListBloc, EmployeeListState>(
       bloc: employeeListBloc,
-      listener: (_, state){},
-      builder: (_, state){
+      listener: (_, state) {},
+      builder: (_, state) {
         return state.when(
             loading: _buildEmployeeLoading,
             content: _buildEmployeeContent,
@@ -132,13 +136,15 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
     );
   }
 
-  Widget _buildEmployeeLoading(List<EmployeeListModel> model){
-    return const Center(child: CircularProgressIndicator(),);
+  Widget _buildEmployeeLoading(List<EmployeeListModel> model) {
+    return const Center(
+      child: CircularProgressIndicator(),
+    );
   }
 
-  Widget  _buildEmployeeContent(List<EmployeeListModel> model){
+  Widget _buildEmployeeContent(List<EmployeeListModel> model) {
     return InkWell(
-      onTap: (){
+      onTap: () {
         _buildUserListDialog(model);
       },
       child: Container(
@@ -146,15 +152,15 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
         margin: EdgeInsets.all(10.dw),
         padding: EdgeInsets.all(1.5.dw),
         decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(10.dw),
-            gradient: LinearGradient(
-                begin: Alignment.bottomLeft,
-                end: Alignment.topRight,
-                colors: [
-                  AppColors.blue,
-                  AppColors.orangeShade300
-                ],
-            ),
+          borderRadius: BorderRadius.circular(10.dw),
+          gradient: LinearGradient(
+            begin: Alignment.bottomLeft,
+            end: Alignment.topRight,
+            colors: [
+              AppColors.blue,
+              AppColors.orangeShade300
+            ],
+          ),
         ),
         child: Container(
           alignment: Alignment.centerLeft,
@@ -173,8 +179,7 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
                 builder: (context, value, child) => Text(
                   user.value,
                   style: TextStyle(
-                      color: (user.value ==
-                          "Select User")
+                      color: (user.value == "Select User")
                           ? AppColors.grey.shade700
                           : AppColors.black),
                 ),
@@ -194,8 +199,9 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
         builder: (context) {
           return AlertDialog(
             shape: const RoundedRectangleBorder(
-                borderRadius: BorderRadius.all(Radius.circular(10),
-                ),
+              borderRadius: BorderRadius.all(
+                Radius.circular(10),
+              ),
             ),
             title: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -203,28 +209,27 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
                 Text(
                   "Select or search Customer",
                   style:
-                  TextStyle(fontSize: 16.dw, fontWeight: FontWeight.w500),
+                      TextStyle(fontSize: 16.dw, fontWeight: FontWeight.w500),
                 ),
                 TextFormField(
                   onChanged: listNotifier.filterBasedOn,
-                  decoration:  InputDecoration(
-                      hintText: "search here...",
-                      contentPadding: EdgeInsets.all(5.dw),
-                      hintStyle: TextStyle(fontSize: 14.dw),
-                      prefixIcon: Icon(
-                        Icons.search,
-                        color: AppColors.black,
-                        size: 22.dw,
-                      ),
+                  decoration: InputDecoration(
+                    hintText: "search here...",
+                    contentPadding: EdgeInsets.all(5.dw),
+                    hintStyle: TextStyle(fontSize: 14.dw),
+                    prefixIcon: Icon(
+                      Icons.search,
+                      color: AppColors.black,
+                      size: 22.dw,
+                    ),
                     enabledBorder: OutlineInputBorder(
-                      borderSide: BorderSide(color: AppColors.grey.shade300,),
-                      borderRadius: BorderRadius.circular(30.dw)
-                    ),
-                    focusedBorder:  OutlineInputBorder(
+                        borderSide: BorderSide(
+                          color: AppColors.grey.shade300,
+                        ),
+                        borderRadius: BorderRadius.circular(30.dw)),
+                    focusedBorder: OutlineInputBorder(
                         borderSide: BorderSide(color: AppColors.grey.shade300),
-                        borderRadius: BorderRadius.circular(30.dw)
-                    ),
-
+                        borderRadius: BorderRadius.circular(30.dw)),
                   ),
                 )
               ],
@@ -232,9 +237,9 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
             content: SizedBox(
                 width: ScreenSizeConfig.getFullWidth,
                 height: 200.dw,
-                child:ValueListenableBuilder<List<EmployeeListModel>>(
+                child: ValueListenableBuilder<List<EmployeeListModel>>(
                     valueListenable: listNotifier,
-                    builder: (context, list, widget){
+                    builder: (context, list, widget) {
                       return ListView.builder(
                           itemCount: list.length,
                           shrinkWrap: true,
@@ -251,7 +256,10 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
                                   child: Container(
                                     width: double.infinity,
                                     padding: EdgeInsets.all(5.0.dw),
-                                    child: Text(list[index].name,style: TextStyle(fontSize: 15.dw),),
+                                    child: Text(
+                                      list[index].name,
+                                      style: TextStyle(fontSize: 15.dw),
+                                    ),
                                   ),
                                 ),
                                 Padding(
@@ -265,9 +273,7 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
                               ],
                             );
                           });
-                    }
-                )
-            ),
+                    })),
             actionsPadding: EdgeInsets.symmetric(vertical: 0.dw),
             actions: [
               Align(
@@ -287,27 +293,23 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
         });
   }
 
-  _buildSearchField(List<CategoryModel> model, SearchableListNotifier listNotifier) {
+  _buildSearchField(
+      List<CategoryModel> model, SearchableListNotifier listNotifier) {
     return Container(
       width: ScreenSizeConfig.getFullWidth,
-      margin: EdgeInsets.symmetric(horizontal:10.dw,vertical: 5.dh),
+      margin: EdgeInsets.symmetric(horizontal: 10.dw, vertical: 5.dh),
       padding: EdgeInsets.all(1.5.dw),
       decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(10.dw),
-          gradient: LinearGradient(
-              begin: Alignment.bottomLeft,
-              end: Alignment.topRight,
-              colors: [
-                AppColors.blue,
-                AppColors.orangeShade300
-              ],
-          ),
+        borderRadius: BorderRadius.circular(10.dw),
+        gradient: LinearGradient(
+          begin: Alignment.bottomLeft,
+          end: Alignment.topRight,
+          colors: [AppColors.blue, AppColors.orangeShade300],
+        ),
       ),
       child: Container(
         decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(10.dw),
-            color: AppColors.white
-        ),
+            borderRadius: BorderRadius.circular(10.dw), color: AppColors.white),
         child: TextField(
           style: TextStyle(fontSize: 14.dw),
           onChanged: listNotifier.filterBasedOn,
@@ -315,7 +317,6 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
             hintText: "Search Category",
             border: InputBorder.none,
             hintStyle: TextStyle(fontSize: 14.dw),
-
             prefixIcon: Icon(
               Icons.search,
               color: AppColors.black,
@@ -327,7 +328,8 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
     );
   }
 
-  _buildGrid(List<CategoryModel> categoryModel,SearchableListNotifier listNotifier) {
+  _buildGrid(
+      List<CategoryModel> categoryModel, SearchableListNotifier listNotifier) {
     return Expanded(
       child: Padding(
         padding: EdgeInsets.all(10.0.dw),
@@ -346,25 +348,28 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
                   itemBuilder: (BuildContext context, int index) {
                     return InkWell(
                       onTap: () {
-                        if(custCode.value.isNotEmpty || userType != "E"){
-                          if(list[index].meaning == "ALL"){
+                        if (custCode.value.isNotEmpty || userType != "E") {
+                          if (list[index].meaning == "ALL") {
                             Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                    builder: (context) => ProductPage(
-                                        list[index].meaning,
-                                        "ALL",userType == "E" ? custCode.value: userId
-                                    ),),);
-                          }
-                          else {
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => ProductPage(
+                                    list[index].meaning,
+                                    "ALL",
+                                    userType == "E" ? custCode.value : userId),
+                              ),
+                            );
+                          } else {
                             category = list[index].meaning;
-                            subCategoryBloc.init(token,userId ,list[index].controlCode);
+                            subCategoryBloc.init(
+                                token, userId, list[index].controlCode);
                             _buildShowDialog(context);
                           }
-                        }
-                        else
-                        {
-                          ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Please select customer first")));
+                        } else {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(
+                                  content:
+                                      Text("Please select customer first")));
                         }
                         // Navigator.pushNamed(context, AppRoutes.productDetailPage);
                       },
@@ -377,7 +382,7 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
                                 colors: [
                                   AppColors.blue,
                                   AppColors.orangeShade300
-                                ])),
+                                ],),),
                         child: Card(
                           margin: EdgeInsets.all(2.dw),
                           color: AppColors.white,
@@ -387,16 +392,19 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
                           child: Column(
                             children: [
                               Expanded(
-                                  child: Center(
-                                      child: Image.network(
-                                list[index].image,
-                                fit: BoxFit.cover,
-                                scale: 8.dw,
-                                          errorBuilder: (BuildContext context, Object exception,
-                                              StackTrace? stackTrace) {
-                                            return  Image.asset("assets/images/silcaman.jpg",fit: BoxFit.fill,);
-                                          }
-                              ),),),
+                                child: Center(
+                                  child: Image.network(list[index].image,
+                                      fit: BoxFit.cover, scale: 8.dw,
+                                      errorBuilder: (BuildContext context,
+                                          Object exception,
+                                          StackTrace? stackTrace) {
+                                    return Image.asset(
+                                      "assets/images/silcaman.jpg",
+                                      fit: BoxFit.fill,
+                                    );
+                                  }),
+                                ),
+                              ),
                               Padding(
                                 padding: EdgeInsets.all(10.0.dw),
                                 child: Text(
@@ -455,7 +463,7 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
   Widget _buildSubProductContent(List<SubCategoryModel> model) {
     return AlertDialog(
       shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.all(Radius.circular(10)),
+        borderRadius: BorderRadius.all(Radius.circular(10)),
       ),
       title: const Text(
         "Select the product",
@@ -474,20 +482,20 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
                         Navigator.pop(context);
                         // Navigator.pushNamed(context, AppRoutes.productDetailPage);
                         Navigator.push(
-                            mainContext,
-                            MaterialPageRoute(
-                                builder: (oldContext) => ProductPage(
-                                      category,
-                                      model[index].meaning,custCode.value
-                                    ),),);
+                          mainContext,
+                          MaterialPageRoute(
+                            builder: (oldContext) => ProductPage(
+                                category, model[index].meaning, custCode.value),
+                          ),
+                        );
                       },
                       child: Container(
                         width: double.infinity,
                         padding: EdgeInsets.all(8.0.dw),
-                      //  color: index % 2 == 0 ? Colors.blue.shade50 : AppColors.white,
-                        child: Text(model[index].meaning,style: TextStyle(
-                          fontSize: 15.dw
-                        ),
+                        //  color: index % 2 == 0 ? Colors.blue.shade50 : AppColors.white,
+                        child: Text(
+                          model[index].meaning,
+                          style: TextStyle(fontSize: 15.dw),
                         ),
                       ),
                     ),
@@ -518,19 +526,17 @@ class SearchableListNotifier extends ValueNotifier<List<CategoryModel>> {
     if (query.isEmpty) {
       value = initialValue;
     } else {
-      value = initialValue
-          .where((e) => e.meaning.toLowerCase().startsWith(query))
-          .toList();
+      value = initialValue.where((e) => e.meaning.toLowerCase().startsWith(query)).toList();
     }
     notifyListeners();
   }
 }
 
-
-class SearchableEmployeeListNotifier extends ValueNotifier<List<EmployeeListModel>> {
+class SearchableEmployeeListNotifier
+    extends ValueNotifier<List<EmployeeListModel>> {
   SearchableEmployeeListNotifier(super.value) {
     initialValue = value;
-    print("INITIAL VALUE WAS $value");
+   // print("INITIAL VALUE WAS $value");
   }
 
   late List<EmployeeListModel> initialValue;
@@ -539,7 +545,9 @@ class SearchableEmployeeListNotifier extends ValueNotifier<List<EmployeeListMode
     if (query.isEmpty) {
       value = initialValue;
     } else {
-      value = initialValue.where((e) => e.name.toLowerCase().startsWith(query)).toList();
+      value = initialValue
+          .where((e) => e.name.toLowerCase().startsWith(query))
+          .toList();
     }
     notifyListeners();
   }

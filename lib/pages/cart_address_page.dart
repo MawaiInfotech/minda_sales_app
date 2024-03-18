@@ -214,9 +214,9 @@ class _CartAddressPageState extends State<CartAddressPage> {
             ),
             prefixIcon: Padding(
               padding:  EdgeInsets.symmetric(horizontal: 8.0.dw),
-              child: Text("+91",),
+              child: const Text("+91",),
             ),
-            prefixIconConstraints: BoxConstraints(),
+            prefixIconConstraints: const BoxConstraints(),
             border: InputBorder.none,
             // contentPadding: EdgeInsets.symmetric(horizontal:10.dw)
           ),
@@ -275,9 +275,9 @@ class _CartAddressPageState extends State<CartAddressPage> {
           )
         ),
           onPressed: (){
-         _applyOrder();
+              _applyOrder();
           },
-          child: const Center(child: Text("Place Your Order"))),
+          child: const Center(child: Text("Place Your Order")),),
     );
   }
 

@@ -209,7 +209,7 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
               focusedBorder: _focusedBorder(),
               contentPadding:  EdgeInsets.all(10.dw),
               hintText: "Type here......",
-              hintStyle:  TextStyle(fontSize: 16.dw, color: AppColors.grey)),
+              hintStyle:  TextStyle(fontSize: 16.dw, color: AppColors.grey),),
         ),
       ),
     );
@@ -275,7 +275,7 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
                       color:  AppColors.black,fontSize: 15.dw),
                 ),
               ),
-              Icon(Icons.arrow_drop_down)
+              const Icon(Icons.arrow_drop_down)
             ],
           ),
         ),
@@ -289,10 +289,8 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
         context: context,
         builder: (context) {
           return AlertDialog(
-            // actionsPadding: EdgeInsets.all(5.dw),
             shape: const RoundedRectangleBorder(
                 borderRadius: BorderRadius.all(Radius.circular(10))),
-            // contentPadding: EdgeInsets.all(10.dw),
             title: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [

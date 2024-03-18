@@ -105,16 +105,16 @@ class _MindaNetworkPageState extends State<MindaNetworkPage> {
   }
 
   Widget  _buildStateCodeContent(List<StateCodeModel> model){
-    return InkWell(
-      onTap: (){
-        _buildStateListDialog(model);
-      },
-      child: Padding(
-        padding:  EdgeInsets.symmetric(vertical: 5.0.dh,horizontal: 10.dw),
-        child: Card(
-          shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(10.dw)
-          ),
+    return Padding(
+      padding:  EdgeInsets.symmetric(vertical: 5.0.dh,horizontal: 10.dw),
+      child: Card(
+        shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(10.dw)
+        ),
+        child: InkWell(
+          onTap: (){
+            _buildStateListDialog(model);
+          },
           child: Container(
             alignment: Alignment.centerLeft,
             height: 60.dh,
@@ -196,7 +196,8 @@ class _MindaNetworkPageState extends State<MindaNetworkPage> {
                                     Navigator.pop(context);
                                     cityListBloc.init(stateCode.value);
                                   },
-                                  child: Padding(
+                                  child: Container(
+                                    width: double.infinity,
                                     padding: EdgeInsets.all(5.0.dw),
                                     child: Text(list[index].name,style: TextStyle(fontSize: 15.dw),),
                                   ),
@@ -235,16 +236,16 @@ class _MindaNetworkPageState extends State<MindaNetworkPage> {
   }
 
   Widget  _buildUserTypeContent(){
-    return InkWell(
-      onTap: (){
-        _buildUserListDialog();
-      },
-      child: Padding(
-        padding:  EdgeInsets.symmetric(vertical: 10.0.dh,horizontal: 10.dw),
-        child: Card(
-          shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(10.dw)
-          ),
+    return Padding(
+      padding:  EdgeInsets.symmetric(vertical: 10.0.dh,horizontal: 10.dw),
+      child: Card(
+        shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(10.dw)
+        ),
+        child: InkWell(
+          onTap: (){
+            _buildUserListDialog();
+          },
           child: Container(
             alignment: Alignment.centerLeft,
             height: 60.dh,

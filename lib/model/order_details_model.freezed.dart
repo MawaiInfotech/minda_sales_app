@@ -30,6 +30,8 @@ mixin _$OrderDetailsModel {
   String get billingAddress => throw _privateConstructorUsedError;
   @JsonKey(name: "name")
   String get name => throw _privateConstructorUsedError;
+  @JsonKey(name: "order_status")
+  String get orderStatus => throw _privateConstructorUsedError;
   @JsonKey(name: "totalAmount")
   double get totalAmount => throw _privateConstructorUsedError;
   List<OrderDetailsListModel> get data => throw _privateConstructorUsedError;
@@ -52,6 +54,7 @@ abstract class $OrderDetailsModelCopyWith<$Res> {
       @JsonKey(name: "customer_code") String custCode,
       @JsonKey(name: "bill_addr") String billingAddress,
       @JsonKey(name: "name") String name,
+      @JsonKey(name: "order_status") String orderStatus,
       @JsonKey(name: "totalAmount") double totalAmount,
       List<OrderDetailsListModel> data});
 }
@@ -74,6 +77,7 @@ class _$OrderDetailsModelCopyWithImpl<$Res, $Val extends OrderDetailsModel>
     Object? custCode = null,
     Object? billingAddress = null,
     Object? name = null,
+    Object? orderStatus = null,
     Object? totalAmount = null,
     Object? data = null,
   }) {
@@ -97,6 +101,10 @@ class _$OrderDetailsModelCopyWithImpl<$Res, $Val extends OrderDetailsModel>
       name: null == name
           ? _value.name
           : name // ignore: cast_nullable_to_non_nullable
+              as String,
+      orderStatus: null == orderStatus
+          ? _value.orderStatus
+          : orderStatus // ignore: cast_nullable_to_non_nullable
               as String,
       totalAmount: null == totalAmount
           ? _value.totalAmount
@@ -124,6 +132,7 @@ abstract class _$$OrderDetailsModelImplCopyWith<$Res>
       @JsonKey(name: "customer_code") String custCode,
       @JsonKey(name: "bill_addr") String billingAddress,
       @JsonKey(name: "name") String name,
+      @JsonKey(name: "order_status") String orderStatus,
       @JsonKey(name: "totalAmount") double totalAmount,
       List<OrderDetailsListModel> data});
 }
@@ -144,6 +153,7 @@ class __$$OrderDetailsModelImplCopyWithImpl<$Res>
     Object? custCode = null,
     Object? billingAddress = null,
     Object? name = null,
+    Object? orderStatus = null,
     Object? totalAmount = null,
     Object? data = null,
   }) {
@@ -168,6 +178,10 @@ class __$$OrderDetailsModelImplCopyWithImpl<$Res>
           ? _value.name
           : name // ignore: cast_nullable_to_non_nullable
               as String,
+      orderStatus: null == orderStatus
+          ? _value.orderStatus
+          : orderStatus // ignore: cast_nullable_to_non_nullable
+              as String,
       totalAmount: null == totalAmount
           ? _value.totalAmount
           : totalAmount // ignore: cast_nullable_to_non_nullable
@@ -189,6 +203,7 @@ class _$OrderDetailsModelImpl implements _OrderDetailsModel {
       @JsonKey(name: "customer_code") this.custCode = "",
       @JsonKey(name: "bill_addr") this.billingAddress = "",
       @JsonKey(name: "name") this.name = "",
+      @JsonKey(name: "order_status") this.orderStatus = "",
       @JsonKey(name: "totalAmount") this.totalAmount = 0.0,
       final List<OrderDetailsListModel> data = const <OrderDetailsListModel>[]})
       : _data = data;
@@ -212,6 +227,9 @@ class _$OrderDetailsModelImpl implements _OrderDetailsModel {
   @JsonKey(name: "name")
   final String name;
   @override
+  @JsonKey(name: "order_status")
+  final String orderStatus;
+  @override
   @JsonKey(name: "totalAmount")
   final double totalAmount;
   final List<OrderDetailsListModel> _data;
@@ -225,7 +243,7 @@ class _$OrderDetailsModelImpl implements _OrderDetailsModel {
 
   @override
   String toString() {
-    return 'OrderDetailsModel(orderNo: $orderNo, orderDate: $orderDate, custCode: $custCode, billingAddress: $billingAddress, name: $name, totalAmount: $totalAmount, data: $data)';
+    return 'OrderDetailsModel(orderNo: $orderNo, orderDate: $orderDate, custCode: $custCode, billingAddress: $billingAddress, name: $name, orderStatus: $orderStatus, totalAmount: $totalAmount, data: $data)';
   }
 
   @override
@@ -241,6 +259,8 @@ class _$OrderDetailsModelImpl implements _OrderDetailsModel {
             (identical(other.billingAddress, billingAddress) ||
                 other.billingAddress == billingAddress) &&
             (identical(other.name, name) || other.name == name) &&
+            (identical(other.orderStatus, orderStatus) ||
+                other.orderStatus == orderStatus) &&
             (identical(other.totalAmount, totalAmount) ||
                 other.totalAmount == totalAmount) &&
             const DeepCollectionEquality().equals(other._data, _data));
@@ -255,6 +275,7 @@ class _$OrderDetailsModelImpl implements _OrderDetailsModel {
       custCode,
       billingAddress,
       name,
+      orderStatus,
       totalAmount,
       const DeepCollectionEquality().hash(_data));
 
@@ -280,6 +301,7 @@ abstract class _OrderDetailsModel implements OrderDetailsModel {
       @JsonKey(name: "customer_code") final String custCode,
       @JsonKey(name: "bill_addr") final String billingAddress,
       @JsonKey(name: "name") final String name,
+      @JsonKey(name: "order_status") final String orderStatus,
       @JsonKey(name: "totalAmount") final double totalAmount,
       final List<OrderDetailsListModel> data}) = _$OrderDetailsModelImpl;
 
@@ -301,6 +323,9 @@ abstract class _OrderDetailsModel implements OrderDetailsModel {
   @override
   @JsonKey(name: "name")
   String get name;
+  @override
+  @JsonKey(name: "order_status")
+  String get orderStatus;
   @override
   @JsonKey(name: "totalAmount")
   double get totalAmount;

@@ -80,7 +80,6 @@ class _HomePageState extends State<HomePage> {
 
   Widget _buildContent(DashboardModel dashboardModel){
     return Column(
-    //  mainAxisSize: MainAxisSize.min,
       children: [
         _buildBanner(dashboardModel.banner_data),
         _buildTiles(dashboardModel.data),
@@ -131,7 +130,7 @@ class _HomePageState extends State<HomePage> {
                   borderRadius: BorderRadius.circular(10.dw),
                   child: Image.network(banner[index].imagePath,
                     scale: 5.dw,
-                    fit: BoxFit.cover,
+                    fit: BoxFit.fill,
                     width: double.infinity,
                   ),
                 ),
@@ -252,11 +251,11 @@ class _HomePageState extends State<HomePage> {
 
   _buildBottomImage(List<VideoBannerModel> banner){
     return Expanded(
-
       child: CarouselSlider.builder(
         carouselController: carouselController,
         options: CarouselOptions(
             autoPlay: true,
+            autoPlayInterval: const Duration(seconds: 6),
             autoPlayCurve: Curves.easeInOutQuart,
             scrollPhysics: const BouncingScrollPhysics(),
             aspectRatio: 2,
@@ -282,7 +281,8 @@ class _HomePageState extends State<HomePage> {
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(10.dw),
                   child: FadeInImage(
-                    image: NetworkImage(banner[index].image_path,
+                    image: NetworkImage(
+                      banner[index].image_path,
                       scale: 5.dw,
                     ),
                     fit: BoxFit.fill,
@@ -347,7 +347,8 @@ class _HomePageState extends State<HomePage> {
       content:Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Expanded(flex: 1,
+          Expanded(
+              flex: 1,
               child: Image.asset("assets/images/silcaman.png")),
           Expanded(
             flex: 3,

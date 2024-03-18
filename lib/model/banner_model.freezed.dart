@@ -20,7 +20,7 @@ BannerModel _$BannerModelFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$BannerModel {
-  @JsonKey(name: "imagepath")
+  @JsonKey(name: "image_path")
   String get imagePath => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -35,7 +35,7 @@ abstract class $BannerModelCopyWith<$Res> {
           BannerModel value, $Res Function(BannerModel) then) =
       _$BannerModelCopyWithImpl<$Res, BannerModel>;
   @useResult
-  $Res call({@JsonKey(name: "imagepath") String imagePath});
+  $Res call({@JsonKey(name: "image_path") String imagePath});
 }
 
 /// @nodoc
@@ -70,7 +70,7 @@ abstract class _$$BannerModelImplCopyWith<$Res>
       __$$BannerModelImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({@JsonKey(name: "imagepath") String imagePath});
+  $Res call({@JsonKey(name: "image_path") String imagePath});
 }
 
 /// @nodoc
@@ -98,13 +98,13 @@ class __$$BannerModelImplCopyWithImpl<$Res>
 /// @nodoc
 @JsonSerializable()
 class _$BannerModelImpl implements _BannerModel {
-  const _$BannerModelImpl({@JsonKey(name: "imagepath") this.imagePath = ""});
+  const _$BannerModelImpl({@JsonKey(name: "image_path") this.imagePath = ""});
 
   factory _$BannerModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$BannerModelImplFromJson(json);
 
   @override
-  @JsonKey(name: "imagepath")
+  @JsonKey(name: "image_path")
   final String imagePath;
 
   @override
@@ -141,13 +141,14 @@ class _$BannerModelImpl implements _BannerModel {
 
 abstract class _BannerModel implements BannerModel {
   const factory _BannerModel(
-      {@JsonKey(name: "imagepath") final String imagePath}) = _$BannerModelImpl;
+          {@JsonKey(name: "image_path") final String imagePath}) =
+      _$BannerModelImpl;
 
   factory _BannerModel.fromJson(Map<String, dynamic> json) =
       _$BannerModelImpl.fromJson;
 
   @override
-  @JsonKey(name: "imagepath")
+  @JsonKey(name: "image_path")
   String get imagePath;
   @override
   @JsonKey(ignore: true)

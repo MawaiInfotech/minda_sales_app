@@ -12,7 +12,8 @@ import '../services/login_service.dart';
 import '../themes/app_colors.dart';
 
 class NetworkDetailsPage extends StatefulWidget {
-   const NetworkDetailsPage(this.userCode, this.stateCode,this.cityCode,{super.key});
+  const NetworkDetailsPage(this.userCode, this.stateCode, this.cityCode,
+      {super.key});
 
   final String userCode;
   final String stateCode;
@@ -23,12 +24,11 @@ class NetworkDetailsPage extends StatefulWidget {
 }
 
 class _NetworkDetailsPageState extends State<NetworkDetailsPage> {
-
   late LoginService loginService;
 
   late HomePageService homePageService;
 
- late NetworkDetailsBloc networkDetailsBloc;
+  late NetworkDetailsBloc networkDetailsBloc;
 
   @override
   void initState() {
@@ -38,7 +38,6 @@ class _NetworkDetailsPageState extends State<NetworkDetailsPage> {
     networkDetailsBloc = NetworkDetailsBloc(homePageService, loginService);
     networkDetailsBloc.init(widget.userCode, widget.stateCode, widget.cityCode);
   }
-
 
   @override
   Widget build(BuildContext context) {
@@ -66,16 +65,14 @@ class _NetworkDetailsPageState extends State<NetworkDetailsPage> {
     return const Center(child: CircularProgressIndicator());
   }
 
-  Widget _buildContent(List<NetworkDetailsModel> model){
+  Widget _buildContent(List<NetworkDetailsModel> model) {
     return SingleChildScrollView(
-      child: Column(
-        children: [
-          _buildBoldHeadingText("Customer List"),
-          _buildCustomerList(model),
-        ],
-      )
-
-    );
+        child: Column(
+      children: [
+        _buildBoldHeadingText("Customer List"),
+        _buildCustomerList(model),
+      ],
+    ));
   }
 
   _buildBoldHeadingText(String title) {
@@ -96,8 +93,7 @@ class _NetworkDetailsPageState extends State<NetworkDetailsPage> {
     );
   }
 
-
-  _buildCustomerList(List<NetworkDetailsModel> model){
+  _buildCustomerList(List<NetworkDetailsModel> model) {
     return ListView.builder(
       itemCount: model.length,
       shrinkWrap: true,
@@ -108,7 +104,8 @@ class _NetworkDetailsPageState extends State<NetworkDetailsPage> {
           child: Card(
             color: AppColors.grey.shade100,
             child: Padding(
-              padding:  EdgeInsets.only(left: 10.0.dw,bottom: 10.dw,top: 10.dw),
+              padding:
+                  EdgeInsets.only(left: 10.0.dw, bottom: 10.dw, top: 10.dw),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.start,
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -118,7 +115,6 @@ class _NetworkDetailsPageState extends State<NetworkDetailsPage> {
                   _buildCardRow("Mobile", model[index].mobNo),
                   _buildCardRow("Type", model[index].subType),
                   _buildCardRow("Address", model[index].address),
-
                 ],
               ),
             ),
@@ -128,16 +124,16 @@ class _NetworkDetailsPageState extends State<NetworkDetailsPage> {
     );
   }
 
-  _buildCardRow(String heading, String text){
+  _buildCardRow(String heading, String text) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [_buildHeading(heading), _buildColon(), _buildSideText(text)],
+      children: [
+        _buildHeading(heading),
+        _buildColon(),
+        _buildSideText(text)
+      ],
     );
   }
-
-
-
-
 
   _buildText(String title, Color color) {
     return Padding(
@@ -159,8 +155,7 @@ class _NetworkDetailsPageState extends State<NetworkDetailsPage> {
         title,
         maxLines: 4,
         overflow: TextOverflow.ellipsis,
-        style: TextStyle(
-            fontSize: 13.dw,color: color),
+        style: TextStyle(fontSize: 13.dw, color: color),
       ),
     );
   }
@@ -170,7 +165,6 @@ class _NetworkDetailsPageState extends State<NetworkDetailsPage> {
       width: 120.dw,
       child: _buildText(heading, Colors.orange),
     );
-
   }
 
   _buildColon() {
@@ -183,5 +177,4 @@ class _NetworkDetailsPageState extends State<NetworkDetailsPage> {
   _buildSideText(String text) {
     return Expanded(child: _buildText1(text, AppColors.black));
   }
-
 }

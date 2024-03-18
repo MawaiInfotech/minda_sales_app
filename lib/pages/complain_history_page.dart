@@ -94,7 +94,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
         mainAxisSize: MainAxisSize.min,
         children: [
           _buildHeadingText("Complain History"),
-          userType == "E" ?_buildEmployeeListBody() : SizedBox(),
+          userType == "E" ?_buildEmployeeListBody() : const SizedBox(),
           _buildDateInputRow(),
           _buildStatusContainer(),
           _buildComplainHistoryList(model)

@@ -15,7 +15,7 @@ class _PrivacyPolicyPageState extends State<PrivacyPolicyPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: const AppTopBar(),
+      appBar:  AppTopBar("Privacy & Policy"),
       body: _buildBody(),
     );
   }
@@ -25,7 +25,7 @@ class _PrivacyPolicyPageState extends State<PrivacyPolicyPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildBoldHeadingText("Privacy & Policy"),
+        //  _buildBoldHeadingText("Privacy & Policy"),
           _buildTopText(),
           _buildTopPoints(),
           _buildContainer(),

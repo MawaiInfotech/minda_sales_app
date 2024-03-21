@@ -19,7 +19,7 @@ class _ContactUsPageState extends State<ContactUsPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: const AppTopBar(),
+      appBar:  AppTopBar("Contact Us"),
       body: _buildBody(),
     );
   }

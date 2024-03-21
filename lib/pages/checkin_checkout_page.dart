@@ -81,7 +81,7 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: const AppTopBar(),
+      appBar:  AppTopBar("Mark Location"),
 
       body: _buildBody(),
     );
@@ -109,7 +109,7 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
     return SingleChildScrollView(
       child: Column(
         children: [
-          _buildBoldHeadingText("Mark Location"),
+         // _buildBoldHeadingText("Mark Location"),
           _buildEmployeeListBody(),
           isNewSite ?_buildNSField() : const SizedBox(),
           _buildPurposeField(),

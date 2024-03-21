@@ -48,8 +48,7 @@ class _OutstandingPageState extends State<OutstandingPage> {
           ])),
       child: Padding(
         padding: EdgeInsets.all(8.0.dw),
-        child: Text(title,
-          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20.dw),
+        child: Text(title, style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20.dw),
         ),
       ),
     );

@@ -55,10 +55,10 @@ class _MindaNetworkPageState extends State<MindaNetworkPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: const AppTopBar(),
+      appBar:  AppTopBar("Near-by City"),
       body: Column(
         children: [
-          _buildBoldHeadingText("Near-by City"),
+          //_buildBoldHeadingText("Near-by City"),
           _buildStateListBody(),
           _buildUserTypeContent(),
           const Divider(color: AppColors.blue,),
@@ -75,7 +75,12 @@ class _MindaNetworkPageState extends State<MindaNetworkPage> {
           gradient: LinearGradient(
               begin: Alignment.bottomLeft,
               end: Alignment.topRight,
-              colors: [AppColors.blue, AppColors.orangeShade300])),
+              colors: [
+                AppColors.blue,
+                AppColors.orangeShade300
+              ],
+          ),
+      ),
       child: Padding(
         padding: EdgeInsets.all(8.0.dw),
         child: Text(

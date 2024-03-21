@@ -121,7 +121,7 @@ class _NavigationPageState extends State<NavigationPage> {
           toolbarHeight: 80.dw,
           title: Image.asset(
             "assets/images/mindaIcon.png",
-            scale: 6.dw,
+            scale: 10.dw,
           ),
           leading: IconButton(
               onPressed: () {
@@ -211,7 +211,6 @@ class _NavigationPageState extends State<NavigationPage> {
                   scale: 16.dw,
                 ),
                 Text("Cart",style: TextStyle(fontSize: 11.dw),textAlign: TextAlign.center,)
-
               ],
             ),
           ],

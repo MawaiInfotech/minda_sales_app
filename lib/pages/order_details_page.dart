@@ -77,7 +77,7 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
 
   Widget _buildContent(OrderDetailsModel model){
     return Scaffold(
-      appBar: const AppTopBar(),
+      appBar:  AppTopBar("Order History Details"),
       bottomNavigationBar: _buildBottomBar(model),
       body: SingleChildScrollView(
         child: Column(
@@ -121,7 +121,9 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
               model.orderStatus == "Pending" ? IconButton(onPressed: (){
                 Navigator.push(context, CupertinoPageRoute(
                     builder: (context) =>  EditOrderPage(token: token, orderId: widget.orderId,))).whenComplete(() => orderDetailsBloc.init(token, widget.orderId));
-              }, icon: const Icon(Icons.edit)) : const SizedBox(),
+              }, icon: const Icon(Icons.edit))
+                  :  Text(model.orderStatus,style: const TextStyle(fontWeight: FontWeight.w500),
+              ),
             ],
           ),
         ),
@@ -153,7 +155,6 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
                   ],
                 ),
               ),
-
               Expanded(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -171,7 +172,6 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
             color: AppColors.grey,
           ),
           Row(
-          //  mainAxisAlignment: MainAxisAlignment.spaceBetween,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Expanded(
@@ -180,8 +180,6 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
               Expanded(
                 child:  _buildHeaderCardText(model.name)
               ),
-
-
             ],
           ),
           Divider(
@@ -211,7 +209,6 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
       return Container(
         width: ScreenSizeConfig.getFullWidth,
         margin: EdgeInsets.all(10.dw),
-
         decoration:BoxDecoration(
             borderRadius: BorderRadius.circular(5.dw),
             gradient: LinearGradient(
@@ -229,7 +226,6 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-
               Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -288,7 +284,7 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
         style: TextStyle(
             fontSize: 13.dw,
             fontWeight: FontWeight.w500,
-          fontFamily: "OpenSans-Bold",
+            fontFamily: "OpenSans-Bold",
             color: AppColors.blue,
 
         ),

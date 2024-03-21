@@ -42,7 +42,7 @@ class _PopupDetailsPageState extends State<PopupDetailsPage> with SingleTickerPr
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.white,
-      appBar: const AppTopBar(),
+      appBar:  AppTopBar("Details"),
       body: _buildBody(),
     );
   }
@@ -93,7 +93,7 @@ class _PopupDetailsPageState extends State<PopupDetailsPage> with SingleTickerPr
           unselectedLabelColor: AppColors.black,
           labelColor: AppColors.black,
           labelStyle: const TextStyle(
-              fontWeight: FontWeight.w500
+              fontWeight: FontWeight.bold
           ),
           tabs: const [
             Tab(
@@ -193,7 +193,8 @@ class _PopupDetailsPageState extends State<PopupDetailsPage> with SingleTickerPr
         insetPadding: EdgeInsets.all(20.dw),
         title: Container(
           alignment: Alignment.topRight,
-          child: IconButton(onPressed:(){
+          child: IconButton(
+            onPressed:(){
             Navigator.pop(context);
           },
             icon: const Icon(Icons.close),

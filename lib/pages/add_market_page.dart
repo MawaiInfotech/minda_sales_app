@@ -19,6 +19,7 @@ class AddMarketPage extends StatefulWidget {
 class _AddMarketPageState extends State<AddMarketPage> {
 
   TextEditingController startDateInput = TextEditingController();
+  TextEditingController endDateInput = TextEditingController();
   TextEditingController marketController = TextEditingController();
 
   late LoginService loginService;
@@ -38,12 +39,12 @@ class _AddMarketPageState extends State<AddMarketPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: const AppTopBar(),
+      appBar:  AppTopBar("Add Market/Route"),
       body: Padding(
         padding:  EdgeInsets.all(20.0.dw),
         child: Column(
           children: [
-            _buildDateContainer("Select Date", startDateInput),
+            _buildDateInputRow(),
             SizedBox(height: 20.dh,),
             _buildTextField(),
             SizedBox(height: 30.dh,),
@@ -54,7 +55,19 @@ class _AddMarketPageState extends State<AddMarketPage> {
     );
   }
 
-  _buildDateContainer(String hintText, TextEditingController controller){
+  _buildDateInputRow(){
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+      children: [
+        _buildStartDateContainer("From Date", startDateInput),
+        SizedBox(width: 20.dw,),
+        _buildEndDateContainer("To Date", endDateInput),
+      ],
+    );
+  }
+
+  _buildStartDateContainer(String hintText, TextEditingController controller){
     return  Flexible(
       child: Container(
         width: ScreenSizeConfig.getFullWidth,
@@ -99,6 +112,64 @@ class _AddMarketPageState extends State<AddMarketPage> {
                   startDateInput.text = formattedDate; //set output date to TextField value.
                 });
               } else {
+              }
+            },
+          ),
+        ),
+      ),
+    );
+  }
+
+  _buildEndDateContainer(String hintText, TextEditingController controller){
+    return  Flexible(
+      child: Container(
+        width: ScreenSizeConfig.getFullWidth,
+        padding: EdgeInsets.all(1.5.dw),
+        decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(10.dw),
+            gradient: LinearGradient(
+                begin: Alignment.bottomLeft,
+                end: Alignment.topRight,
+                colors: [AppColors.blue, AppColors.orangeShade300])),
+        child: Container(
+          decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(10.dw),
+              color: AppColors.white
+          ),
+          child: TextFormField(
+            cursorColor: AppColors.black,
+            controller: controller,
+            decoration: InputDecoration(
+                hintText: hintText,
+                suffixIcon: const Icon(
+                  Icons.calendar_month,
+                ),
+                filled: true,
+                border: InputBorder.none
+            ),
+            readOnly: true,
+            onTap: () async {
+              DateTime? pickedDate = await showDatePicker(
+                context: context, initialDate: DateTime.now(),
+                firstDate: DateTime(2000),
+                lastDate: DateTime
+                    .now(), //DateTime.now() - not to allow to choose after today.
+              );
+              if (pickedDate != null) {
+                //  print(pickedDate);  pickedDate output format => 2021-03-10 00:00:00.000
+                String formattedDate =
+                DateFormat('yyyy-MM-dd').format(pickedDate);
+                //  print(formattedDate); //formatted date output using intl package =>  2021-03-16
+
+                setState(() {
+                  endDateInput.text =
+                      formattedDate; //set output date to TextField value.
+                });
+                // if(startDateInput.text.isNotEmpty && endDateInput.text.isNotEmpty){
+                //   newletterBloc.init(token, startDateInput.text, endDateInput.text);
+                // }
+              } else {
+                // print("Date is not selected");
               }
             },
           ),

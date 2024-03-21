@@ -56,13 +56,10 @@ class _LoginPageState extends State<LoginPage> {
               content: Text("Login Successfully"),
               duration: Duration(milliseconds: 500),
             ));
-            Navigator.push(
-              context,
-              MaterialPageRoute(builder: (context) =>  DrawerScreen(true)),
+            Navigator.push(context, MaterialPageRoute(builder: (context) =>  DrawerScreen(true)),
             );
           }
-          final hasFailed =
-          state.maybeWhen(failed: (_, __) => true, orElse: () => false);
+          final hasFailed = state.maybeWhen(failed: (_, __) => true, orElse: () => false);
           if (hasFailed) {
             final message = state.maybeWhen(failed: (_, msg) => msg, orElse: () => null);
             _showSnackBar(message!);

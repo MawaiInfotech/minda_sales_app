@@ -34,7 +34,7 @@ class _CataloguePageState extends State<CataloguePage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(appBar: const AppTopBar(), body: _buildBody());
+    return Scaffold(appBar:  AppTopBar("Catalogue"), body: _buildBody());
   }
 
   _buildBody() {
@@ -61,33 +61,12 @@ class _CataloguePageState extends State<CataloguePage> {
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildHeadingText("Catalogue"),
           _buildCatalogueList(catalogueModel)
         ],
       ),
     );
   }
 
-  _buildHeadingText(String title) {
-    return Padding(
-      padding: EdgeInsets.symmetric(vertical: 8.dw,),
-      child: Container(
-        width: ScreenSizeConfig.getFullWidth,
-        decoration: BoxDecoration(
-            gradient: LinearGradient(
-                begin: Alignment.bottomLeft,
-                end: Alignment.topRight,
-                colors: [AppColors.blue, AppColors.orangeShade300])),
-        child: Padding(
-          padding: EdgeInsets.all(8.0.dw),
-          child: Text(
-            title,
-            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20.dw),
-          ),
-        ),
-      ),
-    );
-  }
 
   _buildCatalogueList(List<CatalogueModel> catalogueModel) {
     return ListView.builder(
@@ -140,7 +119,7 @@ class _CataloguePageState extends State<CataloguePage> {
                     style: ElevatedButton.styleFrom(
                       padding: EdgeInsets.zero,
                         minimumSize: Size.zero,
-                        backgroundColor: AppColors.blue,
+                        backgroundColor: AppColors.red.shade600,
                         fixedSize: Size(40.dw, 40.dh)
                     ),
                     onPressed: () async {

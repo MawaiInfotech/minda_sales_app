@@ -90,7 +90,9 @@ class _OrderHistoryPageState extends State<OrderHistoryPage> {
             colors: [
               AppColors.blue,
               AppColors.orangeShade300
-            ],),),
+            ],
+            ),
+        ),
         child: Padding(
           padding: EdgeInsets.all(8.0.dw),
           child: Text(title,
@@ -118,7 +120,9 @@ class _OrderHistoryPageState extends State<OrderHistoryPage> {
                 colors: [
                   AppColors.blue,
                   AppColors.orangeShade300
-                ])),
+                ],
+                ),
+            ),
             child: Card(
               margin: EdgeInsets.all(1.5.dw),
               color: AppColors.grey.shade200,
@@ -175,7 +179,10 @@ class _OrderHistoryPageState extends State<OrderHistoryPage> {
         maxLines: 4,
         overflow: TextOverflow.ellipsis,
         style: TextStyle(
-            fontSize: 14.dw, fontWeight: FontWeight.w600, color: color),
+            fontSize: 14.dw,
+            fontWeight: FontWeight.w600,
+            color: color
+        ),
       ),
     );
   }
@@ -185,7 +192,6 @@ class _OrderHistoryPageState extends State<OrderHistoryPage> {
       width: 150.dw,
       child: _buildText(heading, AppColors.black),
     );
-
   }
 
   _buildColon() {
@@ -207,7 +213,8 @@ class _OrderHistoryPageState extends State<OrderHistoryPage> {
         child: ElevatedButton(
           onPressed: () {
             Navigator.push(context, CupertinoPageRoute(
-                builder: (context) =>  OrderDetailsPage(orderId: model[index].orderNo,))).whenComplete(() => orderHistoryBloc.init(token, userId));
+                builder: (context) =>  OrderDetailsPage(orderId: model[index].orderNo,))).whenComplete(() => orderHistoryBloc.init(token, userId),
+            );
           },
           style: ElevatedButton.styleFrom(
               backgroundColor: AppColors.lightBlue,
@@ -220,7 +227,8 @@ class _OrderHistoryPageState extends State<OrderHistoryPage> {
                 style: TextStyle(
                     fontWeight: FontWeight.bold,
                     fontSize: 16.dw,
-                    color: AppColors.black),
+                    color: AppColors.black
+                ),
               ),
               Image.asset(
                 "assets/images/right-arrow.png",

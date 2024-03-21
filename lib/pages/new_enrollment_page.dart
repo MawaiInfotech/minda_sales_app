@@ -98,7 +98,7 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: const AppTopBar(),
+      appBar:  AppTopBar("New Enrollment"),
       body: SingleChildScrollView(
         child: Column(
           children: [
@@ -448,7 +448,7 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
             // contentPadding: EdgeInsets.all(10.dw),
             content: SizedBox(
                 width: ScreenSizeConfig.getFullWidth,
-                height: 180.dw,
+                height: 150.dw,
                 child:ListView.builder(
                     itemCount: model.length,
                     shrinkWrap: true,
@@ -479,21 +479,7 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
                       );
                     })
             ),
-            actionsPadding: EdgeInsets.symmetric(vertical: 0.dw),
-            actions: [
-              Align(
-                alignment: Alignment.centerRight,
-                child: TextButton(
-                  onPressed: () {
-                    Navigator.pop(context);
-                  },
-                  child: Text(
-                    "close",
-                    style: TextStyle(color: AppColors.black, fontSize: 18.dw),
-                  ),
-                ),
-              )
-            ],
+
           );
         });
   }
@@ -538,7 +524,7 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
            Text("Current Address : ",style: TextStyle(fontSize: 14.dw,fontWeight: FontWeight.w500,color: AppColors.blue),),
-            Text(model.address,style: TextStyle(fontSize: 14.dw),)
+            Text(model.address,style:  TextStyle(fontSize: 14.dw),)
           ],
         ),
       ),

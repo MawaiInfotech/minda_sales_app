@@ -15,7 +15,7 @@ class _DisclaimerPageState extends State<DisclaimerPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: const AppTopBar(),
+      appBar:  AppTopBar("Disclaimer"),
       body: _buildBody(),
     );
   }
@@ -24,7 +24,7 @@ class _DisclaimerPageState extends State<DisclaimerPage> {
     return SingleChildScrollView(
       child: Column(
         children: [
-          _buildBoldHeadingText("Disclaimer"),
+         // _buildBoldHeadingText("Disclaimer"),
           _buildImage(),
           SizedBox(height: 20.dw),
           _buildDisclaimerColumn()

@@ -20,7 +20,7 @@ class _EmployeeReportPageState extends State<EmployeeReportPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: const AppTopBar(),
+      appBar:  AppTopBar("Employee Report"),
       body: _buildBody(),
     );
   }
@@ -28,7 +28,7 @@ class _EmployeeReportPageState extends State<EmployeeReportPage> {
     return SingleChildScrollView(
       child: Column(
         children: [
-          _buildHeadingText("Employee Report"),
+        //  _buildHeadingText("Employee Report"),
           _buildDateInputRow(),
           _buildReportList()
         ],
@@ -95,10 +95,6 @@ class _EmployeeReportPageState extends State<EmployeeReportPage> {
                 _buildCardRow("Location", "4, Queens Road, Crystal Chowk, INA Colony, Amritsar, Punjab 143001, India"),
                 _buildCardRow("Date", "01-Dec-2023 14:51:01"),
                 _buildImageRow("Image")
-                // Divider(
-                //   height: 5.dh,
-                //   color: AppColors.black,
-                // ),
 
               ],
             ),

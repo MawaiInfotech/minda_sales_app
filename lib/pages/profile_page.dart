@@ -105,13 +105,10 @@ class _ProfilePageState extends State<ProfilePage> {
         backgroundColor: AppColors.lightGrey,
         automaticallyImplyLeading: true,
         iconTheme: const IconThemeData(color: AppColors.black),
-        centerTitle: true,
+      //  centerTitle: true,
         elevation: 0.dw,
-        toolbarHeight: 80.dw,
-        title: Image.asset(
-          "assets/images/mindaIcon.png",
-          scale: 7.dw,
-        ),
+       // toolbarHeight: 80.dw,
+        title: Text("Profile",style: TextStyle(color: AppColors.black, fontSize: 18.dw),),
         actions: [
 
          userType == "E" ? InkWell
@@ -120,7 +117,7 @@ class _ProfilePageState extends State<ProfilePage> {
               Navigator.pushNamed(context, AppRoutes.newEnrollmentPage);
             },
               child: Image.asset("assets/images/add_user.png",height: 30.dw,width:30,)
-          ) : SizedBox(),
+          ) : const SizedBox(),
           SizedBox(width: 10.dw,)
         ],
       ),

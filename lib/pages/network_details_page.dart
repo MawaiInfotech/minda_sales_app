@@ -42,7 +42,7 @@ class _NetworkDetailsPageState extends State<NetworkDetailsPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: const AppTopBar(),
+      appBar:  AppTopBar("Customer List"),
       body: _buildBody(),
     );
   }
@@ -69,7 +69,7 @@ class _NetworkDetailsPageState extends State<NetworkDetailsPage> {
     return SingleChildScrollView(
         child: Column(
       children: [
-        _buildBoldHeadingText("Customer List"),
+       // _buildBoldHeadingText("Customer List"),
         _buildCustomerList(model),
       ],
     ));
@@ -82,7 +82,12 @@ class _NetworkDetailsPageState extends State<NetworkDetailsPage> {
           gradient: LinearGradient(
               begin: Alignment.bottomLeft,
               end: Alignment.topRight,
-              colors: [AppColors.blue, AppColors.orangeShade300])),
+              colors: [
+                AppColors.blue,
+                AppColors.orangeShade300,
+              ],
+          ),
+      ),
       child: Padding(
         padding: EdgeInsets.all(8.0.dw),
         child: Text(
@@ -111,10 +116,10 @@ class _NetworkDetailsPageState extends State<NetworkDetailsPage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   _buildCardRow("Firm/Shop", model[index].firm),
-                  _buildCardRow("Name", model[index].name),
-                  _buildCardRow("Mobile", model[index].mobNo),
-                  _buildCardRow("Type", model[index].subType),
-                  _buildCardRow("Address", model[index].address),
+                  _buildCardRow("Name",      model[index].name),
+                  _buildCardRow("Mobile",    model[index].mobNo),
+                  _buildCardRow("Type",      model[index].subType),
+                  _buildCardRow("Address",   model[index].address),
                 ],
               ),
             ),

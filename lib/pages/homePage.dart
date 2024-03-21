@@ -98,13 +98,13 @@ class _HomePageState extends State<HomePage> {
         options: CarouselOptions(
             autoPlay: true,
             scrollPhysics: const BouncingScrollPhysics(),
-           aspectRatio: 5/2,
-           viewportFraction: 1,
+            aspectRatio: 5/2,
+            viewportFraction: 1,
             autoPlayInterval: const Duration(seconds: 5),
             onPageChanged: (index, reason) {
-              setState(() {
-                currentIndex = index;
-              });
+                  setState(() {
+                    currentIndex = index;
+                  });
             }),
         itemCount: banner.length,
         itemBuilder: (BuildContext context, int index, int realIndex) {
@@ -112,15 +112,10 @@ class _HomePageState extends State<HomePage> {
             margin: EdgeInsets.all(10.dw),
             decoration:BoxDecoration(
                 borderRadius: BorderRadius.circular(10.dw),
-                gradient: LinearGradient(
-                    begin: Alignment.bottomLeft,
-                    end: Alignment.topRight,
-                    colors: [
-                      AppColors.blue,
-                      AppColors.orangeShade300
-                    ])),
+                color: Colors.red
+                ),
             child: Card(
-              margin: EdgeInsets.all(2.dw),
+              margin: EdgeInsets.all(1.5.dw),
               elevation: 2.dw,
               shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(10.dw)),
@@ -128,7 +123,8 @@ class _HomePageState extends State<HomePage> {
                 padding: EdgeInsets.all(5.0.dw),
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(10.dw),
-                  child: Image.network(banner[index].imagePath,
+                  child: Image.network(
+                    banner[index].imagePath,
                     scale: 5.dw,
                     fit: BoxFit.fill,
                     width: double.infinity,
@@ -188,15 +184,10 @@ class _HomePageState extends State<HomePage> {
                   Container(
                     decoration:BoxDecoration(
                       borderRadius: BorderRadius.circular(10.dw),
-                        gradient: LinearGradient(
-                            begin: Alignment.bottomLeft,
-                            end: Alignment.topRight,
-                            colors: [
-                              AppColors.blue,
-                              AppColors.orangeShade300
-                            ])),
+                      color: AppColors.blue
+                        ),
                     child: Card(
-                      margin: EdgeInsets.all(2.dw),
+                      margin: EdgeInsets.all(1.dw),
                       color: AppColors.white,
                       elevation: 5.dw,
                       shape: RoundedRectangleBorder(
@@ -220,7 +211,8 @@ class _HomePageState extends State<HomePage> {
                       style: TextStyle(
                           fontWeight: FontWeight.bold,
                           color: AppColors.black,
-                          fontSize: 9.dw),
+                          fontSize: 9.dw
+                      ),
                     ),
                   ),
                 ],
@@ -289,7 +281,10 @@ class _HomePageState extends State<HomePage> {
                     width: double.infinity,
                     placeholder: NetworkImage(banner[index].image_path,),
                     imageErrorBuilder: (context, error, stackTrace) {
-                      return Image.asset("assets/images/error.jpg",fit: BoxFit.fill,);
+                      return Image.asset(
+                        "assets/images/error.jpg",
+                        fit: BoxFit.fill,
+                      );
                     },
                   ),
                 ),

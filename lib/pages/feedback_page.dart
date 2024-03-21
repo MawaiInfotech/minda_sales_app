@@ -239,7 +239,7 @@ class _FeedbackPageState extends State<FeedbackPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: const AppTopBar(),
+      appBar:  AppTopBar("Feedback"),
       body: _buildBody(),
     );
   }
@@ -248,7 +248,7 @@ class _FeedbackPageState extends State<FeedbackPage> {
     return SingleChildScrollView(
       child: Column(
         children: [
-          _buildHeadingText("Feedback"),
+         // _buildHeadingText("Feedback"),
           userType == "E"? _buildUserTypeDropdown() : const SizedBox(),
           userType == "E" ? (isOther ? _buildCustName() : _buildEmployeeListBody()) : const SizedBox(),
 

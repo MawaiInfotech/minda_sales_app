@@ -88,7 +88,7 @@ class _CartPageState extends State<CartPage> {
   Widget _buildContent(CartModel model){
     return Scaffold(
       bottomNavigationBar: _bottomNavContainer(model),
-      appBar: widget.count == 2 ? const AppTopBar(): null,
+      appBar: widget.count == 2 ?  AppTopBar("My Cart"): null,
       body:  Column(
         children: [
           _buildHeadingMainText("My Cart"),

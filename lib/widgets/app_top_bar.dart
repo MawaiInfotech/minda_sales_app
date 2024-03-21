@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 import '../themes/app_colors.dart';
 
 class AppTopBar extends StatelessWidget implements PreferredSizeWidget {
-  const AppTopBar({key}) : super(key: key);
+   AppTopBar(this.text,{key}) : super(key: key);
+
+  String text;
 
   @override
   Widget build(BuildContext context) {
@@ -11,16 +13,10 @@ class AppTopBar extends StatelessWidget implements PreferredSizeWidget {
       backgroundColor: AppColors.lightGrey,
       automaticallyImplyLeading: true,
       iconTheme: const IconThemeData(color: AppColors.black),
-      centerTitle: true,
-      elevation: 0.dw,
-      toolbarHeight: 80.dw,
-      title: Image.asset(
-        "assets/images/mindaIcon.png",
-        scale: 6.dw,
-      ),
-      // actions: [
-      //   IconButton(onPressed: (){}, icon: Icon(Icons.location_on,size: 25.dw,))
-      // ],
+    //  centerTitle: true,
+      elevation: 1.dw,
+     // toolbarHeight: 80.dw,
+      title: Text(text,style: TextStyle(color: AppColors.black,fontSize: 18.dw),)
     );
   }
 

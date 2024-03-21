@@ -239,7 +239,7 @@ class _ComplainPageState extends State<ComplainPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: const AppTopBar(),
+      appBar:  AppTopBar("Complaint"),
       body: _buildBody(),
     );
   }
@@ -248,7 +248,7 @@ class _ComplainPageState extends State<ComplainPage> {
     return SingleChildScrollView(
       child: Column(
         children: [
-          _buildHeadingText("Complaint"),
+         // _buildHeadingText("Complaint"),
           userType == "E"?_buildUserTypeDropdown(): const SizedBox(),
           userType == "E" ? (isOther ? _buildCustName() : _buildEmployeeListBody()) : const SizedBox(),
           _buildDetailsTextField(),

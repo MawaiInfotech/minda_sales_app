@@ -65,7 +65,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: const AppTopBar(),
+      appBar:  AppTopBar("Complain History"),
       bottomNavigationBar: _buildBottomBar(),
       body: _buildBody(),
     );
@@ -93,7 +93,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          _buildHeadingText("Complain History"),
+        //  _buildHeadingText("Complain History"),
           userType == "E" ?_buildEmployeeListBody() : const SizedBox(),
           _buildDateInputRow(),
           _buildStatusContainer(),

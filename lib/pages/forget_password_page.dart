@@ -172,50 +172,28 @@ class _ForgetPasswordPageState extends State<ForgetPasswordPage> {
               failed: (_, message) {
                 ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
               },
-              orElse: () {});
+              orElse: () {}
+          );
         },
         builder: (context, state) {
           return state.maybeWhen(loading: (_) {
             return const CircularProgressIndicator();
           }, orElse: () {
-            return  Container(
-              height: 60.dh,
-              margin: EdgeInsets.only(top: 10.dh),
-              //  padding: EdgeInsets.symmetric(horizontal: 20.dw),
-              decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                      colors: [
-                        AppColors.orangeShade200,
-                        AppColors.red.shade400
-                      ],
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight),
-                  borderRadius: BorderRadius.circular(10.dw),
-                  boxShadow: [
-                    BoxShadow(
-                      color: AppColors.black.withOpacity(.3),
-                      spreadRadius: 1.dw,
-                      blurRadius: 5.dw,
-                      //  offset: const Offset(1, 2)
-                    )
-                  ]
+            return  ElevatedButton(
+              onPressed: () {
+               _verifyOTP();
+              },
+              style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.red.shade700,
+                  elevation: 0
               ),
-              child:ElevatedButton(
-                onPressed: () {
-                 _verifyOTP();
-                },
-                style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.transparent,
-                    elevation: 0
-                ),
-                child: Padding(
-                  padding:  EdgeInsets.symmetric(horizontal: 20.0.dw),
-                  child: Text("Verify OTP",style: TextStyle(
-                      color: AppColors.black,fontSize: 18.dw,
-                      fontWeight: FontWeight.bold
-                  ),),
+              child: Padding(
+                padding:  EdgeInsets.symmetric(horizontal: 20.0.dw),
+                child: Text("Verify OTP",style: TextStyle(
+                    color: AppColors.white,fontSize: 18.dw,
+                    fontWeight: FontWeight.bold
                 ),),
-            );
+              ),);
           });
         });
   }

@@ -67,7 +67,7 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: const AppTopBar(),
+      appBar:  AppTopBar("Report History"),
       body: _buildBody(),
     );
   }
@@ -94,7 +94,7 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
     return SingleChildScrollView(
       child: Column(
         children: [
-          _buildHeadingText("Report History"),
+        //  _buildHeadingText("Report History"),
           _buildEmployeeListBody(),
           _buildRemarkTypeBody(),
           _buildDateInputRow(),

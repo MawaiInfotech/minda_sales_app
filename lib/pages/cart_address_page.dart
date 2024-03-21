@@ -66,7 +66,7 @@ class _CartAddressPageState extends State<CartAddressPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: const AppTopBar(),
+      appBar:  AppTopBar("Address"),
       body: _buildBody(),
     );
   }

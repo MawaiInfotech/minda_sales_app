@@ -9,6 +9,7 @@ import 'package:minda_sales/pages/contactus_page.dart';
 import 'package:minda_sales/pages/disclaimer_page.dart';
 import 'package:minda_sales/pages/edit_order_page.dart';
 import 'package:minda_sales/pages/employee_report_page.dart';
+import 'package:minda_sales/pages/event_page.dart';
 import 'package:minda_sales/pages/feedback_page.dart';
 import 'package:minda_sales/pages/forget_password_page.dart';
 import 'package:minda_sales/pages/holidays_page.dart';
@@ -60,6 +61,7 @@ class AppRoutes {
   static const newEnrollmentPage = '/newEnrollmentPage';
   static const mindaNetworkPage = '/mindaNetworkPage';
   static const wishlistPage = '/wishlistPage';
+  static const eventPage = '/eventPage';
 
   static Map<String, Widget Function(BuildContext)> getRoutes(BuildContext _) {
     return <String, Widget Function(BuildContext)>{
@@ -88,6 +90,7 @@ class AppRoutes {
       newEnrollmentPage: (_) => const NewEnrollmentPage(),
       mindaNetworkPage: (_) => const MindaNetworkPage(),
       wishlistPage: (_) => const WishlistPage(),
+      eventPage: (_) => const EventPage(),
 
     };
   }

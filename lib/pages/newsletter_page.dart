@@ -42,7 +42,7 @@ class _NewsletterPageState extends State<NewsletterPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: const AppTopBar(),
+      appBar:  AppTopBar("Newsletter"),
       body: _buildBody()
     );
   }
@@ -71,7 +71,7 @@ class _NewsletterPageState extends State<NewsletterPage> {
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildHeadingText("Newsletter"),
+         // _buildHeadingText("Newsletter"),
           _buildDateInputRow(),
           _buildNewsletterList(model)
         ],
@@ -287,7 +287,7 @@ class _NewsletterPageState extends State<NewsletterPage> {
                     style: ElevatedButton.styleFrom(
                         padding: EdgeInsets.zero,
                         minimumSize: Size.zero,
-                        backgroundColor: AppColors.blue,
+                        backgroundColor: AppColors.red.shade600,
                         fixedSize: Size(40.dw, 40.dh)),
                     onPressed: () async {
                       final url = model[index].pdfPath;

@@ -39,7 +39,6 @@ class LoginPageBloc extends Cubit<LoginState>{
     _validate();
     var form = state.loginModel;
     if(form.errors.isNotEmpty) return;
-
     emit(LoginState.loading(form));
     try{
       await loginService.logIn(form.userId, form.user_pass, form.shouldRemember);

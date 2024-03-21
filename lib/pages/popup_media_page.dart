@@ -19,21 +19,21 @@ class _PopupMediaPageState extends State<PopupMediaPage> {
         appBar: AppBar(
           backgroundColor: AppColors.lightGrey,
           automaticallyImplyLeading: true,
-          iconTheme: const IconThemeData(color: AppColors.black),
-          centerTitle: true,
+          iconTheme: const IconThemeData(color: AppColors.black,),
+
+        //  centerTitle: true,
           elevation: 0.dw,
-          toolbarHeight: 80.dw,
-          title: Image.asset(
-            "assets/images/mindaIcon.png",
-            scale: 6.dw,
-          ),
+       //   toolbarHeight: 80.dw,
+          title:Text("Media",style: TextStyle(fontSize: 16.dw,color: AppColors.black),),
           bottom: TabBar(
             unselectedLabelColor: AppColors.red.shade700,
-            indicatorSize: TabBarIndicatorSize.label,
-            padding: EdgeInsets.zero,
+           // indicatorSize: TabBarIndicatorSize.label,
+            padding: const EdgeInsets.all(0),
+            indicatorPadding: EdgeInsets.zero,
             indicator: BoxDecoration(
                 borderRadius: BorderRadius.circular(10.dw),
-                color: AppColors.red.shade700),
+                color: AppColors.red.shade700,
+            ),
            tabs: [
              Tab(
                child: Container(

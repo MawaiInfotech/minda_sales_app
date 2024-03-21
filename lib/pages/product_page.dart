@@ -134,13 +134,10 @@ class _ProductPageState extends State<ProductPage> {
           backgroundColor: AppColors.lightGrey,
           automaticallyImplyLeading: true,
           iconTheme: const IconThemeData(color: AppColors.black),
-          centerTitle: true,
+        //  centerTitle: true,
           elevation: 0.dw,
           toolbarHeight: 80.dw,
-          title: Image.asset(
-            "assets/images/mindaIcon.png",
-            scale: 7.dw,
-          ),
+          title:  Text("Products",style: TextStyle(color: AppColors.black,fontSize: 18.dw),),
           actions: [
             InkWell(
               onTap: (){
@@ -208,7 +205,7 @@ class _ProductPageState extends State<ProductPage> {
     final listNotifier = SearchableListNotifier(model);
     return Column(
       children: [
-        _buildBoldHeadingText("Products"),
+       // _buildBoldHeadingText("Products"),
         _buildCategoryButton(),
         _buildSearchField(model,listNotifier),
         Expanded(

@@ -158,7 +158,7 @@ class _LoginOtpPageState extends State<LoginOtpPage> {
                 _submitOTP();
               },
               style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.red,
+                  backgroundColor: AppColors.red,
                   elevation: 0,
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(30.dw))),

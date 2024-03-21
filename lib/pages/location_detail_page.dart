@@ -46,7 +46,7 @@ class _LocationDetailsPageState extends State<LocationDetailsPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: const AppTopBar(),
+      appBar: AppTopBar("Employee Report"),
       body:_buildBody()
 
     );
@@ -74,7 +74,7 @@ class _LocationDetailsPageState extends State<LocationDetailsPage> {
     return  SingleChildScrollView(
       child: Column(
         children: [
-          _buildBoldHeadingText("Employee Report"),
+        //  _buildBoldHeadingText("Employee Report"),
           _buildDateInputRow(),
           _buildReportList(model)
         ],

@@ -143,12 +143,14 @@ class HomePageService {
     return [];
   }
 
-  Future<List<CityListModel>> getCityList(String token, String stateCode) async {
+  Future<List<CityListModel>> getCityList(String token, String stateCode, String type) async {
     const url = '${root}statetocity';
     final body = {
       "token" : token,
-      "state_cd" : stateCode
+      "state_cd" : stateCode,
+      "type" : type
     };
+   // print(body);
     try {
       final response = await http.post(Uri.parse(url), headers: headers, body: json.encode(body));
       final responseBody = json.decode(response.body);

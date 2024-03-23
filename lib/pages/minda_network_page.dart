@@ -49,7 +49,7 @@ class _MindaNetworkPageState extends State<MindaNetworkPage> {
     networkStateBloc = NetworkStateBloc(homePageService);
     networkStateBloc.init();
     cityListBloc = CityListBloc(homePageService, loginService);
-    cityListBloc.init("UTPR");
+    cityListBloc.init("UTPR", "DE");
   }
 
   @override
@@ -199,7 +199,7 @@ class _MindaNetworkPageState extends State<MindaNetworkPage> {
                                     stateName.value = list[index].name;
                                     stateCode.value = list[index].code;
                                     Navigator.pop(context);
-                                    cityListBloc.init(stateCode.value);
+                                    cityListBloc.init(stateCode.value,userCode.value);
                                   },
                                   child: Container(
                                     width: double.infinity,
@@ -308,6 +308,7 @@ class _MindaNetworkPageState extends State<MindaNetworkPage> {
                               usertype.value = user[index];
                               userCode.value = userCodeList[index];
                               Navigator.pop(context);
+                              cityListBloc.init(stateCode.value, userCode.value);
                             },
                             child: Padding(
                               padding: EdgeInsets.all(5.0.dw),

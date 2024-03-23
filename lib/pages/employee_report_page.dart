@@ -36,25 +36,6 @@ class _EmployeeReportPageState extends State<EmployeeReportPage> {
     );
   }
 
-  _buildHeadingText(String title){
-    return Container(
-      width: ScreenSizeConfig.getFullWidth,
-
-      decoration:BoxDecoration(gradient: LinearGradient(
-          begin: Alignment.bottomLeft,
-          end: Alignment.topRight,
-          colors: [
-            AppColors.blue,
-            AppColors.orangeShade300
-          ])),
-      child: Padding(
-        padding: EdgeInsets.all(8.0.dw),
-        child: Text(title,
-          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20.dw),
-        ),
-      ),
-    );
-  }
 
   _buildDateInputRow(){
     return Padding(
@@ -85,17 +66,15 @@ class _EmployeeReportPageState extends State<EmployeeReportPage> {
               mainAxisAlignment: MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-
-                _buildCardRow("By Emp", "E1837-Shaurya Pratap Singh"),
-                _buildCardRow("Customer", "Pankaj"),
-                _buildCardRow("Cust. Type", "Key Cutter"),
-                _buildCardRow("Remark", "discussion about sales and collection"),
+                _buildCardRow("By Emp",      "E1837-Shaurya Pratap Singh"),
+                _buildCardRow("Customer",    "Pankaj"),
+                _buildCardRow("Cust. Type",  "Key Cutter"),
+                _buildCardRow("Remark",      "discussion about sales and collection"),
                 _buildCardRow("Remark Type", "Marketing Activity"),
-                _buildCardRow("Market", "Amritsar"),
-                _buildCardRow("Location", "4, Queens Road, Crystal Chowk, INA Colony, Amritsar, Punjab 143001, India"),
-                _buildCardRow("Date", "01-Dec-2023 14:51:01"),
+                _buildCardRow("Market",      "Amritsar"),
+                _buildCardRow("Location",    "4, Queens Road, Crystal Chowk, INA Colony, Amritsar, Punjab 143001, India"),
+                _buildCardRow("Date",        "01-Dec-2023 14:51:01"),
                 _buildImageRow("Image")
-
               ],
             ),
           ),
@@ -127,7 +106,6 @@ class _EmployeeReportPageState extends State<EmployeeReportPage> {
         Image.asset("assets/images/mindaIcon.png",height: 60.dw,width: 50.dw,),
         SizedBox(width: 50.dw,),
         Image.asset("assets/images/mindaIcon.png",height: 60.dw,width: 50.dw,),
-
       ],
     );
   }
@@ -153,7 +131,8 @@ class _EmployeeReportPageState extends State<EmployeeReportPage> {
         maxLines: 4,
         overflow: TextOverflow.ellipsis,
         style: TextStyle(
-            fontSize: 15.dw,color: color),
+            fontSize: 15.dw,color: color
+        ),
       ),
     );
   }
@@ -169,7 +148,7 @@ class _EmployeeReportPageState extends State<EmployeeReportPage> {
   _buildColon() {
     return SizedBox(
       width: 20.dw,
-      child: _buildText(":", AppColors.black),
+      child: _buildText(" : ", AppColors.black),
     );
   }
 
@@ -193,7 +172,8 @@ class _EmployeeReportPageState extends State<EmployeeReportPage> {
             filled: true,
             border: _border(),
             enabledBorder: _border(),
-            focusedBorder: _border()),
+            focusedBorder: _border(),
+        ),
         readOnly: true,
         onTap: () async {
           DateTime? pickedDate = await showDatePicker(
@@ -207,10 +187,8 @@ class _EmployeeReportPageState extends State<EmployeeReportPage> {
             String formattedDate =
             DateFormat('yyyy-MM-dd').format(pickedDate);
             //  print(formattedDate); //formatted date output using intl package =>  2021-03-16
-
             setState(() {
-              startDateInput.text =
-                  formattedDate; //set output date to TextField value.
+              startDateInput.text = formattedDate; //set output date to TextField value.
             });
           } else {
             // print("Date is not selected");
@@ -235,24 +213,22 @@ class _EmployeeReportPageState extends State<EmployeeReportPage> {
             filled: true,
             border: _border(),
             enabledBorder: _border(),
-            focusedBorder: _border()),
+            focusedBorder: _border()
+        ),
         readOnly: true,
         onTap: () async {
           DateTime? pickedDate = await showDatePicker(
             context: context, initialDate: DateTime.now(),
             firstDate: DateTime(2000),
-            lastDate: DateTime
-                .now(), //DateTime.now() - not to allow to choose after today.
+            lastDate: DateTime.now(), //DateTime.now() - not to allow to choose after today.
           );
           if (pickedDate != null) {
             //  print(pickedDate);  pickedDate output format => 2021-03-10 00:00:00.000
             String formattedDate =
             DateFormat('yyyy-MM-dd').format(pickedDate);
             //  print(formattedDate); //formatted date output using intl package =>  2021-03-16
-
             setState(() {
-              endDateInput.text =
-                  formattedDate; //set output date to TextField value.
+              endDateInput.text = formattedDate; //set output date to TextField value.
             });
           } else {
             // print("Date is not selected");

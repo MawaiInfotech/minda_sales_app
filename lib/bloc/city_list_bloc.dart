@@ -11,11 +11,11 @@ class CityListBloc extends Cubit<CityListState>{
    HomePageService homePageService;
    LoginService loginService;
 
-  void init(String stateCode)async{
+  void init(String stateCode, String type)async{
     emit(CityListState.loading(state.cityListModel));
     try{
       final token = loginService.getCurrentUser?.token;
-      final cityList = await homePageService.getCityList(token!, stateCode);
+      final cityList = await homePageService.getCityList(token!, stateCode, type);
       emit(CityListState.content(cityList));
     }on ApiError catch(error){
       emit(CityListState.failed(state.cityListModel,  error.message));

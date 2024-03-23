@@ -28,6 +28,7 @@ class _PopupDetailsPageState extends State<PopupDetailsPage> with SingleTickerPr
   late LoginService loginService;
   late HomePageService homePageService;
   late PopUpDetailBloc popUpDetailBloc;
+
   @override
   void initState() {
     super.initState();

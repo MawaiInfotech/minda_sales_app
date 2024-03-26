@@ -80,12 +80,13 @@ class ProfileService{
 
   }
 
-  Future<String?> addMarketRoute(String token, String empCode, String date,String route, )async{
+  Future<String?> addMarketRoute(String token, String empCode, String date,String toDate, String route, )async{
     const url = "${root}dashboard/emproutepln";
     final body = {
       "token" : token,
       "user_id" : empCode,
       "date" : date,
+      "to_date": toDate,
       "route" : route
     };
     final response = await http.post(Uri.parse(url),body: json.encode(body), headers: headers);

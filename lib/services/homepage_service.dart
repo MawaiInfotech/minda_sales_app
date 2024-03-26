@@ -9,6 +9,7 @@ import 'package:minda_sales/model/network_details_model.dart';
 import 'package:minda_sales/model/newletter_model.dart';
 import 'package:minda_sales/model/outstanding_model.dart';
 import 'package:minda_sales/model/popup_detail_model.dart';
+import 'package:minda_sales/model/popup_media_model.dart';
 import 'package:minda_sales/model/popup_model.dart';
 import 'package:minda_sales/prefbox.dart';
 import '../error/api_error.dart';
@@ -214,6 +215,28 @@ class HomePageService {
       if (responseBody['status'] == true) {
         final itemList = responseBody['data'] as List;
         return itemList.map((e) => StateCodeModel.fromJson(e)).toList();
+      }
+    } catch (e) {
+      _handleError(e);
+    }
+    return [];
+  }
+
+
+  Future<List<PopupMediaModel>> getPopupMedia(String token, String partId, String type) async {
+    const url = '${root}product/popdatadetailpartinner';
+    final body = {
+      "token" : token,
+      "part_id" : partId,
+      "type" : type
+    };
+    // print(body);
+    try {
+      final response = await http.post(Uri.parse(url), headers: headers, body: json.encode(body));
+      final responseBody = json.decode(response.body);
+      if (responseBody['status'] == true) {
+        final itemList = responseBody['data'] as List;
+        return itemList.map((e) => PopupMediaModel.fromJson(e)).toList();
       }
     } catch (e) {
       _handleError(e);

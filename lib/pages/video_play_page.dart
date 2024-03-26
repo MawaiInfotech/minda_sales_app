@@ -34,6 +34,7 @@ class _VideoPlayPageState extends State<VideoPlayPage> {
     // Use the controller to loop the video.
     _controller.setLooping(true);
     _controller.play();
+   // print(widget.link);
   }
 
   @override

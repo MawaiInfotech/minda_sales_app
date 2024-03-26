@@ -10,11 +10,11 @@ class PopUpDetailModel with _$PopUpDetailModel {
     @JsonKey(name: "status") @Default(false) bool status,
     @JsonKey(name: "message") @Default("") String message,
     @JsonKey(name: "part_no") @Default("") String partNo,
+    @JsonKey(name: "part_id") @Default(0) int partId,
     @JsonKey(name: "prod_type") @Default("") String productType,
     @JsonKey(name: "description") @Default("") String description,
     @JsonKey(name: "main_price") @Default("") String mainPrice,
     @JsonKey(name: "image") @Default("") String image,
-    @Default(<PopupMediaModel> []) List<PopupMediaModel> data,
   }) = _PopUpDetailModel;
 
   factory PopUpDetailModel.fromJson(Map<String, dynamic> json) => _$PopUpDetailModelFromJson(json);

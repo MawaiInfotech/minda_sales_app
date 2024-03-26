@@ -14,12 +14,12 @@ class AddMarketBloc extends Cubit<AddMarketState>{
   ProfileService profileService;
   LoginService loginService;
 
-  Future<void> init(String date,String route)async{
+  Future<void> init(String date,String toDate,String route)async{
     try{
       final token = loginService.getCurrentUser?.token;
       final empCode = loginService.getCurrentUser?.userId;
       emit(AddMarketState.loading(state.addMarketModel));
-      final message = await profileService.addMarketRoute(token!, empCode!, date, route);
+      final message = await profileService.addMarketRoute(token!, empCode!, date,toDate, route);
       emit(AddMarketState.success(state.addMarketModel, message));
     }on ApiError catch(error){
       emit(AddMarketState.failed(state.addMarketModel,  error.message));

@@ -12,14 +12,11 @@ _$PopUpDetailModelImpl _$$PopUpDetailModelImplFromJson(
       status: json['status'] as bool? ?? false,
       message: json['message'] as String? ?? "",
       partNo: json['part_no'] as String? ?? "",
+      partId: json['part_id'] as int? ?? 0,
       productType: json['prod_type'] as String? ?? "",
       description: json['description'] as String? ?? "",
       mainPrice: json['main_price'] as String? ?? "",
       image: json['image'] as String? ?? "",
-      data: (json['data'] as List<dynamic>?)
-              ?.map((e) => PopupMediaModel.fromJson(e as Map<String, dynamic>))
-              .toList() ??
-          const <PopupMediaModel>[],
     );
 
 Map<String, dynamic> _$$PopUpDetailModelImplToJson(
@@ -28,9 +25,9 @@ Map<String, dynamic> _$$PopUpDetailModelImplToJson(
       'status': instance.status,
       'message': instance.message,
       'part_no': instance.partNo,
+      'part_id': instance.partId,
       'prod_type': instance.productType,
       'description': instance.description,
       'main_price': instance.mainPrice,
       'image': instance.image,
-      'data': instance.data,
     };

@@ -31,12 +31,19 @@ class ComplainPage extends StatefulWidget {
 
 class _ComplainPageState extends State<ComplainPage> {
 
+  List typeName = ["GENERAL","TECHNICAL", "COMMERCIALS","LOGISTICS"];
+
+  bool isTechnical = false;
+
   ValueNotifier<String> user = ValueNotifier("Select User Type");
   ValueNotifier<String> custCode = ValueNotifier("");
   ValueNotifier<String> subUser = ValueNotifier("Select Customer");
   ValueNotifier<String> subCustCode = ValueNotifier("");
+  ValueNotifier<String> type = ValueNotifier("GENERAL");
   TextEditingController nameController = TextEditingController();
   TextEditingController feedbackController = TextEditingController();
+  TextEditingController machineNameController = TextEditingController();
+  TextEditingController machineSerialNoController = TextEditingController();
 
   final ImagePicker _picker = ImagePicker();
 
@@ -250,7 +257,10 @@ class _ComplainPageState extends State<ComplainPage> {
         children: [
          // _buildHeadingText("Complaint"),
           userType == "E"?_buildUserTypeDropdown(): const SizedBox(),
-          userType == "E" ? (isOther ? _buildCustName() : _buildEmployeeListBody()) : const SizedBox(),
+          userType == "E" ? (isOther ? _buildTextField("Customer name", nameController) : _buildEmployeeListBody()) : const SizedBox(),
+         _buildTypeDropdown(),
+          isTechnical ? _buildTextField("Machine Name-Model", machineNameController) : SizedBox(),
+          isTechnical ? _buildTextField("Machine Serial No.", machineSerialNoController) : SizedBox(),
           _buildDetailsTextField(),
           _buildUploadImageContainer(),
           _buildCameraText(),
@@ -570,7 +580,105 @@ class _ComplainPageState extends State<ComplainPage> {
         });
   }
 
-  _buildCustName(){
+  _buildTypeDropdown(){
+    return InkWell(
+      onTap: (){
+        _buildTypeListDialog();
+      },
+      child: Container(
+        width: ScreenSizeConfig.getFullWidth,
+        margin: EdgeInsets.all(10.dw),
+        padding: EdgeInsets.all(1.5.dw),
+        decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(10.dw),
+            gradient: LinearGradient(
+                begin: Alignment.bottomLeft,
+                end: Alignment.topRight,
+                colors: [AppColors.blue, AppColors.orangeShade300])),
+        child: Container(
+          alignment: Alignment.centerLeft,
+          // height: 60.dh,
+          padding: EdgeInsets.all(10.dw),
+          width: double.infinity,
+          decoration: BoxDecoration(
+            color: AppColors.white,
+            borderRadius: BorderRadius.circular(8.0),
+          ),
+          child: ValueListenableBuilder<String>(
+            valueListenable: type,
+            builder: (context, value, child) => Text(
+              type.value,
+              style: const TextStyle(
+                  color: AppColors.black),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  _buildTypeListDialog() {
+    return showDialog(
+        context: context,
+        builder: (context) {
+          return AlertDialog(
+            // actionsPadding: EdgeInsets.all(5.dw),
+            shape: const RoundedRectangleBorder(
+                borderRadius: BorderRadius.all(Radius.circular(10))),
+            // contentPadding: EdgeInsets.all(10.dw),
+            title: Text(
+              "Select User Type",
+              style:
+              TextStyle(fontSize: 20.dw, fontWeight: FontWeight.w500),
+            ),
+            content: SizedBox(
+                width: ScreenSizeConfig.getFullWidth,
+                height: 160.dw,
+                child:ListView.builder(
+                    itemCount: typeName.length,
+                    shrinkWrap: true,
+                    itemBuilder: (context, index) {
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          InkWell(
+                            onTap: () {
+                              type.value = typeName[index];
+
+                              if(type.value == "TECHNICAL"){
+                                setState(() {
+                                  isTechnical = true;
+                                });
+                              }
+                              else{
+                                setState(() {
+                                  isTechnical = false;
+                                });
+                              }
+                              Navigator.pop(context);
+                            },
+                            child: Padding(
+                              padding: EdgeInsets.all(5.0.dw),
+                              child: Text(typeName[index],style: TextStyle(fontSize: 15.dw),),
+                            ),
+                          ),
+                          Padding(
+                            padding: EdgeInsets.all(5.0.dw),
+                            child: Divider(
+                              height: 0.8.dh,
+                              thickness: 1.dw,
+                              color: AppColors.grey,
+                            ),
+                          )
+                        ],
+                      );
+                    })
+            ),
+          );
+        });
+  }
+
+  _buildTextField(String hintText, TextEditingController controller){
     return Container(
       width: ScreenSizeConfig.getFullWidth,
       margin: EdgeInsets.all(10.dw),
@@ -591,12 +699,12 @@ class _ComplainPageState extends State<ComplainPage> {
             borderRadius: BorderRadius.circular(10.dw)
         ),
         child: TextField(
-          controller: nameController,
+          controller: controller,
           style: TextStyle(
               fontSize: 17.dw
           ),
           decoration: InputDecoration(
-              hintText: "Customer name",
+              hintText: hintText,
               hintStyle: TextStyle(
                   fontSize: 17.dw
               ),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:minda_sales/bloc/popup_detail_bloc.dart';
 import 'package:minda_sales/model/popup_detail_model.dart';
+import 'package:minda_sales/pages/brochure_page.dart';
 import 'package:minda_sales/pages/popup_media_page.dart';
 import 'package:minda_sales/services/homepage_service.dart';
 import 'package:minda_sales/services/login_service.dart';
@@ -132,7 +133,7 @@ class _PopupDetailsPageState extends State<PopupDetailsPage> with SingleTickerPr
                       onTap: (){
                         Navigator.push(
                           context,
-                          MaterialPageRoute(builder: (context) =>  const PopupMediaPage()),
+                          MaterialPageRoute(builder: (context) =>   PopupMediaPage(model.partId.toString())),
                         );
                       },
                       child: Column(
@@ -145,14 +146,22 @@ class _PopupDetailsPageState extends State<PopupDetailsPage> with SingleTickerPr
                         ],
                       ),
                     ),
-                    Column(
-                      children: [
-                        Image.asset("assets/images/brochure.png",scale: 8,),
-                        Padding(
-                          padding:  EdgeInsets.symmetric(vertical: 8.0.dw),
-                          child: const Text("Brochure"),
-                        )
-                      ],
+                    InkWell(
+                      onTap: (){
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (context) =>   BrochurePage(model.partId.toString())),
+                        );
+                      },
+                      child: Column(
+                        children: [
+                          Image.asset("assets/images/brochure.png",scale: 8,),
+                          Padding(
+                            padding:  EdgeInsets.symmetric(vertical: 8.0.dw),
+                            child: const Text("Brochure"),
+                          )
+                        ],
+                      ),
                     )
                   ],),)
             ],

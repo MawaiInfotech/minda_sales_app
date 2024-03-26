@@ -228,7 +228,7 @@ class _AddMarketPageState extends State<AddMarketPage> {
   }
 
   addMarketRoute() async{
-    await addMarketBloc.init(startDateInput.text,marketController.text);
+    await addMarketBloc.init(startDateInput.text,endDateInput.text,marketController.text);
     final state= addMarketBloc.state;
     state.maybeWhen(
         success: (model, message){

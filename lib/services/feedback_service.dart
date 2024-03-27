@@ -119,7 +119,7 @@ class FeedbackService{
 
   }
 
-  Future<String?> submitComplain(String token, String userId, String custType, String custCode, String feedback,file,file1,file2,file3)async{
+  Future<String?> submitComplain(String token, String userId, String custType, String custCode, String feedback, String typeUser, String machineName, String serialNo,file,file1,file2,file3)async{
     const url = "${root}order/complaindetail";
 
     final bytes = Io.File(file).readAsBytesSync();
@@ -162,6 +162,9 @@ class FeedbackService{
       "cust_type" : custType,
       "cust_code" : custCode,
       "complain" : feedback,
+      "type" : typeUser,
+      "srl_no" : serialNo,
+      "part_no" : machineName,
       "image1" : "data:image/$type;base64,$img64",
       "image2" : "data:image/$type1;base64,$img65",
       "image3" : "data:image/$type2;base64,$img66",
@@ -226,6 +229,31 @@ class FeedbackService{
       _handleError(e);
     }
     return [];
+  }
+
+  Future<String?> addComplainProgress(String token, String complainId, String status,String remark )async{
+    const url = "${root}order/complaindetailadd";
+    final body = {
+      "token" : token,
+      "com_token" : complainId,
+      "status" : status,
+      "remark" : remark
+    };
+    final response = await http.post(Uri.parse(url),body: json.encode(body), headers: headers);
+    try{
+      final responseBody = json.decode(response.body);
+      if(responseBody["status"] == true){
+
+        return responseBody["message"];
+      }else{
+        throw ApiError.fromResponse(responseBody["message"]);
+      }
+    }catch(e){
+      _handleError(e);
+    }
+    return null;
+    // return const ApplyBiddingModel();
+
   }
 
   _handleError(var e) {

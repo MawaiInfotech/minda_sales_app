@@ -5,6 +5,7 @@ import 'package:minda_sales/bloc/complain_employee_list_bloc.dart';
 import 'package:minda_sales/bloc/complain_history_bloc.dart';
 import 'package:minda_sales/model/complain_employee_list_model.dart';
 import 'package:minda_sales/model/complain_history_model.dart';
+import 'package:minda_sales/pages/complain_progress_page.dart';
 import 'package:minda_sales/services/feedback_service.dart';
 import 'package:minda_sales/state/complain_employee_list_state.dart';
 import 'package:minda_sales/widgets/app_top_bar.dart';
@@ -528,7 +529,22 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
                   _buildCardRow("Status", model[index].status),
                   _buildCardRow("Date", model[index].date),
                   _buildImageRow("Image",model,index),
-                  SizedBox(height: 10.dh,)
+                  SizedBox(height: 10.dh,),
+                  Center(
+                    child: TextButton(onPressed: (){
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (context) =>   ComplainProgressPage(model[index].token)),
+                      );
+                    }, child: Text(
+                        "*Click to view complaint progress details ",
+                    style: TextStyle(fontSize: 15.dw),textAlign: TextAlign.center,),
+                      style: TextButton.styleFrom(
+                       //   padding: EdgeInsets.zero,
+                          tapTargetSize: MaterialTapTargetSize.shrinkWrap
+                      ),
+                    ),
+                  )
                 ],
               ),
             ),

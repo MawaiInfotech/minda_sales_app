@@ -39,7 +39,7 @@ class _ComplainPageState extends State<ComplainPage> {
   ValueNotifier<String> custCode = ValueNotifier("");
   ValueNotifier<String> subUser = ValueNotifier("Select Customer");
   ValueNotifier<String> subCustCode = ValueNotifier("");
-  ValueNotifier<String> type = ValueNotifier("GENERAL");
+  ValueNotifier<String> type1 = ValueNotifier("GENERAL");
   TextEditingController nameController = TextEditingController();
   TextEditingController feedbackController = TextEditingController();
   TextEditingController machineNameController = TextEditingController();
@@ -259,8 +259,8 @@ class _ComplainPageState extends State<ComplainPage> {
           userType == "E"?_buildUserTypeDropdown(): const SizedBox(),
           userType == "E" ? (isOther ? _buildTextField("Customer name", nameController) : _buildEmployeeListBody()) : const SizedBox(),
          _buildTypeDropdown(),
-          isTechnical ? _buildTextField("Machine Name-Model", machineNameController) : SizedBox(),
-          isTechnical ? _buildTextField("Machine Serial No.", machineSerialNoController) : SizedBox(),
+          isTechnical ? _buildTextField("Machine Name-Model", machineNameController) : const SizedBox(),
+          isTechnical ? _buildTextField("Machine Serial No.", machineSerialNoController) : const SizedBox(),
           _buildDetailsTextField(),
           _buildUploadImageContainer(),
           _buildCameraText(),
@@ -605,9 +605,9 @@ class _ComplainPageState extends State<ComplainPage> {
             borderRadius: BorderRadius.circular(8.0),
           ),
           child: ValueListenableBuilder<String>(
-            valueListenable: type,
+            valueListenable: type1,
             builder: (context, value, child) => Text(
-              type.value,
+              type1.value,
               style: const TextStyle(
                   color: AppColors.black),
             ),
@@ -643,9 +643,9 @@ class _ComplainPageState extends State<ComplainPage> {
                         children: [
                           InkWell(
                             onTap: () {
-                              type.value = typeName[index];
+                              type1.value = typeName[index];
 
-                              if(type.value == "TECHNICAL"){
+                              if(type1.value == "TECHNICAL"){
                                 setState(() {
                                   isTechnical = true;
                                 });
@@ -849,6 +849,9 @@ class _ComplainPageState extends State<ComplainPage> {
                           userType == "E" ? custCode.value : "",
                           userType == "E" ? (custCode.value == "OT" ? nameController.text : subCustCode.value) : userId,
                           feedbackController.text,
+                          type1.value,
+                          type1.value == "TECHNICAL" ? machineSerialNoController.text : "",
+                          type1.value == "TECHNICAL" ? machineNameController.text : "",
                           pickedImage?.path,
                           pickedImage1?.path,
                           pickedImage2?.path,

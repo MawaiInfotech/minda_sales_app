@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:minda_sales/bloc/add_complain_progress_bloc.dart';
+import 'package:minda_sales/bloc/complain_progress_bloc.dart';
 import 'package:minda_sales/services/feedback_service.dart';
+import 'package:minda_sales/state/complain_progress_state.dart';
 import 'package:minda_sales/utils/screen_size_config.dart';
 import 'package:minda_sales/widgets/app_top_bar.dart';
 import 'package:provider/provider.dart';
 
+import '../model/complain_progress_model.dart';
 import '../services/login_service.dart';
 import '../themes/app_colors.dart';
 
@@ -28,6 +32,8 @@ class _ComplainProgressPageState extends State<ComplainProgressPage> {
 
   late AddComplainProgressBloc addComplainProgressBloc;
 
+  late ComplainProgressBloc complainProgressBloc;
+
   @override
   void initState() {
     // TODO: implement initState
@@ -35,16 +41,155 @@ class _ComplainProgressPageState extends State<ComplainProgressPage> {
     feedbackService = Provider.of<FeedbackService>(context, listen: false);
     loginService =  Provider.of<LoginService>(context, listen: false);
     addComplainProgressBloc = AddComplainProgressBloc(feedbackService, loginService);
+    complainProgressBloc = ComplainProgressBloc(feedbackService, loginService);
+    complainProgressBloc.init(widget.complainId);
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppColors.white,
       appBar: AppTopBar("Complain Progress"),
       bottomNavigationBar: _buildBottomBar(),
-      body: Column(),
+      body: _buildBody(),
     );
   }
+
+  _buildBody() {
+    return BlocConsumer<ComplainProgressBloc, ComplainProgressState>(
+      bloc: complainProgressBloc,
+      listener: (_, state) {},
+      builder: (_, state) {
+        return state.when(
+            loading: _buildLoading,
+            content: _buildContent,
+            success: _buildContent,
+            failed: (form, __) => _buildContent(form));
+      },
+    );
+  }
+
+  Widget _buildLoading(List<ComplainProgressModel> model) {
+    return const Center(child: CircularProgressIndicator());
+  }
+
+  Widget _buildContent(List<ComplainProgressModel> model){
+    return Padding(
+      padding:  EdgeInsets.symmetric(vertical: 30.0.dw,horizontal: 15.dw),
+      child: ListView.builder(
+        itemCount: model.length,
+        itemBuilder: (BuildContext context, int index) {
+        return IntrinsicHeight(
+          child: Row(
+            children: [
+              _buildStepper(model,index),
+              _buildList(model,index)
+            ],
+          ),
+        );
+      },),
+    );
+  }
+
+  _buildStepper(List<ComplainProgressModel> model, int index){
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 20.dw),
+      child: Column(
+        children: [
+          Expanded(
+            flex: 1,
+            child: VerticalDivider(
+              color: AppColors.red,
+              thickness: 3.dw,
+              width: 3.dw,
+            ),
+          ),
+
+          index == model.length-1 ? Padding(
+            padding:  EdgeInsets.all(2.0.dw),
+            child: Image.asset("assets/images/half_circle.png",scale: 24.dw,),
+          ) : Padding(
+            padding:  EdgeInsets.all(2.dw),
+            child: Image.asset("assets/images/circle.png",scale: 24.dw,),
+          ),
+          Expanded(flex: 3,child: VerticalDivider(
+            color: AppColors.red,
+            thickness: 3.dw,
+            width: 3.dw,
+          ))
+        ],
+      ),
+    );
+  }
+
+  _buildList(List<ComplainProgressModel> model, int index){
+    return Expanded(
+        child: Container(
+          padding: EdgeInsets.all(10.dw),
+          child: Column(
+            children: [
+              Text("Normal Mode",style: TextStyle(fontSize: 21.dw),),
+              Text("${model[index].date} ${model[index].time}",style: TextStyle(fontSize: 14.dw,color: AppColors.grey.shade600),),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(flex: 1,child: Text("Remark",style: TextStyle(fontSize: 15.dw,fontWeight: FontWeight.w500),)),
+                  const Text(":   "),
+                  Expanded(flex: 3,child: Text(model[index].remark,style: TextStyle(fontSize: 15.dw,fontWeight: FontWeight.w500),)),
+                ],
+              ),
+              SizedBox(height: 5.dh,),
+              Row(
+                children: [
+                  Expanded(flex: 1,child: Text("Status",style: TextStyle(fontSize: 15.dw,fontWeight: FontWeight.w500),)),
+                  const Text(":   "),
+                  Expanded(flex: 3,child: Text(model[index].status,style: TextStyle(fontSize: 15.dw,fontWeight: FontWeight.w500),)),
+                ],
+              ),
+              SizedBox(height: 10.dh,),
+              Row(
+                children: [
+                  Expanded(child: Container(
+                    height: 70.dh,
+                    decoration: BoxDecoration(
+                        color: AppColors.grey.shade200,
+                        borderRadius: BorderRadius.circular(5.dw)
+                    ),
+                    child: Image.network(model[index].image1Path,
+                        errorBuilder: (BuildContext context,
+                            Object exception,
+                            StackTrace? stackTrace) {
+                          return Image.asset(
+                            "assets/images/no_image.png",
+                            fit: BoxFit.fill,
+                          );
+                        }),
+                  )),
+                  SizedBox(width: 10.dw,),
+                  Expanded(child: Container(
+                    height: 70.dh,
+                    decoration: BoxDecoration(
+                        color: AppColors.grey.shade200,
+                        borderRadius: BorderRadius.circular(5.dw)
+                    ),
+                    child: Image.network(model[index].image2Path,
+                        errorBuilder: (BuildContext context,
+                            Object exception,
+                            StackTrace? stackTrace) {
+                          return Image.asset(
+                            "assets/images/no_image.png",
+                            fit: BoxFit.fill,
+                          );
+                        }),
+                  ))
+                ],
+              )
+            ],
+          ),
+        )
+    );
+  }
+
 
   _buildBottomBar(){
     return Container(
@@ -129,7 +274,9 @@ class _ComplainProgressPageState extends State<ComplainProgressPage> {
     state.maybeWhen(
         success: (model, message){
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message!, style: const TextStyle(color: Colors.white),)));
-          Navigator.pop(context);
+        //  Navigator.pop(context);
+          complainProgressBloc.init(widget.complainId);
+          textController.clear();
         },
         failed: (model, message){
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
@@ -163,7 +310,7 @@ class _ComplainProgressPageState extends State<ComplainProgressPage> {
 
   _border(){
     return OutlineInputBorder(
-        borderSide:  BorderSide(color: AppColors.blue.shade100, width: 1.dw),
+        borderSide:  BorderSide(color: AppColors.blue, width: 1.dw),
         borderRadius: BorderRadius.circular(30.dw));
   }
 

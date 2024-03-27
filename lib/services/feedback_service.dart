@@ -8,6 +8,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:http/http.dart' as http;
 import 'package:minda_sales/model/complain_employee_list_model.dart';
 import 'package:minda_sales/model/complain_history_model.dart';
+import 'package:minda_sales/model/complain_progress_model.dart';
 import 'package:minda_sales/model/feedback_user_type_model.dart';
 
 import '../error/api_error.dart';
@@ -254,6 +255,26 @@ class FeedbackService{
     return null;
     // return const ApplyBiddingModel();
 
+  }
+
+  Future<List<ComplainProgressModel>> getComplainProgressData(String token,String complainId) async {
+    const url = '${root}order/complaindetailview';
+    final body = {
+      "token" : token,
+      "com_token" : complainId,
+    };
+    try {
+      final response = await http.post(Uri.parse(url), headers: headers,body: json.encode(body));
+
+      final responseBody = json.decode(response.body);
+      if (responseBody['status'] == true) {
+        final itemList = responseBody['data'] as List;
+        return itemList.map((e) => ComplainProgressModel.fromJson(e)).toList();
+      }
+    } catch (e) {
+      _handleError(e);
+    }
+    return [];
   }
 
   _handleError(var e) {

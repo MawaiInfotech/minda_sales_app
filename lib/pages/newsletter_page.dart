@@ -28,6 +28,7 @@ class _NewsletterPageState extends State<NewsletterPage> {
   late NewletterBloc newletterBloc;
 
   var token;
+
   @override
   void initState() {
     super.initState();

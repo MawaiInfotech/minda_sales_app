@@ -112,7 +112,7 @@ class _ComplainProgressPageState extends State<ComplainProgressPage> {
             padding:  EdgeInsets.all(2.dw),
             child: Image.asset("assets/images/circle.png",scale: 24.dw,),
           ),
-          Expanded(flex: 3,child: VerticalDivider(
+          Expanded(flex: 4,child: VerticalDivider(
             color: AppColors.red,
             thickness: 3.dw,
             width: 3.dw,

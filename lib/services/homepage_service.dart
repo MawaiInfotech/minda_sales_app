@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:minda_sales/model/catalogue_model.dart';
 import 'package:minda_sales/model/city_list_model.dart';
 import 'package:minda_sales/model/dashboard_model.dart';
+import 'package:minda_sales/model/event_model.dart';
 import 'package:minda_sales/model/holiday_model.dart';
 import 'package:minda_sales/model/network_details_model.dart';
 import 'package:minda_sales/model/newletter_model.dart';
@@ -237,6 +238,26 @@ class HomePageService {
       if (responseBody['status'] == true) {
         final itemList = responseBody['data'] as List;
         return itemList.map((e) => PopupMediaModel.fromJson(e)).toList();
+      }
+    } catch (e) {
+      _handleError(e);
+    }
+    return [];
+  }
+
+  Future<List<EventModel>> getEventList(String token, String date) async {
+    const url = '${root}dashboard/webinardetail';
+    final body = {
+      "token" : token,
+      "date" : date
+    };
+    // print(body);
+    try {
+      final response = await http.post(Uri.parse(url), headers: headers, body: json.encode(body));
+      final responseBody = json.decode(response.body);
+      if (responseBody['status'] == true) {
+        final itemList = responseBody['data'] as List;
+        return itemList.map((e) => EventModel.fromJson(e)).toList();
       }
     } catch (e) {
       _handleError(e);

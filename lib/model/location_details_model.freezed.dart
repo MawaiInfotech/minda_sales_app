@@ -22,6 +22,8 @@ LocationDetailsModel _$LocationDetailsModelFromJson(Map<String, dynamic> json) {
 mixin _$LocationDetailsModel {
   @JsonKey(name: "empcode")
   String get empCode => throw _privateConstructorUsedError;
+  @JsonKey(name: "empname")
+  String get empName => throw _privateConstructorUsedError;
   @JsonKey(name: "rawdata_app_id")
   int get appId => throw _privateConstructorUsedError;
   @JsonKey(name: "officepunch")
@@ -69,6 +71,7 @@ abstract class $LocationDetailsModelCopyWith<$Res> {
   @useResult
   $Res call(
       {@JsonKey(name: "empcode") String empCode,
+      @JsonKey(name: "empname") String empName,
       @JsonKey(name: "rawdata_app_id") int appId,
       @JsonKey(name: "officepunch") String officePunch,
       @JsonKey(name: "address") String address,
@@ -102,6 +105,7 @@ class _$LocationDetailsModelCopyWithImpl<$Res,
   @override
   $Res call({
     Object? empCode = null,
+    Object? empName = null,
     Object? appId = null,
     Object? officePunch = null,
     Object? address = null,
@@ -123,6 +127,10 @@ class _$LocationDetailsModelCopyWithImpl<$Res,
       empCode: null == empCode
           ? _value.empCode
           : empCode // ignore: cast_nullable_to_non_nullable
+              as String,
+      empName: null == empName
+          ? _value.empName
+          : empName // ignore: cast_nullable_to_non_nullable
               as String,
       appId: null == appId
           ? _value.appId
@@ -202,6 +210,7 @@ abstract class _$$LocationDetailsModelImplCopyWith<$Res>
   @useResult
   $Res call(
       {@JsonKey(name: "empcode") String empCode,
+      @JsonKey(name: "empname") String empName,
       @JsonKey(name: "rawdata_app_id") int appId,
       @JsonKey(name: "officepunch") String officePunch,
       @JsonKey(name: "address") String address,
@@ -232,6 +241,7 @@ class __$$LocationDetailsModelImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? empCode = null,
+    Object? empName = null,
     Object? appId = null,
     Object? officePunch = null,
     Object? address = null,
@@ -253,6 +263,10 @@ class __$$LocationDetailsModelImplCopyWithImpl<$Res>
       empCode: null == empCode
           ? _value.empCode
           : empCode // ignore: cast_nullable_to_non_nullable
+              as String,
+      empName: null == empName
+          ? _value.empName
+          : empName // ignore: cast_nullable_to_non_nullable
               as String,
       appId: null == appId
           ? _value.appId
@@ -327,6 +341,7 @@ class __$$LocationDetailsModelImplCopyWithImpl<$Res>
 class _$LocationDetailsModelImpl implements _LocationDetailsModel {
   const _$LocationDetailsModelImpl(
       {@JsonKey(name: "empcode") this.empCode = "",
+      @JsonKey(name: "empname") this.empName = "",
       @JsonKey(name: "rawdata_app_id") this.appId = 0,
       @JsonKey(name: "officepunch") this.officePunch = "",
       @JsonKey(name: "address") this.address = "",
@@ -350,6 +365,9 @@ class _$LocationDetailsModelImpl implements _LocationDetailsModel {
   @override
   @JsonKey(name: "empcode")
   final String empCode;
+  @override
+  @JsonKey(name: "empname")
+  final String empName;
   @override
   @JsonKey(name: "rawdata_app_id")
   final int appId;
@@ -401,7 +419,7 @@ class _$LocationDetailsModelImpl implements _LocationDetailsModel {
 
   @override
   String toString() {
-    return 'LocationDetailsModel(empCode: $empCode, appId: $appId, officePunch: $officePunch, address: $address, punchType: $punchType, cust_cd: $cust_cd, remark: $remark, purpose: $purpose, cust_name_ns: $cust_name_ns, remarkType: $remarkType, custType: $custType, custCity: $custCity, name: $name, dateFormatted: $dateFormatted, timeFormatted: $timeFormatted, imagePath: $imagePath, punchTypeMain: $punchTypeMain)';
+    return 'LocationDetailsModel(empCode: $empCode, empName: $empName, appId: $appId, officePunch: $officePunch, address: $address, punchType: $punchType, cust_cd: $cust_cd, remark: $remark, purpose: $purpose, cust_name_ns: $cust_name_ns, remarkType: $remarkType, custType: $custType, custCity: $custCity, name: $name, dateFormatted: $dateFormatted, timeFormatted: $timeFormatted, imagePath: $imagePath, punchTypeMain: $punchTypeMain)';
   }
 
   @override
@@ -410,6 +428,7 @@ class _$LocationDetailsModelImpl implements _LocationDetailsModel {
         (other.runtimeType == runtimeType &&
             other is _$LocationDetailsModelImpl &&
             (identical(other.empCode, empCode) || other.empCode == empCode) &&
+            (identical(other.empName, empName) || other.empName == empName) &&
             (identical(other.appId, appId) || other.appId == appId) &&
             (identical(other.officePunch, officePunch) ||
                 other.officePunch == officePunch) &&
@@ -443,6 +462,7 @@ class _$LocationDetailsModelImpl implements _LocationDetailsModel {
   int get hashCode => Object.hash(
       runtimeType,
       empCode,
+      empName,
       appId,
       officePunch,
       address,
@@ -479,6 +499,7 @@ class _$LocationDetailsModelImpl implements _LocationDetailsModel {
 abstract class _LocationDetailsModel implements LocationDetailsModel {
   const factory _LocationDetailsModel(
           {@JsonKey(name: "empcode") final String empCode,
+          @JsonKey(name: "empname") final String empName,
           @JsonKey(name: "rawdata_app_id") final int appId,
           @JsonKey(name: "officepunch") final String officePunch,
           @JsonKey(name: "address") final String address,
@@ -503,6 +524,9 @@ abstract class _LocationDetailsModel implements LocationDetailsModel {
   @override
   @JsonKey(name: "empcode")
   String get empCode;
+  @override
+  @JsonKey(name: "empname")
+  String get empName;
   @override
   @JsonKey(name: "rawdata_app_id")
   int get appId;

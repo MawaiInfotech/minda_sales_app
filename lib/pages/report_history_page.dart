@@ -32,7 +32,7 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
   TextEditingController startDateInput = TextEditingController();
   TextEditingController endDateInput = TextEditingController();
 
-  ValueNotifier<String> user = ValueNotifier("Select User");
+  ValueNotifier<String> user = ValueNotifier("Select Customer");
   ValueNotifier<String> custCode = ValueNotifier("");
   ValueNotifier<String> remarkType = ValueNotifier("ALL");
 
@@ -170,13 +170,19 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
           ),
           child: ValueListenableBuilder<String>(
             valueListenable: user,
-            builder: (context, value, child) => Text(
-              user.value,
-              style: TextStyle(
-                  color: (user.value ==
-                      "Select User")
-                      ? AppColors.grey
-                      : AppColors.black),
+            builder: (context, value, child) => Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  user.value,
+                  style: TextStyle(
+                      color: (user.value ==
+                          "Select Customer")
+                          ? AppColors.grey
+                          : AppColors.black),
+                ),
+                const Icon(Icons.arrow_drop_down)
+              ],
             ),
           ),
         ),

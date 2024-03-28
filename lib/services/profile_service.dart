@@ -7,6 +7,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:http/http.dart' as http;
 import 'package:minda_sales/model/customer_category_model.dart';
 import 'package:minda_sales/model/profile_model.dart';
+import 'package:minda_sales/model/route_details_model.dart';
 import '../error/api_error.dart';
 import 'constant.dart';
 
@@ -120,6 +121,49 @@ class ProfileService{
       _handleError(e);
     }
     return [];
+  }
+
+  Future<List<RouteDetailsModel>> getRouteDetails(String token, String userId) async {
+    const url = '${root}dashboard/emprplandetail';
+    final body = {
+      "token" : token,
+      "user_id" : userId
+    };
+    // print(body);
+    try {
+      final response = await http.post(Uri.parse(url), headers: headers, body: json.encode(body));
+      final responseBody = json.decode(response.body);
+      if (responseBody['status'] == true) {
+        final itemList = responseBody['data'] as List;
+        return itemList.map((e) => RouteDetailsModel.fromJson(e)).toList();
+      }
+    } catch (e) {
+      _handleError(e);
+    }
+    return [];
+  }
+
+  Future<String?> approveRoute(String token, String routeId )async{
+    const url = "${root}dashboard/emprplanapp";
+    final body = {
+      "token" : token,
+      "route_id" : routeId
+    };
+    final response = await http.post(Uri.parse(url),body: json.encode(body), headers: headers);
+    try{
+      final responseBody = json.decode(response.body);
+      if(responseBody["status"] == true){
+
+        return responseBody["message"];
+      }else{
+        throw ApiError.fromResponse(responseBody["message"]);
+      }
+    }catch(e){
+      _handleError(e);
+    }
+    return null;
+    // return const ApplyBiddingModel();
+
   }
 
   _handleError(var e) {

@@ -29,16 +29,12 @@ class _LocationDetailsPageState extends State<LocationDetailsPage> {
 
   late LocationDetailsBloc locationDetailsBloc;
 
-  var empCode;
-  var empName;
-
   @override
   void initState() {
     super.initState();
     locationService = Provider.of<LocationService>(context, listen: false);
     loginService = Provider.of<LoginService>(context, listen: false);
-    empCode = loginService.getCurrentUser?.userId;
-    empName = loginService.getCurrentUser?.userName;
+
     locationDetailsBloc = LocationDetailsBloc(locationService, loginService);
     locationDetailsBloc.init("", "");
   }
@@ -250,7 +246,7 @@ class _LocationDetailsPageState extends State<LocationDetailsPage> {
                 mainAxisAlignment: MainAxisAlignment.start,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  _buildCardRow("By Emp", empCode + " - " + empName),
+                  _buildCardRow("By Emp", "${model[index].empCode} - ${model[index].empName}"),
                   _buildCardRow("Customer", model[index].name.isEmpty ? model[index].cust_name_ns : model[index].name),
                   _buildCardRow("Cust. Type", model[index].custType),
                   _buildCardRow("Remark", model[index].remark),

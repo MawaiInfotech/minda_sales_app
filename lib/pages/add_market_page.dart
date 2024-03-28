@@ -6,6 +6,7 @@ import 'package:minda_sales/services/profile_service.dart';
 import 'package:minda_sales/widgets/app_top_bar.dart';
 import 'package:provider/provider.dart';
 
+import '../routes/app_routes.dart';
 import '../themes/app_colors.dart';
 import '../utils/screen_size_config.dart';
 
@@ -40,6 +41,7 @@ class _AddMarketPageState extends State<AddMarketPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar:  AppTopBar("Add Market/Route"),
+      bottomNavigationBar: _buildBottomRowButton(),
       body: Padding(
         padding:  EdgeInsets.all(20.0.dw),
         child: Column(
@@ -242,4 +244,29 @@ class _AddMarketPageState extends State<AddMarketPage> {
 
         });
   }
+
+  _buildBottomRowButton(){
+    return Padding(
+      padding:  EdgeInsets.all(10.dw),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Expanded(
+              child: ElevatedButton(onPressed: () {
+                Navigator.pushNamed(context, AppRoutes.routeDetailsPage);
+              },
+              child:  Text("My Route Details",style: TextStyle(fontSize: 12.dw)),),
+          ),
+          SizedBox(width: 10.dw,),
+          Expanded(
+            child: ElevatedButton(onPressed: () {
+              Navigator.pushNamed(context, AppRoutes.empRouteDetailsPage);
+            },
+              child: Text("Employee Route Details",style: TextStyle(fontSize: 12.dw),),),
+          )
+        ],
+      ),
+    );
+  }
+
 }

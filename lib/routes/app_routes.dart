@@ -8,6 +8,7 @@ import 'package:minda_sales/pages/complain_page.dart';
 import 'package:minda_sales/pages/contactus_page.dart';
 import 'package:minda_sales/pages/disclaimer_page.dart';
 import 'package:minda_sales/pages/edit_order_page.dart';
+import 'package:minda_sales/pages/emp_route_details_page.dart';
 import 'package:minda_sales/pages/employee_report_page.dart';
 import 'package:minda_sales/pages/event_page.dart';
 import 'package:minda_sales/pages/feedback_page.dart';
@@ -26,6 +27,7 @@ import 'package:minda_sales/pages/privacy_policy_page.dart';
 import 'package:minda_sales/pages/product_page.dart';
 import 'package:minda_sales/pages/profile_page.dart';
 import 'package:minda_sales/pages/report_history_page.dart';
+import 'package:minda_sales/pages/route_details.dart';
 import 'package:minda_sales/pages/sign_up_page.dart';
 import 'package:minda_sales/pages/video_play_page.dart';
 import 'package:minda_sales/pages/wishlist_page.dart';
@@ -62,6 +64,8 @@ class AppRoutes {
   static const mindaNetworkPage = '/mindaNetworkPage';
   static const wishlistPage = '/wishlistPage';
   static const eventPage = '/eventPage';
+  static const routeDetailsPage = '/routeDetailsPage';
+  static const empRouteDetailsPage = '/empRouteDetailsPage';
 
   static Map<String, Widget Function(BuildContext)> getRoutes(BuildContext _) {
     return <String, Widget Function(BuildContext)>{
@@ -91,7 +95,8 @@ class AppRoutes {
       mindaNetworkPage: (_) => const MindaNetworkPage(),
       wishlistPage: (_) => const WishlistPage(),
       eventPage: (_) => const EventPage(),
-
+      routeDetailsPage: (_) => const RouteDetailsPage(),
+      empRouteDetailsPage: (_) => const EmpRouteDetailsPage(),
     };
   }
 }

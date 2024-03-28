@@ -146,7 +146,9 @@ class _EventPageState extends State<EventPage> {
                                     tapTargetSize: MaterialTapTargetSize.shrinkWrap
                                   ),
                                     onPressed: () {  },
-                                child: Text("+ click to join",style: TextStyle(fontSize: 15.dw,color: AppColors.blue,),)),
+                                child: Text("+ click to join",style: TextStyle(fontSize: 15.dw,color: AppColors.blue,),
+                                ),
+                                ),
                               ],
                             ),
                           ),

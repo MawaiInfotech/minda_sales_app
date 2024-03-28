@@ -10,6 +10,7 @@ _$LocationDetailsModelImpl _$$LocationDetailsModelImplFromJson(
         Map<String, dynamic> json) =>
     _$LocationDetailsModelImpl(
       empCode: json['empcode'] as String? ?? "",
+      empName: json['empname'] as String? ?? "",
       appId: json['rawdata_app_id'] as int? ?? 0,
       officePunch: json['officepunch'] as String? ?? "",
       address: json['address'] as String? ?? "",
@@ -32,6 +33,7 @@ Map<String, dynamic> _$$LocationDetailsModelImplToJson(
         _$LocationDetailsModelImpl instance) =>
     <String, dynamic>{
       'empcode': instance.empCode,
+      'empname': instance.empName,
       'rawdata_app_id': instance.appId,
       'officepunch': instance.officePunch,
       'address': instance.address,

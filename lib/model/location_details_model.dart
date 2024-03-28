@@ -7,6 +7,7 @@ part 'location_details_model.freezed.dart';
 class LocationDetailsModel with _$LocationDetailsModel{
   const factory LocationDetailsModel({
     @JsonKey(name: "empcode") @Default("") String empCode,
+    @JsonKey(name: "empname") @Default("") String empName,
     @JsonKey(name: "rawdata_app_id") @Default(0) int appId,
     @JsonKey(name: "officepunch") @Default("") String officePunch,
     @JsonKey(name: "address") @Default("") String address,

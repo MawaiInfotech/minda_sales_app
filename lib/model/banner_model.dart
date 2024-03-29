@@ -6,6 +6,7 @@ part 'banner_model.freezed.dart';
 @freezed
 class BannerModel with _$BannerModel{
   const factory BannerModel({
+    @JsonKey(name: "part_no") @Default("") String part_no,
     @JsonKey(name: "image_path") @Default("") String imagePath,
   }) = _BannerModel;
 

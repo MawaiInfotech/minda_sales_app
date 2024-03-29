@@ -903,8 +903,6 @@ class _ComplainPageState extends State<ComplainPage> {
 
   Widget _buildDialogContent(ComplainTermsModel model) {
     return AlertDialog(
-     // titlePadding:  EdgeInsets.all(0.dw),
-     // contentPadding: EdgeInsets.all(0.dw),
       insetPadding: EdgeInsets.all(20.dw),
       title: const Text("Terms & Conditions"),
       content:Text(model.data,style:  TextStyle(color: AppColors.black,fontSize: 15.dw),),

@@ -20,6 +20,8 @@ BannerModel _$BannerModelFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$BannerModel {
+  @JsonKey(name: "part_no")
+  String get part_no => throw _privateConstructorUsedError;
   @JsonKey(name: "image_path")
   String get imagePath => throw _privateConstructorUsedError;
 
@@ -35,7 +37,9 @@ abstract class $BannerModelCopyWith<$Res> {
           BannerModel value, $Res Function(BannerModel) then) =
       _$BannerModelCopyWithImpl<$Res, BannerModel>;
   @useResult
-  $Res call({@JsonKey(name: "image_path") String imagePath});
+  $Res call(
+      {@JsonKey(name: "part_no") String part_no,
+      @JsonKey(name: "image_path") String imagePath});
 }
 
 /// @nodoc
@@ -51,9 +55,14 @@ class _$BannerModelCopyWithImpl<$Res, $Val extends BannerModel>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
+    Object? part_no = null,
     Object? imagePath = null,
   }) {
     return _then(_value.copyWith(
+      part_no: null == part_no
+          ? _value.part_no
+          : part_no // ignore: cast_nullable_to_non_nullable
+              as String,
       imagePath: null == imagePath
           ? _value.imagePath
           : imagePath // ignore: cast_nullable_to_non_nullable
@@ -70,7 +79,9 @@ abstract class _$$BannerModelImplCopyWith<$Res>
       __$$BannerModelImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({@JsonKey(name: "image_path") String imagePath});
+  $Res call(
+      {@JsonKey(name: "part_no") String part_no,
+      @JsonKey(name: "image_path") String imagePath});
 }
 
 /// @nodoc
@@ -84,9 +95,14 @@ class __$$BannerModelImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
+    Object? part_no = null,
     Object? imagePath = null,
   }) {
     return _then(_$BannerModelImpl(
+      part_no: null == part_no
+          ? _value.part_no
+          : part_no // ignore: cast_nullable_to_non_nullable
+              as String,
       imagePath: null == imagePath
           ? _value.imagePath
           : imagePath // ignore: cast_nullable_to_non_nullable
@@ -98,18 +114,23 @@ class __$$BannerModelImplCopyWithImpl<$Res>
 /// @nodoc
 @JsonSerializable()
 class _$BannerModelImpl implements _BannerModel {
-  const _$BannerModelImpl({@JsonKey(name: "image_path") this.imagePath = ""});
+  const _$BannerModelImpl(
+      {@JsonKey(name: "part_no") this.part_no = "",
+      @JsonKey(name: "image_path") this.imagePath = ""});
 
   factory _$BannerModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$BannerModelImplFromJson(json);
 
+  @override
+  @JsonKey(name: "part_no")
+  final String part_no;
   @override
   @JsonKey(name: "image_path")
   final String imagePath;
 
   @override
   String toString() {
-    return 'BannerModel(imagePath: $imagePath)';
+    return 'BannerModel(part_no: $part_no, imagePath: $imagePath)';
   }
 
   @override
@@ -117,13 +138,14 @@ class _$BannerModelImpl implements _BannerModel {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$BannerModelImpl &&
+            (identical(other.part_no, part_no) || other.part_no == part_no) &&
             (identical(other.imagePath, imagePath) ||
                 other.imagePath == imagePath));
   }
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode => Object.hash(runtimeType, imagePath);
+  int get hashCode => Object.hash(runtimeType, part_no, imagePath);
 
   @JsonKey(ignore: true)
   @override
@@ -141,12 +163,15 @@ class _$BannerModelImpl implements _BannerModel {
 
 abstract class _BannerModel implements BannerModel {
   const factory _BannerModel(
-          {@JsonKey(name: "image_path") final String imagePath}) =
-      _$BannerModelImpl;
+      {@JsonKey(name: "part_no") final String part_no,
+      @JsonKey(name: "image_path") final String imagePath}) = _$BannerModelImpl;
 
   factory _BannerModel.fromJson(Map<String, dynamic> json) =
       _$BannerModelImpl.fromJson;
 
+  @override
+  @JsonKey(name: "part_no")
+  String get part_no;
   @override
   @JsonKey(name: "image_path")
   String get imagePath;

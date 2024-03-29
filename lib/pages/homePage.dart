@@ -8,6 +8,7 @@ import 'package:minda_sales/model/dashboard_model.dart';
 import 'package:minda_sales/model/home_data_model.dart';
 import 'package:minda_sales/model/outstanding_model.dart';
 import 'package:minda_sales/model/video_banner_model.dart';
+import 'package:minda_sales/pages/popup_details_page.dart';
 import 'package:minda_sales/pages/video_play_page.dart';
 import 'package:minda_sales/services/homepage_service.dart';
 import 'package:minda_sales/services/login_service.dart';
@@ -108,26 +109,34 @@ class _HomePageState extends State<HomePage> {
             }),
         itemCount: banner.length,
         itemBuilder: (BuildContext context, int index, int realIndex) {
-          return Container(
-            margin: EdgeInsets.all(10.dw),
-            decoration:BoxDecoration(
-                borderRadius: BorderRadius.circular(10.dw),
-                color: Colors.red
-                ),
-            child: Card(
-              margin: EdgeInsets.all(1.5.dw),
-              elevation: 2.dw,
-              shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10.dw)),
-              child: Padding(
-                padding: EdgeInsets.all(5.0.dw),
-                child: ClipRRect(
+          return InkWell(
+            onTap: (){
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) =>  PopupDetailsPage(partNo: banner[index].part_no)),
+              );
+            },
+            child: Container(
+              margin: EdgeInsets.all(10.dw),
+              decoration:BoxDecoration(
                   borderRadius: BorderRadius.circular(10.dw),
-                  child: Image.network(
-                    banner[index].imagePath,
-                    scale: 5.dw,
-                    fit: BoxFit.fill,
-                    width: double.infinity,
+                  color: Colors.red
+                  ),
+              child: Card(
+                margin: EdgeInsets.all(1.5.dw),
+                elevation: 2.dw,
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10.dw)),
+                child: Padding(
+                  padding: EdgeInsets.all(5.0.dw),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(10.dw),
+                    child: Image.network(
+                      banner[index].imagePath,
+                      scale: 5.dw,
+                      fit: BoxFit.fill,
+                      width: double.infinity,
+                    ),
                   ),
                 ),
               ),

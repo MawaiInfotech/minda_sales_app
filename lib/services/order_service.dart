@@ -8,6 +8,7 @@ import 'package:http/http.dart' as http;
 import 'package:minda_sales/model/cart_address_model.dart';
 import 'package:minda_sales/model/order_details_model.dart';
 import 'package:minda_sales/model/order_history_model.dart';
+import 'package:minda_sales/model/pending_order_pdf_model.dart';
 import 'package:minda_sales/model/pending_qty_model.dart';
 
 import '../error/api_error.dart';
@@ -141,6 +142,28 @@ class OrderService{
       _handleError(e);
     }
     return [];
+  }
+
+  Future<PendingOrderPdfModel?> getPendingOrderPdf(String token, String userId, String custCode)async{
+    const url = "${root}order/pendorderpdf";
+    final body = {
+      "token" : token,
+      "user_id" : userId,
+      "cust_cd" : custCode
+    };
+    final response = await http.post(Uri.parse(url), body: json.encode(body), headers: headers);
+    try{
+      final responseBody = json.decode(response.body);
+      if(responseBody["status"] == true){
+        return PendingOrderPdfModel.fromJson(responseBody);
+      }else{
+        throw ApiError.fromResponse(responseBody["message"]);
+      }
+    }catch(e){
+      _handleError(e);
+    }
+    return const PendingOrderPdfModel();
+
   }
 
   _handleError(var e) {

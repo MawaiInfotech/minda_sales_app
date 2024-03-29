@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:minda_sales/bloc/route_details_bloc.dart';
+import 'package:minda_sales/pages/edit_route_page.dart';
 import 'package:minda_sales/services/profile_service.dart';
 import 'package:minda_sales/utils/screen_size_config.dart';
 import 'package:minda_sales/widgets/app_top_bar.dart';
@@ -127,7 +128,13 @@ class _RouteDetailsPageState extends State<RouteDetailsPage> {
                 ],
               ),
             ),
-            model[index].editStatus == "N" ? TextButton(onPressed: (){}, child: Row(
+            model[index].editStatus == "N" ? TextButton(onPressed: () async {
+             final shouldInit = await Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                      builder: (context) => EditRoutePage(model[index].id.toString(),model[index].fromDate,model[index].toDate,model[index].route))) as bool;
+             if(shouldInit != null && shouldInit) routeDetailsBloc.init(userId);
+             }, child: Row(
               children: [
                 Icon(Icons.edit,size: 20.dw,),
                 const Text(" Edit"),

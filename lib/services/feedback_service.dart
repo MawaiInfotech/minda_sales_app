@@ -281,10 +281,8 @@ class FeedbackService{
   Future<ComplainTermsModel?> getComplainTerms()async{
     const url = "${root}order/complaindescr";
     final response = await http.get(Uri.parse(url), headers: headers);
-   // print(response);
     try{
       final responseBody = json.decode(response.body);
-   //   print(responseBody);
       if(responseBody["status"] == true){
         return ComplainTermsModel.fromJson(responseBody);
       }else{

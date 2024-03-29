@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:minda_sales/bloc/pending_order_pdf_bloc.dart';
 import 'package:minda_sales/bloc/pending_qty_bloc.dart';
+import 'package:minda_sales/model/pending_order_pdf_model.dart';
 import 'package:minda_sales/model/pending_qty_model.dart';
 import 'package:minda_sales/services/order_service.dart';
 import 'package:minda_sales/services/product_service.dart';
+import 'package:minda_sales/state/pending_order_pdf_state.dart';
 import 'package:minda_sales/state/pending_qty_state.dart';
 import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../bloc/employee_list_bloc.dart';
 import '../model/employee_list_model.dart';
@@ -34,6 +38,8 @@ class _PendingOrderPageState extends State<PendingOrderPage> {
 
   late PendingQtyBloc pendingQtyBloc;
 
+  late PendingOrderPdfBloc pendingOrderPdfBloc;
+
   var token;
   var userId;
   var userType;
@@ -52,11 +58,14 @@ class _PendingOrderPageState extends State<PendingOrderPage> {
      employeeListBloc.init(token, userId);
      pendingQtyBloc = PendingQtyBloc(orderService, loginService);
      pendingQtyBloc.init(custCode.value);
+     pendingOrderPdfBloc = PendingOrderPdfBloc(orderService, loginService);
+     pendingOrderPdfBloc.init(userType == "E" ?custCode.value : userId);
   }
 
   @override
   Widget build(BuildContext context) {
     return  Scaffold(
+      floatingActionButton: _buildFloatingButtonBody(),
       body: _buildPendingQtyBody()
     );
   }
@@ -186,10 +195,8 @@ class _PendingOrderPageState extends State<PendingOrderPage> {
         context: context,
         builder: (context) {
           return AlertDialog(
-            // actionsPadding: EdgeInsets.all(5.dw),
             shape: const RoundedRectangleBorder(
                 borderRadius: BorderRadius.all(Radius.circular(10))),
-            // contentPadding: EdgeInsets.all(10.dw),
             title: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -360,6 +367,38 @@ class _PendingOrderPageState extends State<PendingOrderPage> {
           },
         ),
       ),
+    );
+  }
+  _buildFloatingButtonBody(){
+    return BlocConsumer<PendingOrderPdfBloc, PendingOrderPdfState>(
+      bloc: pendingOrderPdfBloc,
+      listener: (_, state) {},
+      builder: (_, state) {
+        return state.when(
+            loading: _buildFloatingButtonLoading,
+            content: _buildFloatingButtonContent,
+            success: _buildFloatingButtonContent,
+            failed: (form, __) => _buildFloatingButtonContent(form));
+      },
+    );
+  }
+
+  Widget _buildFloatingButtonLoading(PendingOrderPdfModel model) {
+    return const Center();
+  }
+
+  Widget _buildFloatingButtonContent(PendingOrderPdfModel model) {
+    return FloatingActionButton(
+      onPressed: () async{
+        final url = model.pdf_path;
+        if (await canLaunchUrl(Uri.parse(url))) {
+        await launch(url);
+        } else {
+        throw 'Could not launch : $url';
+        }
+      },
+      backgroundColor: AppColors.red.shade200,
+      child: Image.asset("assets/images/download_pdf.png",scale: 18.dw,),
     );
   }
 

@@ -5,6 +5,7 @@ import 'dart:io';
 import 'dart:io' as Io;
 import 'package:flutter/cupertino.dart';
 import 'package:http/http.dart' as http;
+import 'package:minda_sales/model/contact_model.dart';
 import 'package:minda_sales/model/customer_category_model.dart';
 import 'package:minda_sales/model/profile_model.dart';
 import 'package:minda_sales/model/route_details_model.dart';
@@ -107,6 +108,32 @@ class ProfileService{
 
   }
 
+  Future<String?> editMarketRoute(String token, String routeId,  String route, String fromDate,String toDate, )async{
+    const url = "${root}dashboard/editemproutepln";
+    final body = {
+      "token" : token,
+      "route_id" : routeId,
+      "route" : route,
+      "fr_date" : fromDate,
+      "to_date" : toDate
+    };
+    final response = await http.post(Uri.parse(url),body: json.encode(body), headers: headers);
+    try{
+      final responseBody = json.decode(response.body);
+      if(responseBody["status"] == true){
+
+        return responseBody["message"];
+      }else{
+        throw ApiError.fromResponse(responseBody["message"]);
+      }
+    }catch(e){
+      _handleError(e);
+    }
+    return null;
+    // return const ApplyBiddingModel();
+
+  }
+
   Future<List<CustomerCategoryModel>> getCustomerCategory() async {
     const url = '${root}custcategory';
     try {
@@ -163,6 +190,23 @@ class ProfileService{
     }
     return null;
     // return const ApplyBiddingModel();
+
+  }
+
+  Future<ContactModel?> getContactData()async{
+    const url = "${root}dashboard/contactdetail";
+    final response = await http.get(Uri.parse(url), headers: headers);
+    try{
+      final responseBody = json.decode(response.body);
+      if(responseBody["status"] == true){
+        return ContactModel.fromJson(responseBody);
+      }else{
+        throw ApiError.fromResponse(responseBody["message"]);
+      }
+    }catch(e){
+      _handleError(e);
+    }
+    return const ContactModel();
 
   }
 

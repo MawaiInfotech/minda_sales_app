@@ -9,6 +9,7 @@ import 'package:http/http.dart' as http;
 import 'package:minda_sales/model/complain_employee_list_model.dart';
 import 'package:minda_sales/model/complain_history_model.dart';
 import 'package:minda_sales/model/complain_progress_model.dart';
+import 'package:minda_sales/model/complain_terms_model.dart';
 import 'package:minda_sales/model/feedback_user_type_model.dart';
 
 import '../error/api_error.dart';
@@ -275,6 +276,25 @@ class FeedbackService{
       _handleError(e);
     }
     return [];
+  }
+
+  Future<ComplainTermsModel?> getComplainTerms()async{
+    const url = "${root}order/complaindescr";
+    final response = await http.get(Uri.parse(url), headers: headers);
+   // print(response);
+    try{
+      final responseBody = json.decode(response.body);
+   //   print(responseBody);
+      if(responseBody["status"] == true){
+        return ComplainTermsModel.fromJson(responseBody);
+      }else{
+        throw ApiError.fromResponse(responseBody["message"]);
+      }
+    }catch(e){
+      _handleError(e);
+    }
+    return const ComplainTermsModel();
+
   }
 
   _handleError(var e) {

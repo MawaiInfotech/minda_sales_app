@@ -5,12 +5,15 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:minda_sales/bloc/complain_terms_bloc.dart';
 import 'package:minda_sales/bloc/feedback_user_type_bloc.dart';
 import 'package:minda_sales/bloc/submit_complain_bloc.dart';
+import 'package:minda_sales/model/complain_terms_model.dart';
 import 'package:minda_sales/model/feedback_user_type_model.dart';
 import 'package:minda_sales/services/feedback_service.dart';
 import 'package:minda_sales/services/locartion_service.dart';
 import 'package:minda_sales/services/login_service.dart';
+import 'package:minda_sales/state/complain_terms_state.dart';
 import 'package:minda_sales/state/feedback_user_type_state.dart';
 import 'package:minda_sales/state/submit_complain_state.dart';
 import 'package:minda_sales/widgets/app_top_bar.dart';
@@ -64,6 +67,8 @@ class _ComplainPageState extends State<ComplainPage> {
 
   late SubmitComplainBloc submitComplainBloc;
 
+  late ComplainTermsBloc complainTermsBloc;
+
   var userType;
   var userId;
 
@@ -80,6 +85,9 @@ class _ComplainPageState extends State<ComplainPage> {
     feedbackUserTypeBloc.init();
     feedbackUserListBloc = FeedbackUserListBloc(feedbackService, loginService);
     submitComplainBloc = SubmitComplainBloc(feedbackService, loginService);
+    complainTermsBloc = ComplainTermsBloc(feedbackService);
+    complainTermsBloc.init();
+    _showDialog();
   }
 
   void clear(){
@@ -864,9 +872,51 @@ class _ComplainPageState extends State<ComplainPage> {
             );
           });
         });
-
-
   }
+
+
+  _showDialog() async{
+    await Future.delayed(const Duration(milliseconds: 50));
+    return showDialog(
+      context: context,
+      builder: (ctx) => _buildDialogBody(),
+    );
+  }
+
+  _buildDialogBody(){
+    return BlocConsumer<ComplainTermsBloc, ComplainTermsState>(
+      bloc: complainTermsBloc,
+      listener: (_, state) {},
+      builder: (_, state) {
+        return state.when(
+            loading: _buildDialogLoading,
+            content: _buildDialogContent,
+            success: _buildDialogContent,
+            failed: (form, __) => _buildDialogContent(form));
+      },
+    );
+  }
+
+  Widget _buildDialogLoading(ComplainTermsModel model) {
+    return const Center(child: CircularProgressIndicator());
+  }
+
+  Widget _buildDialogContent(ComplainTermsModel model) {
+    return AlertDialog(
+     // titlePadding:  EdgeInsets.all(0.dw),
+     // contentPadding: EdgeInsets.all(0.dw),
+      insetPadding: EdgeInsets.all(20.dw),
+      title: const Text("Terms & Conditions"),
+      content:Text(model.data,style:  TextStyle(color: AppColors.black,fontSize: 15.dw),),
+      actions: [
+        TextButton(onPressed: (){
+          Navigator.pop(context);
+          }, child: const Text("ok"))
+      ],
+    );
+  }
+
+
 }
 
 class SearchableEmployeeListNotifier extends ValueNotifier<List<EmployeeListModel>> {

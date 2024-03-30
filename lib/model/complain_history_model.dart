@@ -6,6 +6,7 @@ part 'complain_history_model.freezed.dart';
 @freezed
 class ComplainHistoryModel with _$ComplainHistoryModel{
   const factory ComplainHistoryModel({
+    @JsonKey(name: "type") @Default("") String type,
     @JsonKey(name: "token") @Default("") String token,
     @JsonKey(name: "cust_code") @Default("") String customerCode,
     @JsonKey(name: "name") @Default("") String name,
@@ -17,6 +18,9 @@ class ComplainHistoryModel with _$ComplainHistoryModel{
     @JsonKey(name: "image2") @Default("") String image2,
     @JsonKey(name: "image3") @Default("") String image3,
     @JsonKey(name: "image4") @Default("") String image4,
+    @JsonKey(name: "mobile") @Default("") String mobile,
+    @JsonKey(name: "address") @Default("") String address,
+    @JsonKey(name: "pincode") @Default("") String pinCode,
 
   }) = _ComplainHistoryModel;
 

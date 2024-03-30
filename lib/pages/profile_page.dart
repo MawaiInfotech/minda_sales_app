@@ -102,13 +102,13 @@ class _ProfilePageState extends State<ProfilePage> {
     return Scaffold(
       backgroundColor: AppColors.white,
       appBar:  AppBar(
-        backgroundColor: AppColors.lightGrey,
+        backgroundColor: AppColors.red,
         automaticallyImplyLeading: true,
-        iconTheme: const IconThemeData(color: AppColors.black),
+        iconTheme: const IconThemeData(color: AppColors.white),
       //  centerTitle: true,
         elevation: 0.dw,
-       // toolbarHeight: 80.dw,
-        title: Text("Profile",style: TextStyle(color: AppColors.black, fontSize: 18.dw),),
+        toolbarHeight: 60.dw,
+        title: Text("Profile",style: TextStyle(color: AppColors.white, fontSize: 18.dw),),
         actions: [
 
          userType == "E" ? InkWell
@@ -116,7 +116,7 @@ class _ProfilePageState extends State<ProfilePage> {
             onTap: (){
               Navigator.pushNamed(context, AppRoutes.newEnrollmentPage);
             },
-              child: Image.asset("assets/images/add_user.png",height: 30.dw,width:30,)
+              child: const Icon(Icons.person_add,color: Colors.white,)
           ) : const SizedBox(),
           SizedBox(width: 10.dw,)
         ],
@@ -175,15 +175,15 @@ class _ProfilePageState extends State<ProfilePage> {
         margin: EdgeInsets.only(top: 50.dw),
         height: 120.dw,
         width: 120.dw,
-        padding: EdgeInsets.all(2.dw),
+        padding: EdgeInsets.all(1.dw),
         decoration: BoxDecoration(
             shape: BoxShape.circle,
             gradient: LinearGradient(
                 begin: Alignment.centerLeft,
                 end: Alignment.centerRight,
                 colors: [
-                  AppColors.orangeShade100,
-                  AppColors.lightBlue,
+                  AppColors.red,
+                  AppColors.red,
                 ])
         ),
         child: model.img.isNotEmpty ? Container(

@@ -43,6 +43,7 @@ class _OrderHistoryPageState extends State<OrderHistoryPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppColors.grey.shade200,
       body: _buildBody()
     );
   }
@@ -67,41 +68,10 @@ class _OrderHistoryPageState extends State<OrderHistoryPage> {
 
   Widget _buildContent(List<OrderHistoryModel> model) {
     return SingleChildScrollView(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.start,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          _buildHeadingText("Order History"),
-          _buildCard(model),
-        ],
-      ),
+      child: _buildCard(model),
     );
   }
 
-  _buildHeadingText(String title){
-    return Padding(
-      padding: EdgeInsets.symmetric(vertical: 8.dw,),
-      child: Container(
-        width: ScreenSizeConfig.getFullWidth,
-        decoration:BoxDecoration(
-            gradient: LinearGradient(
-            begin: Alignment.bottomLeft,
-            end: Alignment.topRight,
-            colors: [
-              AppColors.blue,
-              AppColors.orangeShade300
-            ],
-            ),
-        ),
-        child: Padding(
-          padding: EdgeInsets.all(8.0.dw),
-          child: Text(title,
-            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20.dw),
-          ),
-        ),
-      ),
-    );
-  }
 
   _buildCard(List<OrderHistoryModel> model){
     return ListView.builder(
@@ -110,22 +80,16 @@ class _OrderHistoryPageState extends State<OrderHistoryPage> {
       physics: const ScrollPhysics(),
       itemBuilder: (BuildContext context, int index) {
         return Padding(
-          padding: EdgeInsets.symmetric(vertical: 10.dw, horizontal: 10.dw),
+          padding: EdgeInsets.only(left: 10.dw, right: 10.dw,top: 10.dw),
           child: Container(
             decoration:BoxDecoration(
               borderRadius: BorderRadius.circular(5.dw),
-                gradient: LinearGradient(
-                begin: Alignment.bottomLeft,
-                end: Alignment.topRight,
-                colors: [
-                  AppColors.blue,
-                  AppColors.orangeShade300
-                ],
-                ),
+              color: Colors.blue
+              // color: AppColors.red
             ),
             child: Card(
-              margin: EdgeInsets.all(1.5.dw),
-              color: AppColors.grey.shade200,
+              margin: EdgeInsets.all(1.dw),
+              color: AppColors.white,
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.start,
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -173,14 +137,14 @@ class _OrderHistoryPageState extends State<OrderHistoryPage> {
 
   _buildText(String title, Color color) {
     return Padding(
-      padding: EdgeInsets.all(5.0.dw),
+      padding: EdgeInsets.symmetric(horizontal: 5.0.dw,vertical: 3.dh),
       child: Text(
         title,
         maxLines: 4,
         overflow: TextOverflow.ellipsis,
         style: TextStyle(
-            fontSize: 14.dw,
-            fontWeight: FontWeight.w600,
+            fontSize: 13.dw,
+            fontWeight: FontWeight.w500,
             color: color
         ),
       ),
@@ -189,7 +153,7 @@ class _OrderHistoryPageState extends State<OrderHistoryPage> {
 
   _buildHeading(String heading) {
     return SizedBox(
-      width: 150.dw,
+      width: 120.dw,
       child: _buildText(heading, AppColors.black),
     );
   }

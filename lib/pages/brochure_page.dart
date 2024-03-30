@@ -103,7 +103,7 @@ class _BrochurePageState extends State<BrochurePage> {
                     style: ElevatedButton.styleFrom(
                         padding: EdgeInsets.zero,
                         minimumSize: Size.zero,
-                        backgroundColor: AppColors.red.shade600,
+                        backgroundColor: AppColors.red,
                         fixedSize: Size(40.dw, 40.dh)),
                     onPressed: () async  {
                       final url = model[index].image_path;

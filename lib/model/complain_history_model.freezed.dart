@@ -20,6 +20,8 @@ ComplainHistoryModel _$ComplainHistoryModelFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$ComplainHistoryModel {
+  @JsonKey(name: "type")
+  String get type => throw _privateConstructorUsedError;
   @JsonKey(name: "token")
   String get token => throw _privateConstructorUsedError;
   @JsonKey(name: "cust_code")
@@ -42,6 +44,12 @@ mixin _$ComplainHistoryModel {
   String get image3 => throw _privateConstructorUsedError;
   @JsonKey(name: "image4")
   String get image4 => throw _privateConstructorUsedError;
+  @JsonKey(name: "mobile")
+  String get mobile => throw _privateConstructorUsedError;
+  @JsonKey(name: "address")
+  String get address => throw _privateConstructorUsedError;
+  @JsonKey(name: "pincode")
+  String get pinCode => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -56,7 +64,8 @@ abstract class $ComplainHistoryModelCopyWith<$Res> {
       _$ComplainHistoryModelCopyWithImpl<$Res, ComplainHistoryModel>;
   @useResult
   $Res call(
-      {@JsonKey(name: "token") String token,
+      {@JsonKey(name: "type") String type,
+      @JsonKey(name: "token") String token,
       @JsonKey(name: "cust_code") String customerCode,
       @JsonKey(name: "name") String name,
       @JsonKey(name: "cust_type") String customerType,
@@ -66,7 +75,10 @@ abstract class $ComplainHistoryModelCopyWith<$Res> {
       @JsonKey(name: "image1") String image1,
       @JsonKey(name: "image2") String image2,
       @JsonKey(name: "image3") String image3,
-      @JsonKey(name: "image4") String image4});
+      @JsonKey(name: "image4") String image4,
+      @JsonKey(name: "mobile") String mobile,
+      @JsonKey(name: "address") String address,
+      @JsonKey(name: "pincode") String pinCode});
 }
 
 /// @nodoc
@@ -83,6 +95,7 @@ class _$ComplainHistoryModelCopyWithImpl<$Res,
   @pragma('vm:prefer-inline')
   @override
   $Res call({
+    Object? type = null,
     Object? token = null,
     Object? customerCode = null,
     Object? name = null,
@@ -94,8 +107,15 @@ class _$ComplainHistoryModelCopyWithImpl<$Res,
     Object? image2 = null,
     Object? image3 = null,
     Object? image4 = null,
+    Object? mobile = null,
+    Object? address = null,
+    Object? pinCode = null,
   }) {
     return _then(_value.copyWith(
+      type: null == type
+          ? _value.type
+          : type // ignore: cast_nullable_to_non_nullable
+              as String,
       token: null == token
           ? _value.token
           : token // ignore: cast_nullable_to_non_nullable
@@ -139,6 +159,18 @@ class _$ComplainHistoryModelCopyWithImpl<$Res,
       image4: null == image4
           ? _value.image4
           : image4 // ignore: cast_nullable_to_non_nullable
+              as String,
+      mobile: null == mobile
+          ? _value.mobile
+          : mobile // ignore: cast_nullable_to_non_nullable
+              as String,
+      address: null == address
+          ? _value.address
+          : address // ignore: cast_nullable_to_non_nullable
+              as String,
+      pinCode: null == pinCode
+          ? _value.pinCode
+          : pinCode // ignore: cast_nullable_to_non_nullable
               as String,
     ) as $Val);
   }
@@ -153,7 +185,8 @@ abstract class _$$ComplainHistoryModelImplCopyWith<$Res>
   @override
   @useResult
   $Res call(
-      {@JsonKey(name: "token") String token,
+      {@JsonKey(name: "type") String type,
+      @JsonKey(name: "token") String token,
       @JsonKey(name: "cust_code") String customerCode,
       @JsonKey(name: "name") String name,
       @JsonKey(name: "cust_type") String customerType,
@@ -163,7 +196,10 @@ abstract class _$$ComplainHistoryModelImplCopyWith<$Res>
       @JsonKey(name: "image1") String image1,
       @JsonKey(name: "image2") String image2,
       @JsonKey(name: "image3") String image3,
-      @JsonKey(name: "image4") String image4});
+      @JsonKey(name: "image4") String image4,
+      @JsonKey(name: "mobile") String mobile,
+      @JsonKey(name: "address") String address,
+      @JsonKey(name: "pincode") String pinCode});
 }
 
 /// @nodoc
@@ -177,6 +213,7 @@ class __$$ComplainHistoryModelImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
+    Object? type = null,
     Object? token = null,
     Object? customerCode = null,
     Object? name = null,
@@ -188,8 +225,15 @@ class __$$ComplainHistoryModelImplCopyWithImpl<$Res>
     Object? image2 = null,
     Object? image3 = null,
     Object? image4 = null,
+    Object? mobile = null,
+    Object? address = null,
+    Object? pinCode = null,
   }) {
     return _then(_$ComplainHistoryModelImpl(
+      type: null == type
+          ? _value.type
+          : type // ignore: cast_nullable_to_non_nullable
+              as String,
       token: null == token
           ? _value.token
           : token // ignore: cast_nullable_to_non_nullable
@@ -234,6 +278,18 @@ class __$$ComplainHistoryModelImplCopyWithImpl<$Res>
           ? _value.image4
           : image4 // ignore: cast_nullable_to_non_nullable
               as String,
+      mobile: null == mobile
+          ? _value.mobile
+          : mobile // ignore: cast_nullable_to_non_nullable
+              as String,
+      address: null == address
+          ? _value.address
+          : address // ignore: cast_nullable_to_non_nullable
+              as String,
+      pinCode: null == pinCode
+          ? _value.pinCode
+          : pinCode // ignore: cast_nullable_to_non_nullable
+              as String,
     ));
   }
 }
@@ -242,7 +298,8 @@ class __$$ComplainHistoryModelImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$ComplainHistoryModelImpl implements _ComplainHistoryModel {
   const _$ComplainHistoryModelImpl(
-      {@JsonKey(name: "token") this.token = "",
+      {@JsonKey(name: "type") this.type = "",
+      @JsonKey(name: "token") this.token = "",
       @JsonKey(name: "cust_code") this.customerCode = "",
       @JsonKey(name: "name") this.name = "",
       @JsonKey(name: "cust_type") this.customerType = "",
@@ -252,11 +309,17 @@ class _$ComplainHistoryModelImpl implements _ComplainHistoryModel {
       @JsonKey(name: "image1") this.image1 = "",
       @JsonKey(name: "image2") this.image2 = "",
       @JsonKey(name: "image3") this.image3 = "",
-      @JsonKey(name: "image4") this.image4 = ""});
+      @JsonKey(name: "image4") this.image4 = "",
+      @JsonKey(name: "mobile") this.mobile = "",
+      @JsonKey(name: "address") this.address = "",
+      @JsonKey(name: "pincode") this.pinCode = ""});
 
   factory _$ComplainHistoryModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$ComplainHistoryModelImplFromJson(json);
 
+  @override
+  @JsonKey(name: "type")
+  final String type;
   @override
   @JsonKey(name: "token")
   final String token;
@@ -290,10 +353,19 @@ class _$ComplainHistoryModelImpl implements _ComplainHistoryModel {
   @override
   @JsonKey(name: "image4")
   final String image4;
+  @override
+  @JsonKey(name: "mobile")
+  final String mobile;
+  @override
+  @JsonKey(name: "address")
+  final String address;
+  @override
+  @JsonKey(name: "pincode")
+  final String pinCode;
 
   @override
   String toString() {
-    return 'ComplainHistoryModel(token: $token, customerCode: $customerCode, name: $name, customerType: $customerType, remark: $remark, status: $status, date: $date, image1: $image1, image2: $image2, image3: $image3, image4: $image4)';
+    return 'ComplainHistoryModel(type: $type, token: $token, customerCode: $customerCode, name: $name, customerType: $customerType, remark: $remark, status: $status, date: $date, image1: $image1, image2: $image2, image3: $image3, image4: $image4, mobile: $mobile, address: $address, pinCode: $pinCode)';
   }
 
   @override
@@ -301,6 +373,7 @@ class _$ComplainHistoryModelImpl implements _ComplainHistoryModel {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$ComplainHistoryModelImpl &&
+            (identical(other.type, type) || other.type == type) &&
             (identical(other.token, token) || other.token == token) &&
             (identical(other.customerCode, customerCode) ||
                 other.customerCode == customerCode) &&
@@ -313,13 +386,31 @@ class _$ComplainHistoryModelImpl implements _ComplainHistoryModel {
             (identical(other.image1, image1) || other.image1 == image1) &&
             (identical(other.image2, image2) || other.image2 == image2) &&
             (identical(other.image3, image3) || other.image3 == image3) &&
-            (identical(other.image4, image4) || other.image4 == image4));
+            (identical(other.image4, image4) || other.image4 == image4) &&
+            (identical(other.mobile, mobile) || other.mobile == mobile) &&
+            (identical(other.address, address) || other.address == address) &&
+            (identical(other.pinCode, pinCode) || other.pinCode == pinCode));
   }
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode => Object.hash(runtimeType, token, customerCode, name,
-      customerType, remark, status, date, image1, image2, image3, image4);
+  int get hashCode => Object.hash(
+      runtimeType,
+      type,
+      token,
+      customerCode,
+      name,
+      customerType,
+      remark,
+      status,
+      date,
+      image1,
+      image2,
+      image3,
+      image4,
+      mobile,
+      address,
+      pinCode);
 
   @JsonKey(ignore: true)
   @override
@@ -339,7 +430,8 @@ class _$ComplainHistoryModelImpl implements _ComplainHistoryModel {
 
 abstract class _ComplainHistoryModel implements ComplainHistoryModel {
   const factory _ComplainHistoryModel(
-          {@JsonKey(name: "token") final String token,
+          {@JsonKey(name: "type") final String type,
+          @JsonKey(name: "token") final String token,
           @JsonKey(name: "cust_code") final String customerCode,
           @JsonKey(name: "name") final String name,
           @JsonKey(name: "cust_type") final String customerType,
@@ -349,12 +441,18 @@ abstract class _ComplainHistoryModel implements ComplainHistoryModel {
           @JsonKey(name: "image1") final String image1,
           @JsonKey(name: "image2") final String image2,
           @JsonKey(name: "image3") final String image3,
-          @JsonKey(name: "image4") final String image4}) =
+          @JsonKey(name: "image4") final String image4,
+          @JsonKey(name: "mobile") final String mobile,
+          @JsonKey(name: "address") final String address,
+          @JsonKey(name: "pincode") final String pinCode}) =
       _$ComplainHistoryModelImpl;
 
   factory _ComplainHistoryModel.fromJson(Map<String, dynamic> json) =
       _$ComplainHistoryModelImpl.fromJson;
 
+  @override
+  @JsonKey(name: "type")
+  String get type;
   @override
   @JsonKey(name: "token")
   String get token;
@@ -388,6 +486,15 @@ abstract class _ComplainHistoryModel implements ComplainHistoryModel {
   @override
   @JsonKey(name: "image4")
   String get image4;
+  @override
+  @JsonKey(name: "mobile")
+  String get mobile;
+  @override
+  @JsonKey(name: "address")
+  String get address;
+  @override
+  @JsonKey(name: "pincode")
+  String get pinCode;
   @override
   @JsonKey(ignore: true)
   _$$ComplainHistoryModelImplCopyWith<_$ComplainHistoryModelImpl>

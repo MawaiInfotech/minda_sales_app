@@ -193,7 +193,7 @@ class _HomePageState extends State<HomePage> {
                   Container(
                     decoration:BoxDecoration(
                       borderRadius: BorderRadius.circular(10.dw),
-                      color: AppColors.blue
+                      color: AppColors.red
                         ),
                     child: Card(
                       margin: EdgeInsets.all(1.dw),
@@ -238,7 +238,7 @@ class _HomePageState extends State<HomePage> {
       height: 50.dh,
       child: ElevatedButton(
         style: ElevatedButton.styleFrom(
-
+          backgroundColor: AppColors.red,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(5.dw)
           )

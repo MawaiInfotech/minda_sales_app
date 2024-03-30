@@ -208,10 +208,11 @@ class FeedbackService{
     return [];
   }
 
-  Future<List<ComplainHistoryModel>> getComplainHistoryData(String token,String userType,String userId, String custCode, String status, String fromDate, String toDate) async {
+  Future<List<ComplainHistoryModel>> getComplainHistoryData(String token,String complainType,String userType,String userId, String custCode, String status, String fromDate, String toDate) async {
     const url = '${root}order/complainhistory';
     final body = {
       "token" : token,
+      "complain_type" : complainType,
       "type" : userType,
       "user_id" : userId,
       "cust_cd" : custCode,

@@ -151,6 +151,7 @@ class OrderService{
       "user_id" : userId,
       "cust_cd" : custCode
     };
+    print(body);
     final response = await http.post(Uri.parse(url), body: json.encode(body), headers: headers);
     try{
       final responseBody = json.decode(response.body);

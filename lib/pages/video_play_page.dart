@@ -48,7 +48,7 @@ class _VideoPlayPageState extends State<VideoPlayPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar:  AppTopBar(""),
+      appBar:  AppTopBar("Video"),
       body: FutureBuilder(
         future: _initializeVideoPlayerFuture,
         builder: (context, snapshot) {
@@ -69,7 +69,7 @@ class _VideoPlayPageState extends State<VideoPlayPage> {
                   _controller,
                   allowScrubbing: true,
                   padding: EdgeInsets.zero,
-                  colors: const VideoProgressColors(
+                  colors:  VideoProgressColors(
                     backgroundColor: AppColors.grey,
                     playedColor: AppColors.red,
                     bufferedColor: AppColors.grey,

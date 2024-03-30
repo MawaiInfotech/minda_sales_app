@@ -91,7 +91,6 @@ class _CartPageState extends State<CartPage> {
       appBar: widget.count == 2 ?  AppTopBar("My Cart"): null,
       body:  Column(
         children: [
-          _buildHeadingMainText("My Cart"),
          userType == "E" ? _buildCartEmployeeListBody() : const SizedBox(),
           Expanded(
             child: ListView.builder(
@@ -108,22 +107,19 @@ class _CartPageState extends State<CartPage> {
   }
 
   _buildHeadingMainText(String title){
-    return Padding(
-      padding: EdgeInsets.symmetric(vertical: 8.dw,),
-      child: Container(
-        width: ScreenSizeConfig.getFullWidth,
-        decoration:BoxDecoration(gradient: LinearGradient(
-            begin: Alignment.bottomLeft,
-            end: Alignment.topRight,
-            colors: [
-              AppColors.blue,
-              AppColors.orangeShade300
-            ])),
-        child: Padding(
-          padding:  EdgeInsets.all(8.0.dw),
-          child: Text(title,
-            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20.dw),
-          ),
+    return Container(
+      width: ScreenSizeConfig.getFullWidth,
+      decoration:BoxDecoration(gradient: LinearGradient(
+          begin: Alignment.bottomLeft,
+          end: Alignment.topRight,
+          colors: [
+            AppColors.red,
+            AppColors.red
+          ])),
+      child: Padding(
+        padding:  EdgeInsets.all(8.0.dw),
+        child: Text(title,
+          style: TextStyle( fontSize: 20.dw,color: AppColors.white),
         ),
       ),
     );
@@ -155,13 +151,10 @@ class _CartPageState extends State<CartPage> {
       child: Container(
         width: ScreenSizeConfig.getFullWidth,
         margin: EdgeInsets.all(10.dw),
-        padding: EdgeInsets.all(1.5.dw),
+        padding: EdgeInsets.all(1.dw),
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10.dw),
-            gradient: LinearGradient(
-                begin: Alignment.bottomLeft,
-                end: Alignment.topRight,
-                colors: [AppColors.blue, AppColors.orangeShade300])),
+            color: AppColors.blue),
         child: Container(
           alignment: Alignment.centerLeft,
           // height: 60.dh,
@@ -304,15 +297,9 @@ class _CartPageState extends State<CartPage> {
       margin: EdgeInsets.all(10.dw),
       decoration:BoxDecoration(
           borderRadius: BorderRadius.circular(5.dw),
-          gradient: LinearGradient(
-              begin: Alignment.bottomLeft,
-              end: Alignment.topRight,
-              colors: [
-                AppColors.blue,
-                AppColors.orangeShade300
-              ],),),
+          color: AppColors.red),
       child: Card(
-        margin: EdgeInsets.all(1.5.dw),
+        margin: EdgeInsets.all(1.dw),
         child: Padding(
           padding: EdgeInsets.symmetric(vertical: 10.dw, horizontal: 5.dw),
           child: Column(

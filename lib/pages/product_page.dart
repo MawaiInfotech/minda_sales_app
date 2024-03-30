@@ -131,13 +131,13 @@ class _ProductPageState extends State<ProductPage> {
   Widget build(BuildContext context) {
     return Scaffold(
         appBar:  AppBar(
-          backgroundColor: AppColors.lightGrey,
+          backgroundColor: AppColors.red,
           automaticallyImplyLeading: true,
-          iconTheme: const IconThemeData(color: AppColors.black),
+          iconTheme: const IconThemeData(color: AppColors.white),
         //  centerTitle: true,
           elevation: 0.dw,
-          toolbarHeight: 80.dw,
-          title:  Text("Products",style: TextStyle(color: AppColors.black,fontSize: 18.dw),),
+          toolbarHeight: 60.dw,
+          title:  Text("Products",style: TextStyle(color: AppColors.white,fontSize: 18.dw),),
           actions: [
             InkWell(
               onTap: (){
@@ -148,8 +148,11 @@ class _ProductPageState extends State<ProductPage> {
               },
                 child: Center(
                   child: badges.Badge(
+                    badgeStyle:  badges.BadgeStyle(
+                      badgeColor: Colors.lightGreen
+                    ),
                     badgeContent: _buildCountBody(),
-                      child: Image.asset("assets/images/cart.png",height: 30.dw,width:30,)
+                      child: const Icon(Icons.add_shopping_cart_outlined)
                   ),
                 ),
             ),
@@ -227,26 +230,6 @@ class _ProductPageState extends State<ProductPage> {
     );
   }
 
-  _buildBoldHeadingText(String title) {
-    return Padding(
-      padding: EdgeInsets.symmetric(vertical: 8.dw,),
-      child: Container(
-        width: ScreenSizeConfig.getFullWidth,
-        decoration: BoxDecoration(
-            gradient: LinearGradient(
-                begin: Alignment.bottomLeft,
-                end: Alignment.topRight,
-                colors: [AppColors.blue, AppColors.orangeShade300])),
-        child: Padding(
-          padding: EdgeInsets.all(8.0.dw),
-          child: Text(
-            title,
-            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20.dw),
-          ),
-        ),
-      ),
-    );
-  }
 
   _buildCategoryButton() {
     return SizedBox(

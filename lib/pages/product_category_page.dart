@@ -90,7 +90,6 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildHeadingText("Category"),
           userType == "E" ? _buildEmployeeListBody() : const SizedBox(),
           _buildSearchField(categoryModel, listNotifier),
           _buildGrid(categoryModel, listNotifier)
@@ -107,8 +106,8 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
               begin: Alignment.bottomLeft,
               end: Alignment.topRight,
               colors: [
-                AppColors.blue,
-                AppColors.orangeShade300
+                AppColors.red,
+                AppColors.red
               ],
           ),
       ),
@@ -116,7 +115,7 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
         padding: EdgeInsets.all(8.0.dw),
         child: Text(
           title,
-          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20.dw),
+          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20.dw,color: AppColors.white),
         ),
       ),
     );
@@ -150,17 +149,10 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
       child: Container(
         width: ScreenSizeConfig.getFullWidth,
         margin: EdgeInsets.all(10.dw),
-        padding: EdgeInsets.all(1.5.dw),
+        padding: EdgeInsets.all(1.dw),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(10.dw),
-          gradient: LinearGradient(
-            begin: Alignment.bottomLeft,
-            end: Alignment.topRight,
-            colors: [
-              AppColors.blue,
-              AppColors.orangeShade300
-            ],
-          ),
+          color: AppColors.blue
         ),
         child: Container(
           alignment: Alignment.centerLeft,
@@ -298,14 +290,10 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
     return Container(
       width: ScreenSizeConfig.getFullWidth,
       margin: EdgeInsets.symmetric(horizontal: 10.dw, vertical: 5.dh),
-      padding: EdgeInsets.all(1.5.dw),
+      padding: EdgeInsets.all(1.dw),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(10.dw),
-        gradient: LinearGradient(
-          begin: Alignment.bottomLeft,
-          end: Alignment.topRight,
-          colors: [AppColors.blue, AppColors.orangeShade300],
-        ),
+       color: AppColors.blue
       ),
       child: Container(
         decoration: BoxDecoration(
@@ -376,15 +364,10 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
                       child: Container(
                         decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(10.dw),
-                            gradient: LinearGradient(
-                                begin: Alignment.bottomLeft,
-                                end: Alignment.topRight,
-                                colors: [
-                                  AppColors.blue,
-                                  AppColors.orangeShade300
-                                ],),),
+                          color: AppColors.blue
+                          ),
                         child: Card(
-                          margin: EdgeInsets.all(2.dw),
+                          margin: EdgeInsets.all(1.dw),
                           color: AppColors.white,
                           elevation: 10.dw,
                           shape: RoundedRectangleBorder(

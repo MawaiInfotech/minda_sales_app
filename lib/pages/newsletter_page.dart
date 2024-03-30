@@ -43,6 +43,7 @@ class _NewsletterPageState extends State<NewsletterPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppColors.grey.shade100,
       appBar:  AppTopBar("Newsletter"),
       body: _buildBody()
     );
@@ -82,27 +83,6 @@ class _NewsletterPageState extends State<NewsletterPage> {
 
 
 
-  _buildHeadingText(String title){
-    return Padding(
-      padding: EdgeInsets.symmetric(vertical: 8.dw,),
-      child: Container(
-        width: ScreenSizeConfig.getFullWidth,
-        decoration:BoxDecoration(gradient: LinearGradient(
-            begin: Alignment.bottomLeft,
-            end: Alignment.topRight,
-            colors: [
-              AppColors.blue,
-              AppColors.orangeShade300
-            ])),
-        child: Padding(
-          padding: EdgeInsets.all(8.0.dw),
-          child: Text(title,
-            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20.dw),
-          ),
-        ),
-      ),
-    );
-  }
 
   _buildDateInputRow(){
     return Padding(
@@ -123,13 +103,10 @@ class _NewsletterPageState extends State<NewsletterPage> {
     return  Flexible(
       child: Container(
         width: ScreenSizeConfig.getFullWidth,
-        padding: EdgeInsets.all(1.5.dw),
+        padding: EdgeInsets.all(1.dw),
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10.dw),
-            gradient: LinearGradient(
-                begin: Alignment.bottomLeft,
-                end: Alignment.topRight,
-                colors: [AppColors.blue, AppColors.orangeShade300])),
+           color: AppColors.blue),
         child: Container(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10.dw),
@@ -180,13 +157,10 @@ class _NewsletterPageState extends State<NewsletterPage> {
     return  Flexible(
       child: Container(
         width: ScreenSizeConfig.getFullWidth,
-        padding: EdgeInsets.all(1.5.dw),
+        padding: EdgeInsets.all(1.dw),
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10.dw),
-            gradient: LinearGradient(
-                begin: Alignment.bottomLeft,
-                end: Alignment.topRight,
-                colors: [AppColors.blue, AppColors.orangeShade300])),
+           color: AppColors.blue),
         child: Container(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10.dw),
@@ -240,68 +214,53 @@ class _NewsletterPageState extends State<NewsletterPage> {
       shrinkWrap: true,
       physics: const ScrollPhysics(),
       itemBuilder: (BuildContext context, int index) {
-        return Container(
-          width: ScreenSizeConfig.getFullWidth,
-          margin: EdgeInsets.all(10.dw),
-          decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(5.dw),
-              gradient: LinearGradient(
-                  begin: Alignment.bottomLeft,
-                  end: Alignment.topRight,
-                  colors: [
-                    AppColors.blue,
-                    AppColors.orangeShade300,
-                  ],
-              ),
-          ),
-          child: Card(
-            margin: EdgeInsets.all(1.5.dw),
-            color: AppColors.grey.shade100,
-            child: Padding(
-              padding: EdgeInsets.all(8.0.dw),
-              child: Row(
-                children: [
-                  InkWell(
-                    onTap: (){
-                      _buildFullImage(model, index);
-                    },
-                    child: Image.network(
-                    model[index].imagePath,
-                    width: 70.dw,
-                    height: 40.dw,
-                    fit: BoxFit.cover,
-                    errorBuilder: (BuildContext context, Object exception,
-                        StackTrace? stackTrace) {
-                      return  Image.asset("assets/images/silcaman.jpg",width: 40.dw, height: 40.dw,scale: 2,fit: BoxFit.cover,);
-                    },),
-                  ),
-                  Expanded(
-                    child: Padding(
-                      padding: EdgeInsets.only(left: 8.0.dw),
-                      child: Text(
-                        model[index].name,
-                        style: TextStyle(color: AppColors.black, fontSize: 13.dw),
-                      ),
+        return Card(
+          margin: EdgeInsets.only(left:10.dw,right: 10.dw,top: 10.dw),
+          color: AppColors.white,
+          child: Padding(
+            padding: EdgeInsets.all(8.0.dw),
+            child: Row(
+              children: [
+                InkWell(
+                  onTap: (){
+                    _buildFullImage(model, index);
+                  },
+                  child: Image.network(
+                  model[index].imagePath,
+                  width: 70.dw,
+                  height: 40.dw,
+                  fit: BoxFit.cover,
+                  errorBuilder: (BuildContext context, Object exception,
+                      StackTrace? stackTrace) {
+                    return  Image.asset("assets/images/silcaman.jpg",width: 40.dw, height: 40.dw,scale: 2,fit: BoxFit.cover,);
+                  },),
+                ),
+                Expanded(
+                  child: Padding(
+                    padding: EdgeInsets.only(left: 8.0.dw),
+                    child: Text(
+                      model[index].name,
+                      style: TextStyle(color: AppColors.black, fontSize: 13.dw),
                     ),
                   ),
-                  ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                        padding: EdgeInsets.zero,
-                        minimumSize: Size.zero,
-                        backgroundColor: AppColors.red.shade600,
-                        fixedSize: Size(40.dw, 40.dh)),
-                    onPressed: () async {
-                      final url = model[index].pdfPath;
-                      if (await canLaunchUrl(Uri.parse(url))) {
-                        await launch(url);
-                      } else {
-                        throw 'Could not launch : $url';
-                      }
-                    },
-                    child: const Icon(Icons.arrow_downward_outlined),
-                  ),
-                ],
-              ),
+                ),
+                ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                      padding: EdgeInsets.zero,
+                      minimumSize: Size.zero,
+                      backgroundColor: Colors.red.shade600,
+                      fixedSize: Size(40.dw, 40.dh)),
+                  onPressed: () async {
+                    final url = model[index].pdfPath;
+                    if (await canLaunchUrl(Uri.parse(url))) {
+                      await launch(url);
+                    } else {
+                      throw 'Could not launch : $url';
+                    }
+                  },
+                  child: const Icon(Icons.arrow_downward_outlined),
+                ),
+              ],
             ),
           ),
         );

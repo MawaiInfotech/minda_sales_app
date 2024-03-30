@@ -92,36 +92,10 @@ class _PendingOrderPageState extends State<PendingOrderPage> {
   Widget _buildPendingQtyContent(List<PendingQtyModel> model) {
     return Column(
       children: [
-        _buildHeadingMainText("Pending Order"),
         userType == "E" ? _buildEmployeeListBody() : const SizedBox(),
         _buildTableHeadingRow(),
         _buildPendingQtyList(model)
       ],
-    );
-
-
-  }
-
-
-  _buildHeadingMainText(String title){
-    return Padding(
-      padding: EdgeInsets.symmetric(vertical: 8.dw, ),
-      child: Container(
-        width: ScreenSizeConfig.getFullWidth,
-        decoration:BoxDecoration(gradient: LinearGradient(
-            begin: Alignment.bottomLeft,
-            end: Alignment.topRight,
-            colors: [
-              AppColors.blue,
-              AppColors.orangeShade300
-            ])),
-        child: Padding(
-          padding: EdgeInsets.all(8.0.dw),
-          child: Text(title,
-            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20.dw),
-          ),
-        ),
-      ),
     );
   }
 
@@ -151,13 +125,11 @@ class _PendingOrderPageState extends State<PendingOrderPage> {
       child: Container(
         width: ScreenSizeConfig.getFullWidth,
         margin: EdgeInsets.symmetric(vertical:10.dw,horizontal: 5.dw),
-        padding: EdgeInsets.all(1.5.dw),
+        padding: EdgeInsets.all(1.dw),
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10.dw),
-            gradient: LinearGradient(
-                begin: Alignment.bottomLeft,
-                end: Alignment.topRight,
-                colors: [AppColors.blue, AppColors.orangeShade300])),
+          color: AppColors.blue
+            ),
         child: Container(
           alignment: Alignment.centerLeft,
           // height: 60.dh,
@@ -389,6 +361,7 @@ class _PendingOrderPageState extends State<PendingOrderPage> {
   }
 
   Widget _buildFloatingButtonContent(PendingOrderPdfModel model) {
+   // print(custCode.value);
     return FloatingActionButton(
       onPressed: () async{
         final url = model.pdf_path;
@@ -398,7 +371,7 @@ class _PendingOrderPageState extends State<PendingOrderPage> {
         throw 'Could not launch : $url';
         }
       },
-      backgroundColor: AppColors.red.shade200,
+      backgroundColor: Colors.red.shade200,
       child: Image.asset("assets/images/download_pdf.png",scale: 18.dw,),
     );
   }

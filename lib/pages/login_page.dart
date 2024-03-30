@@ -172,7 +172,7 @@ class _LoginPageState extends State<LoginPage> {
                     gradient: LinearGradient(
                         colors: [
                           AppColors.orangeShade200,
-                          AppColors.red.shade400
+                          AppColors.red
                         ],
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight
@@ -251,13 +251,7 @@ class _LoginPageState extends State<LoginPage> {
               borderRadius: BorderRadius.circular(60.dw)),
           child: Container(
             decoration: BoxDecoration(
-                gradient: LinearGradient(
-                    colors: [
-                      AppColors.orangeShade200,
-                      AppColors.red.shade400
-                    ],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight),
+                color: AppColors.red,
                 borderRadius: BorderRadius.circular(60.dw),
                 boxShadow: [
                   BoxShadow(

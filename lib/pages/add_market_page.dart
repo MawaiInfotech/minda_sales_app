@@ -73,13 +73,10 @@ class _AddMarketPageState extends State<AddMarketPage> {
     return  Flexible(
       child: Container(
         width: ScreenSizeConfig.getFullWidth,
-        padding: EdgeInsets.all(1.5.dw),
+        padding: EdgeInsets.all(1.dw),
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10.dw),
-            gradient: LinearGradient(
-                begin: Alignment.bottomLeft,
-                end: Alignment.topRight,
-                colors: [AppColors.blue, AppColors.orangeShade300])),
+           color: Colors.blue),
         child: Container(
           decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(10.dw),
@@ -126,13 +123,11 @@ class _AddMarketPageState extends State<AddMarketPage> {
     return  Flexible(
       child: Container(
         width: ScreenSizeConfig.getFullWidth,
-        padding: EdgeInsets.all(1.5.dw),
+        padding: EdgeInsets.all(1.dw),
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10.dw),
-            gradient: LinearGradient(
-                begin: Alignment.bottomLeft,
-                end: Alignment.topRight,
-                colors: [AppColors.blue, AppColors.orangeShade300])),
+          color: Colors.blue
+            ),
         child: Container(
           decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(10.dw),
@@ -183,16 +178,11 @@ class _AddMarketPageState extends State<AddMarketPage> {
   _buildTextField(){
     return Container(
       width: ScreenSizeConfig.getFullWidth,
-      padding: EdgeInsets.all(1.5.dw),
+      padding: EdgeInsets.all(1.dw),
       decoration:BoxDecoration(
           borderRadius: BorderRadius.circular(10.dw),
-          gradient: LinearGradient(
-              begin: Alignment.bottomLeft,
-              end: Alignment.topRight,
-              colors: [
-                AppColors.blue,
-                AppColors.orangeShade300
-              ])),
+        color: Colors.blue
+      ),
       child: Container(
         height: 55.dw,
         decoration: BoxDecoration(

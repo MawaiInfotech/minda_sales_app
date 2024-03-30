@@ -30,11 +30,15 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
 
   late String statusValue;
 
+  List typeName = ["ALL","GENERAL","TECHNICAL", "COMMERCIALS","LOGISTICS"];
+
+
   TextEditingController startDateInput = TextEditingController();
   TextEditingController endDateInput = TextEditingController();
 
-  ValueNotifier<String> user = ValueNotifier("Select User");
+  ValueNotifier<String> user = ValueNotifier("Select Customer");
   ValueNotifier<String> custCode = ValueNotifier("");
+  ValueNotifier<String> type1 = ValueNotifier("ALL");
 
   late FeedbackService feedbackService;
 
@@ -59,13 +63,14 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
     complainEmployeeListBloc = ComplainEmployeeListBloc(feedbackService, loginService);
     complainEmployeeListBloc.init();
     complainHistoryBloc = ComplainHistoryBloc(feedbackService, loginService);
-    complainHistoryBloc.init(userType == "E"?"" : userId, "", "", "");
+    complainHistoryBloc.init("",userType == "E"?"" : userId, "", "", "");
     statusValue = "ALL";
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppColors.grey.shade100,
       appBar:  AppTopBar("Complain History"),
       bottomNavigationBar: _buildBottomBar(),
       body: _buildBody(),
@@ -94,8 +99,8 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-        //  _buildHeadingText("Complain History"),
           userType == "E" ?_buildEmployeeListBody() : const SizedBox(),
+          _buildTypeDropdown(),
           _buildDateInputRow(),
           _buildStatusContainer(),
           _buildComplainHistoryList(model)
@@ -105,25 +110,6 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
   }
 
 
-  _buildHeadingText(String title){
-    return Container(
-      width: ScreenSizeConfig.getFullWidth,
-      decoration:BoxDecoration(
-          gradient: LinearGradient(
-          begin: Alignment.bottomLeft,
-          end: Alignment.topRight,
-          colors: [
-            AppColors.blue,
-            AppColors.orangeShade300
-          ])),
-      child: Padding(
-        padding: EdgeInsets.all(8.0.dw),
-        child: Text(
-          title, style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20.dw),
-        ),
-      ),
-    );
-  }
 
   _buildEmployeeListBody(){
     return BlocConsumer<ComplainEmployeeListBloc, ComplainEmployeeListState>(
@@ -152,7 +138,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
       child: Container(
         width: ScreenSizeConfig.getFullWidth,
         margin: EdgeInsets.all(10.dw),
-        padding: EdgeInsets.all(1.5.dw),
+        padding: EdgeInsets.all(1.dw),
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10.dw),
             gradient: LinearGradient(
@@ -160,7 +146,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
                 end: Alignment.topRight,
                 colors: [
                   AppColors.blue,
-                  AppColors.orangeShade300
+                  AppColors.blue
                 ],
             ),
         ),
@@ -174,7 +160,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
           ),
           child: ValueListenableBuilder<String>(
             valueListenable: user,
-            builder: (context, value, child) => Text(user.value, style: TextStyle(color: (user.value == "Select User") ? AppColors.grey : AppColors.black),
+            builder: (context, value, child) => Text(user.value, style: TextStyle(color: (user.value == "Select Customer") ? AppColors.grey : AppColors.black),
             ),
           ),
         ),
@@ -226,6 +212,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
                                     custCode.value = list[index].custCode;
                                     Navigator.pop(context);
                                     complainHistoryBloc.init(
+                                      type1.value == "ALL" ? "" : type1.value,
                                         userType == "E" ? custCode.value : userId,
                                         statusValue,
                                         startDateInput.text,
@@ -270,9 +257,106 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
         });
   }
 
+  _buildTypeDropdown(){
+    return InkWell(
+      onTap: (){
+        _buildTypeListDialog();
+      },
+      child: Container(
+        width: ScreenSizeConfig.getFullWidth,
+        margin: EdgeInsets.only(left:10.dw,right: 10.dw,bottom: 10.dw),
+        padding: EdgeInsets.all(1.dw),
+        decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(10.dw),
+          color: AppColors.blue),
+        child: Container(
+          alignment: Alignment.centerLeft,
+          // height: 60.dh,
+          padding: EdgeInsets.all(10.dw),
+          width: double.infinity,
+          decoration: BoxDecoration(
+            color: AppColors.white,
+            borderRadius: BorderRadius.circular(8.0),
+          ),
+          child: ValueListenableBuilder<String>(
+            valueListenable: type1,
+            builder: (context, value, child) => Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  type1.value,
+                  style: const TextStyle(
+                      color: AppColors.black),
+                ),
+                const Icon(Icons.arrow_drop_down),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  _buildTypeListDialog() {
+    return showDialog(
+        context: context,
+        builder: (context) {
+          return AlertDialog(
+            // actionsPadding: EdgeInsets.all(5.dw),
+            shape: const RoundedRectangleBorder(
+                borderRadius: BorderRadius.all(Radius.circular(10))),
+            // contentPadding: EdgeInsets.all(10.dw),
+            title: Text(
+              "Select User Type",
+              style:
+              TextStyle(fontSize: 20.dw, fontWeight: FontWeight.w500),
+            ),
+            content: SizedBox(
+                width: ScreenSizeConfig.getFullWidth,
+                height: 160.dw,
+                child:ListView.builder(
+                    itemCount: typeName.length,
+                    shrinkWrap: true,
+                    itemBuilder: (context, index) {
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          InkWell(
+                            onTap: () {
+                              type1.value = typeName[index];
+                              Navigator.pop(context);
+                              complainHistoryBloc.init(
+                                  type1.value == "ALL" ? "" : type1.value,
+                                  userType == "E" ? custCode.value : userId,
+                                  statusValue,
+                                  startDateInput.text,
+                                  endDateInput.text);
+                            },
+                            child: Container(
+                              padding: EdgeInsets.all(5.0.dw),
+                              width: double.infinity,
+                              child: Text(typeName[index],style: TextStyle(fontSize: 15.dw),),
+                            ),
+                          ),
+                          Padding(
+                            padding: EdgeInsets.all(5.0.dw),
+                            child: Divider(
+                              height: 0.8.dh,
+                              thickness: 1.dw,
+                              color: AppColors.grey,
+                            ),
+                          )
+                        ],
+                      );
+                    })
+            ),
+          );
+        });
+  }
+
   _buildDateInputRow(){
     return Padding(
-      padding:  EdgeInsets.all(10.dw),
+      padding:  EdgeInsets.symmetric(horizontal:10.dw,vertical: 3.dh),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -289,8 +373,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
     return  Expanded(
       child: Container(
         width: ScreenSizeConfig.getFullWidth,
-
-        padding: EdgeInsets.all(1.5.dw),
+        padding: EdgeInsets.all(1.dw),
         decoration:BoxDecoration(
             borderRadius: BorderRadius.circular(10.dw),
             gradient: LinearGradient(
@@ -298,7 +381,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
                 end: Alignment.topRight,
                 colors: [
                   AppColors.blue,
-                  AppColors.orangeShade300
+                  AppColors.blue
                 ])),
         child: Container(
           decoration: BoxDecoration(
@@ -339,7 +422,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
                 });
 
                 if(startDateInput.text.isNotEmpty && endDateInput.text.isNotEmpty){
-                  complainHistoryBloc.init(userType == "E" ? custCode.value : userId, statusValue, startDateInput.text, endDateInput.text);
+                  complainHistoryBloc.init( type1.value == "ALL" ? "" : type1.value, userType == "E" ? custCode.value : userId, statusValue, startDateInput.text, endDateInput.text);
 
                 }
               } else {
@@ -356,7 +439,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
     return  Expanded(
       child: Container(
         width: ScreenSizeConfig.getFullWidth,
-        padding: EdgeInsets.all(1.5.dw),
+        padding: EdgeInsets.all(1.dw),
         decoration:BoxDecoration(
             borderRadius: BorderRadius.circular(10.dw),
             gradient: LinearGradient(
@@ -364,7 +447,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
                 end: Alignment.topRight,
                 colors: [
                   AppColors.blue,
-                  AppColors.orangeShade300
+                  AppColors.blue
                 ])),
         child: Container(
           decoration: BoxDecoration(
@@ -404,7 +487,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
                   endDateInput.text = formattedDate; //set output date to TextField value.
                 });
                 if(startDateInput.text.isNotEmpty && endDateInput.text.isNotEmpty){
-                  complainHistoryBloc.init(userType == "E" ? custCode.value : userId, statusValue, startDateInput.text, endDateInput.text);
+                  complainHistoryBloc.init(type1.value == "ALL" ? "" : type1.value, userType == "E" ? custCode.value : userId, statusValue, startDateInput.text, endDateInput.text);
                 }
               } else
               {
@@ -425,7 +508,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
       child: Container(
         width: ScreenSizeConfig.getFullWidth,
         margin: EdgeInsets.all(10.dw),
-        padding: EdgeInsets.all(1.5.dw),
+        padding: EdgeInsets.all(1.dw),
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10.dw),
             gradient: LinearGradient(
@@ -433,7 +516,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
                 end: Alignment.topRight,
                 colors: [
                   AppColors.blue,
-                  AppColors.orangeShade300
+                  AppColors.blue
                 ],
             ),
         ),
@@ -482,7 +565,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
                             statusValue = statusName[index];
                           });
                           Navigator.pop(context);
-                          complainHistoryBloc.init(userType == "E" ? custCode.value : userId, statusValue, startDateInput.text, endDateInput.text);
+                          complainHistoryBloc.init(type1.value == "ALL" ? "" : type1.value,userType == "E" ? custCode.value : userId, statusValue, startDateInput.text, endDateInput.text);
                         },
                         child: Container(
                           width: double.infinity,
@@ -516,18 +599,23 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
         return Padding(
           padding:  EdgeInsets.symmetric(horizontal: 8.0.dw,vertical: 5.dw),
           child: Card(
-            color: AppColors.grey.shade100,
+            color: AppColors.white,
             child: Padding(
               padding:  EdgeInsets.all(5.0.dw),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.start,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  _buildCardRow("Complain Id", model[index].token),
-                  _buildCardRow("Name", model[index].name),
+                  _buildDateStatusRow("Date", model[index].date,model[index].status),
+                  _buildCardRow("Ticket No.", model[index].token),
+                  _buildCardRow("Customer", model[index].name),
+                  _buildCardRow("Mobile", model[index].mobile),
+                  _buildCardRow("Cust. Type", model[index].customerType),
+                  _buildCardRow("address", model[index].address),
+                  _buildCardRow("Pin code", model[index].pinCode),
+                  _buildCardRow("Type", model[index].type),
                   _buildCardRow("Remark", model[index].remark),
-                  _buildCardRow("Status", model[index].status),
-                  _buildCardRow("Date", model[index].date),
+                //  _buildCardRow("Status", model[index].status),
                   _buildImageRow("Image",model,index),
                   SizedBox(height: 10.dh,),
                   Center(
@@ -536,13 +624,13 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
                         context,
                         MaterialPageRoute(builder: (context) =>   ComplainProgressPage(model[index].token)),
                       );
-                    }, child: Text(
-                        "*Click to view complaint progress details ",
-                    style: TextStyle(fontSize: 15.dw),textAlign: TextAlign.center,),
+                    },
                       style: TextButton.styleFrom(
                        //   padding: EdgeInsets.zero,
                           tapTargetSize: MaterialTapTargetSize.shrinkWrap
-                      ),
+                      ), child: Text(
+                        "*Click to view complaint progress details ",
+                    style: TextStyle(fontSize: 15.dw,color: AppColors.red),textAlign: TextAlign.center,),
                     ),
                   )
                 ],
@@ -557,13 +645,22 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
   _buildCardRow(String heading, String text){
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [_buildHeading(heading), _buildColon(), _buildSideText(text)],
+    );
+  }
+
+  _buildDateStatusRow(String heading, String text,String text1){
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [_buildHeading(heading), _buildColon(), _buildSideText1(text,text1)],
     );
   }
 
 
   _buildImageRow(String heading,List<ComplainHistoryModel> model, int index){
     return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         _buildHeading(heading),
         _buildColon(),
@@ -576,6 +673,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
     return Expanded(
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Image.network(model[index].image1,height: 45.dw,width: 45.dw,),
           Image.network(model[index].image2,height: 45.dw,width: 45.dw,),
@@ -588,20 +686,20 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
 
   _buildText(String title, Color color) {
     return Padding(
-      padding: EdgeInsets.all(3.0.dw),
+      padding: EdgeInsets.all(1.0.dw),
       child: Text(
         title,
         maxLines: 4,
         overflow: TextOverflow.ellipsis,
         style: TextStyle(
-            fontSize: 14.dw, fontWeight: FontWeight.w600, color: color),
+            fontSize: 12.dw, fontWeight: FontWeight.w600, color: color),
       ),
     );
   }
 
   _buildText1(String title, Color color) {
     return Padding(
-      padding: EdgeInsets.all(3.0.dw),
+      padding: EdgeInsets.all(1.0.dw),
       child: Text(
         title,
         maxLines: 4,
@@ -614,8 +712,8 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
 
   _buildHeading(String heading) {
     return SizedBox(
-      width: 120.dw,
-      child: _buildText(heading, Colors.orange),
+      width: 80.dw,
+      child: _buildText(heading, Colors.black),
     );
 
   }
@@ -631,12 +729,30 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
     return Expanded(child: _buildText1(text, AppColors.black));
   }
 
+  _buildSideText1(String text,String text1) {
+    return Expanded(
+        child:
+        Padding(
+          padding:  EdgeInsets.only(right: 8.0.dw),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              _buildText1(text, AppColors.black),
+              Text(text1,style: TextStyle(fontSize: 12.dw,fontWeight: FontWeight.w500,
+              color: text1 == "RESOLVED" ? AppColors.green : AppColors.black),)
+            ],
+          ),
+        )
+    );
+  }
+
 
   _buildBottomBar(){
     return Container(
       height: 80.dh,
       padding: EdgeInsets.all(10.dw),
       child: ElevatedButton(
+        style: ElevatedButton.styleFrom(backgroundColor: AppColors.red),
       onPressed: () {
         Navigator.pushNamed(context, AppRoutes.complainPage);
     },

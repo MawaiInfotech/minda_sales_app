@@ -11,7 +11,6 @@ import 'package:minda_sales/model/popup_model.dart';
 import 'package:minda_sales/pages/cart_page.dart';
 import 'package:minda_sales/pages/login_page.dart';
 import 'package:minda_sales/pages/order_history_page.dart';
-import 'package:minda_sales/pages/outstanding_page.dart';
 import 'package:minda_sales/pages/pending_order_page.dart';
 import 'package:minda_sales/pages/popup_details_page.dart';
 import 'package:minda_sales/pages/product_category_page.dart';
@@ -56,6 +55,8 @@ class _NavigationPageState extends State<NavigationPage> {
      CartPage(1),
   ];
 
+  late String currentTitle;
+
   late HomePageBloc homePageBloc;
 
   late PopUpBloc popUpBloc;
@@ -65,6 +66,32 @@ class _NavigationPageState extends State<NavigationPage> {
   late OrderService orderService;
   late PendingQtyCountBloc pendingQtyCountBloc;
   var userType;
+
+  void _setAppBarContent() {
+    switch(pageIndex) {
+      case 0:
+          currentTitle = "Home";
+        break;
+      case 1:
+          currentTitle = "Products Category";
+        break;
+      case 2:
+          currentTitle = "Order History";
+        break;
+      case 3:
+          currentTitle = "Pending Order";
+        break;
+      case 4:
+          currentTitle = "Wishlist";
+        break;
+      case 5:
+          currentTitle = "Cart";
+        break;
+      default:
+        break;
+    }
+  }
+
 
   @override
   void initState() {
@@ -82,6 +109,7 @@ class _NavigationPageState extends State<NavigationPage> {
     pendingQtyCountBloc = PendingQtyCountBloc(orderService, loginService);
     pendingQtyCountBloc.init();
     widget.isLogin ? _showDialog() : null;
+    _setAppBarContent();
   }
 
   @override
@@ -94,12 +122,14 @@ class _NavigationPageState extends State<NavigationPage> {
     setState(() {
       pageIndex = page;
     });
+    _setAppBarContent();
   }
 
   void onTabTapped(int index) {
     pageController.jumpToPage(index);
     pageController.animateToPage(index,
         duration: const Duration(milliseconds: 500), curve: Curves.linear);
+    _setAppBarContent();
   }
 
   final double xOffset = 230;
@@ -113,16 +143,13 @@ class _NavigationPageState extends State<NavigationPage> {
       child: Scaffold(
         backgroundColor: Colors.grey.shade200,
         appBar:AppBar(
-          backgroundColor: AppColors.lightGrey,
+          backgroundColor: AppColors.red,
           automaticallyImplyLeading: true,
-          iconTheme: const IconThemeData(color: AppColors.black),
-          centerTitle: true,
+          iconTheme: const IconThemeData(color: AppColors.white),
+      //    centerTitle: true,
           elevation: 0.dw,
-          toolbarHeight: 80.dw,
-          title: Image.asset(
-            "assets/images/mindaIcon.png",
-            scale: 10.dw,
-          ),
+          toolbarHeight: 60.dw,
+          title: Text(currentTitle,style: TextStyle(fontSize: 18.dw),),
           leading: IconButton(
               onPressed: () {
                 if (ZoomDrawer.of(context)!.isOpen()) {
@@ -138,7 +165,7 @@ class _NavigationPageState extends State<NavigationPage> {
               onTap: (){
                 Navigator.pushNamed(context, AppRoutes.checkInCheckoutPage);
               },
-                child: Image.asset("assets/images/location.png",scale: 18.dw,))
+                child: Image.asset("assets/images/location.png",scale: 20.dw,))
                 : const SizedBox()
           ],
         ),

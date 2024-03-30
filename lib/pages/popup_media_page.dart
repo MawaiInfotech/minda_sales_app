@@ -66,7 +66,7 @@ class _PopupMediaPageState extends State<PopupMediaPage> {
                               topLeft: Radius.circular(5.dw),
                               bottomLeft: Radius.circular(5.dw),
                           ),
-                          side: const BorderSide(color: AppColors.red)
+                          side:  BorderSide(color: AppColors.red)
                         )
                       ),
                       child:  Center(child: Text("Image",style: TextStyle(color: buttonIndex == 0 ? Colors.white : AppColors.red),))),
@@ -86,7 +86,7 @@ class _PopupMediaPageState extends State<PopupMediaPage> {
                                 topRight: Radius.circular(5.dw),
                                 bottomRight: Radius.circular(5.dw),
                               ),
-                              side: const BorderSide(color: AppColors.red)
+                              side:  BorderSide(color: AppColors.red)
                           )
                       ),
                       child:  Center(child: Text("Video",style: TextStyle(color: buttonIndex == 1 ? Colors.white : AppColors.red),))),
@@ -189,7 +189,7 @@ class _PopupMediaPageState extends State<PopupMediaPage> {
                     style: ElevatedButton.styleFrom(
                         padding: EdgeInsets.zero,
                         minimumSize: Size.zero,
-                        backgroundColor: AppColors.red.shade600,
+                        backgroundColor: AppColors.red,
                         fixedSize: Size(40.dw, 40.dh)),
                     onPressed: ()  {
                       Navigator.push(

@@ -581,7 +581,7 @@ class _SignUpPageState extends State<SignUpPage> {
                         gradient: LinearGradient(
                             colors: [
                               AppColors.orangeShade200,
-                              AppColors.red.shade400
+                              Colors.red.shade400
                             ],
                             begin: Alignment.topLeft,
                             end: Alignment.bottomRight),

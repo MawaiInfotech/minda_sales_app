@@ -81,7 +81,7 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar:  AppTopBar("Mark Location"),
+      appBar:  AppTopBar("Daily Report"),
 
       body: _buildBody(),
     );
@@ -122,26 +122,6 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
     );
   }
 
-  _buildBoldHeadingText(String title) {
-    return Padding(
-      padding: EdgeInsets.symmetric(vertical: 8.dw,),
-      child: Container(
-        width: ScreenSizeConfig.getFullWidth,
-        decoration: BoxDecoration(
-            gradient: LinearGradient(
-                begin: Alignment.bottomLeft,
-                end: Alignment.topRight,
-                colors: [AppColors.blue, AppColors.orangeShade300])),
-        child: Padding(
-          padding: EdgeInsets.all(8.0.dw),
-          child: Text(
-            title,
-            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20.dw),
-          ),
-        ),
-      ),
-    );
-  }
 
   _buildEmployeeListBody(){
     return BlocConsumer<LocationEmployeeListBloc, EmployeeListState>(
@@ -169,16 +149,10 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
       child: Container(
         width: ScreenSizeConfig.getFullWidth,
         margin: EdgeInsets.all(10.dw),
-        padding: EdgeInsets.all(1.5.dw),
+        padding: EdgeInsets.all(1.dw),
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10.dw),
-            gradient: LinearGradient(
-                begin: Alignment.bottomLeft,
-                end: Alignment.topRight,
-                colors: [
-                  AppColors.blue,
-                  AppColors.orangeShade300
-                ],),),
+            color: AppColors.blue),
         child: Container(
           alignment: Alignment.centerLeft,
           // height: 60.dh,
@@ -339,21 +313,14 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
       child: Container(
         width: ScreenSizeConfig.getFullWidth,
         margin: EdgeInsets.all(10.dw),
-        padding: EdgeInsets.all(1.5.dw),
+        padding: EdgeInsets.all(1.dw),
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10.dw),
-            gradient: LinearGradient(
-                begin: Alignment.bottomLeft,
-                end: Alignment.topRight,
-                colors: [
-                  AppColors.blue,
-                  AppColors.orangeShade300
-                ],
-            ),
+           color: AppColors.blue
         ),
         child: Container(
           alignment: Alignment.centerLeft,
-          // height: 60.dh,
+           height: 60.dh,
           padding: EdgeInsets.all(10.dw),
           width: double.infinity,
           decoration: BoxDecoration(
@@ -469,18 +436,12 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
     return Container(
       width: ScreenSizeConfig.getFullWidth,
       margin: EdgeInsets.all(10.dw),
-      padding: EdgeInsets.all(1.5.dw),
+      padding: EdgeInsets.all(1.dw),
       decoration:BoxDecoration(
           borderRadius: BorderRadius.circular(10.dw),
-          gradient: LinearGradient(
-              begin: Alignment.bottomLeft,
-              end: Alignment.topRight,
-              colors: [
-                AppColors.blue,
-                AppColors.orangeShade300
-              ])),
+          color: AppColors.blue),
       child: Container(
-        height: 50.dw,
+        height: 60.dw,
         decoration: BoxDecoration(
             color: AppColors.white,
             borderRadius: BorderRadius.circular(10.dw)
@@ -504,16 +465,10 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
     return Container(
       width: ScreenSizeConfig.getFullWidth,
       margin: EdgeInsets.all(10.dw),
-      padding: EdgeInsets.all(1.5.dw),
+      padding: EdgeInsets.all(1.dw),
       decoration:BoxDecoration(
           borderRadius: BorderRadius.circular(10.dw),
-          gradient: LinearGradient(
-              begin: Alignment.bottomLeft,
-              end: Alignment.topRight,
-              colors: [
-                AppColors.blue,
-                AppColors.orangeShade300
-              ])),
+         color: AppColors.blue),
       child: Container(
         height: 50.dw,
         decoration: BoxDecoration(
@@ -542,16 +497,10 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
     return Container(
       width: ScreenSizeConfig.getFullWidth,
       margin: EdgeInsets.all(10.dw),
-      padding: EdgeInsets.all(1.5.dw),
+      padding: EdgeInsets.all(1.dw),
       decoration:BoxDecoration(
           borderRadius: BorderRadius.circular(10.dw),
-          gradient: LinearGradient(
-              begin: Alignment.bottomLeft,
-              end: Alignment.topRight,
-              colors: [
-                AppColors.blue,
-                AppColors.orangeShade300
-              ])),
+        color: AppColors.blue),
       child: Container(
         decoration: BoxDecoration(
             color: AppColors.white,

@@ -261,25 +261,6 @@ class _FeedbackPageState extends State<FeedbackPage> {
     );
   }
 
-  _buildHeadingText(String title){
-    return Container(
-      width: ScreenSizeConfig.getFullWidth,
-
-      decoration:BoxDecoration(gradient: LinearGradient(
-          begin: Alignment.bottomLeft,
-          end: Alignment.topRight,
-          colors: [
-            AppColors.blue,
-            AppColors.orangeShade300
-          ])),
-      child: Padding(
-        padding: EdgeInsets.all(8.0.dw),
-        child: Text(title,
-          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20.dw),
-        ),
-      ),
-    );
-  }
 
   _buildUserTypeDropdown(){
     return InkWell(
@@ -289,13 +270,11 @@ class _FeedbackPageState extends State<FeedbackPage> {
       child: Container(
         width: ScreenSizeConfig.getFullWidth,
         margin: EdgeInsets.all(10.dw),
-        padding: EdgeInsets.all(1.5.dw),
+        padding: EdgeInsets.all(1.dw),
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10.dw),
-            gradient: LinearGradient(
-                begin: Alignment.bottomLeft,
-                end: Alignment.topRight,
-                colors: [AppColors.blue, AppColors.orangeShade300])),
+          color: AppColors.blue
+        ),
         child: Container(
           alignment: Alignment.centerLeft,
           // height: 60.dh,
@@ -450,13 +429,11 @@ class _FeedbackPageState extends State<FeedbackPage> {
       child: Container(
         width: ScreenSizeConfig.getFullWidth,
         margin: EdgeInsets.all(10.dw),
-        padding: EdgeInsets.all(1.5.dw),
+        padding: EdgeInsets.all(1.dw),
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10.dw),
-            gradient: LinearGradient(
-                begin: Alignment.bottomLeft,
-                end: Alignment.topRight,
-                colors: [AppColors.blue, AppColors.orangeShade300])),
+          color: AppColors.blue
+        ),
         child: Container(
           alignment: Alignment.centerLeft,
           // height: 60.dh,
@@ -575,16 +552,10 @@ class _FeedbackPageState extends State<FeedbackPage> {
     return Container(
       width: ScreenSizeConfig.getFullWidth,
       margin: EdgeInsets.all(10.dw),
-      padding: EdgeInsets.all(1.5.dw),
+      padding: EdgeInsets.all(1.dw),
       decoration:BoxDecoration(
           borderRadius: BorderRadius.circular(10.dw),
-          gradient: LinearGradient(
-              begin: Alignment.bottomLeft,
-              end: Alignment.topRight,
-              colors: [
-                AppColors.blue,
-                AppColors.orangeShade300
-              ])),
+         color: AppColors.blue),
       child: Container(
         height: 50.dw,
         decoration: BoxDecoration(
@@ -613,16 +584,10 @@ class _FeedbackPageState extends State<FeedbackPage> {
     return Container(
       width: ScreenSizeConfig.getFullWidth,
       margin: EdgeInsets.all(10.dw),
-      padding: EdgeInsets.all(1.5.dw),
+      padding: EdgeInsets.all(1.dw),
       decoration:BoxDecoration(
           borderRadius: BorderRadius.circular(10.dw),
-          gradient: LinearGradient(
-              begin: Alignment.bottomLeft,
-              end: Alignment.topRight,
-              colors: [
-                AppColors.blue,
-                AppColors.orangeShade300
-              ])),
+         color: Colors.blue),
       child: Container(
         decoration: BoxDecoration(
             color: AppColors.white,
@@ -657,14 +622,38 @@ class _FeedbackPageState extends State<FeedbackPage> {
              InkWell(
 
                onTap: showOptions,
-                 child: Image.asset("assets/images/camera.png",height: 80.dw,width: 80.dw,))
-               else SizedBox(height: 100.dw,width: 100.dw,child:  Image.file(File(pickedImage!.path)),),
+                 child: Container(
+                   height: 80.dw,
+                   width: 80.dw,
+                   decoration: BoxDecoration(
+                       color: AppColors.red,
+                       borderRadius: BorderRadius.circular(5.dw)
+                   ),
+                   child:
+                   Center(
+                     child:
+                     Icon(Icons.camera_alt_outlined,color: AppColors.white,size: 40.dw,),
+                   )
+                   ,))
+               else SizedBox(height: 80.dw,width: 80.dw,child:  Image.file(File(pickedImage!.path)),),
 
             if(pickedImage1 == null)
               InkWell(
                   onTap: showOptions1,
-                  child: Image.asset("assets/images/camera.png",height: 80.dw,width: 80.dw,))
-            else SizedBox(height: 100.dw,width: 100.dw,child:  Image.file(File(pickedImage1!.path)),),
+                  child: Container(
+                    height: 80.dw,
+                    width: 80.dw,
+                    decoration: BoxDecoration(
+                        color: AppColors.red,
+                        borderRadius: BorderRadius.circular(5.dw)
+                    ),
+                    child:
+                    Center(
+                      child:
+                      Icon(Icons.camera_alt_outlined,color: AppColors.white,size: 40.dw,),
+                    )
+                    ,))
+            else SizedBox(height: 80.dw,width: 80.dw,child:  Image.file(File(pickedImage1!.path)),),
           ],
         ),
           SizedBox(height: 50.dh,),
@@ -674,16 +663,40 @@ class _FeedbackPageState extends State<FeedbackPage> {
               if(pickedImage2 == null)
                 InkWell(
                     onTap: showOptions2,
-                    child: Image.asset("assets/images/camera.png",height: 80.dw,width: 80.dw,))
-              else SizedBox(height: 100.dw,width: 100.dw,child:  Image.file(File(pickedImage2!.path)),),
+                    child:Container(
+                      height: 80.dw,
+                      width: 80.dw,
+                      decoration: BoxDecoration(
+                          color: AppColors.red,
+                          borderRadius: BorderRadius.circular(5.dw)
+                      ),
+                      child:
+                      Center(
+                        child:
+                        Icon(Icons.camera_alt_outlined,color: AppColors.white,size: 40.dw,),
+                      )
+                      ,))
+              else SizedBox(height: 80.dw,width: 80.dw,child:  Image.file(File(pickedImage2!.path)),),
 
               if(pickedImage3 == null)
                 InkWell(
                     onTap: showOptions3,
-                    child: Image.asset("assets/images/camera.png",height: 80.dw,width: 80.dw,))
+                    child: Container(
+                      height: 80.dw,
+                      width: 80.dw,
+                      decoration: BoxDecoration(
+                          color: AppColors.red,
+                          borderRadius: BorderRadius.circular(5.dw)
+                      ),
+                      child:
+                      Center(
+                        child:
+                        Icon(Icons.camera_alt_outlined,color: AppColors.white,size: 40.dw,),
+                      )
+                      ,))
               else Container(
-                height: 120.dw,
-                width: 120.dw,
+                height: 80.dw,
+                width: 80.dw,
                 decoration: BoxDecoration(
               //  shape: BoxShape.circle,
                   image: DecorationImage(
@@ -738,6 +751,7 @@ class _FeedbackPageState extends State<FeedbackPage> {
               padding:  EdgeInsets.all(10.dw),
               child: ElevatedButton(
                   style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.red
                   ),
                   onPressed: () async{
                     print(custCode.value);

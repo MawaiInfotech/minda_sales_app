@@ -114,13 +114,11 @@ class _EmpRouteDetailsPageState extends State<EmpRouteDetailsPage> {
       child: Container(
         width: ScreenSizeConfig.getFullWidth,
         margin: EdgeInsets.all(10.dw),
-        padding: EdgeInsets.all(1.5.dw),
+        padding: EdgeInsets.all(1.dw),
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10.dw),
-            gradient: LinearGradient(
-                begin: Alignment.bottomLeft,
-                end: Alignment.topRight,
-                colors: [AppColors.blue, AppColors.orangeShade300])),
+          color: Colors.blue
+        ),
         child: Container(
           alignment: Alignment.centerLeft,
           // height: 60.dh,

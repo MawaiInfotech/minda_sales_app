@@ -590,7 +590,7 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
                         gradient: LinearGradient(
                             colors: [
                               AppColors.orangeShade200,
-                              AppColors.red.shade400
+                              Colors.red.shade400
                             ],
                             begin: Alignment.topLeft,
                             end: Alignment.bottomRight),

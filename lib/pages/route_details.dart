@@ -109,7 +109,7 @@ class _RouteDetailsPageState extends State<RouteDetailsPage> {
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Icon(Icons.calendar_month,color: AppColors.red,),
+                       Icon(Icons.calendar_month,color: AppColors.red,),
                       SizedBox(width: 5.dw,),
                       _buildText("${model[index].fromDate} to ${model[index].toDate}")
                     ],
@@ -118,7 +118,7 @@ class _RouteDetailsPageState extends State<RouteDetailsPage> {
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Icon(Icons.route,color: AppColors.red,),
+                       Icon(Icons.route,color: AppColors.red,),
                       SizedBox(width: 5.dw,),
 
                       _buildText(model[index].route)

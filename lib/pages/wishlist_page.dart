@@ -92,7 +92,6 @@ class _WishlistPageState extends State<WishlistPage> {
   Widget _buildContent(List<WishlistViewModel> model) {
     return Column(
       children: [
-        _buildHeadingMainText("My Wishlist"),
         userType == "E" ? _buildCartEmployeeListBody() : const SizedBox(),
         Expanded(
           child: ListView.builder(
@@ -109,22 +108,19 @@ class _WishlistPageState extends State<WishlistPage> {
   }
 
   _buildHeadingMainText(String title){
-    return Padding(
-      padding: EdgeInsets.symmetric(vertical: 8.dw, ),
-      child: Container(
-        width: ScreenSizeConfig.getFullWidth,
-        decoration:BoxDecoration(gradient: LinearGradient(
-            begin: Alignment.bottomLeft,
-            end: Alignment.topRight,
-            colors: [
-              AppColors.blue,
-              AppColors.orangeShade300
-            ])),
-        child: Padding(
-          padding: EdgeInsets.all(8.0.dw),
-          child: Text(title,
-            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20.dw),
-          ),
+    return Container(
+      width: ScreenSizeConfig.getFullWidth,
+      decoration:BoxDecoration(gradient: LinearGradient(
+          begin: Alignment.bottomLeft,
+          end: Alignment.topRight,
+          colors: [
+            AppColors.red,
+            AppColors.red
+          ])),
+      child: Padding(
+        padding: EdgeInsets.all(8.0.dw),
+        child: Text(title,
+          style: TextStyle( fontSize: 20.dw,color: AppColors.white),
         ),
       ),
     );
@@ -156,13 +152,10 @@ class _WishlistPageState extends State<WishlistPage> {
       child: Container(
         width: ScreenSizeConfig.getFullWidth,
         margin: EdgeInsets.all(10.dw),
-        padding: EdgeInsets.all(1.5.dw),
+        padding: EdgeInsets.all(1.dw),
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10.dw),
-            gradient: LinearGradient(
-                begin: Alignment.bottomLeft,
-                end: Alignment.topRight,
-                colors: [AppColors.blue, AppColors.orangeShade300])),
+            color: AppColors.blue),
         child: Container(
           alignment: Alignment.centerLeft,
           padding: EdgeInsets.all(10.dw),
@@ -301,19 +294,12 @@ class _WishlistPageState extends State<WishlistPage> {
 
   _buildCard(List<WishlistViewModel> model, int index) {
     return Container(
-      padding: EdgeInsets.all(1.5.dw),
+      padding: EdgeInsets.all(1.dw),
       margin: EdgeInsets.all(10.dw),
       width: ScreenSizeConfig.getFullWidth,
       decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(5.dw),
-          gradient: LinearGradient(
-              begin: Alignment.bottomLeft,
-              end: Alignment.topRight,
-              colors: [
-                AppColors.blue,
-                AppColors.orangeShade300
-              ]
-          ),
+         color: AppColors.red
       ),
       child: Container(
         decoration: BoxDecoration(
@@ -453,7 +439,7 @@ class _WishlistPageState extends State<WishlistPage> {
               ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Quantity should be multiple of moq ", style: TextStyle(color: Colors.white),)));
             }
           },
-          style: ElevatedButton.styleFrom(backgroundColor: Colors.orange),
+          style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
           child: const Text("Add To Cart")),
     );
   }

@@ -77,14 +77,34 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
 
   Widget _buildContent(OrderDetailsModel model){
     return Scaffold(
-      appBar:  AppTopBar("Order History Details"),
+      appBar: AppBar(
+          backgroundColor: AppColors.red,
+          automaticallyImplyLeading: true,
+          iconTheme:  IconThemeData(color: AppColors.white,size: 25.dw),
+          //  centerTitle: true,
+          elevation: 1.dw,
+          toolbarHeight: 60.dw,
+          title: Text("Order Details",style: TextStyle(color: AppColors.white,fontSize: 18.dw),),
+        actions: [
+          model.orderStatus == "Pending" ? IconButton(onPressed: (){
+            Navigator.push(context, CupertinoPageRoute(
+                builder: (context) =>  EditOrderPage(token: token, orderId: widget.orderId,))).whenComplete(() => orderDetailsBloc.init(token, widget.orderId));
+          }, icon: const Icon(Icons.edit))
+              :  Center(
+                child: Padding(
+                  padding:  EdgeInsets.only(right: 10.dw),
+                  child: Text(model.orderStatus,style: const TextStyle(fontWeight: FontWeight.w500),
+          ),
+                ),
+              ),
+        ],
+      ),
       bottomNavigationBar: _buildBottomBar(model),
       body: SingleChildScrollView(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _buildHeadingMainText("Order History Details",model),
             _buildContainer(model),
             _buildListCard(model.data)
           ],
@@ -94,42 +114,6 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
   }
 
 
-  _buildHeadingMainText(String title,OrderDetailsModel model){
-    return Padding(
-      padding: EdgeInsets.symmetric(vertical: 8.dw,),
-      child: Container(
-        width: ScreenSizeConfig.getFullWidth,
-        height: 50.dh,
-        decoration:BoxDecoration(
-            gradient:
-            LinearGradient(
-            begin: Alignment.bottomLeft,
-            end: Alignment.topRight,
-            colors: [
-              AppColors.blue,
-              AppColors.orangeShade300
-            ])),
-        child: Padding(
-          padding:  EdgeInsets.symmetric(horizontal: 5.0.dw),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                title,
-                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20.dw),
-              ),
-              model.orderStatus == "Pending" ? IconButton(onPressed: (){
-                Navigator.push(context, CupertinoPageRoute(
-                    builder: (context) =>  EditOrderPage(token: token, orderId: widget.orderId,))).whenComplete(() => orderDetailsBloc.init(token, widget.orderId));
-              }, icon: const Icon(Icons.edit))
-                  :  Text(model.orderStatus,style: const TextStyle(fontWeight: FontWeight.w500),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
 
   _buildContainer(OrderDetailsModel model){
     return Container(

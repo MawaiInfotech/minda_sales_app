@@ -34,7 +34,10 @@ class _CataloguePageState extends State<CataloguePage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(appBar:  AppTopBar("Catalogue"), body: _buildBody());
+    return Scaffold(
+      backgroundColor: AppColors.grey.shade100,
+        appBar:  AppTopBar("Catalogue"), body: _buildBody()
+    );
   }
 
   _buildBody() {
@@ -74,66 +77,56 @@ class _CataloguePageState extends State<CataloguePage> {
       shrinkWrap: true,
       physics: const ScrollPhysics(),
       itemBuilder: (BuildContext context, int index) {
-        return Container(
-          width: ScreenSizeConfig.getFullWidth,
-          margin: EdgeInsets.all(10.dw),
-          decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(5.dw),
-              gradient: LinearGradient(
-                  begin: Alignment.bottomLeft,
-                  end: Alignment.topRight,
-                  colors: [AppColors.blue, AppColors.orangeShade300])),
-          child: Card(
-            margin: EdgeInsets.all(1.5.dw),
-            color: AppColors.grey.shade100,
-            child: Padding(
-              padding: EdgeInsets.all(8.0.dw),
-              child: Row(
-                children: [
-                  InkWell(
-                    onTap: (){
-                      _buildFullImage(catalogueModel, index);
-                    },
-                    child: Image.network(
-                      catalogueModel[index].imagePath,
-                      height: 40.dw,
-                      width: 70.dw,
-                      fit: BoxFit.cover,
-                        errorBuilder: (BuildContext context, Object exception,
-                            StackTrace? stackTrace) {
-                          return  Image.asset("assets/images/silcaman.jpg",width: 40.dw, height: 40.dw,scale: 2,fit: BoxFit.cover,);
-                        }
-                    ),
-                  ),
-                  Expanded(
-                    child: Padding(
-                      padding: EdgeInsets.only(left: 8.0.dw),
-                      child: Text(
-                        catalogueModel[index].name,
-                        style:
-                            TextStyle(color: AppColors.black, fontSize: 13.dw),
-                      ),
-                    ),
-                  ),
-                  ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      padding: EdgeInsets.zero,
-                        minimumSize: Size.zero,
-                        backgroundColor: AppColors.red.shade600,
-                        fixedSize: Size(40.dw, 40.dh)
-                    ),
-                    onPressed: () async {
-                      final url = catalogueModel[index].pdfPath;
-                      if (await canLaunchUrl(Uri.parse(url))) {
-                        await launch(url);
-                      } else {
-                        throw 'Could not launch : $url';
+        return Card(
+          margin: EdgeInsets.only(left:10.dw,right: 10.dw,top: 10.dw),
+          color: AppColors.white,
+          child: Padding(
+            padding: EdgeInsets.all(8.0.dw),
+            child: Row(
+              children: [
+                InkWell(
+                  onTap: (){
+                    _buildFullImage(catalogueModel, index);
+                  },
+                  child: Image.network(
+                    catalogueModel[index].imagePath,
+                    height: 40.dw,
+                    width: 70.dw,
+                    fit: BoxFit.cover,
+                      errorBuilder: (BuildContext context, Object exception,
+                          StackTrace? stackTrace) {
+                        return  Image.asset("assets/images/silcaman.jpg",width: 40.dw, height: 40.dw,scale: 2,fit: BoxFit.cover,);
                       }
-                    },
-                    child: const Icon(Icons.arrow_downward_outlined)
                   ),
-                ],
-              ),
+                ),
+                Expanded(
+                  child: Padding(
+                    padding: EdgeInsets.only(left: 8.0.dw),
+                    child: Text(
+                      catalogueModel[index].name,
+                      style:
+                          TextStyle(color: AppColors.black, fontSize: 13.dw),
+                    ),
+                  ),
+                ),
+                ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    padding: EdgeInsets.zero,
+                      minimumSize: Size.zero,
+                      backgroundColor: AppColors.red,
+                      fixedSize: Size(40.dw, 40.dh)
+                  ),
+                  onPressed: () async {
+                    final url = catalogueModel[index].pdfPath;
+                    if (await canLaunchUrl(Uri.parse(url))) {
+                      await launch(url);
+                    } else {
+                      throw 'Could not launch : $url';
+                    }
+                  },
+                  child: const Icon(Icons.arrow_downward_outlined)
+                ),
+              ],
             ),
           ),
         );

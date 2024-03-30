@@ -59,7 +59,7 @@ class _PendingOrderPageState extends State<PendingOrderPage> {
      pendingQtyBloc = PendingQtyBloc(orderService, loginService);
      pendingQtyBloc.init(custCode.value);
      pendingOrderPdfBloc = PendingOrderPdfBloc(orderService, loginService);
-     pendingOrderPdfBloc.init(userType == "E" ?custCode.value : userId);
+     pendingOrderPdfBloc.init(userType == "E" ? custCode.value : userId);
   }
 
   @override
@@ -250,6 +250,7 @@ class _PendingOrderPageState extends State<PendingOrderPage> {
                                     custCode.value = list[index].custCode;
                                     Navigator.pop(context);
                                     pendingQtyBloc.init(custCode.value);
+                                    pendingOrderPdfBloc.init(custCode.value);
                                   },
                                   child: Container(
                                     width: double.infinity,

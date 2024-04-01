@@ -9,6 +9,7 @@ import 'package:minda_sales/pages/complain_progress_page.dart';
 import 'package:minda_sales/services/feedback_service.dart';
 import 'package:minda_sales/state/complain_employee_list_state.dart';
 import 'package:minda_sales/widgets/app_top_bar.dart';
+import 'package:photo_view/photo_view.dart';
 import 'package:provider/provider.dart';
 
 import '../routes/app_routes.dart';
@@ -442,7 +443,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
         padding: EdgeInsets.all(1.dw),
         decoration:BoxDecoration(
             borderRadius: BorderRadius.circular(10.dw),
-            gradient: LinearGradient(
+            gradient: const LinearGradient(
                 begin: Alignment.bottomLeft,
                 end: Alignment.topRight,
                 colors: [
@@ -511,7 +512,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
         padding: EdgeInsets.all(1.dw),
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10.dw),
-            gradient: LinearGradient(
+            gradient: const LinearGradient(
                 begin: Alignment.bottomLeft,
                 end: Alignment.topRight,
                 colors: [
@@ -675,12 +676,52 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Image.network(model[index].image1,height: 45.dw,width: 45.dw,),
-          Image.network(model[index].image2,height: 45.dw,width: 45.dw,),
-          Image.network(model[index].image3,height: 45.dw,width: 45.dw,),
-          Image.network(model[index].image4,height: 45.dw,width: 45.dw,),
+          InkWell(
+            onTap: (){
+              _buildFullImage(model[index].image1);
+            },
+              child: Image.network(model[index].image1,height: 45.dw,width: 45.dw,)),
+          InkWell(
+              onTap: (){
+                _buildFullImage(model[index].image2);
+              },
+              child: Image.network(model[index].image2,height: 45.dw,width: 45.dw,)),
+          InkWell(
+              onTap: (){
+                _buildFullImage(model[index].image2);
+              },
+              child: Image.network(model[index].image3,height: 45.dw,width: 45.dw,)),
+          InkWell(
+              onTap: (){
+                _buildFullImage(model[index].image3);
+              },
+              child: Image.network(model[index].image4,height: 45.dw,width: 45.dw,)),
         ],
       ),
+    );
+  }
+
+  _buildFullImage(String img){
+    return  showDialog(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          titlePadding:  EdgeInsets.all(0.dw),
+          contentPadding: EdgeInsets.all(20.dw),
+          insetPadding: EdgeInsets.all(20.dw),
+          title: Container(
+            alignment: Alignment.topRight,
+            child: IconButton(onPressed:(){
+              Navigator.pop(context);
+            }, icon: const Icon(Icons.close)),),
+          content:SizedBox(
+              width: double.maxFinite,
+              //height: double.maxFinite,
+              child: PhotoView(
+                tightMode: true,
+                imageProvider:  NetworkImage(img,),
+              )
+          ),
+        )
     );
   }
 

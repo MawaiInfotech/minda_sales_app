@@ -50,14 +50,12 @@ class _ForgetPasswordPageState extends State<ForgetPasswordPage> {
       child: Container(
         width: ScreenSizeConfig.getFullWidth,
         height: MediaQuery.of(context).size.height*1,
-        decoration: BoxDecoration(gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              AppColors.orangeShade100,
-              AppColors.lightBlue,
-
-            ])),
+        decoration: const BoxDecoration(
+            image: DecorationImage(
+                image: AssetImage("assets/images/Red_Ground_2.jpg"),
+                fit: BoxFit.cover
+            )
+        ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [

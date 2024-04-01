@@ -155,7 +155,7 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
             color: AppColors.blue),
         child: Container(
           alignment: Alignment.centerLeft,
-          // height: 60.dh,
+           height: 60.dh,
           padding: EdgeInsets.all(10.dw),
           width: double.infinity,
           decoration: BoxDecoration(

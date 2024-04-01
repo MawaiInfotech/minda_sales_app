@@ -148,7 +148,7 @@ class _ProductPageState extends State<ProductPage> {
               },
                 child: Center(
                   child: badges.Badge(
-                    badgeStyle:  badges.BadgeStyle(
+                    badgeStyle:  const badges.BadgeStyle(
                       badgeColor: Colors.lightGreen
                     ),
                     badgeContent: _buildCountBody(),
@@ -291,13 +291,10 @@ class _ProductPageState extends State<ProductPage> {
     return Container(
       width: ScreenSizeConfig.getFullWidth,
       margin: EdgeInsets.all(10.dw),
-      padding: EdgeInsets.all(1.5.dw),
+      padding: EdgeInsets.all(1.dw),
       decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(10.dw),
-          gradient: LinearGradient(
-              begin: Alignment.bottomLeft,
-              end: Alignment.topRight,
-              colors: [AppColors.blue, AppColors.orangeShade300])),
+         color: AppColors.blue),
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(10.dw),
@@ -329,10 +326,7 @@ class _ProductPageState extends State<ProductPage> {
       width: ScreenSizeConfig.getFullWidth,
       decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(5.dw),
-          gradient: LinearGradient(
-              begin: Alignment.bottomLeft,
-              end: Alignment.topRight,
-              colors: [AppColors.blue, AppColors.orangeShade300])),
+          color: AppColors.blue),
       child: Container(
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(5.dw), color: AppColors.white),

@@ -6,6 +6,7 @@ import 'package:minda_sales/services/locartion_service.dart';
 import 'package:minda_sales/services/login_service.dart';
 import 'package:minda_sales/state/location_details_state.dart';
 import 'package:minda_sales/widgets/app_top_bar.dart';
+import 'package:photo_view/photo_view.dart';
 import 'package:provider/provider.dart';
 import '../model/location_details_model.dart';
 import '../themes/app_colors.dart';
@@ -119,13 +120,10 @@ class _LocationDetailsPageState extends State<LocationDetailsPage> {
     return  Flexible(
       child: Container(
         width: ScreenSizeConfig.getFullWidth,
-        padding: EdgeInsets.all(1.5.dw),
+        padding: EdgeInsets.all(1.dw),
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10.dw),
-            gradient: LinearGradient(
-                begin: Alignment.bottomLeft,
-                end: Alignment.topRight,
-                colors: [AppColors.blue, AppColors.orangeShade300])),
+           color: AppColors.blue),
         child: Container(
           decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(10.dw),
@@ -178,13 +176,10 @@ class _LocationDetailsPageState extends State<LocationDetailsPage> {
     return  Flexible(
       child: Container(
         width: ScreenSizeConfig.getFullWidth,
-        padding: EdgeInsets.all(1.5.dw),
+        padding: EdgeInsets.all(1.dw),
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10.dw),
-            gradient: LinearGradient(
-                begin: Alignment.bottomLeft,
-                end: Alignment.topRight,
-                colors: [AppColors.blue, AppColors.orangeShade300])),
+           color: AppColors.blue),
         child: Container(
           decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(10.dw),
@@ -288,11 +283,39 @@ class _LocationDetailsPageState extends State<LocationDetailsPage> {
   _buildImage(List<LocationDetailsModel> model, int index){
     return Row(
       children: [
-        Image.network(model[index].imagePath,height: 60.dw,width: 50.dw,),
+        InkWell(
+          onTap: (){
+            _buildFullImage(model[index].imagePath);
+          },
+            child: Image.network(model[index].imagePath,height: 60.dw,width: 50.dw,)),
         // SizedBox(width: 50.dw,),
         // Image.asset("assets/images/mindaIcon.png",height: 60.dw,width: 50.dw,),
 
       ],
+    );
+  }
+
+  _buildFullImage(String img){
+    return  showDialog(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          titlePadding:  EdgeInsets.all(0.dw),
+          contentPadding: EdgeInsets.all(20.dw),
+          insetPadding: EdgeInsets.all(20.dw),
+          title: Container(
+            alignment: Alignment.topRight,
+            child: IconButton(onPressed:(){
+              Navigator.pop(context);
+            }, icon: const Icon(Icons.close)),),
+          content:SizedBox(
+              width: double.maxFinite,
+              //height: double.maxFinite,
+              child: PhotoView(
+                tightMode: true,
+                imageProvider:  NetworkImage(img,),
+              )
+          ),
+        )
     );
   }
 
@@ -304,8 +327,8 @@ class _LocationDetailsPageState extends State<LocationDetailsPage> {
         maxLines: 2,
         overflow: TextOverflow.ellipsis,
         style: TextStyle(
-            fontSize: 13.dw,
-            fontWeight: FontWeight.w600,
+            fontSize: 12.dw,
+            fontWeight: FontWeight.w500,
             color: color
         ),
       ),
@@ -329,8 +352,8 @@ class _LocationDetailsPageState extends State<LocationDetailsPage> {
 
   _buildHeading(String heading) {
     return SizedBox(
-      width: 130.dw,
-      child: _buildText(heading, Colors.orange),
+      width: 100.dw,
+      child: _buildText(heading, Colors.black),
     );
 
   }

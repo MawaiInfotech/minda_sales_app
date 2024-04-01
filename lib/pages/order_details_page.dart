@@ -195,15 +195,10 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
         margin: EdgeInsets.all(10.dw),
         decoration:BoxDecoration(
             borderRadius: BorderRadius.circular(5.dw),
-            gradient: LinearGradient(
-                begin: Alignment.bottomLeft,
-                end: Alignment.topRight,
-                colors: [
-                  AppColors.blue,
-                  AppColors.orangeShade300
-                ])),
+          color: AppColors.blue
+           ),
         child: Card(
-          margin: EdgeInsets.all(1.5.dw),
+          margin: EdgeInsets.all(1.dw),
           color: Colors.grey.shade100,
           elevation: 5.dw,
           child: Column(

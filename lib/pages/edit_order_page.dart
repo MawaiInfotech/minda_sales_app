@@ -75,7 +75,6 @@ class _EditOrderPageState extends State<EditOrderPage> {
       bottomNavigationBar: _bottomNavContainer(model),
       body: Column(
         children: [
-          _buildHeadingMainText("Edit Order"),
           Expanded(
             child: ListView.builder(
               shrinkWrap: true,
@@ -119,15 +118,9 @@ class _EditOrderPageState extends State<EditOrderPage> {
       margin: EdgeInsets.all(10.dw),
       decoration:BoxDecoration(
           borderRadius: BorderRadius.circular(5.dw),
-          gradient: LinearGradient(
-              begin: Alignment.bottomLeft,
-              end: Alignment.topRight,
-              colors: [
-                AppColors.blue,
-                AppColors.orangeShade300
-              ],),),
+         color: AppColors.red),
       child: Card(
-        margin: EdgeInsets.all(1.5.dw),
+        margin: EdgeInsets.all(1.dw),
         child: Padding(
           padding: EdgeInsets.symmetric(vertical: 10.dw, horizontal: 5.dw),
           child: Column(
@@ -263,7 +256,7 @@ class _EditOrderPageState extends State<EditOrderPage> {
           },
           style: ElevatedButton.styleFrom(
             elevation: 2,
-              backgroundColor: Colors.orange,
+              backgroundColor: Colors.red,
           ),
           child:  Center(child: Text(" UPDATE",style: TextStyle(color: AppColors.white,fontSize: 15.dw,fontWeight: FontWeight.w500),))),
     );

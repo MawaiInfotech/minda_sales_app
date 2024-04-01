@@ -612,7 +612,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
                   _buildCardRow("Customer", model[index].name),
                   _buildCardRow("Mobile", model[index].mobile),
                   _buildCardRow("Cust. Type", model[index].customerType),
-                  _buildCardRow("address", model[index].address),
+                  _buildCardRow("Address", model[index].address),
                   _buildCardRow("Pin code", model[index].pinCode),
                   _buildCardRow("Type", model[index].type),
                   _buildCardRow("Remark", model[index].remark),

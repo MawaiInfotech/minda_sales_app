@@ -4,6 +4,7 @@ import 'package:minda_sales/bloc/popup_detail_bloc.dart';
 import 'package:minda_sales/model/popup_detail_model.dart';
 import 'package:minda_sales/pages/brochure_page.dart';
 import 'package:minda_sales/pages/popup_media_page.dart';
+import 'package:minda_sales/pages/product_info_page.dart';
 import 'package:minda_sales/services/homepage_service.dart';
 import 'package:minda_sales/services/login_service.dart';
 import 'package:minda_sales/state/popup_detail_state.dart';
@@ -29,6 +30,8 @@ class _PopupDetailsPageState extends State<PopupDetailsPage> with SingleTickerPr
   late LoginService loginService;
   late HomePageService homePageService;
   late PopUpDetailBloc popUpDetailBloc;
+
+ // int lenth = 2;
 
   @override
   void initState() {
@@ -82,6 +85,7 @@ class _PopupDetailsPageState extends State<PopupDetailsPage> with SingleTickerPr
             ],
           ),
         ),
+        if(model.productType != "KEYS")
         Padding(
           padding:  EdgeInsets.symmetric(vertical: 10.0.dw,horizontal: 15.dw),
           child:  Row(
@@ -97,11 +101,12 @@ class _PopupDetailsPageState extends State<PopupDetailsPage> with SingleTickerPr
           labelStyle: const TextStyle(
               fontWeight: FontWeight.bold
           ),
-          tabs: const [
+          tabs:  [
             Tab(
               text: "DETAILS",
             ),
-            Tab(
+            if(model.productType != "KEYS")
+              Tab(
               text: "OTHER",
             )
           ],
@@ -110,24 +115,34 @@ class _PopupDetailsPageState extends State<PopupDetailsPage> with SingleTickerPr
         ),
         Expanded(
           child: TabBarView(
+         //   physics: NeverScrollableScrollPhysics(),
             controller: _tabController,
             children: [
               Padding(
                 padding:  EdgeInsets.all(10.0.dw),
                 child:  Text(model.description,style: const TextStyle(color: AppColors.black),),
               ),
+              if(model.productType != "KEYS")
               Padding(padding: EdgeInsets.all(10.dw),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
-                    Column(
-                      children: [
-                        Image.asset("assets/images/info.png",scale: 8,),
-                        Padding(
-                          padding:  EdgeInsets.symmetric(vertical: 8.0.dh),
-                          child: const Text("Information"),
-                        )
-                      ],
+                    InkWell(
+                      onTap: (){
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (context) =>   ProductInfoPage(model.partId.toString())),
+                        );
+                      },
+                      child: Column(
+                        children: [
+                          Image.asset("assets/images/info.png",scale: 8,),
+                          Padding(
+                            padding:  EdgeInsets.symmetric(vertical: 8.0.dh),
+                            child: const Text("Information"),
+                          )
+                        ],
+                      ),
                     ),
                     InkWell(
                       onTap: (){

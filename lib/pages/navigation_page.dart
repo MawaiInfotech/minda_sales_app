@@ -441,7 +441,7 @@ class _NavigationPageState extends State<NavigationPage> {
                         borderRadius: BorderRadius.circular(30.dw),
                       )
                   ),
-                  child: const Text("View Details")
+                  child:  const Text("View Details")
               )
             ],
           );
@@ -459,7 +459,8 @@ class _NavigationPageState extends State<NavigationPage> {
             loading: _buildCartCountLoading,
             content: _buildCartCountContent,
             success: _buildCartCountContent,
-            failed: (form, __) => _buildCartCountContent(form));
+            failed: (form, __) => _buildCartCountContent(form)
+        );
       },
     );
   }

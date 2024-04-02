@@ -6,7 +6,9 @@ import 'package:minda_sales/services/feedback_service.dart';
 import 'package:minda_sales/state/complain_progress_state.dart';
 import 'package:minda_sales/utils/screen_size_config.dart';
 import 'package:minda_sales/widgets/app_top_bar.dart';
+import 'package:photo_view/photo_view.dart';
 import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../model/complain_progress_model.dart';
 import '../services/login_service.dart';
@@ -93,7 +95,7 @@ class _ComplainProgressPageState extends State<ComplainProgressPage> {
 
   _buildStepper(List<ComplainProgressModel> model, int index){
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 20.dw),
+      padding: EdgeInsets.symmetric(horizontal: 10.dw),
       child: Column(
         children: [
           Expanded(
@@ -128,7 +130,7 @@ class _ComplainProgressPageState extends State<ComplainProgressPage> {
           padding: EdgeInsets.all(10.dw),
           child: Column(
             children: [
-              Text("Normal Mode",style: TextStyle(fontSize: 21.dw),),
+              Text(model[index].subType,style: TextStyle(fontSize: 18.dw,color: AppColors.blue),),
               Text("${model[index].date} ${model[index].time}",style: TextStyle(fontSize: 14.dw,color: AppColors.grey.shade600),),
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -149,42 +151,80 @@ class _ComplainProgressPageState extends State<ComplainProgressPage> {
               SizedBox(height: 10.dh,),
               Row(
                 children: [
-                  Expanded(child: Container(
+                  Expanded(
+                      child: Container(
                     height: 70.dh,
                     decoration: BoxDecoration(
                         color: AppColors.grey.shade200,
                         borderRadius: BorderRadius.circular(5.dw)
                     ),
-                    child: Image.network(model[index].image1Path,
-                        errorBuilder: (BuildContext context,
-                            Object exception,
-                            StackTrace? stackTrace) {
-                          return Image.asset(
-                            "assets/images/no_image.png",
-                            fit: BoxFit.fill,
-                          );
-                        }),
+                    child: InkWell(
+                      onTap: (){
+                        _buildFullImage(model, index);
+                      },
+                      child: Image.network(model[index].image,
+                          errorBuilder: (BuildContext context,
+                              Object exception,
+                              StackTrace? stackTrace) {
+                            return Image.asset(
+                              "assets/images/no_image.png",
+                              fit: BoxFit.scaleDown,
+                            );
+                          }),
+                    ),
                   )),
                   SizedBox(width: 10.dw,),
-                  Expanded(child: Container(
+                  Expanded(
+                      child: Container(
                     height: 70.dh,
                     decoration: BoxDecoration(
                         color: AppColors.grey.shade200,
                         borderRadius: BorderRadius.circular(5.dw)
                     ),
-                    child: Image.network(model[index].image2Path,
-                        errorBuilder: (BuildContext context,
-                            Object exception,
-                            StackTrace? stackTrace) {
-                          return Image.asset(
-                            "assets/images/no_image.png",
-                            fit: BoxFit.fill,
-                          );
-                        }),
+                    child: InkWell(
+                      onTap: () async {
+                        if(model[index].link.isEmpty){
+                          ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("No video found !", style: TextStyle(color: Colors.white),)));
+                        }
+                        else{
+                          final url = model[index].link;
+                          if (await canLaunchUrl(Uri.parse(url))) {
+                        await launch(url);
+                        } else {
+                        throw 'Could not launch : $url';
+                        }
+                        }
+                      },
+                        child: Icon(Icons.play_circle_outlined,size: 30.dw,),
+                    ),
                   ))
                 ],
-              )
+              ),
             ],
+          ),
+        )
+    );
+  }
+
+  _buildFullImage(List<ComplainProgressModel> model, int index){
+    return  showDialog(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          titlePadding:  EdgeInsets.all(0.dw),
+          contentPadding: EdgeInsets.all(20.dw),
+          insetPadding: EdgeInsets.all(20.dw),
+          title: Container(
+            alignment: Alignment.topRight,
+            child: IconButton(onPressed:(){
+              Navigator.pop(context);
+            }, icon: const Icon(Icons.close)),),
+          content:SizedBox(
+              width: double.maxFinite,
+              //height: double.maxFinite,
+              child: PhotoView(
+                tightMode: true,
+                imageProvider:  NetworkImage(model[index].image,),
+              )
           ),
         )
     );
@@ -195,7 +235,7 @@ class _ComplainProgressPageState extends State<ComplainProgressPage> {
     return Container(
       color: AppColors.white,
      // height: 100.dh,
-       padding: MediaQuery.of(context).viewInsets,
+      padding: MediaQuery.of(context).viewInsets,
       child: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -262,7 +302,10 @@ class _ComplainProgressPageState extends State<ComplainProgressPage> {
               style: ElevatedButton.styleFrom(
                 shape: const CircleBorder()
               ),
-              child: Icon(Icons.send_sharp,size: 25.dw,))
+              child: Padding(
+                padding:  EdgeInsets.all(12.0.dw),
+                child: Icon(Icons.send_sharp,size: 28.dw,),
+              ))
         ],
       ),
     );
@@ -302,7 +345,8 @@ class _ComplainProgressPageState extends State<ComplainProgressPage> {
               focusedBorder: _focusedBorder(),
               contentPadding:  EdgeInsets.symmetric(horizontal:10.dw),
               hintText: hintText,
-              hintStyle:  TextStyle(fontSize: 16.dw, color: AppColors.grey)),
+              hintStyle:  TextStyle(fontSize: 16.dw, color: AppColors.grey),
+          ),
         ),
       ),
     );

@@ -14,7 +14,8 @@ class ComplainProgressBloc extends Cubit<ComplainProgressState>{
     emit(ComplainProgressState.loading(state.complainProgressModel));
     try{
       final token = loginService.getCurrentUser?.token;
-      final progressList = await feedbackService.getComplainProgressData(token!, complainId);
+      final type = loginService.getCurrentUser?.userType;
+      final progressList = await feedbackService.getComplainProgressData(token!, complainId,type!);
       emit(ComplainProgressState.content(progressList));
     }on ApiError catch(error){
       emit(ComplainProgressState.failed(state.complainProgressModel,  error.message));

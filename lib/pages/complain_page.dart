@@ -305,10 +305,8 @@ class _ComplainPageState extends State<ComplainPage> {
             builder: (context, value, child) => Text(
               user.value,
               style: TextStyle(
-                  color: (user.value ==
-                      "Select User Type")
-                      ? AppColors.grey
-                      : AppColors.black),
+                  color: (user.value == "Select User Type") ? AppColors.grey : AppColors.black
+              ),
             ),
           ),
         ),

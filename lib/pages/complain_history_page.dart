@@ -100,6 +100,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
+          SizedBox(height: 10.dh,),
           userType == "E" ?_buildEmployeeListBody() : const SizedBox(),
           _buildTypeDropdown(),
           _buildDateInputRow(),
@@ -142,7 +143,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
         padding: EdgeInsets.all(1.dw),
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10.dw),
-            gradient: LinearGradient(
+            gradient: const LinearGradient(
                 begin: Alignment.bottomLeft,
                 end: Alignment.topRight,
                 colors: [

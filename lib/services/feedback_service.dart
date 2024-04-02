@@ -246,7 +246,6 @@ class FeedbackService{
     try{
       final responseBody = json.decode(response.body);
       if(responseBody["status"] == true){
-
         return responseBody["message"];
       }else{
         throw ApiError.fromResponse(responseBody["message"]);
@@ -259,15 +258,15 @@ class FeedbackService{
 
   }
 
-  Future<List<ComplainProgressModel>> getComplainProgressData(String token,String complainId) async {
+  Future<List<ComplainProgressModel>> getComplainProgressData(String token,String complainId,String type) async {
     const url = '${root}order/complaindetailview';
     final body = {
       "token" : token,
       "com_token" : complainId,
+      "type" : type
     };
     try {
       final response = await http.post(Uri.parse(url), headers: headers,body: json.encode(body));
-
       final responseBody = json.decode(response.body);
       if (responseBody['status'] == true) {
         final itemList = responseBody['data'] as List;

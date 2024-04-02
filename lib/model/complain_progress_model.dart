@@ -12,11 +12,10 @@ class ComplainProgressModel with _$ComplainProgressModel{
     @JsonKey(name: "status") @Default("") String status,
     @JsonKey(name: "date") @Default("") String date,
     @JsonKey(name: "time") @Default("") String time,
-    @JsonKey(name: "image1_path") @Default("") String image1Path,
-    @JsonKey(name: "image2_path") @Default("") String image2Path,
-    @JsonKey(name: "image3_path") @Default("") String image3Path,
-    @JsonKey(name: "image4_path") @Default("") String image4Path,
-
+    @JsonKey(name: "sub_type") @Default("") String subType,
+    @JsonKey(name: "visible_mode") @Default("") String visibleMode,
+    @JsonKey(name: "image") @Default("") String image,
+    @JsonKey(name: "link") @Default("") String link,
   }) = _ComplainProgressModel;
 
   factory ComplainProgressModel.fromJson(Map<String, dynamic> json) => _$ComplainProgressModelFromJson(json);

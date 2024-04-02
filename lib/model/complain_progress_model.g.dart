@@ -15,10 +15,10 @@ _$ComplainProgressModelImpl _$$ComplainProgressModelImplFromJson(
       status: json['status'] as String? ?? "",
       date: json['date'] as String? ?? "",
       time: json['time'] as String? ?? "",
-      image1Path: json['image1_path'] as String? ?? "",
-      image2Path: json['image2_path'] as String? ?? "",
-      image3Path: json['image3_path'] as String? ?? "",
-      image4Path: json['image4_path'] as String? ?? "",
+      subType: json['sub_type'] as String? ?? "",
+      visibleMode: json['visible_mode'] as String? ?? "",
+      image: json['image'] as String? ?? "",
+      link: json['link'] as String? ?? "",
     );
 
 Map<String, dynamic> _$$ComplainProgressModelImplToJson(
@@ -30,8 +30,8 @@ Map<String, dynamic> _$$ComplainProgressModelImplToJson(
       'status': instance.status,
       'date': instance.date,
       'time': instance.time,
-      'image1_path': instance.image1Path,
-      'image2_path': instance.image2Path,
-      'image3_path': instance.image3Path,
-      'image4_path': instance.image4Path,
+      'sub_type': instance.subType,
+      'visible_mode': instance.visibleMode,
+      'image': instance.image,
+      'link': instance.link,
     };

@@ -90,22 +90,25 @@ class _OrderHistoryPageState extends State<OrderHistoryPage> {
             child: Card(
               margin: EdgeInsets.all(1.dw),
               color: AppColors.white,
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                 _buildStatusRow(model,index),
-                 _buildCardRow("Order id", model[index].orderNo),
-                 _buildCardRow("Total Amount", model[index].totalAmount),
-                 _buildCardRow("Distributor", model[index].custName),
-                 _buildCardRow("Remark", ""),
-                 _buildCardRow("Date", model[index].orderDate),
-                  Divider(
-                    height: 5.dh,
-                    color: AppColors.black,
-                  ),
-                  _buildElevatedButton(model,index)
-                ],
+              child: Padding(
+                padding:  EdgeInsets.all(5.dw),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                   _buildStatusRow(model,index),
+                   _buildCardRow("Order id", model[index].orderNo),
+                   _buildCardRow("Total Amount", model[index].totalAmount),
+                   _buildCardRow("Distributor", model[index].custName),
+                   _buildCardRow("Remark", ""),
+                   _buildCardRow("Date", model[index].orderDate),
+                    Divider(
+                      height: 5.dh,
+                      color: AppColors.black,
+                    ),
+                    _buildElevatedButton(model,index)
+                  ],
+                ),
               ),
             ),
           ),

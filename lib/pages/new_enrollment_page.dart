@@ -100,12 +100,7 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
     return Scaffold(
       appBar:  AppTopBar("New Enrollment"),
       body: SingleChildScrollView(
-        child: Column(
-          children: [
-            _buildHeadingText("New Enrollment"),
-            buildSignupSection(),
-          ],
-        ),
+        child: buildSignupSection(),
       )
 
 
@@ -587,13 +582,7 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
                       borderRadius: BorderRadius.circular(60.dw)),
                   child: Container(
                     decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                            colors: [
-                              AppColors.orangeShade200,
-                              Colors.red.shade400
-                            ],
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight),
+                        color: AppColors.red,
                         borderRadius: BorderRadius.circular(60.dw),
                         boxShadow: [
                           BoxShadow(

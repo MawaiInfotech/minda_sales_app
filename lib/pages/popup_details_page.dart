@@ -23,7 +23,10 @@ class PopupDetailsPage extends StatefulWidget {
   State<PopupDetailsPage> createState() => _PopupDetailsPageState();
 }
 
-class _PopupDetailsPageState extends State<PopupDetailsPage> with SingleTickerProviderStateMixin {
+class _PopupDetailsPageState extends State<PopupDetailsPage> with TickerProviderStateMixin {
+
+  late final AnimationController _controller = AnimationController(
+      duration: const Duration(milliseconds: 200), vsync: this, value: 1.0);
 
   late TabController _tabController;
 
@@ -31,7 +34,7 @@ class _PopupDetailsPageState extends State<PopupDetailsPage> with SingleTickerPr
   late HomePageService homePageService;
   late PopUpDetailBloc popUpDetailBloc;
 
- // int lenth = 2;
+ bool isFavourite = false;
 
   @override
   void initState() {
@@ -85,7 +88,6 @@ class _PopupDetailsPageState extends State<PopupDetailsPage> with SingleTickerPr
             ],
           ),
         ),
-        if(model.productType != "KEYS")
         Padding(
           padding:  EdgeInsets.symmetric(vertical: 10.0.dw,horizontal: 15.dw),
           child:  Row(
@@ -102,11 +104,11 @@ class _PopupDetailsPageState extends State<PopupDetailsPage> with SingleTickerPr
               fontWeight: FontWeight.bold
           ),
           tabs:  [
-            Tab(
+            const Tab(
               text: "DETAILS",
             ),
             if(model.productType != "KEYS")
-              Tab(
+              const Tab(
               text: "OTHER",
             )
           ],
@@ -115,7 +117,6 @@ class _PopupDetailsPageState extends State<PopupDetailsPage> with SingleTickerPr
         ),
         Expanded(
           child: TabBarView(
-         //   physics: NeverScrollableScrollPhysics(),
             controller: _tabController,
             children: [
               Padding(
@@ -187,14 +188,39 @@ class _PopupDetailsPageState extends State<PopupDetailsPage> with SingleTickerPr
   }
 
   _buildImage(PopUpDetailModel model){
-    return InkWell(
-      onTap: (){
-      //  _buildFullImage();
-      },
-      child: Container(
-          height: 250.dh,
-        padding:  EdgeInsets.all(8.0.dw),
-        child: Image.network(model.image,fit: BoxFit.fill,),
+    return SizedBox(
+      width: double.infinity,
+      child: Stack(
+        children: [
+          Container(
+              height: 250.dh,
+              alignment: Alignment.center,
+              padding:  EdgeInsets.all(8.0.dw),
+              child: Image.network(model.image,fit: BoxFit.fill,)),
+          Positioned(
+            right: 50.dw,
+              top: 10.dh,
+              child: InkWell(
+                onTap: (){
+                  setState(() {
+                    isFavourite = !isFavourite;
+                  });
+                  _controller
+                      .reverse()
+                      .then((value) => _controller.forward());
+                },
+                child: Container(height: 55.dw,width: 55.dw,
+            decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                border: Border.all(color:isFavourite? AppColors.red : AppColors.grey)
+            ),
+                  child: ScaleTransition(
+                      scale: Tween(begin: 0.7, end: 1.0).animate(
+                          CurvedAnimation(parent: _controller, curve: Curves.easeInOut)),
+                      child: Icon(isFavourite? Icons.favorite : Icons.favorite_border,size: 30.dw,color: isFavourite? AppColors.red : AppColors.grey,)),
+          ),
+              ))
+        ],
       ),
     );
   }

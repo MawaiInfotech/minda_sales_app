@@ -179,7 +179,7 @@ class _ComplainProgressPageState extends State<ComplainProgressPage> {
                     height: 70.dh,
                     decoration: BoxDecoration(
                         color: AppColors.grey.shade200,
-                        borderRadius: BorderRadius.circular(5.dw)
+                        borderRadius: BorderRadius.circular(5.dw),
                     ),
                     child: InkWell(
                       onTap: () async {
@@ -292,7 +292,6 @@ class _ComplainProgressPageState extends State<ComplainProgressPage> {
     return Padding(
       padding:  EdgeInsets.only(bottom: 10.0.dw,left: 10.dw),
       child: Row(
-       // mainAxisSize: MainAxisSize.min,
         children: [
           _buildTextField("Enter Text..", textController),
           ElevatedButton(

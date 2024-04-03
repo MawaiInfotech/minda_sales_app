@@ -150,13 +150,8 @@ class _CartAddressPageState extends State<CartAddressPage> {
       padding: EdgeInsets.all(1.5.dw),
       decoration:BoxDecoration(
           borderRadius: BorderRadius.circular(10.dw),
-          gradient: LinearGradient(
-              begin: Alignment.bottomLeft,
-              end: Alignment.topRight,
-              colors: [
-                AppColors.blue,
-                AppColors.orangeShade300
-              ])),
+        color: AppColors.blue
+         ),
       child: Container(
        // height: 50.dw,
         decoration: BoxDecoration(
@@ -189,13 +184,7 @@ class _CartAddressPageState extends State<CartAddressPage> {
       padding: EdgeInsets.all(1.5.dw),
       decoration:BoxDecoration(
           borderRadius: BorderRadius.circular(10.dw),
-          gradient: LinearGradient(
-              begin: Alignment.bottomLeft,
-              end: Alignment.topRight,
-              colors: [
-                AppColors.blue,
-                AppColors.orangeShade300
-              ])),
+         color: AppColors.blue),
       child: Container(
        // height: 50.dw,
         decoration: BoxDecoration(
@@ -232,13 +221,7 @@ class _CartAddressPageState extends State<CartAddressPage> {
       padding: EdgeInsets.all(1.5.dw),
       decoration:BoxDecoration(
           borderRadius: BorderRadius.circular(10.dw),
-          gradient: LinearGradient(
-              begin: Alignment.bottomLeft,
-              end: Alignment.topRight,
-              colors: [
-                AppColors.blue,
-                AppColors.orangeShade300
-              ])),
+          color: AppColors.blue),
       child: Container(
         decoration: BoxDecoration(
             color: AppColors.white,
@@ -266,7 +249,7 @@ class _CartAddressPageState extends State<CartAddressPage> {
 
   _buildButton(){
     return Padding(
-      padding:  EdgeInsets.symmetric(horizontal: 10.dw),
+      padding:  EdgeInsets.symmetric(horizontal: 10.dw,vertical: 20.dw),
       child: ElevatedButton(
         style: ElevatedButton.styleFrom(
           backgroundColor: AppColors.red,
@@ -277,7 +260,10 @@ class _CartAddressPageState extends State<CartAddressPage> {
           onPressed: (){
               _applyOrder();
           },
-          child: const Center(child: Text("Place Your Order")),),
+          child:  Center(child: Padding(
+            padding: EdgeInsets.symmetric(vertical: 18.dh),
+            child: const Text("Place Your Order"),
+          )),),
     );
   }
 

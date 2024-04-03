@@ -53,7 +53,7 @@ class _MenuScreenState extends State<MenuScreen> {
           _buildHeaderBody(),
           const Divider(),
           _buildProfileTile("Profile", "assets/images/user-profile.png"),
-          _buildEventTile("Events", "assets/images/user-profile.png"),
+          _buildEventTile("Events", "assets/images/events.png"),
           _buildDisclaimerListTile("Disclaimer", "assets/images/disclaimer.png"),
           _buildPrivacyListTile("Privacy Policy", "assets/images/privacy_policy.png"),
           _buildContactListTile("Contact Us", "assets/images/contact.png"),

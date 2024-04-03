@@ -104,8 +104,7 @@ class _CataloguePageState extends State<CataloguePage> {
                     padding: EdgeInsets.only(left: 8.0.dw),
                     child: Text(
                       catalogueModel[index].name,
-                      style:
-                          TextStyle(color: AppColors.black, fontSize: 13.dw),
+                      style: TextStyle(color: AppColors.black, fontSize: 13.dw),
                     ),
                   ),
                 ),
@@ -149,7 +148,6 @@ class _CataloguePageState extends State<CataloguePage> {
             }, icon: const Icon(Icons.close)),),
           content:SizedBox(
               width: double.maxFinite,
-              //height: double.maxFinite,
               child: PhotoView(
                 tightMode: true,
                 imageProvider:  NetworkImage(model[index].imagePath,),

@@ -286,14 +286,18 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
           return AlertDialog(
             shape: const RoundedRectangleBorder(
                 borderRadius: BorderRadius.all(Radius.circular(10))),
+            titlePadding: EdgeInsets.symmetric(vertical: 10.dh,horizontal: 20.dw),
             title: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  "Select or search User",
-                  style:
-                  TextStyle(fontSize: 16.dw, fontWeight: FontWeight.w500),
+                Center(
+                  child: Text(
+                    "Select or search State",
+                    style:
+                    TextStyle(fontSize: 18.dw, fontWeight: FontWeight.w500),
+                  ),
                 ),
+                SizedBox(height: 5.dh,),
                 TextFormField(
                   onChanged: listNotifier.filterBasedOn,
                   decoration:  InputDecoration(
@@ -334,7 +338,6 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
                                   onTap: () {
                                     stateName.value = list[index].name;
                                     stateCode.value = list[index].code;
-
                                     Navigator.pop(context);
                                   },
                                   child: Padding(
@@ -681,9 +684,7 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
           CupertinoActionSheetAction(
             child: const Text('Camera'),
             onPressed: () {
-              // close the options modal
               Navigator.of(context).pop();
-              // get image from camera
               getImageFromCamera(1);
               //  print(pickedImage?.path ?? "");
             },

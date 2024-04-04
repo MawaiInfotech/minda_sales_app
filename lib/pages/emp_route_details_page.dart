@@ -159,7 +159,6 @@ class _EmpRouteDetailsPageState extends State<EmpRouteDetailsPage> {
             titlePadding: EdgeInsets.only(top: 10.dw,),
             content: SizedBox(
                 width: ScreenSizeConfig.getFullWidth,
-             //   height: 200.dw,
                 child:ListView.builder(
                     itemCount: model.length,
                     shrinkWrap: true,
@@ -241,7 +240,7 @@ class _EmpRouteDetailsPageState extends State<EmpRouteDetailsPage> {
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                       Icon(Icons.calendar_month,color: AppColors.red,size: 22.dw,),
+                      Icon(Icons.calendar_month,color: AppColors.red,size: 22.dw,),
                       SizedBox(width: 5.dw,),
                       _buildText("${model[index].fromDate} to ${model[index].toDate}")
                     ],
@@ -250,9 +249,8 @@ class _EmpRouteDetailsPageState extends State<EmpRouteDetailsPage> {
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                       Icon(Icons.route,color: AppColors.red,size: 22.dw,),
+                      Icon(Icons.route,color: AppColors.red,size: 22.dw,),
                       SizedBox(width: 5.dw,),
-
                       _buildText(model[index].route)
                     ],
                   ),

@@ -84,7 +84,12 @@ class _EditRoutePageState extends State<EditRoutePage> {
             gradient: LinearGradient(
                 begin: Alignment.bottomLeft,
                 end: Alignment.topRight,
-                colors: [AppColors.blue, AppColors.orangeShade300])),
+                colors: [
+                  AppColors.blue,
+                  AppColors.orangeShade300
+                ],
+            ),
+        ),
         child: Container(
           decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(10.dw),
@@ -167,10 +172,8 @@ class _EditRoutePageState extends State<EditRoutePage> {
                 String formattedDate =
                 DateFormat('yyyy-MM-dd').format(pickedDate);
                 //  print(formattedDate); //formatted date output using intl package =>  2021-03-16
-
                 setState(() {
-                  endDateInput.text =
-                      formattedDate; //set output date to TextField value.
+                  endDateInput.text = formattedDate; //set output date to TextField value.
                 });
                 // if(startDateInput.text.isNotEmpty && endDateInput.text.isNotEmpty){
                 //   newletterBloc.init(token, startDateInput.text, endDateInput.text);

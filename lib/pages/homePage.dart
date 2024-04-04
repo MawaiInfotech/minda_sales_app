@@ -9,6 +9,7 @@ import 'package:minda_sales/model/home_data_model.dart';
 import 'package:minda_sales/model/outstanding_model.dart';
 import 'package:minda_sales/model/video_banner_model.dart';
 import 'package:minda_sales/pages/popup_details_page.dart';
+import 'package:minda_sales/pages/product_page.dart';
 import 'package:minda_sales/pages/video_play_page.dart';
 import 'package:minda_sales/services/homepage_service.dart';
 import 'package:minda_sales/services/login_service.dart';
@@ -82,6 +83,7 @@ class _HomePageState extends State<HomePage> {
   Widget _buildContent(DashboardModel dashboardModel){
     return Column(
       children: [
+        _buildSearchButton(),
         _buildBanner(dashboardModel.banner_data),
         _buildTiles(dashboardModel.data),
         _buildElevatedButton(),
@@ -92,6 +94,38 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
+  _buildSearchButton(){
+    return Container(
+      height: 50.dh,
+      width: double.infinity,
+      color: AppColors.red,
+      padding: EdgeInsets.symmetric(horizontal: 20.dw,vertical: 5.dh),
+      child: ElevatedButton(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: AppColors.white
+        ),
+        onPressed: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => ProductPage(
+                  "ALL",
+                  "ALL",
+                  "Home"
+              ),
+            ),
+          );
+        },
+        child: Align(
+          alignment: Alignment.centerLeft,
+          child: Text("Search Product",style: TextStyle(
+            color: AppColors.grey.shade700
+          ),),
+        ),
+      ),
+    );
+  }
+
   _buildBanner(List<BannerModel> banner) {
     return Expanded(
       child: CarouselSlider.builder(
@@ -99,7 +133,7 @@ class _HomePageState extends State<HomePage> {
         options: CarouselOptions(
             autoPlay: true,
             scrollPhysics: const BouncingScrollPhysics(),
-            aspectRatio: 5/2,
+            aspectRatio: 13/5,
             viewportFraction: 1,
             autoPlayInterval: const Duration(seconds: 5),
             onPageChanged: (index, reason) {
@@ -270,9 +304,7 @@ class _HomePageState extends State<HomePage> {
         itemBuilder: (BuildContext context, int index, int realIndex) {
           return InkWell(
             onTap: (){
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) =>  VideoPlayPage(banner[index].video_path)),
+              Navigator.push(context, MaterialPageRoute(builder: (context) =>  VideoPlayPage(banner[index].video_path)),
               );
             },
             child: Card(
@@ -282,18 +314,12 @@ class _HomePageState extends State<HomePage> {
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(10.dw),
                   child: FadeInImage(
-                    image: NetworkImage(
-                      banner[index].image_path,
-                      scale: 5.dw,
-                    ),
+                    image: NetworkImage(banner[index].image_path, scale: 5.dw,),
                     fit: BoxFit.fill,
                     width: double.infinity,
                     placeholder: NetworkImage(banner[index].image_path,),
                     imageErrorBuilder: (context, error, stackTrace) {
-                      return Image.asset(
-                        "assets/images/error.jpg",
-                        fit: BoxFit.fill,
-                      );
+                      return Image.asset("assets/images/error.jpg", fit: BoxFit.fill,);
                     },
                   ),
                 ),

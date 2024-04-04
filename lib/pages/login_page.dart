@@ -248,7 +248,8 @@ class _LoginPageState extends State<LoginPage> {
           width: 60.dw,
           decoration: BoxDecoration(
               color: AppColors.white,
-              borderRadius: BorderRadius.circular(60.dw)),
+              borderRadius: BorderRadius.circular(60.dw),
+          ),
           child: Container(
             decoration: BoxDecoration(
                 color: AppColors.red,

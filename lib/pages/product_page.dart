@@ -40,6 +40,7 @@ class _ProductPageState extends State<ProductPage> {
 
   List<bool> isWishlisted = [];
 
+
   final scaffoldKey = GlobalKey<ScaffoldState>();
 
 
@@ -209,7 +210,7 @@ class _ProductPageState extends State<ProductPage> {
     return Column(
       children: [
        // _buildBoldHeadingText("Products"),
-        _buildCategoryButton(),
+       widget.category == "ALL" ? const SizedBox() : _buildCategoryButton(),
         _buildSearchField(model,listNotifier),
         Expanded(
           child: ValueListenableBuilder<List<ProductListModel>>(
@@ -224,7 +225,8 @@ class _ProductPageState extends State<ProductPage> {
                     return _buildCard(list, index);
                   },
                 );
-              }),
+              },
+          ),
         ),
       ],
     );
@@ -343,7 +345,7 @@ class _ProductPageState extends State<ProductPage> {
                     _buildProductDetailsColumn(model, index)
                   ],
                 ),
-                _buildCartButtonRow(model,index),
+               widget.custCode == "Home" ? const SizedBox() : _buildCartButtonRow(model,index),
               ],
             ),
           ),
@@ -394,7 +396,7 @@ class _ProductPageState extends State<ProductPage> {
               SizedBox(
                 height: 10.dw,
               ),
-              _buildItemQuantityRow(index),
+              widget.custCode == "Home" ? const SizedBox() : _buildItemQuantityRow(index),
               SizedBox(
                 height: 10.dh,
               ),
@@ -471,18 +473,17 @@ class _ProductPageState extends State<ProductPage> {
       return Expanded(
         child: ElevatedButton(
             onPressed: ()  {
-              if(_controllers[index].text.isEmpty){
+              if(_controllers[index].text.isEmpty)
+              {
                 ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Please Enter Quantity !", style: TextStyle(color: Colors.white),)));
-
               }
-              else if((int.parse(_controllers[index].text) % int.parse(model[index].moq)) == 0){
+              else if((int.parse(_controllers[index].text) % int.parse(model[index].moq)) == 0)
+              {
                 _applyAddToCart(model,index);
               }
               else{
                 ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Quantity should be multiple of moq ", style: TextStyle(color: Colors.white),)));
               }
-
-
             },
             style: ElevatedButton.styleFrom(backgroundColor: Colors.orange),
             child: const Text("Add To Cart")),

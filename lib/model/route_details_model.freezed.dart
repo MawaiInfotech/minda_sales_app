@@ -222,8 +222,7 @@ class _$RouteDetailsModelImpl implements _RouteDetailsModel {
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, id, empId, fromDate, route, toDate, editStatus);
+  int get hashCode => Object.hash(runtimeType, id, empId, fromDate, route, toDate, editStatus);
 
   @JsonKey(ignore: true)
   @override

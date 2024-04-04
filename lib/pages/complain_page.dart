@@ -728,7 +728,6 @@ class _ComplainPageState extends State<ComplainPage> {
             children: [
               if(pickedImage == null)
                 InkWell(
-
                     onTap: showOptions,
                     child: Container(
                       height: 80.dw,

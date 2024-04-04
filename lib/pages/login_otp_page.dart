@@ -83,9 +83,7 @@ class _LoginOtpPageState extends State<LoginOtpPage> {
             _buildText(),
             _buildMobileText(),
             _buildFormContainer(),
-            SizedBox(
-              height: 100.dh,
-            )
+            SizedBox(height: 100.dh,)
           ],
         ),
       ),
@@ -192,8 +190,7 @@ class _LoginOtpPageState extends State<LoginOtpPage> {
               length: 6,
               controller: pinController,
               focusNode: focusNode,
-              androidSmsAutofillMethod:
-                  AndroidSmsAutofillMethod.smsUserConsentApi,
+              androidSmsAutofillMethod: AndroidSmsAutofillMethod.smsUserConsentApi,
               listenForMultipleSmsOnAndroid: true,
               defaultPinTheme: defaultPinTheme,
               separatorBuilder: (index) => SizedBox(width: 15.dw),
@@ -209,9 +206,9 @@ class _LoginOtpPageState extends State<LoginOtpPage> {
                 children: [
                   Container(
                     margin: EdgeInsets.only(bottom: 9.dh),
-                    width: 22.dw,
+                    width : 22.dw,
                     height: 1.dh,
-                    color: AppColors.otpFocusedBorderColor,
+                    color : AppColors.otpFocusedBorderColor,
                   ),
                 ],
               ),

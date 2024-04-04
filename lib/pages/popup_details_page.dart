@@ -14,6 +14,9 @@ import 'package:minda_sales/widgets/app_top_bar.dart';
 import 'package:photo_view/photo_view.dart';
 import 'package:provider/provider.dart';
 
+import '../bloc/addwishtlist_bloc.dart';
+import '../services/wishlist_service.dart';
+
 class PopupDetailsPage extends StatefulWidget {
    PopupDetailsPage({super.key,required this.partNo});
 
@@ -31,8 +34,14 @@ class _PopupDetailsPageState extends State<PopupDetailsPage> with TickerProvider
   late TabController _tabController;
 
   late LoginService loginService;
+
   late HomePageService homePageService;
+
+  late WishlistService wishlistService;
+
   late PopUpDetailBloc popUpDetailBloc;
+
+  late AddWislistBloc addWislistBloc;
 
  bool isFavourite = false;
 
@@ -42,6 +51,8 @@ class _PopupDetailsPageState extends State<PopupDetailsPage> with TickerProvider
     _tabController = TabController(length: 2, vsync: this);
      homePageService = Provider.of<HomePageService>(context, listen: false);
      loginService = Provider.of<LoginService>(context, listen: false);
+     wishlistService = Provider.of<WishlistService>(context, listen: false);
+      addWislistBloc = AddWislistBloc(wishlistService);
      popUpDetailBloc = PopUpDetailBloc(homePageService, loginService);
      popUpDetailBloc.init(widget.partNo);
 
@@ -84,7 +95,7 @@ class _PopupDetailsPageState extends State<PopupDetailsPage> with TickerProvider
           child:  Row(
             children: [
               const Expanded(flex:1,child: Text("Part number")),
-              Expanded(flex:2,child: Text(model.partNo,style: const TextStyle(color: Colors.orange),)),
+              Expanded(flex:2,child: Text(model.partNo,style: const TextStyle(color: Colors.red),)),
             ],
           ),
         ),
@@ -93,13 +104,14 @@ class _PopupDetailsPageState extends State<PopupDetailsPage> with TickerProvider
           child:  Row(
             children: [
               const Expanded(flex:1,child: Text("Billing Price")),
-              Expanded(flex:2,child: Text("INR ${model.mainPrice} + GST(per piece)",style: const TextStyle(color: Colors.orange),)),
+              Expanded(flex:2,child: Text("INR ${model.mainPrice} + GST(per piece)",style: const TextStyle(color: Colors.red),)),
             ],
           ),
         ),
         TabBar(
           unselectedLabelColor: AppColors.black,
           labelColor: AppColors.black,
+         indicatorPadding: EdgeInsets.symmetric( horizontal: model.productType != "KEYS" ? 0.dw :100.dw),
           labelStyle: const TextStyle(
               fontWeight: FontWeight.bold
           ),
@@ -139,7 +151,7 @@ class _PopupDetailsPageState extends State<PopupDetailsPage> with TickerProvider
                         children: [
                           Image.asset("assets/images/info.png",scale: 8,),
                           Padding(
-                            padding:  EdgeInsets.symmetric(vertical: 8.0.dh),
+                            padding: EdgeInsets.symmetric(vertical: 8.0.dh),
                             child: const Text("Information"),
                           )
                         ],
@@ -179,7 +191,9 @@ class _PopupDetailsPageState extends State<PopupDetailsPage> with TickerProvider
                         ],
                       ),
                     )
-                  ],),)
+                  ],
+                ),
+              ),
             ],
           ),
         ),

@@ -97,70 +97,86 @@ class _EventPageState extends State<EventPage> {
               mainAxisAlignment: MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('${model[index].day.substring(0,3)}, ${model[index].date}',style: TextStyle(fontSize: 20.dw,fontWeight: FontWeight.w600),),
+                _buildDateRow(model,index),
                 SizedBox(height: 10.dh,),
-                Container(
-                  width: double.infinity,
-                  decoration: BoxDecoration(
-                    color: AppColors.red,
-                    borderRadius: BorderRadius.circular(20.dw),
-                  ),
-                  child: Card(
-                    margin: EdgeInsets.only(left: 3.dw),
-                    color: AppColors.white,
-                    shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(16.dw)
-                    ),
-                    child: Padding(
-                      padding:  EdgeInsets.only(bottom: 18.dh),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Container(
-                            height: 140.dh,
-                            width: double.infinity,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.only(
-                                topLeft: Radius.circular(20.dw),
-                                topRight: Radius.circular(16.dw),
-                              ),
-                              image: DecorationImage(
-                                  image: NetworkImage
-                                    (model[index].imagePath,),
-                                  fit: BoxFit.fill
-                              ),
-                            ),
-                          ),
-                          SizedBox(height: 20.dh,),
-                          Padding(
-                            padding:  EdgeInsets.symmetric(horizontal: 15.dw),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(model[index].title,style: TextStyle(fontSize: 18.dw,fontWeight: FontWeight.w600),),
-                                SizedBox(height: 5.dh,),
-                                Text("${model[index].time} - ${model[index].endTime}",style: TextStyle(fontSize: 14.dw,color: AppColors.grey.shade700),),
-                                TextButton(
-                                  style: TextButton.styleFrom(
-                                    padding: EdgeInsets.zero,
-                                    tapTargetSize: MaterialTapTargetSize.shrinkWrap
-                                  ),
-                                    onPressed: () {  },
-                                child: Text("+ click to join",style: TextStyle(fontSize: 15.dw,color: AppColors.blue,),
-                                ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                )
+               _buildCard(model, index)
               ],
             ),
           );
         },),
+    );
+  }
+
+  _buildDateRow(List<EventModel> model, int index){
+    return Text('${model[index].day.substring(0,3)}, ${model[index].date}',style: TextStyle(fontSize: 20.dw,fontWeight: FontWeight.w600),);
+  }
+
+  _buildCard(List<EventModel> model, int index){
+    return  Container(
+      width: double.infinity,
+      decoration: BoxDecoration(
+        color: AppColors.red,
+        borderRadius: BorderRadius.circular(20.dw),
+      ),
+      child: Card(
+        margin: EdgeInsets.only(left: 3.dw),
+        color: AppColors.white,
+        shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16.dw)
+        ),
+        child: Padding(
+          padding:  EdgeInsets.only(bottom: 18.dh),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _buildImage(model, index),
+              SizedBox(height: 20.dh,),
+              _buildDetailsContainer(model, index)
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  _buildImage(List<EventModel> model, int index){
+    return Container(
+      height: 140.dh,
+      width: double.infinity,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(20.dw),
+          topRight: Radius.circular(16.dw),
+        ),
+        image: DecorationImage(
+            image: NetworkImage
+              (model[index].imagePath,),
+            fit: BoxFit.fill
+        ),
+      ),
+    );
+  }
+
+  _buildDetailsContainer(List<EventModel> model, int index){
+    return Padding(
+      padding:  EdgeInsets.symmetric(horizontal: 15.dw),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(model[index].title,style: TextStyle(fontSize: 18.dw,fontWeight: FontWeight.w600),),
+          SizedBox(height: 5.dh,),
+          Text("${model[index].time} - ${model[index].endTime}",style: TextStyle(fontSize: 14.dw,color: AppColors.grey.shade700),),
+          TextButton(
+            style: TextButton.styleFrom(
+                padding: EdgeInsets.zero,
+                tapTargetSize: MaterialTapTargetSize.shrinkWrap
+            ),
+            onPressed: () {  },
+            child: Text("+ click to join",style: TextStyle(fontSize: 15.dw,color: AppColors.blue,),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

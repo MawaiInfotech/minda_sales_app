@@ -13,9 +13,9 @@ import '../services/login_service.dart';
 import '../themes/app_colors.dart';
 
 class PopupMediaPage extends StatefulWidget {
-   PopupMediaPage(this.partId,{super.key});
+   const PopupMediaPage(this.partId,{super.key});
 
-  String partId;
+  final String partId;
 
   @override
   State<PopupMediaPage> createState() => _PopupMediaPageState();

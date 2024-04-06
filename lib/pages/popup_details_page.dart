@@ -18,9 +18,9 @@ import '../bloc/addwishtlist_bloc.dart';
 import '../services/wishlist_service.dart';
 
 class PopupDetailsPage extends StatefulWidget {
-   PopupDetailsPage({super.key,required this.partNo});
+   const PopupDetailsPage({super.key,required this.partNo});
 
-   String partNo;
+  final String partNo;
 
   @override
   State<PopupDetailsPage> createState() => _PopupDetailsPageState();
@@ -52,10 +52,9 @@ class _PopupDetailsPageState extends State<PopupDetailsPage> with TickerProvider
      homePageService = Provider.of<HomePageService>(context, listen: false);
      loginService = Provider.of<LoginService>(context, listen: false);
      wishlistService = Provider.of<WishlistService>(context, listen: false);
-      addWislistBloc = AddWislistBloc(wishlistService);
+     addWislistBloc = AddWislistBloc(wishlistService);
      popUpDetailBloc = PopUpDetailBloc(homePageService, loginService);
      popUpDetailBloc.init(widget.partNo);
-
   }
   @override
   Widget build(BuildContext context) {
@@ -210,7 +209,8 @@ class _PopupDetailsPageState extends State<PopupDetailsPage> with TickerProvider
               height: 250.dh,
               alignment: Alignment.center,
               padding:  EdgeInsets.all(8.0.dw),
-              child: Image.network(model.image,fit: BoxFit.fill,)),
+              child: Image.network(model.image,fit: BoxFit.fill,),
+          ),
           Positioned(
             right: 50.dw,
               top: 10.dh,
@@ -224,13 +224,13 @@ class _PopupDetailsPageState extends State<PopupDetailsPage> with TickerProvider
                       .then((value) => _controller.forward());
                 },
                 child: Container(height: 55.dw,width: 55.dw,
-            decoration: BoxDecoration(
+                decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 border: Border.all(color:isFavourite? AppColors.red : AppColors.grey)
             ),
                   child: ScaleTransition(
                       scale: Tween(begin: 0.7, end: 1.0).animate(
-                          CurvedAnimation(parent: _controller, curve: Curves.easeInOut)),
+                          CurvedAnimation(parent: _controller, curve: Curves.easeInOut),),
                       child: Icon(isFavourite? Icons.favorite : Icons.favorite_border,size: 30.dw,color: isFavourite? AppColors.red : AppColors.grey,)),
           ),
               ))
@@ -244,8 +244,7 @@ class _PopupDetailsPageState extends State<PopupDetailsPage> with TickerProvider
       onPressed: () {
         _buildFullImage(model);
       },
-      child: const Text("Click to enlarge",
-      ),
+      child: const Text("Click to enlarge",),
     );
   }
 

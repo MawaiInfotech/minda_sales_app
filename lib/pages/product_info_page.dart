@@ -13,9 +13,9 @@ import '../state/popup_media_state.dart';
 import '../themes/app_colors.dart';
 
 class ProductInfoPage extends StatefulWidget {
-  ProductInfoPage(this.partId,{super.key});
+  const ProductInfoPage(this.partId,{super.key});
 
-  String partId;
+  final String partId;
   @override
   State<ProductInfoPage> createState() => _ProductInfoPageState();
 }

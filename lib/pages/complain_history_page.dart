@@ -287,8 +287,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
               children: [
                 Text(
                   type1.value,
-                  style: const TextStyle(
-                      color: AppColors.black),
+                  style: const TextStyle(color: AppColors.black),
                 ),
                 const Icon(Icons.arrow_drop_down),
               ],
@@ -378,7 +377,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
         padding: EdgeInsets.all(1.dw),
         decoration:BoxDecoration(
             borderRadius: BorderRadius.circular(10.dw),
-            gradient: LinearGradient(
+            gradient: const LinearGradient(
                 begin: Alignment.bottomLeft,
                 end: Alignment.topRight,
                 colors: [
@@ -477,8 +476,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
               DateTime? pickedDate = await showDatePicker(
                 context: context, initialDate: DateTime.now(),
                 firstDate: DateTime(2000),
-                lastDate: DateTime
-                    .now(), //DateTime.now() - not to allow to choose after today.
+                lastDate: DateTime.now(), //DateTime.now() - not to allow to choose after today.
               );
               if (pickedDate != null) {
                 //  print(pickedDate);  pickedDate output format => 2021-03-10 00:00:00.000
@@ -617,7 +615,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
                   _buildCardRow("Pin code", model[index].pinCode),
                   _buildCardRow("Type", model[index].type),
                   _buildCardRow("Remark", model[index].remark),
-                //  _buildCardRow("Status", model[index].status),
+                  //  _buildCardRow("Status", model[index].status),
                   _buildImageRow("Image",model,index),
                   SizedBox(height: 10.dh,),
                   Center(
@@ -630,8 +628,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
                       style: TextButton.styleFrom(
                        //   padding: EdgeInsets.zero,
                           tapTargetSize: MaterialTapTargetSize.shrinkWrap
-                      ), child: Text(
-                        "*Click to view complaint progress details ",
+                      ), child: Text("*Click to view complaint progress details ",
                     style: TextStyle(fontSize: 15.dw,color: AppColors.red),textAlign: TextAlign.center,),
                     ),
                   )

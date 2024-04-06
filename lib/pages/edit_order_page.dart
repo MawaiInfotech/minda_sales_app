@@ -13,10 +13,10 @@ import '../themes/app_colors.dart';
 import '../utils/screen_size_config.dart';
 
 class EditOrderPage extends StatefulWidget {
-   EditOrderPage({super.key, required this.token, required this.orderId});
+   const EditOrderPage({super.key, required this.token, required this.orderId});
 
-  String token;
-  String orderId;
+  final String token;
+  final String orderId;
 
   @override
   State<EditOrderPage> createState() => _EditOrderPageState();

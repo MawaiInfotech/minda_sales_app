@@ -111,7 +111,7 @@ class _HomePageState extends State<HomePage> {
               builder: (context) => ProductPage(
                   "ALL",
                   "ALL",
-                  "Home"
+                  "Home" // set dummy text
               ),
             ),
           );
@@ -224,46 +224,54 @@ class _HomePageState extends State<HomePage> {
                 mainAxisSize: MainAxisSize.min,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Container(
-                    decoration:BoxDecoration(
-                      borderRadius: BorderRadius.circular(10.dw),
-                      color: AppColors.red
-                        ),
-                    child: Card(
-                      margin: EdgeInsets.all(1.dw),
-                      color: AppColors.white,
-                      elevation: 5.dw,
-                      shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10.dw)),
-                      child: Padding(
-                        padding: EdgeInsets.all(10.dw),
-                          child: homeDataModel[index].iconImage.isNotEmpty ? Image.network(
-                            homeDataModel[index].iconImage,
-                            fit: BoxFit.cover,
-                            scale: 19.dw,
-                          ) : Image.asset("assets/images/catalogue.png")),
-                    ),
-                  ),
-                  Container(
-                    padding: EdgeInsets.all(10.0.dw),
-                    width: 75.dw,
-                    child: Text(
-                      homeDataModel[index].fileName,
-                      maxLines: 2,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          color: AppColors.black,
-                          fontSize: 9.dw
-                      ),
-                    ),
-                  ),
+                  _buildTileImageContainer(homeDataModel, index),
+                  _buildTileName(homeDataModel, index),
                 ],
               ),
             );
           }),
     );
 
+  }
+
+  _buildTileImageContainer(List<HomeDataModel> homeDataModel, int index){
+    return Container(
+      decoration:BoxDecoration(
+          borderRadius: BorderRadius.circular(10.dw),
+          color: AppColors.red
+      ),
+      child: Card(
+        margin: EdgeInsets.all(1.dw),
+        color: AppColors.white,
+        elevation: 5.dw,
+        shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(10.dw)),
+        child: Padding(
+            padding: EdgeInsets.all(10.dw),
+            child: homeDataModel[index].iconImage.isNotEmpty ? Image.network(
+              homeDataModel[index].iconImage,
+              fit: BoxFit.cover,
+              scale: 19.dw,
+            ) : Image.asset("assets/images/catalogue.png")),
+      ),
+    );
+  }
+
+  _buildTileName(List<HomeDataModel> homeDataModel, int index){
+    return Container(
+      padding: EdgeInsets.all(10.0.dw),
+      width: 75.dw,
+      child: Text(
+        homeDataModel[index].fileName,
+        maxLines: 2,
+        textAlign: TextAlign.center,
+        style: TextStyle(
+            fontWeight: FontWeight.bold,
+            color: AppColors.black,
+            fontSize: 9.dw
+        ),
+      ),
+    );
   }
   
   _buildElevatedButton(){

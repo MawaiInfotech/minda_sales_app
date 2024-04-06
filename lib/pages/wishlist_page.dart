@@ -4,11 +4,11 @@ import 'package:minda_sales/bloc/add_to_cart_bloc.dart';
 import 'package:minda_sales/bloc/removewishlist_bloc.dart';
 import 'package:minda_sales/bloc/wishlist_view_bloc.dart';
 import 'package:minda_sales/model/wishlist_view_model.dart';
+import 'package:minda_sales/pages/popup_details_page.dart';
 import 'package:minda_sales/services/product_service.dart';
 import 'package:minda_sales/services/wishlist_service.dart';
 import 'package:minda_sales/state/wishlist_view_state.dart';
 import 'package:minda_sales/state/wl_employee_list_state.dart';
-import 'package:minda_sales/widgets/app_top_bar.dart';
 import 'package:provider/provider.dart';
 
 import '../bloc/wl_employee_list_bloc.dart';
@@ -107,24 +107,6 @@ class _WishlistPageState extends State<WishlistPage> {
     );
   }
 
-  _buildHeadingMainText(String title){
-    return Container(
-      width: ScreenSizeConfig.getFullWidth,
-      decoration:BoxDecoration(gradient: LinearGradient(
-          begin: Alignment.bottomLeft,
-          end: Alignment.topRight,
-          colors: [
-            AppColors.red,
-            AppColors.red
-          ])),
-      child: Padding(
-        padding: EdgeInsets.all(8.0.dw),
-        child: Text(title,
-          style: TextStyle( fontSize: 20.dw,color: AppColors.white),
-        ),
-      ),
-    );
-  }
 
   _buildCartEmployeeListBody(){
     return BlocConsumer<WlEmployeeListBloc, WlEmployeeListState>(
@@ -327,14 +309,22 @@ class _WishlistPageState extends State<WishlistPage> {
   }
 
   _buildImageRow(List<WishlistViewModel> model, int index) {
-    return SizedBox(
-      width: 150.dw,
-      height: 180.dw,
-      child: Image.network(
-        model[index].image,
-        alignment: Alignment.center,
-        fit: BoxFit.cover,
-        //   height: 200.dw,
+    return InkWell(
+      onTap: (){
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (context) =>  PopupDetailsPage(partNo: model[index].partNo)),
+        );
+      },
+      child: SizedBox(
+        width: 150.dw,
+        height: 180.dw,
+        child: Image.network(
+          model[index].image,
+          alignment: Alignment.center,
+          fit: BoxFit.cover,
+          //   height: 200.dw,
+        ),
       ),
     );
   }
@@ -452,7 +442,7 @@ class _WishlistPageState extends State<WishlistPage> {
       "product_code": model[index].partNo,
       "description": model[index].description,
       "quantity":_controllers[index].text,
-      "rate": model[index].main_price,
+      "rate": model[index].mainPrice,
       "moq": model[index].moq,
       "type" : "W",
       "wish_id" : model[index].id
@@ -519,7 +509,7 @@ class _WishlistPageState extends State<WishlistPage> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         _buildTitleText("Billing Price"),
-        _buildText("INR ${model[index].main_price} + GST(per piece)"),
+        _buildText("INR ${model[index].mainPrice} + GST(per piece)"),
       ],
     );
   }
@@ -583,7 +573,6 @@ class _WishlistPageState extends State<WishlistPage> {
 class SearchableEmployeeListNotifier extends ValueNotifier<List<WlEmployeeListModel>> {
   SearchableEmployeeListNotifier(super.value) {
     initialValue = value;
-    //  print("INITIAL VALUE WAS $value");
   }
 
   late List<WlEmployeeListModel> initialValue;

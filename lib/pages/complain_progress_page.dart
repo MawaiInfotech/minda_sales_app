@@ -15,9 +15,9 @@ import '../services/login_service.dart';
 import '../themes/app_colors.dart';
 
 class ComplainProgressPage extends StatefulWidget {
-   ComplainProgressPage(this.complainId,{super.key});
+   const ComplainProgressPage(this.complainId,{super.key});
 
-  String complainId;
+ final String complainId;
 
   @override
   State<ComplainProgressPage> createState() => _ComplainProgressPageState();

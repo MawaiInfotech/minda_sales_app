@@ -8,16 +8,15 @@ import 'package:minda_sales/services/login_service.dart';
 import 'package:minda_sales/services/order_service.dart';
 import 'package:minda_sales/state/order_details_state.dart';
 import 'package:minda_sales/utils/screen_size_config.dart';
-import 'package:minda_sales/widgets/app_top_bar.dart';
 import 'package:provider/provider.dart';
 
 import '../model/order_details_list_model.dart';
 import '../themes/app_colors.dart';
 
 class OrderDetailsPage extends StatefulWidget {
-   OrderDetailsPage({super.key, required this.orderId});
+   const OrderDetailsPage({super.key, required this.orderId});
 
-  String orderId;
+  final String orderId;
 
 
 

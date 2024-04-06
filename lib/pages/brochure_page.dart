@@ -13,9 +13,9 @@ import '../state/popup_media_state.dart';
 import '../themes/app_colors.dart';
 
 class BrochurePage extends StatefulWidget {
-   BrochurePage(this.partId,{super.key});
+   const BrochurePage(this.partId,{super.key});
 
-   String partId;
+  final String partId;
   @override
   State<BrochurePage> createState() => _BrochurePageState();
 }

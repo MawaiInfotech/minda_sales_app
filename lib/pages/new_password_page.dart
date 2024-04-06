@@ -10,9 +10,9 @@ import '../themes/app_colors.dart';
 import '../utils/screen_size_config.dart';
 
 class NewPasswordPage extends StatefulWidget {
-  NewPasswordPage({super.key, required this.userId});
+  const NewPasswordPage({super.key, required this.userId});
 
-  String userId;
+  final String userId;
 
   @override
   State<NewPasswordPage> createState() => _NewPasswordPageState();

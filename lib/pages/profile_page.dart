@@ -9,9 +9,7 @@ import 'package:minda_sales/services/login_service.dart';
 import 'package:minda_sales/services/profile_service.dart';
 import 'package:minda_sales/state/profile_state.dart';
 import 'package:minda_sales/utils/screen_size_config.dart';
-import 'package:minda_sales/widgets/app_top_bar.dart';
 import 'package:provider/provider.dart';
-import 'package:slider_button/slider_button.dart';
 
 import '../routes/app_routes.dart';
 import '../themes/app_colors.dart';
@@ -39,7 +37,6 @@ class _ProfilePageState extends State<ProfilePage> {
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
     loginService = Provider.of<LoginService>(context, listen: false);
     profileService = Provider.of<ProfileService>(context, listen: false);
@@ -76,20 +73,15 @@ class _ProfilePageState extends State<ProfilePage> {
           CupertinoActionSheetAction(
             child: const Text('Photo Gallery'),
             onPressed: () {
-              // close the options modal
               Navigator.of(context).pop();
-              // get image from gallery
               getImageFromGallery();
             },
           ),
           CupertinoActionSheetAction(
             child: const Text('Camera'),
             onPressed: () {
-              // close the options modal
               Navigator.of(context).pop();
-              // get image from camera
-              getImageFromCamera();
-              // print(pickedImage?.path ?? "");
+               getImageFromCamera();
             },
           ),
         ],
@@ -105,7 +97,6 @@ class _ProfilePageState extends State<ProfilePage> {
         backgroundColor: AppColors.red,
         automaticallyImplyLeading: true,
         iconTheme: const IconThemeData(color: AppColors.white),
-      //  centerTitle: true,
         elevation: 0.dw,
         toolbarHeight: 60.dw,
         title: Text("Profile",style: TextStyle(color: AppColors.white, fontSize: 18.dw),),
@@ -148,7 +139,6 @@ class _ProfilePageState extends State<ProfilePage> {
   Widget _buildContent(ProfileModel model){
     return SingleChildScrollView(
       child: Column(
-        // crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           _buildImage(model),
           _buildUploadImage(),
@@ -161,9 +151,6 @@ class _ProfilePageState extends State<ProfilePage> {
           userType == "E" ? _buildReportContainer("assets/images/report1.png", "My Reports",1) : const SizedBox(),
           userType == "E" ? _buildReportContainer("assets/images/report.png", "Emp Details Report",2) : const SizedBox(),
           userType == "E" ?_buildMarketButton() : const SizedBox()
-
-
-          // _buildButton()
         ],
       ),
     );

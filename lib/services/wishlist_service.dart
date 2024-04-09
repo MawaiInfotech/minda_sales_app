@@ -9,6 +9,8 @@ import 'package:http/http.dart' as http;
 
 class WishlistService{
 
+  /// Wishlisted Data List
+
   Future<List<WishlistViewModel>> getWishlistData(String token,String userId, String customerCode) async {
     const url = '${root}product/wishlistview';
     final body = {
@@ -29,6 +31,8 @@ class WishlistService{
     return [];
   }
 
+  /// Add to wishlist
+
   Future<String?> addToWishlist(Map<String, dynamic> data)async{
     const url = "${root}product/wishlistadd";
     final body = data;
@@ -46,6 +50,8 @@ class WishlistService{
     return null;
   }
 
+  /// Remove from wishlist
+
   Future<String?> removeWishlist(Map<String, dynamic> data)async{
     const url = "${root}product/wishlistremove";
     final body = data;
@@ -62,6 +68,8 @@ class WishlistService{
     }
     return null;
   }
+
+  /// Customers list on wishlist screen
 
   Future<List<WlEmployeeListModel>> getWishListEmployeeListData(String token, String userId) async {
     const url = '${root}product/wishlistcustomer';

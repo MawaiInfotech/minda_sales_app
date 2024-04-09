@@ -66,7 +66,6 @@ class _WishlistPageState extends State<WishlistPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-     // appBar: AppTopBar(),
       body: _buildBody()
     );
   }
@@ -175,10 +174,8 @@ class _WishlistPageState extends State<WishlistPage> {
         context: context,
         builder: (context) {
           return AlertDialog(
-            // actionsPadding: EdgeInsets.all(5.dw),
             shape: const RoundedRectangleBorder(
                 borderRadius: BorderRadius.all(Radius.circular(10))),
-            // contentPadding: EdgeInsets.all(10.dw),
             title: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -232,7 +229,6 @@ class _WishlistPageState extends State<WishlistPage> {
                                     custCode.value = list[index].custCode;
                                     Navigator.pop(context);
                                     wishlistViewBloc.init(custCode.value);
-                                 //   cartBloc.init(token, empCode, custCode.value);
                                   },
                                   child: Container(
                                     width: double.infinity,
@@ -323,7 +319,6 @@ class _WishlistPageState extends State<WishlistPage> {
           model[index].image,
           alignment: Alignment.center,
           fit: BoxFit.cover,
-          //   height: 200.dw,
         ),
       ),
     );
@@ -394,7 +389,6 @@ class _WishlistPageState extends State<WishlistPage> {
       "wish_id" :wlModel[index].id
     };
     await removeWishlistBloc.init(data);
-   // _controllers[index].clear();
     final state= removeWishlistBloc.state;
     state.maybeWhen(
         success: (model, message){

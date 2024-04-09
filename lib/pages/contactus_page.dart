@@ -228,7 +228,6 @@ class _ContactUsPageState extends State<ContactUsPage> {
           fontWeight: FontWeight.w600,
           fontSize: 14.dw
         ),
-   //   velocity: 100,
         blankSpace: 100,
       ),
     );

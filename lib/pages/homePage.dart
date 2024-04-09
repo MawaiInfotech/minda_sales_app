@@ -216,7 +216,6 @@ class _HomePageState extends State<HomePage> {
                   Navigator.pushNamed(context, AppRoutes.feedbackPage);
                 }
                 if(homeDataModel[index].file_id == "MAS0000000030"){
-                 // Navigator.pushNamed(context, AppRoutes.feedbackPage);
                   _buildOutstandingDialog();
                 }
               },
@@ -371,7 +370,6 @@ class _HomePageState extends State<HomePage> {
       contentPadding: EdgeInsets.all(0.dw),
       insetPadding: EdgeInsets.all(20.dw),
       title: Container(
-        //alignment: Alignment.topRight,
         color: model.status_t == "G" ? AppColors.green.shade700 : AppColors.red,
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,

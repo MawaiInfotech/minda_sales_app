@@ -30,9 +30,9 @@ import '../services/homepage_service.dart';
 import '../state/cart_count_state.dart';
 
 class NavigationPage extends StatefulWidget {
-   NavigationPage(this.isLogin,{Key? key}) : super(key: key);
+   const NavigationPage(this.isLogin,{Key? key}) : super(key: key);
 
-  bool isLogin;
+ final bool isLogin;
 
   @override
   _NavigationPageState createState() => _NavigationPageState();
@@ -146,7 +146,6 @@ class _NavigationPageState extends State<NavigationPage> {
           backgroundColor: AppColors.red,
           automaticallyImplyLeading: true,
           iconTheme: const IconThemeData(color: AppColors.white),
-      //    centerTitle: true,
           elevation: 0.dw,
           toolbarHeight: 60.dw,
           title: Text(currentTitle,style: TextStyle(fontSize: 18.dw),),
@@ -170,7 +169,6 @@ class _NavigationPageState extends State<NavigationPage> {
           ],
         ),
         bottomNavigationBar: CurvedNavigationBar(
-        //  height: 50.dw,
           backgroundColor: Colors.transparent,
           items: [
             Column(
@@ -289,7 +287,6 @@ class _NavigationPageState extends State<NavigationPage> {
                         //exit(0);
                         // SystemNavigator.pop();
                        _applyLogout();
-                        //Navigator.of(context).pop(true);
                       },
                       child: const Text("Yes")),
                 ],
@@ -401,7 +398,6 @@ class _NavigationPageState extends State<NavigationPage> {
         carouselController: carouselController,
         options: CarouselOptions(
             autoPlay: false,
-          //  height: 400.dw,
             scrollPhysics: const BouncingScrollPhysics(),
             aspectRatio: 9/10,
             viewportFraction: 1,

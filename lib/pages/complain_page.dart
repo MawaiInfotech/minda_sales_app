@@ -57,8 +57,6 @@ class _ComplainPageState extends State<ComplainPage> {
   XFile? pickedImage2;
   XFile? pickedImage3;
 
-  // bool isPicked = false;
-
   late FeedbackService feedbackService;
   late LoginService loginService;
   late LocationService locationService;
@@ -74,7 +72,6 @@ class _ComplainPageState extends State<ComplainPage> {
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
     feedbackService = Provider.of<FeedbackService>(context, listen: false);
     loginService = Provider.of<LoginService>(context, listen: false);
@@ -149,20 +146,15 @@ class _ComplainPageState extends State<ComplainPage> {
           CupertinoActionSheetAction(
             child: const Text('Photo Gallery'),
             onPressed: () {
-              // close the options modal
               Navigator.of(context).pop();
-              // get image from gallery
               getImageFromGallery(1);
             },
           ),
           CupertinoActionSheetAction(
             child: const Text('Camera'),
             onPressed: () {
-              // close the options modal
               Navigator.of(context).pop();
-              // get image from camera
               getImageFromCamera(1);
-              // print(pickedImage?.path ?? "");
             },
           ),
         ],
@@ -177,18 +169,14 @@ class _ComplainPageState extends State<ComplainPage> {
           CupertinoActionSheetAction(
             child: const Text('Photo Gallery'),
             onPressed: () {
-              // close the options modal
               Navigator.of(context).pop();
-              // get image from gallery
               getImageFromGallery(2);
             },
           ),
           CupertinoActionSheetAction(
             child: const Text('Camera'),
             onPressed: () {
-              // close the options modal
               Navigator.of(context).pop();
-              // get image from camera
               getImageFromCamera(2);
             },
           ),
@@ -204,18 +192,14 @@ class _ComplainPageState extends State<ComplainPage> {
           CupertinoActionSheetAction(
             child: const Text('Photo Gallery'),
             onPressed: () {
-              // close the options modal
               Navigator.of(context).pop();
-              // get image from gallery
               getImageFromGallery(3);
             },
           ),
           CupertinoActionSheetAction(
             child: const Text('Camera'),
             onPressed: () {
-              // close the options modal
               Navigator.of(context).pop();
-              // get image from camera
               getImageFromCamera(3);
             },
           ),
@@ -231,18 +215,14 @@ class _ComplainPageState extends State<ComplainPage> {
           CupertinoActionSheetAction(
             child: const Text('Photo Gallery'),
             onPressed: () {
-              // close the options modal
               Navigator.of(context).pop();
-              // get image from gallery
               getImageFromGallery(4);
             },
           ),
           CupertinoActionSheetAction(
             child: const Text('Camera'),
             onPressed: () {
-              // close the options modal
               Navigator.of(context).pop();
-              // get image from camera
               getImageFromCamera(4);
             },
           ),
@@ -263,7 +243,7 @@ class _ComplainPageState extends State<ComplainPage> {
     return SingleChildScrollView(
       child: Column(
         children: [
-         // _buildHeadingText("Complaint"),
+
           userType == "E"?_buildUserTypeDropdown(): const SizedBox(),
           userType == "E" ? (isOther ? _buildTextField("Customer name", nameController) : _buildEmployeeListBody()) : const SizedBox(),
          _buildTypeDropdown(),
@@ -293,7 +273,6 @@ class _ComplainPageState extends State<ComplainPage> {
            color: AppColors.blue),
         child: Container(
           alignment: Alignment.centerLeft,
-          // height: 60.dh,
           padding: EdgeInsets.all(10.dw),
           width: double.infinity,
           decoration: BoxDecoration(
@@ -319,10 +298,8 @@ class _ComplainPageState extends State<ComplainPage> {
         context: context,
         builder: (context) {
           return AlertDialog(
-            // actionsPadding: EdgeInsets.all(5.dw),
             shape: const RoundedRectangleBorder(
                 borderRadius: BorderRadius.all(Radius.circular(10))),
-            // contentPadding: EdgeInsets.all(10.dw),
             title: Text(
               "Select User Type",
               style:
@@ -449,7 +426,6 @@ class _ComplainPageState extends State<ComplainPage> {
           color: AppColors.blue),
         child: Container(
           alignment: Alignment.centerLeft,
-          // height: 60.dh,
           padding: EdgeInsets.all(10.dw),
           width: double.infinity,
           decoration: BoxDecoration(
@@ -478,10 +454,8 @@ class _ComplainPageState extends State<ComplainPage> {
         context: context,
         builder: (context) {
           return AlertDialog(
-            // actionsPadding: EdgeInsets.all(5.dw),
             shape: const RoundedRectangleBorder(
                 borderRadius: BorderRadius.all(Radius.circular(10))),
-            // contentPadding: EdgeInsets.all(10.dw),
             title: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -575,7 +549,6 @@ class _ComplainPageState extends State<ComplainPage> {
            color: AppColors.blue),
         child: Container(
           alignment: Alignment.centerLeft,
-          // height: 60.dh,
           padding: EdgeInsets.all(10.dw),
           width: double.infinity,
           decoration: BoxDecoration(
@@ -600,10 +573,8 @@ class _ComplainPageState extends State<ComplainPage> {
         context: context,
         builder: (context) {
           return AlertDialog(
-            // actionsPadding: EdgeInsets.all(5.dw),
             shape: const RoundedRectangleBorder(
                 borderRadius: BorderRadius.all(Radius.circular(10))),
-            // contentPadding: EdgeInsets.all(10.dw),
             title: Text(
               "Select User Type",
               style:
@@ -805,12 +776,10 @@ class _ComplainPageState extends State<ComplainPage> {
                 height: 80.dw,
                 width: 80.dw,
                 decoration: BoxDecoration(
-                  //  shape: BoxShape.circle,
                     image: DecorationImage(
                         image: FileImage(File(pickedImage3!.path))
                     )
                 ),
-                //  child:  Image.file(File(pickedImage3!.path)),
               ),
             ],
           )

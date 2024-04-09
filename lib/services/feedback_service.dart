@@ -18,6 +18,8 @@ import 'constant.dart';
 
 class FeedbackService{
 
+  /// feedback customer type list
+
   Future<List<FeedbackUserTypeModel>> getUserType() async {
     const url = '${root}order/feedbackselecttype';
     try {
@@ -35,6 +37,8 @@ class FeedbackService{
 
     ];
   }
+
+  /// feedback customer list according user type
 
   Future<List<EmployeeListModel>> getEmployeeList(String token, String userId, String userType) async {
     const url = '${root}dashboard/customerdetails';
@@ -55,6 +59,8 @@ class FeedbackService{
     }
     return [];
   }
+
+  /// submit feedback api
 
   Future<String?> submitFeedback(String token, String custType, String custCode, String feedback,file,file1,file2,file3)async{
     const url = "${root}order/feedbackdetail";
@@ -117,9 +123,9 @@ class FeedbackService{
       _handleError(e);
     }
     return null;
-    // return const ApplyBiddingModel();
-
   }
+
+  /// submit complaint api
 
   Future<String?> submitComplain(String token, String userId, String custType, String custCode, String feedback, String typeUser, String machineName, String serialNo,file,file1,file2,file3)async{
     const url = "${root}order/complaindetail";
@@ -185,8 +191,6 @@ class FeedbackService{
       _handleError(e);
     }
     return null;
-    // return const ApplyBiddingModel();
-
   }
 
   Future<List<ComplainEmployeeListModel>> getComplainEmployeeListData(String token, String userId) async {
@@ -254,8 +258,6 @@ class FeedbackService{
       _handleError(e);
     }
     return null;
-    // return const ApplyBiddingModel();
-
   }
 
   Future<List<ComplainProgressModel>> getComplainProgressData(String token,String complainId,String type) async {

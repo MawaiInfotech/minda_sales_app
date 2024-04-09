@@ -266,7 +266,6 @@ class _PopupDetailsPageState extends State<PopupDetailsPage> with TickerProvider
         ),
         content:SizedBox(
           width: double.maxFinite,
-          //height: double.maxFinite,
           child: PhotoView(
             tightMode: true,
             imageProvider:  NetworkImage(model.image,),

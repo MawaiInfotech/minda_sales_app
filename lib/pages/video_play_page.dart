@@ -6,9 +6,9 @@ import 'package:video_player/video_player.dart';
 
 
 class VideoPlayPage extends StatefulWidget {
-   VideoPlayPage(this.link,{super.key});
+   const VideoPlayPage(this.link,{super.key});
 
-  String link;
+  final String link;
 
   @override
   State<VideoPlayPage> createState() => _VideoPlayPageState();

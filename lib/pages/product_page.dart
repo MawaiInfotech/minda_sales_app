@@ -6,30 +6,26 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:minda_sales/bloc/add_to_cart_bloc.dart';
 import 'package:minda_sales/bloc/addwishtlist_bloc.dart';
 import 'package:minda_sales/bloc/cart_count_bloc.dart';
-import 'package:minda_sales/bloc/employee_list_bloc.dart';
 import 'package:minda_sales/bloc/product_list_bloc.dart';
 import 'package:minda_sales/model/cart_count_model.dart';
-import 'package:minda_sales/model/employee_list_model.dart';
 import 'package:minda_sales/pages/cart_page.dart';
 import 'package:minda_sales/pages/popup_details_page.dart';
 import 'package:minda_sales/services/product_service.dart';
 import 'package:minda_sales/services/wishlist_service.dart';
 import 'package:minda_sales/state/cart_count_state.dart';
-import 'package:minda_sales/state/employee_list_state.dart';
 import 'package:minda_sales/state/product_list_state.dart';
 import 'package:minda_sales/utils/screen_size_config.dart';
-import 'package:minda_sales/widgets/app_top_bar.dart';
 import 'package:provider/provider.dart';
 import '../model/product_list_model.dart';
 import '../services/login_service.dart';
 import '../themes/app_colors.dart';
 
 class ProductPage extends StatefulWidget {
-  ProductPage(this.category, this.subCategory,this.custCode, {super.key});
+  const ProductPage(this.category, this.subCategory,this.custCode, {super.key});
 
-  String category;
-  String subCategory;
-  String custCode;
+ final String category;
+ final String subCategory;
+ final String custCode;
 
   @override
   State<ProductPage> createState() => _ProductPageState();
@@ -135,7 +131,6 @@ class _ProductPageState extends State<ProductPage> {
           backgroundColor: AppColors.red,
           automaticallyImplyLeading: true,
           iconTheme: const IconThemeData(color: AppColors.white),
-        //  centerTitle: true,
           elevation: 0.dw,
           toolbarHeight: 60.dw,
           title:  Text("Products",style: TextStyle(color: AppColors.white,fontSize: 18.dw),),
@@ -144,7 +139,7 @@ class _ProductPageState extends State<ProductPage> {
               onTap: (){
                 Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (context) =>  CartPage(2)),
+                  MaterialPageRoute(builder: (context) =>  const CartPage(2)),
                 );
               },
                 child: Center(
@@ -209,7 +204,6 @@ class _ProductPageState extends State<ProductPage> {
     final listNotifier = SearchableListNotifier(model);
     return Column(
       children: [
-       // _buildBoldHeadingText("Products"),
        widget.category == "ALL" ? const SizedBox() : _buildCategoryButton(),
         _buildSearchField(model,listNotifier),
         Expanded(
@@ -369,7 +363,6 @@ class _ProductPageState extends State<ProductPage> {
           model[index].imagePath,
           alignment: Alignment.center,
           fit: BoxFit.cover,
-          //   height: 200.dw,
         ),
       ),
     );
@@ -621,7 +614,6 @@ class _ProductPageState extends State<ProductPage> {
 class SearchableListNotifier extends ValueNotifier<List<ProductListModel>> {
   SearchableListNotifier(super.value) {
     initialValue = value;
-    // print("INITIAL VALUE WAS $value");
   }
 
   late List<ProductListModel> initialValue;

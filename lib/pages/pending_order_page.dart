@@ -46,7 +46,6 @@ class _PendingOrderPageState extends State<PendingOrderPage> {
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
      productService = Provider.of<ProductService>(context, listen: false);
      orderService = Provider.of<OrderService>(context, listen: false);
@@ -132,7 +131,6 @@ class _PendingOrderPageState extends State<PendingOrderPage> {
             ),
         child: Container(
           alignment: Alignment.centerLeft,
-          // height: 60.dh,
           padding: EdgeInsets.all(10.dw),
           width: double.infinity,
           decoration: BoxDecoration(
@@ -361,7 +359,6 @@ class _PendingOrderPageState extends State<PendingOrderPage> {
   }
 
   Widget _buildFloatingButtonContent(PendingOrderPdfModel model) {
-   // print(custCode.value);
     return FloatingActionButton(
       onPressed: () async{
         final url = model.pdf_path;

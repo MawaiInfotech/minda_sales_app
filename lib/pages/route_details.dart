@@ -69,7 +69,6 @@ class _RouteDetailsPageState extends State<RouteDetailsPage> {
       physics: const ScrollPhysics(),
       shrinkWrap: true,
       itemCount: model.length,
-
       itemBuilder: (BuildContext context, int index) {
         return Padding(
           padding: EdgeInsets.all(10.dw),
@@ -119,12 +118,11 @@ class _RouteDetailsPageState extends State<RouteDetailsPage> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                        Icon(Icons.route,color: AppColors.red,),
-                      SizedBox(width: 5.dw,),
+                       SizedBox(width: 5.dw,),
 
                       _buildText(model[index].route)
                     ],
                   ),
-
                 ],
               ),
             ),

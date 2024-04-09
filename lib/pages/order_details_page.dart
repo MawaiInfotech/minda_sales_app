@@ -80,7 +80,6 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
           backgroundColor: AppColors.red,
           automaticallyImplyLeading: true,
           iconTheme:  IconThemeData(color: AppColors.white,size: 25.dw),
-          //  centerTitle: true,
           elevation: 1.dw,
           toolbarHeight: 60.dw,
           title: Text("Order Details",style: TextStyle(color: AppColors.white,fontSize: 18.dw),),
@@ -234,7 +233,6 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
                     children: [
                       _buildHeadingText("Quantity"),
                       _buildText(model[index].quantity)
-                      //_buildText("₹${model.totalorderNetPrice}"),
                     ],
                   ),
                   Column(

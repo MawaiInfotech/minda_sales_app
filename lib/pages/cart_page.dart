@@ -19,9 +19,9 @@ import '../themes/app_colors.dart';
 import '../utils/screen_size_config.dart';
 
 class CartPage extends StatefulWidget {
-   CartPage(this.count,{super.key});
+   const CartPage(this.count,{super.key});
 
-  int count;
+  final int count;
 
   @override
   State<CartPage> createState() => _CartPageState();
@@ -106,24 +106,6 @@ class _CartPageState extends State<CartPage> {
     );
   }
 
-  _buildHeadingMainText(String title){
-    return Container(
-      width: ScreenSizeConfig.getFullWidth,
-      decoration:BoxDecoration(gradient: LinearGradient(
-          begin: Alignment.bottomLeft,
-          end: Alignment.topRight,
-          colors: [
-            AppColors.red,
-            AppColors.red
-          ])),
-      child: Padding(
-        padding:  EdgeInsets.all(8.0.dw),
-        child: Text(title,
-          style: TextStyle( fontSize: 20.dw,color: AppColors.white),
-        ),
-      ),
-    );
-  }
 
   _buildCartEmployeeListBody(){
     return BlocConsumer<CartEmployeeListBloc, CartEmployeeListState>(
@@ -157,7 +139,6 @@ class _CartPageState extends State<CartPage> {
             color: AppColors.blue),
         child: Container(
           alignment: Alignment.centerLeft,
-          // height: 60.dh,
           padding: EdgeInsets.all(10.dw),
           width: double.infinity,
           decoration: BoxDecoration(
@@ -194,10 +175,8 @@ class _CartPageState extends State<CartPage> {
         context: context,
         builder: (context) {
           return AlertDialog(
-            // actionsPadding: EdgeInsets.all(5.dw),
             shape: const RoundedRectangleBorder(
                 borderRadius: BorderRadius.all(Radius.circular(10))),
-            // contentPadding: EdgeInsets.all(10.dw),
             title: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -328,7 +307,6 @@ class _CartPageState extends State<CartPage> {
         model[index].imagePath,
         alignment: Alignment.center,
         fit: BoxFit.cover,
-        //   height: 200.dw,
       ),
     );
   }
@@ -342,7 +320,6 @@ class _CartPageState extends State<CartPage> {
           _buildDetailsRow("MOQ", "${model[index].moq} (per box)"),
           _buildDetailsRow("Billing Price", "INR ${model[index].netRate} + GST(per piece)"),
           _buildDetailsRow("Piece", model[index].quantity),
-          //_buildDetailsRow("Total Price", "INR ${model[index].ammount}"),
           _buildRemoveButton(model, index)
         ],
       ),
@@ -410,9 +387,8 @@ class _CartPageState extends State<CartPage> {
         },
         orElse: (){
 
-        });
-
-
+        },
+    );
   }
 
 
@@ -434,7 +410,7 @@ class _CartPageState extends State<CartPage> {
             text:TextSpan(
               children: <TextSpan>[
                 TextSpan(text: "Disclaimer",style: TextStyle(fontWeight: FontWeight.bold,color: AppColors.red,fontSize: 12.dw)),
-                TextSpan(text: ' : Prices & the availability of products are subject to change at the time of Invoicing. Management reserves the right to accept and exicute any order.',
+                TextSpan(text: ' : Prices & the availability of products are subject to change at the time of Invoicing. Management reserves the right to accept and execute any order.',
                     style: TextStyle(color: AppColors.red,fontSize: 12.dw),
                 ),
               ],
@@ -442,19 +418,15 @@ class _CartPageState extends State<CartPage> {
           ),
           ElevatedButton(
               onPressed: (){
-            // _applyOrder();
                 if(custCode.value.isNotEmpty || userType != "E"){
                   Navigator.push(
                     context,
                     MaterialPageRoute(builder: (context) =>  CartAddressPage(token: token, userCode: userType == "E" ? custCode.value: empCode)),
                   );
-                  // user.value = "Select User";
-                  // custCode.value = "";
-                  // cartEmployeeListBloc.init(token, empCode);
+
                 }
                 else{
                   ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("No Customer found!", style: TextStyle(color: Colors.white),)));
-
                 }
               },
               child: const Center(child: Text("Proceed",)))
@@ -462,7 +434,6 @@ class _CartPageState extends State<CartPage> {
       ),
     );
   }
-
 }
 
 class SearchableEmployeeListNotifier extends ValueNotifier<List<CartEmployeeListModel>> {

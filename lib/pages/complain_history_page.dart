@@ -53,9 +53,9 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
 
   var userType;
   var userId;
+
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
      feedbackService = Provider.of<FeedbackService>(context, listen: false);
     loginService = Provider.of<LoginService>(context, listen: false);
@@ -273,7 +273,6 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
           color: AppColors.blue),
         child: Container(
           alignment: Alignment.centerLeft,
-          // height: 60.dh,
           padding: EdgeInsets.all(10.dw),
           width: double.infinity,
           decoration: BoxDecoration(
@@ -303,10 +302,8 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
         context: context,
         builder: (context) {
           return AlertDialog(
-            // actionsPadding: EdgeInsets.all(5.dw),
             shape: const RoundedRectangleBorder(
                 borderRadius: BorderRadius.all(Radius.circular(10))),
-            // contentPadding: EdgeInsets.all(10.dw),
             title: Text(
               "Select User Type",
               style:
@@ -394,7 +391,6 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
             controller: controller,
             style: TextStyle(fontSize: 14.dw),
             decoration: InputDecoration(
-               // contentPadding: EdgeInsets.all(8.dw),
                 hintText: hintText,
                 hintStyle: TextStyle(
                   fontSize: 14.dw
@@ -427,7 +423,6 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
 
                 }
               } else {
-                // print("Date is not selected");
               }
             },
           ),
@@ -480,8 +475,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
               );
               if (pickedDate != null) {
                 //  print(pickedDate);  pickedDate output format => 2021-03-10 00:00:00.000
-                String formattedDate =
-                DateFormat('yyyy-MM-dd').format(pickedDate);
+                String formattedDate = DateFormat('yyyy-MM-dd').format(pickedDate);
                 //  print(formattedDate); //formatted date output using intl package =>  2021-03-16
                 setState(() {
                   endDateInput.text = formattedDate; //set output date to TextField value.
@@ -615,7 +609,6 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
                   _buildCardRow("Pin code", model[index].pinCode),
                   _buildCardRow("Type", model[index].type),
                   _buildCardRow("Remark", model[index].remark),
-                  //  _buildCardRow("Status", model[index].status),
                   _buildImageRow("Image",model,index),
                   SizedBox(height: 10.dh,),
                   Center(
@@ -626,7 +619,6 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
                       );
                     },
                       style: TextButton.styleFrom(
-                       //   padding: EdgeInsets.zero,
                           tapTargetSize: MaterialTapTargetSize.shrinkWrap
                       ), child: Text("*Click to view complaint progress details ",
                     style: TextStyle(fontSize: 15.dw,color: AppColors.red),textAlign: TextAlign.center,),
@@ -713,7 +705,6 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
             }, icon: const Icon(Icons.close)),),
           content:SizedBox(
               width: double.maxFinite,
-              //height: double.maxFinite,
               child: PhotoView(
                 tightMode: true,
                 imageProvider:  NetworkImage(img,),

@@ -73,7 +73,6 @@ class _NewsletterPageState extends State<NewsletterPage> {
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-         // _buildHeadingText("Newsletter"),
           _buildDateInputRow(),
           _buildNewsletterList(model)
         ],
@@ -116,7 +115,6 @@ class _NewsletterPageState extends State<NewsletterPage> {
             cursorColor: AppColors.black,
             controller: controller,
             decoration: InputDecoration(
-               // contentPadding: EdgeInsets.all(10.dw),
                 hintText: hintText,
                 border: InputBorder.none,
                 filled: true,
@@ -144,7 +142,6 @@ class _NewsletterPageState extends State<NewsletterPage> {
                   newletterBloc.init(token, startDateInput.text, endDateInput.text);
                 }
               } else {
-                // print("Date is not selected");
               }
             },
           ),
@@ -282,7 +279,6 @@ class _NewsletterPageState extends State<NewsletterPage> {
             }, icon: const Icon(Icons.close)),),
           content:SizedBox(
               width: double.maxFinite,
-              //height: double.maxFinite,
               child: PhotoView(
                 tightMode: true,
                 imageProvider: NetworkImage(model[index].imagePath,),

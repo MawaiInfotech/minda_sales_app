@@ -20,6 +20,8 @@ import 'package:http/http.dart' as http;
 
 class HomePageService {
 
+  /// Home Page Data
+
   Future<DashboardModel?> getHomePageData() async {
     final url = '${root}dashboard/home/$userCode';
     try {
@@ -32,7 +34,7 @@ class HomePageService {
     return null;
   }
 
-  //Catalogue
+  /// Catalogue List Data
 
   Future<List<CatalogueModel>> getCatalogueData() async {
     const url = '${root}dashboard/catalogue';
@@ -49,6 +51,8 @@ class HomePageService {
     }
     return [];
   }
+
+  /// Newsletter List Data
 
   Future<List<NewletterModel>> getNewletterData(String token, String fromDate, String toDate) async {
     const url = '${root}dashboard/newletter';
@@ -71,26 +75,9 @@ class HomePageService {
     return [];
   }
 
-  Future<String?> getFindLocation(Map<String, dynamic> data)async{
-    const url = "${root}dashboard/locationfind";
-    final body = data;
-    final response = await http.post(Uri.parse(url),body: json.encode(body), headers: headers);
-    try{
-      final responseBody = json.decode(response.body);
-      if(responseBody["status"] == true){
 
-        return responseBody["message"];
-      }else{
-        throw ApiError.fromResponse(responseBody["message"]);
-      }
-    }catch(e){
-      _handleError(e);
-    }
-    return null;
 
-  }
-
-  //pop data
+  /// Popup Model data after login
 
   Future<List<PopUpModel>> getPopupData() async {
     const url = '${root}product/popdata';
@@ -107,7 +94,7 @@ class HomePageService {
     return [];
   }
 
-  //pop up data detail
+  /// Product details api inside popup details screen
 
   Future<PopUpDetailModel?> getPopUpDetail(String token, String userId, String partNo) async {
     const url = '${root}product/popdatadetail';
@@ -129,6 +116,8 @@ class HomePageService {
     return null;
   }
 
+  /// Holiday List Data
+
   Future<List<HolidayModel>> getHolidayData() async {
     const url = '${root}dashboard/holidays';
     try {
@@ -144,6 +133,8 @@ class HomePageService {
     }
     return [];
   }
+
+  /// City list according to state inside minda silca network screen
 
   Future<List<CityListModel>> getCityList(String token, String stateCode, String type) async {
     const url = '${root}statetocity';
@@ -166,6 +157,8 @@ class HomePageService {
     return [];
   }
 
+  /// Network dealer and silca point inside details
+
   Future<List<NetworkDetailsModel>> getNetworkDetails(String token, String userType, String stateCode, String cityCode) async {
     const url = '${root}dashboard/networkdetails';
     final body = {
@@ -187,6 +180,8 @@ class HomePageService {
     return [];
   }
 
+  /// Outstanding Data Details
+
   Future<OutstandingModel?> getOutStandingData(String token,String userId,) async {
     const url = '${root}dashboard/outstandingdetails';
     final body = {
@@ -207,6 +202,8 @@ class HomePageService {
     return const OutstandingModel();
   }
 
+  /// State List Inside Minda Network Screen
+
   Future<List<StateCodeModel>> getStateCode() async {
     const url = '${root}statecdfrNetwork';
     try {
@@ -223,6 +220,7 @@ class HomePageService {
     return [];
   }
 
+  /// Product details Media , Info and broucher links and details
 
   Future<List<PopupMediaModel>> getPopupMedia(String token, String partId, String type) async {
     const url = '${root}product/popdatadetailpartinner';
@@ -231,7 +229,6 @@ class HomePageService {
       "part_id" : partId,
       "type" : type
     };
-    // print(body);
     try {
       final response = await http.post(Uri.parse(url), headers: headers, body: json.encode(body));
       final responseBody = json.decode(response.body);
@@ -245,13 +242,14 @@ class HomePageService {
     return [];
   }
 
+  /// Webinar Data List Service
+
   Future<List<EventModel>> getEventList(String token, String date) async {
     const url = '${root}dashboard/webinardetail';
     final body = {
       "token" : token,
       "date" : date
     };
-    // print(body);
     try {
       final response = await http.post(Uri.parse(url), headers: headers, body: json.encode(body));
       final responseBody = json.decode(response.body);
@@ -259,7 +257,8 @@ class HomePageService {
         final itemList = responseBody['data'] as List;
         return itemList.map((e) => EventModel.fromJson(e)).toList();
       }
-    } catch (e) {
+    }
+    catch (e) {
       _handleError(e);
     }
     return [];

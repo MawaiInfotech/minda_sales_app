@@ -16,6 +16,7 @@ import 'constant.dart';
 
 class LocationService {
 
+  /// Add check-in check-out screen api
 
   Future<String?> getFindLocation(String token, String userId, String inputType, file,String custCode, String custName, String remark, String remarkType, String purpose)async{
     const url = "${root}dashboard/locationfind";
@@ -71,11 +72,12 @@ class LocationService {
         throw ApiError.fromResponse(responseBody["message"]);
       }
     }catch(e){
-     // print(e);
       _handleError(e);
     }
     return null;
   }
+
+  /// Check in-out list details
 
   Future<CheckInOutModel?> getAttendanceList(String token,String userId) async {
     const url = '${root}dashboard/checkinnout';
@@ -117,6 +119,8 @@ class LocationService {
     return [];
   }
 
+  /// customer list in check in-out screen
+
   Future<List<EmployeeListModel>> getEmployeeList(String token, String userId) async {
     const url = '${root}dashboard/customerdetails';
     final body = {
@@ -136,6 +140,8 @@ class LocationService {
     return [];
   }
 
+  /// Remark type list in check in-out screen
+
   Future<List<RemarkTypeModel>> getRemarkType() async {
     const url = '${root}product/remarkcat';
     try {
@@ -152,7 +158,7 @@ class LocationService {
     return [];
   }
 
-  // Report Employee List
+  /// Employee report list
 
   Future<List<ReportEmployeeListModel>> getEmployeeListData(String token, String userId) async {
     const url = '${root}dashboard/empuemp';
@@ -173,7 +179,7 @@ class LocationService {
     return [];
   }
 
-  //Report History Service
+  /// Report history list
 
   Future<List<ReportHistoryModel>> getReportHistoryData(String token,String userId, String empCode,String type, String fromDate, String toDate) async {
     const url = '${root}dashboard/empreport';

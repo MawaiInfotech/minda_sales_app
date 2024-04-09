@@ -50,7 +50,7 @@ class LoginService{
   }
 
 
-  // Login OTP
+  /// Verify login otp api
 
   Future<String?> getLoginOTP(Map<String, dynamic>data) async {
     const url = '${root}verifyOtp';
@@ -69,6 +69,8 @@ class LoginService{
     return null;
   }
 
+  /// State Name and code in signup screen
+
   Future<List<StateCodeModel>> getStateCode() async {
     const url = '${root}statecode';
     try {
@@ -84,6 +86,8 @@ class LoginService{
     }
     return [];
   }
+
+  /// Customer Sign up api
 
   Future<String?> getSignUp(String token, String userId, String name, String mobileNo, String email, String city, String state, String pinCode, String address, String busType,String shopName,String password,String remarks,String currentAdd, file,file1)async{
     const url = "${root}signup";
@@ -147,6 +151,8 @@ class LoginService{
     return null;
   }
 
+  /// Logout Api
+
   Future<String?> logout(String token, String userId)async{
     const url = "${root}logout";
     final body = {
@@ -167,6 +173,8 @@ class LoginService{
     return null;
 
   }
+
+  /// signup address details
 
   Future<SignupAddressModel?> getCurrentAddress(String token,) async {
     const url = '${root}dashboard/findgeolocation';

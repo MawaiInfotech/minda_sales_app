@@ -85,7 +85,6 @@ class _OrderHistoryPageState extends State<OrderHistoryPage> {
             decoration:BoxDecoration(
               borderRadius: BorderRadius.circular(5.dw),
               color: Colors.blue
-              // color: AppColors.red
             ),
             child: Card(
               margin: EdgeInsets.all(1.dw),

@@ -28,7 +28,6 @@ class _NewPasswordPageState extends State<NewPasswordPage> {
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
     forgetPasswordService =
         Provider.of<ForgetPasswordService>(context, listen: false);
@@ -164,7 +163,6 @@ class _NewPasswordPageState extends State<NewPasswordPage> {
             return Container(
               height: 60.dh,
               margin: EdgeInsets.only(top: 10.dh),
-              // padding: EdgeInsets.symmetric(horizontal: 20.dw),
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   colors: [
@@ -180,7 +178,6 @@ class _NewPasswordPageState extends State<NewPasswordPage> {
                     color: AppColors.black.withOpacity(.3),
                     spreadRadius: 1.dw,
                     blurRadius: 5.dw,
-                    //  offset: const Offset(1, 2)
                   )
                 ],
               ),

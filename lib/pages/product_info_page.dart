@@ -71,7 +71,6 @@ class _ProductInfoPageState extends State<ProductInfoPage> {
       shrinkWrap: true,
       physics: const ScrollPhysics(),
       itemBuilder: (BuildContext context, int index) {
-        //print(model[index].image_path);
         return Padding(
           padding:  EdgeInsets.all(10.dw),
           child: Card(

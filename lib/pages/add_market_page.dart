@@ -30,7 +30,6 @@ class _AddMarketPageState extends State<AddMarketPage> {
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
     profileService = Provider.of<ProfileService>(context, listen: false);
     loginService =  Provider.of<LoginService>(context, listen: false);
@@ -86,7 +85,6 @@ class _AddMarketPageState extends State<AddMarketPage> {
             cursorColor: AppColors.black,
             controller: controller,
             decoration: InputDecoration(
-              // contentPadding: EdgeInsets.all(10.dw),
               hintText: hintText,
               border: InputBorder.none,
 
@@ -149,24 +147,16 @@ class _AddMarketPageState extends State<AddMarketPage> {
               DateTime? pickedDate = await showDatePicker(
                 context: context, initialDate: DateTime.now(),
                 firstDate: DateTime(2000),
-                lastDate: DateTime
-                    .now(), //DateTime.now() - not to allow to choose after today.
+                lastDate: DateTime.now(), //DateTime.now() - not to allow to choose after today.
               );
               if (pickedDate != null) {
-                //  print(pickedDate);  pickedDate output format => 2021-03-10 00:00:00.000
-                String formattedDate =
-                DateFormat('yyyy-MM-dd').format(pickedDate);
-                //  print(formattedDate); //formatted date output using intl package =>  2021-03-16
-
+                String formattedDate = DateFormat('yyyy-MM-dd').format(pickedDate);
                 setState(() {
                   endDateInput.text =
                       formattedDate; //set output date to TextField value.
                 });
-                // if(startDateInput.text.isNotEmpty && endDateInput.text.isNotEmpty){
-                //   newletterBloc.init(token, startDateInput.text, endDateInput.text);
-                // }
+
               } else {
-                // print("Date is not selected");
               }
             },
           ),

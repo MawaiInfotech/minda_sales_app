@@ -14,6 +14,8 @@ import 'package:http/http.dart' as http;
 
 class ProductService {
 
+  /// Product Category List Data
+
   Future<List<CategoryModel>> getCategoryData() async {
     const url = '${root}product/category';
     try {
@@ -28,6 +30,8 @@ class ProductService {
     }
     return [];
   }
+
+  /// Product subcategory list data
 
   Future<List<SubCategoryModel>> getSubCategoryData(String token,String userId, String catCode) async {
     const url = '${root}product/subcategory';
@@ -48,6 +52,8 @@ class ProductService {
     }
     return [];
   }
+
+  /// Product List Data
 
   Future<List<ProductListModel>> getProductListData(String token, String userId,String category,String subCategory, String segment) async {
     const url = '${root}product/get';
@@ -71,10 +77,11 @@ class ProductService {
     return [];
   }
 
+  /// Add to Cart api
+
   Future<String?> addToCart(Map<String, dynamic> data)async{
     const url = "${root}product/cart";
     final body = data;
-    // print(body);
     final response = await http.post(Uri.parse(url),body: json.encode(body), headers: headers);
     try{
       final responseBody = json.decode(response.body);
@@ -90,6 +97,8 @@ class ProductService {
     return null;
 
   }
+
+  /// Cart product list data
 
   Future<CartModel?> getCartList(String token,String userId,String custCode) async {
     const url = '${root}product/cartview';
@@ -108,9 +117,10 @@ class ProductService {
     } catch (e) {
       _handleError(e);
     }
-   // return [];
     return const CartModel();
   }
+
+  /// Remove from cart
 
   Future<String?> removeCartItem(String token, String userId, String cartId)async{
     const url = "${root}product/cartremove";
@@ -119,7 +129,6 @@ class ProductService {
       "user_id" : userId,
       "cart_id" : cartId
     };
-    // print(body);
     final response = await http.post(Uri.parse(url),body: json.encode(body), headers: headers);
     try{
       final responseBody = json.decode(response.body);
@@ -133,9 +142,10 @@ class ProductService {
       _handleError(e);
     }
     return null;
-    // return const ApplyBiddingModel();
 
   }
+
+  /// customers list
 
   Future<List<EmployeeListModel>> getEmployeeListData(String token, String userId) async {
     const url = '${root}product/custmap';
@@ -156,6 +166,8 @@ class ProductService {
     return [];
   }
 
+  /// Customer list inside cart screen
+
   Future<List<CartEmployeeListModel>> getCartEmployeeListData(String token, String empCode) async {
     const url = '${root}product/cartviewshow';
     final body = {
@@ -174,6 +186,8 @@ class ProductService {
     }
     return [];
   }
+
+  /// Place order api
 
   Future<String?> orderConfirmation(String token, String empCode, String custCode,String name, String address,
       String city, String stateName, String pinCode, String country)async{
@@ -204,6 +218,8 @@ class ProductService {
     return null;
   }
 
+  /// cart data count
+
   Future<CartCountModel?> getCartCountData(String token,String userId, String custCode) async {
     const url = '${root}product/cartcount';
     final body = {
@@ -221,7 +237,6 @@ class ProductService {
     } catch (e) {
       _handleError(e);
     }
-    // return [];
     return const CartCountModel();
   }
 

@@ -121,7 +121,6 @@ class _EmpRouteDetailsPageState extends State<EmpRouteDetailsPage> {
         ),
         child: Container(
           alignment: Alignment.centerLeft,
-          // height: 60.dh,
           padding: EdgeInsets.all(10.dw),
           width: double.infinity,
           decoration: BoxDecoration(
@@ -152,7 +151,6 @@ class _EmpRouteDetailsPageState extends State<EmpRouteDetailsPage> {
         context: context,
         builder: (context) {
           return AlertDialog(
-            // actionsPadding: EdgeInsets.all(5.dw),
             shape: const RoundedRectangleBorder(
                 borderRadius: BorderRadius.all(Radius.circular(10))),
             title: Center(child: Text("Select Customer",style: TextStyle(fontSize: 18.dw,fontWeight: FontWeight.bold,color: AppColors.blue),)),

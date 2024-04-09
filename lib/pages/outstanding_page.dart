@@ -72,7 +72,6 @@ class _OutstandingPageState extends State<OutstandingPage> {
         child: Padding(
           padding: EdgeInsets.symmetric(vertical: 10.dw, horizontal: 5.dw),
           child: Column(
-         //   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
               Row(
                 crossAxisAlignment: CrossAxisAlignment.center,
@@ -114,7 +113,6 @@ class _OutstandingPageState extends State<OutstandingPage> {
   _buildOrderIdRow() {
     return IntrinsicHeight(
       child: Row(
-       // mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Expanded(
             child: Column(

@@ -286,9 +286,6 @@ class _EditOrderPageState extends State<EditOrderPage> {
               ],
             ),
           ),
-          // ElevatedButton(
-          //     onPressed: (){},
-          //     child: const Center(child: Text("Proceed",)))
         ],
       ),
     );

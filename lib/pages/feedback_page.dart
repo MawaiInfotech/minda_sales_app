@@ -47,7 +47,6 @@ class _FeedbackPageState extends State<FeedbackPage> {
   XFile? pickedImage2;
   XFile? pickedImage3;
 
- // bool isPicked = false;
 
   late FeedbackService feedbackService;
   late LoginService loginService;
@@ -134,20 +133,15 @@ class _FeedbackPageState extends State<FeedbackPage> {
           CupertinoActionSheetAction(
             child: const Text('Photo Gallery'),
             onPressed: () {
-              // close the options modal
               Navigator.of(context).pop();
-              // get image from gallery
               getImageFromGallery(1);
             },
           ),
           CupertinoActionSheetAction(
             child: const Text('Camera'),
             onPressed: () {
-              // close the options modal
               Navigator.of(context).pop();
-              // get image from camera
               getImageFromCamera(1);
-             // print(pickedImage?.path ?? "");
             },
           ),
         ],
@@ -162,18 +156,14 @@ class _FeedbackPageState extends State<FeedbackPage> {
           CupertinoActionSheetAction(
             child: const Text('Photo Gallery'),
             onPressed: () {
-              // close the options modal
               Navigator.of(context).pop();
-              // get image from gallery
               getImageFromGallery(2);
             },
           ),
           CupertinoActionSheetAction(
             child: const Text('Camera'),
             onPressed: () {
-              // close the options modal
               Navigator.of(context).pop();
-              // get image from camera
               getImageFromCamera(2);
             },
           ),
@@ -189,18 +179,14 @@ class _FeedbackPageState extends State<FeedbackPage> {
           CupertinoActionSheetAction(
             child: const Text('Photo Gallery'),
             onPressed: () {
-              // close the options modal
               Navigator.of(context).pop();
-              // get image from gallery
               getImageFromGallery(3);
             },
           ),
           CupertinoActionSheetAction(
             child: const Text('Camera'),
             onPressed: () {
-              // close the options modal
               Navigator.of(context).pop();
-              // get image from camera
               getImageFromCamera(3);
             },
           ),
@@ -216,18 +202,14 @@ class _FeedbackPageState extends State<FeedbackPage> {
           CupertinoActionSheetAction(
             child: const Text('Photo Gallery'),
             onPressed: () {
-              // close the options modal
               Navigator.of(context).pop();
-              // get image from gallery
               getImageFromGallery(4);
             },
           ),
           CupertinoActionSheetAction(
             child: const Text('Camera'),
             onPressed: () {
-              // close the options modal
               Navigator.of(context).pop();
-              // get image from camera
               getImageFromCamera(4);
             },
           ),
@@ -248,10 +230,8 @@ class _FeedbackPageState extends State<FeedbackPage> {
     return SingleChildScrollView(
       child: Column(
         children: [
-         // _buildHeadingText("Feedback"),
           userType == "E"? _buildUserTypeDropdown() : const SizedBox(),
           userType == "E" ? (isOther ? _buildCustName() : _buildEmployeeListBody()) : const SizedBox(),
-
           _buildDetailsTextField(),
           _buildUploadImageContainer(),
           _buildCameraText(),
@@ -277,7 +257,6 @@ class _FeedbackPageState extends State<FeedbackPage> {
         ),
         child: Container(
           alignment: Alignment.centerLeft,
-          // height: 60.dh,
           padding: EdgeInsets.all(10.dw),
           width: double.infinity,
           decoration: BoxDecoration(
@@ -305,10 +284,8 @@ class _FeedbackPageState extends State<FeedbackPage> {
         context: context,
         builder: (context) {
           return AlertDialog(
-            // actionsPadding: EdgeInsets.all(5.dw),
             shape: const RoundedRectangleBorder(
                 borderRadius: BorderRadius.all(Radius.circular(10))),
-            // contentPadding: EdgeInsets.all(10.dw),
             title: Text(
               "Select User Type",
               style:
@@ -436,7 +413,6 @@ class _FeedbackPageState extends State<FeedbackPage> {
         ),
         child: Container(
           alignment: Alignment.centerLeft,
-          // height: 60.dh,
           padding: EdgeInsets.all(10.dw),
           width: double.infinity,
           decoration: BoxDecoration(
@@ -465,10 +441,8 @@ class _FeedbackPageState extends State<FeedbackPage> {
         context: context,
         builder: (context) {
           return AlertDialog(
-            // actionsPadding: EdgeInsets.all(5.dw),
             shape: const RoundedRectangleBorder(
                 borderRadius: BorderRadius.all(Radius.circular(10))),
-            // contentPadding: EdgeInsets.all(10.dw),
             title: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -698,12 +672,10 @@ class _FeedbackPageState extends State<FeedbackPage> {
                 height: 80.dw,
                 width: 80.dw,
                 decoration: BoxDecoration(
-              //  shape: BoxShape.circle,
                   image: DecorationImage(
                     image: FileImage(File(pickedImage3!.path))
                   )
                 ),
-              //  child:  Image.file(File(pickedImage3!.path)),
               ),
             ],
           )
@@ -730,12 +702,6 @@ class _FeedbackPageState extends State<FeedbackPage> {
                 ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message ?? "Something")));
                 clear();
                 Navigator.pop(context);
-               //  setState(() {
-               //    pickedImage = null;
-               //    pickedImage1 = null;
-               //    pickedImage2 = null;
-               //    pickedImage3 = null;
-               //  });
               },
               failed: (_, message) {
                 ScaffoldMessenger.of(context)
@@ -754,8 +720,6 @@ class _FeedbackPageState extends State<FeedbackPage> {
                     backgroundColor: AppColors.red
                   ),
                   onPressed: () async{
-                    print(custCode.value);
-                    print(nameController.text);
                     if(pickedImage == null || pickedImage1 == null || pickedImage2 == null || pickedImage3 == null ){
                       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Please select images")));
                     }

@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:minda_sales/bloc/category_bloc.dart';
@@ -134,7 +133,6 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
         ),
         child: Container(
           alignment: Alignment.centerLeft,
-          // height: 60.dh,
           padding: EdgeInsets.all(10.dw),
           width: double.infinity,
           decoration: BoxDecoration(
@@ -337,7 +335,6 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
                                   content:
                                       Text("Please select customer first")));
                         }
-                        // Navigator.pushNamed(context, AppRoutes.productDetailPage);
                       },
                       child: Container(
                         decoration: BoxDecoration(
@@ -441,7 +438,6 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
                     InkWell(
                       onTap: () {
                         Navigator.pop(context);
-                        // Navigator.pushNamed(context, AppRoutes.productDetailPage);
                         Navigator.push(
                           mainContext,
                           MaterialPageRoute(
@@ -453,7 +449,6 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
                       child: Container(
                         width: double.infinity,
                         padding: EdgeInsets.all(8.0.dw),
-                        //  color: index % 2 == 0 ? Colors.blue.shade50 : AppColors.white,
                         child: Text(
                           model[index].meaning,
                           style: TextStyle(fontSize: 15.dw),
@@ -478,7 +473,6 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
 class SearchableListNotifier extends ValueNotifier<List<CategoryModel>> {
   SearchableListNotifier(super.value) {
     initialValue = value;
-    // print("INITIAL VALUE WAS $value");
   }
 
   late List<CategoryModel> initialValue;
@@ -497,7 +491,6 @@ class SearchableEmployeeListNotifier
     extends ValueNotifier<List<EmployeeListModel>> {
   SearchableEmployeeListNotifier(super.value) {
     initialValue = value;
-   // print("INITIAL VALUE WAS $value");
   }
 
   late List<EmployeeListModel> initialValue;

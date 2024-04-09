@@ -1,4 +1,3 @@
-import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -17,10 +16,10 @@ import '../themes/app_colors.dart';
 import '../utils/screen_size_config.dart';
 
 class CartAddressPage extends StatefulWidget {
-   CartAddressPage({super.key, required this.token, required this.userCode});
+   const CartAddressPage({super.key, required this.token, required this.userCode});
 
-  String token;
-  String userCode;
+  final String token;
+  final String userCode;
 
 
   @override
@@ -153,7 +152,6 @@ class _CartAddressPageState extends State<CartAddressPage> {
         color: AppColors.blue
          ),
       child: Container(
-       // height: 50.dw,
         decoration: BoxDecoration(
             color: AppColors.white,
             borderRadius: BorderRadius.circular(10.dw)
@@ -170,7 +168,6 @@ class _CartAddressPageState extends State<CartAddressPage> {
               ),
               prefixIcon: Icon(icon),
               border: InputBorder.none,
-             // contentPadding: EdgeInsets.symmetric(horizontal:10.dw)
           ),
         ),
       ),
@@ -186,7 +183,6 @@ class _CartAddressPageState extends State<CartAddressPage> {
           borderRadius: BorderRadius.circular(10.dw),
          color: AppColors.blue),
       child: Container(
-       // height: 50.dw,
         decoration: BoxDecoration(
             color: AppColors.white,
             borderRadius: BorderRadius.circular(10.dw)
@@ -207,7 +203,6 @@ class _CartAddressPageState extends State<CartAddressPage> {
             ),
             prefixIconConstraints: const BoxConstraints(),
             border: InputBorder.none,
-            // contentPadding: EdgeInsets.symmetric(horizontal:10.dw)
           ),
         ),
       ),
@@ -240,7 +235,6 @@ class _CartAddressPageState extends State<CartAddressPage> {
               ),
               prefixIcon: const Icon(Icons.location_history_outlined),
               border: InputBorder.none,
-             // contentPadding: EdgeInsets.all(10.dw)
           ),
         ),
       ),

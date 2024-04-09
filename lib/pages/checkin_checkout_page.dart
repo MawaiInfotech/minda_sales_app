@@ -109,7 +109,6 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
     return SingleChildScrollView(
       child: Column(
         children: [
-         // _buildBoldHeadingText("Mark Location"),
           _buildEmployeeListBody(),
           isNewSite ?_buildNSField() : const SizedBox(),
           _buildPurposeField(),
@@ -184,10 +183,8 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
         context: context,
         builder: (context) {
           return AlertDialog(
-            // actionsPadding: EdgeInsets.all(5.dw),
             shape: const RoundedRectangleBorder(
                 borderRadius: BorderRadius.all(Radius.circular(10))),
-            // contentPadding: EdgeInsets.all(10.dw),
             title: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -335,7 +332,8 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
                   color: (remarkType.value ==
                       "Select Remark Type")
                       ? AppColors.grey
-                      : AppColors.black),
+                      : AppColors.black
+              ),
             ),
           ),
         ),
@@ -349,13 +347,11 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
         context: context,
         builder: (context) {
           return AlertDialog(
-            // actionsPadding: EdgeInsets.all(5.dw),
             shape: const RoundedRectangleBorder(
                 borderRadius: BorderRadius.all(
                   Radius.circular(10),
                 ),
             ),
-            // contentPadding: EdgeInsets.all(10.dw),
             title: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -365,11 +361,11 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
                 TextFormField(
                   onChanged       :  listNotifier.filterBasedOn,
                   decoration      :  InputDecoration(
-                      hintText    : "search here...",
-                      hintStyle   : TextStyle(fontSize: 14.dw),
-                      prefixIcon  : Icon(Icons.search,
-                        color     : AppColors.black,
-                        size      : 22.dw,
+                      hintText    :  "search here...",
+                      hintStyle   :  TextStyle(fontSize: 14.dw),
+                      prefixIcon  :  Icon(Icons.search,
+                        color     :  AppColors.black,
+                        size      :  22.dw,
                       )),
                 )
               ],
@@ -390,7 +386,6 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
                                 InkWell(
                                   onTap: () {
                                     remarkType.value = list[index].meaning;
-
                                     Navigator.pop(context);
                                   },
                                   child: Container(
@@ -542,7 +537,6 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
                 remarkController.clear();
                 siteNameController.clear();
                 purposeController.clear();
-              //  Navigator.pop(context, true);
               },
               failed: (_, message) {
                 ScaffoldMessenger.of(context)
@@ -714,14 +708,12 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
         if (selectedFile != null) {
           return XFile(selectedFile.path);
         } else {
-          // HelperUI.showSnackBar(strTile: STRING_ERROR, strMessage: 'No image selected');
           return null;
         }
       }
       if (permission.isDenied ||
           permission.isPermanentlyDenied ||
           permission.isRestricted) {
-        // HelperUI.showCameraPermissionBottomSheet();
       }
     }
     return null;
@@ -732,7 +724,6 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
 class SearchableEmployeeListNotifier extends ValueNotifier<List<EmployeeListModel>> {
   SearchableEmployeeListNotifier(super.value) {
     initialValue = value;
-    print("INITIAL VALUE WAS $value");
   }
 
   late List<EmployeeListModel> initialValue;
@@ -750,7 +741,7 @@ class SearchableEmployeeListNotifier extends ValueNotifier<List<EmployeeListMode
 class SearchableRemarkTypeNotifier extends ValueNotifier<List<RemarkTypeModel>> {
   SearchableRemarkTypeNotifier(super.value) {
     initialValue = value;
-    print("INITIAL VALUE WAS $value");
+   // print("INITIAL VALUE WAS $value");
   }
 
   late List<RemarkTypeModel> initialValue;

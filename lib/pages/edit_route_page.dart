@@ -10,12 +10,12 @@ import '../services/profile_service.dart';
 import '../themes/app_colors.dart';
 
 class EditRoutePage extends StatefulWidget {
-   EditRoutePage(this.routeId,this.startDate,this.endDate,this.route,{super.key});
+   const EditRoutePage(this.routeId,this.startDate,this.endDate,this.route,{super.key});
 
-   String routeId;
-  String startDate;
-  String endDate;
-  String route;
+ final String routeId;
+ final String startDate;
+ final String endDate;
+ final String route;
 
   @override
   State<EditRoutePage> createState() => _EditRoutePageState();
@@ -99,7 +99,6 @@ class _EditRoutePageState extends State<EditRoutePage> {
             cursorColor: AppColors.black,
             controller: controller,
             decoration: InputDecoration(
-              // contentPadding: EdgeInsets.all(10.dw),
               hintText: hintText,
               border: InputBorder.none,
 
@@ -175,11 +174,7 @@ class _EditRoutePageState extends State<EditRoutePage> {
                 setState(() {
                   endDateInput.text = formattedDate; //set output date to TextField value.
                 });
-                // if(startDateInput.text.isNotEmpty && endDateInput.text.isNotEmpty){
-                //   newletterBloc.init(token, startDateInput.text, endDateInput.text);
-                // }
               } else {
-                // print("Date is not selected");
               }
             },
           ),

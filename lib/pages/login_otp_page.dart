@@ -139,7 +139,6 @@ class _LoginOtpPageState extends State<LoginOtpPage> {
               success: (_, message) {
                 ScaffoldMessenger.of(context).showSnackBar(SnackBar(
                     content: Text(message ?? "Logged In Successfully")));
-                //  Navigator.pushNamed(context, AppRoutes.navigationPage);
               },
               failed: (_, message) {
                 ScaffoldMessenger.of(context)
@@ -184,7 +183,6 @@ class _LoginOtpPageState extends State<LoginOtpPage> {
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           Directionality(
-            // Specify direction if desired
             textDirection: TextDirection.ltr,
             child: Pinput(
               length: 6,

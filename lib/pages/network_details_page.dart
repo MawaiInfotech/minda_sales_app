@@ -69,7 +69,6 @@ class _NetworkDetailsPageState extends State<NetworkDetailsPage> {
     return SingleChildScrollView(
         child: Column(
       children: [
-       // _buildBoldHeadingText("Customer List"),
         _buildCustomerList(model),
       ],
     ));

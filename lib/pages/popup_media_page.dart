@@ -71,7 +71,6 @@ class _PopupMediaPageState extends State<PopupMediaPage> {
                       ),
                       child:  Center(child: Text("Image",style: TextStyle(color: buttonIndex == 0 ? Colors.white : AppColors.red),))),
                 ),
-             //   SizedBox(width: 5.dw,),
                 Expanded(
                   child: ElevatedButton(onPressed: (){
                     popupMediaBloc.init(widget.partId, "V");
@@ -119,13 +118,11 @@ class _PopupMediaPageState extends State<PopupMediaPage> {
   }
 
   Widget _buildImageListContent(List<PopupMediaModel> model) {
-    print(model.length);
     return ListView.builder(
       itemCount: model.length,
       shrinkWrap: true,
       itemBuilder: (BuildContext context, int index) {
         return Container(
-          //height: ScreenSizeConfig.getFullHeight,
           padding: EdgeInsets.all(20.dw),
             child: Expanded(child: Image.network(model[index].image_path,fit: BoxFit.fill,)),
         );
@@ -151,13 +148,11 @@ class _PopupMediaPageState extends State<PopupMediaPage> {
   }
 
   Widget _buildVideoListContent(List<PopupMediaModel> model) {
- //   print(model.length);
     return ListView.builder(
       itemCount: model.length,
       shrinkWrap: true,
       physics: const ScrollPhysics(),
       itemBuilder: (BuildContext context, int index) {
-        //print(model[index].image_path);
         return Padding(
           padding:  EdgeInsets.all(10.dw),
           child: Card(

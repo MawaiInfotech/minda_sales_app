@@ -17,6 +17,8 @@ import 'constant.dart';
 
 class OrderService{
 
+  /// Order history list data
+
   Future<List<OrderHistoryModel>> getOrderHistoryData(String token, String userId) async {
     const url = '${root}order/orderview';
     final body = {
@@ -35,6 +37,8 @@ class OrderService{
     }
     return [];
   }
+
+  /// ordered product details
 
   Future<OrderDetailsModel?> getOrderDetailsList(String token,String orderId) async {
     const url = '${root}order/orderviewitem';
@@ -56,6 +60,8 @@ class OrderService{
     return const OrderDetailsModel();
   }
 
+  /// Update/Change order quantity
+
   Future<String?> updateProductDetails(String token, String lineId, String type, String quantity)async{
     const url = "${root}order/changeitemdetail";
     final body = {
@@ -64,7 +70,6 @@ class OrderService{
       "type" : type,
       "qty" : quantity
     };
-    // print(body);
     final response = await http.post(Uri.parse(url),body: json.encode(body), headers: headers);
     try{
       final responseBody = json.decode(response.body);
@@ -81,6 +86,8 @@ class OrderService{
     // return const ApplyBiddingModel();
 
   }
+
+  /// shipping address details api
 
   Future<CartAddressModel?> getAddress(String token, String custCode)async{
     const url = "${root}order/findshipaddress";
@@ -100,9 +107,9 @@ class OrderService{
       _handleError(e);
     }
     return const CartAddressModel();
-    // return const ApplyBiddingModel();
-
   }
+
+  /// Pending order count
 
   Future<CartCountModel?> getPendingOrderQtyData(String token,String userId) async {
     const url = '${root}order/pendordercount';
@@ -120,9 +127,10 @@ class OrderService{
     } catch (e) {
       _handleError(e);
     }
-    // return [];
     return const CartCountModel();
   }
+
+  /// pending order list data
 
   Future<List<PendingQtyModel>> getPendingQtyList(String token, String userId, String custCode) async {
     const url = '${root}order/pendorderdet';
@@ -144,6 +152,8 @@ class OrderService{
     return [];
   }
 
+  /// pending order pdf download api
+
   Future<PendingOrderPdfModel?> getPendingOrderPdf(String token, String userId, String custCode)async{
     const url = "${root}order/pendorderpdf";
     final body = {
@@ -151,7 +161,6 @@ class OrderService{
       "user_id" : userId,
       "cust_cd" : custCode
     };
-    print(body);
     final response = await http.post(Uri.parse(url), body: json.encode(body), headers: headers);
     try{
       final responseBody = json.decode(response.body);

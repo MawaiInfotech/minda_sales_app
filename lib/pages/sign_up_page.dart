@@ -1,7 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:geolocator/geolocator.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:minda_sales/bloc/customer_category_bloc.dart';
 import 'package:minda_sales/bloc/signup_address_bloc.dart';
@@ -195,7 +194,6 @@ class _SignUpPageState extends State<SignUpPage> {
   _buildTextField(IconData icon, String hintText, bool isPassword,TextEditingController controller) {
     return Container(
       padding:  EdgeInsets.only(bottom: 8.0.dh),
-      // height: 60.dh,
       child: TextField(
         style: TextStyle(
             fontSize: 15.dw
@@ -275,10 +273,8 @@ class _SignUpPageState extends State<SignUpPage> {
   Widget  _buildStateCodeContent(List<StateCodeModel> model){
     final listNotifier = SearchableStateListNotifier(model);
     return AlertDialog(
-      // actionsPadding: EdgeInsets.all(5.dw),
       shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.all(Radius.circular(10))),
-      // contentPadding: EdgeInsets.all(10.dw),
       title: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -419,10 +415,8 @@ class _SignUpPageState extends State<SignUpPage> {
         context: context,
         builder: (context) {
           return AlertDialog(
-            // actionsPadding: EdgeInsets.all(5.dw),
             shape: const RoundedRectangleBorder(
                 borderRadius: BorderRadius.all(Radius.circular(10))),
-            // contentPadding: EdgeInsets.all(10.dw),
             content: SizedBox(
                 width: ScreenSizeConfig.getFullWidth,
                 height: 180.dw,
@@ -500,9 +494,7 @@ class _SignUpPageState extends State<SignUpPage> {
           borderRadius: BorderRadius.circular(10.dw)
       ),
       child: Container(
-        //  height: 60.dh,
         alignment: Alignment.centerLeft,
-        // height: 60.dh,
         padding: EdgeInsets.all(10.dw),
         width: double.infinity,
         decoration: BoxDecoration(
@@ -511,7 +503,6 @@ class _SignUpPageState extends State<SignUpPage> {
             border: Border.all(width: 1.dw,color: AppColors.blue.shade100)
         ),
         child: Column(
-          // mainAxisAlignment: MainAxisAlignment.spaceBetween,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Text("Current Address : ",style: TextStyle(fontSize: 14.dw,fontWeight: FontWeight.w500,color: AppColors.blue),),
@@ -572,7 +563,6 @@ class _SignUpPageState extends State<SignUpPage> {
               child: Container(
                   height: 60.dw,
                   width: 60.dw,
-                 // margin: EdgeInsets.only(top: 20.dw),
                   decoration: BoxDecoration(
                       color: AppColors.white,
                       borderRadius: BorderRadius.circular(60.dw)),
@@ -585,7 +575,6 @@ class _SignUpPageState extends State<SignUpPage> {
                             color: AppColors.black.withOpacity(.3),
                             spreadRadius: 1.5.dw,
                             blurRadius: 10.dw,
-                            //  offset: const Offset(1, 2)
                           ),
                         ]
                     ),
@@ -643,7 +632,6 @@ class _SignUpPageState extends State<SignUpPage> {
     });
   }
 
-  //Show options to get image from camera or gallery
   Future showOptions() async {
     showCupertinoModalPopup(
       context: context,
@@ -652,20 +640,15 @@ class _SignUpPageState extends State<SignUpPage> {
           CupertinoActionSheetAction(
             child: const Text('Photo Gallery'),
             onPressed: () {
-              // close the options modal
               Navigator.of(context).pop();
-              // get image from gallery
               getImageFromGallery(1);
             },
           ),
           CupertinoActionSheetAction(
             child: const Text('Camera'),
             onPressed: () {
-              // close the options modal
               Navigator.of(context).pop();
-              // get image from camera
               getImageFromCamera(1);
-            //  print(pickedImage?.path ?? "");
             },
           ),
         ],
@@ -680,18 +663,14 @@ class _SignUpPageState extends State<SignUpPage> {
           CupertinoActionSheetAction(
             child: const Text('Photo Gallery'),
             onPressed: () {
-              // close the options modal
               Navigator.of(context).pop();
-              // get image from gallery
               getImageFromGallery(2);
             },
           ),
           CupertinoActionSheetAction(
             child: const Text('Camera'),
             onPressed: () {
-              // close the options modal
               Navigator.of(context).pop();
-              // get image from camera
               getImageFromCamera(2);
             },
           ),
@@ -706,7 +685,6 @@ class _SignUpPageState extends State<SignUpPage> {
 class SearchableStateListNotifier extends ValueNotifier<List<StateCodeModel>> {
   SearchableStateListNotifier(super.value) {
     initialValue = value;
-  //  print("INITIAL VALUE WAS $value");
   }
 
   late List<StateCodeModel> initialValue;

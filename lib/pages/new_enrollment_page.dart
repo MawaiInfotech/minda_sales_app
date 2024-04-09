@@ -137,32 +137,10 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
     );
   }
 
-  _buildHeadingText(String title){
-    return Padding(
-      padding: EdgeInsets.symmetric(vertical: 8.dw,),
-      child: Container(
-        width: ScreenSizeConfig.getFullWidth,
-        decoration:BoxDecoration(gradient: LinearGradient(
-            begin: Alignment.bottomLeft,
-            end: Alignment.topRight,
-            colors: [
-              AppColors.blue,
-              AppColors.orangeShade300
-            ])),
-        child: Padding(
-          padding: EdgeInsets.all(8.0.dw),
-          child: Text(title,
-            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20.dw),
-          ),
-        ),
-      ),
-    );
-  }
 
   _buildTextField(IconData icon, String hintText, bool isPassword,TextEditingController controller) {
     return Padding(
       padding:  EdgeInsets.only(bottom: 8.0.dh),
-      // height: 60.dh,
       child: Card(
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(10.dw)
@@ -188,7 +166,6 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
   _buildRemarkTextField() {
     return Padding(
       padding:  EdgeInsets.only(bottom: 8.0.dh),
-      // height: 60.dh,
       child: Card(
         shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(10.dw)
@@ -408,7 +385,6 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
         child: Container(
           height: 60.dh,
           alignment: Alignment.centerLeft,
-          // height: 60.dh,
           padding: EdgeInsets.all(10.dw),
           width: double.infinity,
           decoration: BoxDecoration(
@@ -440,10 +416,8 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
         context: context,
         builder: (context) {
           return AlertDialog(
-            // actionsPadding: EdgeInsets.all(5.dw),
             shape: const RoundedRectangleBorder(
                 borderRadius: BorderRadius.all(Radius.circular(10))),
-            // contentPadding: EdgeInsets.all(10.dw),
             content: SizedBox(
                 width: ScreenSizeConfig.getFullWidth,
                 height: 150.dw,
@@ -507,9 +481,7 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
           borderRadius: BorderRadius.circular(10.dw)
       ),
       child: Container(
-      //  height: 60.dh,
         alignment: Alignment.centerLeft,
-        // height: 60.dh,
         padding: EdgeInsets.all(10.dw),
         width: double.infinity,
         decoration: BoxDecoration(
@@ -518,7 +490,6 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
             border: Border.all(width: 1.dw,color: AppColors.blue.shade100)
         ),
         child: Column(
-         // mainAxisAlignment: MainAxisAlignment.spaceBetween,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
            Text("Current Address : ",style: TextStyle(fontSize: 14.dw,fontWeight: FontWeight.w500,color: AppColors.blue),),
@@ -579,7 +550,6 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
               child: Container(
                   height: 60.dw,
                   width: 60.dw,
-                  // margin: EdgeInsets.only(top: 20.dw),
                   decoration: BoxDecoration(
                       color: AppColors.white,
                       borderRadius: BorderRadius.circular(60.dw)),
@@ -592,7 +562,6 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
                             color: AppColors.black.withOpacity(.3),
                             spreadRadius: 1.5.dw,
                             blurRadius: 10.dw,
-                            //  offset: const Offset(1, 2)
                           ),
                         ]
                     ),
@@ -675,9 +644,7 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
           CupertinoActionSheetAction(
             child: const Text('Photo Gallery'),
             onPressed: () {
-              // close the options modal
               Navigator.of(context).pop();
-              // get image from gallery
               getImageFromGallery(1);
             },
           ),
@@ -686,7 +653,6 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
             onPressed: () {
               Navigator.of(context).pop();
               getImageFromCamera(1);
-              //  print(pickedImage?.path ?? "");
             },
           ),
         ],
@@ -701,18 +667,14 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
           CupertinoActionSheetAction(
             child: const Text('Photo Gallery'),
             onPressed: () {
-              // close the options modal
               Navigator.of(context).pop();
-              // get image from gallery
               getImageFromGallery(2);
             },
           ),
           CupertinoActionSheetAction(
             child: const Text('Camera'),
             onPressed: () {
-              // close the options modal
               Navigator.of(context).pop();
-              // get image from camera
               getImageFromCamera(2);
             },
           ),
@@ -729,7 +691,6 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
 class SearchableStateListNotifier extends ValueNotifier<List<StateCodeModel>> {
   SearchableStateListNotifier(super.value) {
     initialValue = value;
-    //  print("INITIAL VALUE WAS $value");
   }
 
   late List<StateCodeModel> initialValue;

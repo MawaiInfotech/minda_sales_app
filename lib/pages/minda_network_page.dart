@@ -57,7 +57,6 @@ class _MindaNetworkPageState extends State<MindaNetworkPage> {
       appBar:  AppTopBar("Near-by City"),
       body: Column(
         children: [
-          //_buildBoldHeadingText("Near-by City"),
           _buildStateListBody(),
           _buildUserTypeContent(),
           const Divider(color: AppColors.blue,),
@@ -67,28 +66,6 @@ class _MindaNetworkPageState extends State<MindaNetworkPage> {
     );
   }
 
-  _buildBoldHeadingText(String title) {
-    return Container(
-      width: ScreenSizeConfig.getFullWidth,
-      decoration: BoxDecoration(
-          gradient: LinearGradient(
-              begin: Alignment.bottomLeft,
-              end: Alignment.topRight,
-              colors: [
-                AppColors.blue,
-                AppColors.orangeShade300
-              ],
-          ),
-      ),
-      child: Padding(
-        padding: EdgeInsets.all(8.0.dw),
-        child: Text(
-          title,
-          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20.dw),
-        ),
-      ),
-    );
-  }
 
   _buildStateListBody(){
     return BlocConsumer<NetworkStateBloc, StateCodeState>(
@@ -155,10 +132,8 @@ class _MindaNetworkPageState extends State<MindaNetworkPage> {
         context: context,
         builder: (context) {
           return AlertDialog(
-            // actionsPadding: EdgeInsets.all(5.dw),
             shape: const RoundedRectangleBorder(
-                borderRadius: BorderRadius.all(Radius.circular(10))),
-            // contentPadding: EdgeInsets.all(10.dw),
+                borderRadius: BorderRadius.all(Radius.circular(10),),),
             title: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -285,11 +260,8 @@ class _MindaNetworkPageState extends State<MindaNetworkPage> {
         context: context,
         builder: (context) {
           return AlertDialog(
-            // actionsPadding: EdgeInsets.all(5.dw),
             shape: const RoundedRectangleBorder(
                 borderRadius: BorderRadius.all(Radius.circular(10))),
-            // contentPadding: EdgeInsets.all(10.dw),
-
             content: Container(
                 width: ScreenSizeConfig.getFullWidth,
                 height: 100.dw,
@@ -389,7 +361,6 @@ class _MindaNetworkPageState extends State<MindaNetworkPage> {
 class SearchableStateListNotifier extends ValueNotifier<List<StateCodeModel>> {
   SearchableStateListNotifier(super.value) {
     initialValue = value;
-    //  print("INITIAL VALUE WAS $value");
   }
 
   late List<StateCodeModel> initialValue;

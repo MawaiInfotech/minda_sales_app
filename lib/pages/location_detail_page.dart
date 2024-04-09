@@ -71,7 +71,6 @@ class _LocationDetailsPageState extends State<LocationDetailsPage> {
     return  SingleChildScrollView(
       child: Column(
         children: [
-        //  _buildBoldHeadingText("Employee Report"),
           _buildDateInputRow(),
           _buildReportList(model)
         ],
@@ -79,26 +78,6 @@ class _LocationDetailsPageState extends State<LocationDetailsPage> {
     );
   }
 
-  _buildBoldHeadingText(String title) {
-    return Padding(
-      padding: EdgeInsets.symmetric(vertical: 8.dw,),
-      child: Container(
-        width: ScreenSizeConfig.getFullWidth,
-        decoration: BoxDecoration(
-            gradient: LinearGradient(
-                begin: Alignment.bottomLeft,
-                end: Alignment.topRight,
-                colors: [AppColors.blue, AppColors.orangeShade300])),
-        child: Padding(
-          padding: EdgeInsets.all(8.0.dw),
-          child: Text(
-            title,
-            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20.dw),
-          ),
-        ),
-      ),
-    );
-  }
 
 
   _buildDateInputRow(){
@@ -133,7 +112,6 @@ class _LocationDetailsPageState extends State<LocationDetailsPage> {
             cursorColor: AppColors.black,
             controller: controller,
             decoration: InputDecoration(
-              // contentPadding: EdgeInsets.all(10.dw),
               hintText: hintText,
               border: InputBorder.none,
               filled: true,
@@ -288,9 +266,6 @@ class _LocationDetailsPageState extends State<LocationDetailsPage> {
             _buildFullImage(model[index].imagePath);
           },
             child: Image.network(model[index].imagePath,height: 60.dw,width: 50.dw,)),
-        // SizedBox(width: 50.dw,),
-        // Image.asset("assets/images/mindaIcon.png",height: 60.dw,width: 50.dw,),
-
       ],
     );
   }
@@ -309,7 +284,6 @@ class _LocationDetailsPageState extends State<LocationDetailsPage> {
             }, icon: const Icon(Icons.close)),),
           content:SizedBox(
               width: double.maxFinite,
-              //height: double.maxFinite,
               child: PhotoView(
                 tightMode: true,
                 imageProvider:  NetworkImage(img,),

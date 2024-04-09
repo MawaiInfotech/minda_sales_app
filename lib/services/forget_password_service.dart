@@ -9,6 +9,8 @@ import 'constant.dart';
 
 class ForgetPasswordService{
 
+  /// forget password
+
   Future<String?> forgetPassword(String userId)async{
     const url = "${root}forgetPswd";
     final body = {
@@ -28,6 +30,8 @@ class ForgetPasswordService{
     }
     return null;
   }
+
+  /// verify otp for reset password
 
   Future<String?> otpVerify(String userId,String otp)async{
     const url = "${root}verifyOtpforreset";
@@ -49,6 +53,8 @@ class ForgetPasswordService{
     }
     return null;
   }
+
+  /// set new password api
 
   Future<String?> updatePassword(String userId,String password, String confPassword)async{
     const url = "${root}setNewPassword";

@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 import 'package:minda_sales/bloc/report_employee_list_bloc.dart';
 import 'package:minda_sales/bloc/report_history_bloc.dart';
-import 'package:minda_sales/model/report_employee_list_model.dart';
 import 'package:minda_sales/model/report_history_model.dart';
 import 'package:minda_sales/services/locartion_service.dart';
 import 'package:minda_sales/services/login_service.dart';
@@ -93,7 +92,6 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
     return SingleChildScrollView(
       child: Column(
         children: [
-        //  _buildHeadingText("Report History"),
           _buildEmployeeListBody(),
           _buildRemarkTypeBody(),
           _buildDateInputRow(),
@@ -105,25 +103,6 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
 
 
 
-  _buildHeadingText(String title){
-    return Container(
-      width: ScreenSizeConfig.getFullWidth,
-
-      decoration:BoxDecoration(gradient: LinearGradient(
-          begin: Alignment.bottomLeft,
-          end: Alignment.topRight,
-          colors: [
-            AppColors.blue,
-            AppColors.orangeShade300
-          ])),
-      child: Padding(
-        padding: EdgeInsets.all(8.0.dw),
-        child: Text(title,
-          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20.dw),
-        ),
-      ),
-    );
-  }
 
   _buildEmployeeListBody(){
     return BlocConsumer<LocationEmployeeListBloc, EmployeeListState>(
@@ -157,7 +136,6 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
            color: Colors.blue),
         child: Container(
           alignment: Alignment.centerLeft,
-          // height: 60.dh,
           padding: EdgeInsets.all(10.dw),
           width: double.infinity,
           decoration: BoxDecoration(
@@ -192,10 +170,8 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
         context: context,
         builder: (context) {
           return AlertDialog(
-            // actionsPadding: EdgeInsets.all(5.dw),
             shape: const RoundedRectangleBorder(
                 borderRadius: BorderRadius.all(Radius.circular(10))),
-            // contentPadding: EdgeInsets.all(10.dw),
             title: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -323,7 +299,6 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
           color: Colors.blue),
         child: Container(
           alignment: Alignment.centerLeft,
-          // height: 60.dh,
           padding: EdgeInsets.all(10.dw),
           width: double.infinity,
           decoration: BoxDecoration(
@@ -348,10 +323,8 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
         context: context,
         builder: (context) {
           return AlertDialog(
-            // actionsPadding: EdgeInsets.all(5.dw),
             shape: const RoundedRectangleBorder(
                 borderRadius: BorderRadius.all(Radius.circular(10))),
-            // contentPadding: EdgeInsets.all(10.dw),
 
             content: SizedBox(
                 width: ScreenSizeConfig.getFullWidth,
@@ -437,7 +410,6 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
                  // _buildCardRow("Remark type", model[index].remarkType),
                   _buildCardRow("Location", model[index].address),
                   _buildImageRow("Image",model,index),
-                 // SizedBox(height: 10.dh,)
                 ],
               ),
             ),
@@ -482,8 +454,6 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
             _buildFullImage(model, index);
           },
             child: Image.network(model[index].imagePath,height: 50.dw,width: 50.dw,)),
-        // SizedBox(width: 50.dw,),
-        // Image.asset("assets/images/mindaIcon.png",height: 60.dw,width: 50.dw,),
 
       ],
     );
@@ -503,7 +473,6 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
             }, icon: const Icon(Icons.close)),),
           content:SizedBox(
               width: double.maxFinite,
-              //height: double.maxFinite,
               child:  Image.network(model[index].imagePath,),
 
           ),
@@ -575,7 +544,6 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
             cursorColor: AppColors.black,
             controller: controller,
             decoration: InputDecoration(
-              // contentPadding: EdgeInsets.all(10.dw),
               hintText: hintText,
               border: InputBorder.none,
               filled: true,
@@ -609,7 +577,6 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
                     endDateInput.text);
                 }
               } else {
-                // print("Date is not selected");
               }
             },
           ),
@@ -669,7 +636,6 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
                   );
                 }
               } else {
-                // print("Date is not selected");
               }
             },
           ),

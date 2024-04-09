@@ -19,29 +19,6 @@ class EventPage extends StatefulWidget {
 
 class _EventPageState extends State<EventPage> {
 
-  List date = [
-    "Sat, 23 Mar",
-    "Mon, 25 Mar",
-    "Tue, 9 Apr",
-    "Fri, 12 Apr",
-    "Wed, 17 Apr",
-  ];
-
-  List topic = [
-    "Personality Development",
-    "Legal Farming",
-    "Invoice Information",
-    "Reactive Programming",
-    "Internet Of Things",
-  ];
-
-  List images = [
-    "https://fosterdevelopment.org/wp-content/uploads/2023/02/Superacion_Personal_746x419_EN.jpg",
-    "https://www.english-pro.in/wp-content/uploads/2021/07/personality-development-course-in-chandigarh-1080x400.jpg",
-    "https://distributedsystemsauthority.com/wp-content/uploads/2019/09/reactor_Rx-1024x638.jpg",
-    "https://fosterdevelopment.org/wp-content/uploads/2023/02/Superacion_Personal_746x419_EN.jpg",
-    "https://fosterdevelopment.org/wp-content/uploads/2023/02/Superacion_Personal_746x419_EN.jpg",
-  ];
 
   late LoginService loginService;
   late HomePageService homePageService;

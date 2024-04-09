@@ -220,7 +220,6 @@ class _ComplainProgressPageState extends State<ComplainProgressPage> {
             }, icon: const Icon(Icons.close)),),
           content:SizedBox(
               width: double.maxFinite,
-              //height: double.maxFinite,
               child: PhotoView(
                 tightMode: true,
                 imageProvider:  NetworkImage(model[index].image,),
@@ -234,7 +233,6 @@ class _ComplainProgressPageState extends State<ComplainProgressPage> {
   _buildBottomBar(){
     return Container(
       color: AppColors.white,
-     // height: 100.dh,
       padding: MediaQuery.of(context).viewInsets,
       child: SingleChildScrollView(
         child: Column(
@@ -316,7 +314,6 @@ class _ComplainProgressPageState extends State<ComplainProgressPage> {
     state.maybeWhen(
         success: (model, message){
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message!, style: const TextStyle(color: Colors.white),)));
-        //  Navigator.pop(context);
           complainProgressBloc.init(widget.complainId);
           textController.clear();
         },

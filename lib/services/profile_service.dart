@@ -14,6 +14,8 @@ import 'constant.dart';
 
 class ProfileService{
 
+  /// change/upload profile image
+
   Future<String?> uploadImage(String token, String userId, file)async{
     const url = "${root}profileimg";
 
@@ -60,6 +62,8 @@ class ProfileService{
 
   }
 
+  /// profile data of login user
+
   Future<ProfileModel?> getProfileData(String token, String userId)async{
     const url = "${root}profiledetail";
     final body = {
@@ -78,9 +82,9 @@ class ProfileService{
       _handleError(e);
     }
     return const ProfileModel();
-    // return const ApplyBiddingModel();
-
   }
+
+  /// Add market route api
 
   Future<String?> addMarketRoute(String token, String empCode, String date,String toDate, String route, )async{
     const url = "${root}dashboard/emproutepln";
@@ -104,9 +108,10 @@ class ProfileService{
       _handleError(e);
     }
     return null;
-    // return const ApplyBiddingModel();
 
   }
+
+  /// edit market/route
 
   Future<String?> editMarketRoute(String token, String routeId,  String route, String fromDate,String toDate, )async{
     const url = "${root}dashboard/editemproutepln";
@@ -130,9 +135,10 @@ class ProfileService{
       _handleError(e);
     }
     return null;
-    // return const ApplyBiddingModel();
 
   }
+
+  /// Customer Type List Data
 
   Future<List<CustomerCategoryModel>> getCustomerCategory() async {
     const url = '${root}custcategory';
@@ -150,13 +156,14 @@ class ProfileService{
     return [];
   }
 
+  /// Employee Route Details List
+
   Future<List<RouteDetailsModel>> getRouteDetails(String token, String userId) async {
     const url = '${root}dashboard/emprplandetail';
     final body = {
       "token" : token,
       "user_id" : userId
     };
-    // print(body);
     try {
       final response = await http.post(Uri.parse(url), headers: headers, body: json.encode(body));
       final responseBody = json.decode(response.body);
@@ -169,6 +176,8 @@ class ProfileService{
     }
     return [];
   }
+
+  /// Approve route api
 
   Future<String?> approveRoute(String token, String routeId )async{
     const url = "${root}dashboard/emprplanapp";
@@ -189,9 +198,9 @@ class ProfileService{
       _handleError(e);
     }
     return null;
-    // return const ApplyBiddingModel();
-
   }
+
+  /// Contact Details Data
 
   Future<ContactModel?> getContactData()async{
     const url = "${root}dashboard/contactdetail";

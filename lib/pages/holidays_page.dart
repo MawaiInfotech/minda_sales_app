@@ -57,12 +57,7 @@ class _HolidayPageState extends State<HolidayPage> {
   }
 
   Widget _buildContent(List<HolidayModel> model) {
-    return Column(
-      children: [
-     //   _buildBoldHeadingText("Holidays"),
-       _buildHolidayList(model),
-      ],
-    );
+    return _buildHolidayList(model);
   }
 
   _buildHolidayList(List<HolidayModel> model){

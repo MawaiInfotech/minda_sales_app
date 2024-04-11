@@ -97,8 +97,7 @@ class FeedbackService{
     final bytes3 = Io.File(file3).readAsBytesSync();
     String img67 = base64Encode(bytes3);
     String type3 = getBase64FileExtension(img67);
-
-// body
+    
     final body = {
       "token" : token,
       "cust_type" : custType,
@@ -109,7 +108,6 @@ class FeedbackService{
       "image3" : "data:image/$type2;base64,$img66",
       "image4" : "data:image/$type3;base64,$img67"
     };
-    // print(body);
     final response = await http.post(Uri.parse(url),body: json.encode(body), headers: headers);
     try{
       final responseBody = json.decode(response.body);

@@ -144,7 +144,6 @@ class ProfileService{
     const url = '${root}custcategory';
     try {
       final response = await http.get(Uri.parse(url), headers: headers);
-
       final responseBody = json.decode(response.body);
       if (responseBody['status'] == true) {
         final itemList = responseBody['data'] as List;

@@ -104,7 +104,8 @@ class _FeedbackPageState extends State<FeedbackPage> {
       });
   }
 
-  //Image Picker function to get image from camera
+  /// Image Picker function to get image from camera
+
   Future getImageFromCamera(int number) async {
     final XFile? image =
     await _picker.pickImage(source: ImageSource.camera);
@@ -124,7 +125,8 @@ class _FeedbackPageState extends State<FeedbackPage> {
       });
   }
 
-  //Show options to get image from camera or gallery
+  /// Show options to get image from camera or gallery
+
   Future showOptions() async {
     showCupertinoModalPopup(
       context: context,
@@ -409,7 +411,7 @@ class _FeedbackPageState extends State<FeedbackPage> {
         padding: EdgeInsets.all(1.dw),
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10.dw),
-          color: AppColors.blue
+            color: AppColors.blue
         ),
         child: Container(
           alignment: Alignment.centerLeft,
@@ -460,8 +462,9 @@ class _FeedbackPageState extends State<FeedbackPage> {
                         Icons.search,
                         color: AppColors.black,
                         size: 22.dw,
-                      )),
-                )
+                      ),
+                  ),
+                ),
               ],
             ),
             content: SizedBox(

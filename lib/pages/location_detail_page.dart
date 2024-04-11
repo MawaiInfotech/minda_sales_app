@@ -279,9 +279,14 @@ class _LocationDetailsPageState extends State<LocationDetailsPage> {
           insetPadding: EdgeInsets.all(20.dw),
           title: Container(
             alignment: Alignment.topRight,
-            child: IconButton(onPressed:(){
+            child: IconButton(
+              onPressed:()
+            {
               Navigator.pop(context);
-            }, icon: const Icon(Icons.close)),),
+            },
+              icon: const Icon(Icons.close),
+            ),
+          ),
           content:SizedBox(
               width: double.maxFinite,
               child: PhotoView(

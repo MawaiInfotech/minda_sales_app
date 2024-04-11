@@ -101,7 +101,6 @@ class _EditRoutePageState extends State<EditRoutePage> {
             decoration: InputDecoration(
               hintText: hintText,
               border: InputBorder.none,
-
               filled: true,
               suffixIcon: const Icon(
                 Icons.calendar_month,

@@ -203,10 +203,12 @@ class _ContactUsPageState extends State<ContactUsPage> {
               padding: EdgeInsets.all(7.dw),
               decoration: BoxDecoration(
                 color: AppColors.white,
-                  boxShadow: [BoxShadow(
+                  boxShadow: [
+                    BoxShadow(
                     color: Colors.grey,
                     blurRadius: 5.0.dw,
-                  ),]
+                  ),
+                  ],
               ),
               child: Text("View larger map",style: TextStyle(color: AppColors.blue,fontSize: 12.dw,fontWeight: FontWeight.w600),),
             ),

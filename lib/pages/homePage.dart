@@ -108,7 +108,7 @@ class _HomePageState extends State<HomePage> {
           Navigator.push(
             context,
             MaterialPageRoute(
-              builder: (context) => ProductPage(
+              builder: (context) => const ProductPage(
                   "ALL",
                   "ALL",
                   "Home" // set dummy text
@@ -377,7 +377,8 @@ class _HomePageState extends State<HomePage> {
             Text("   ALERT!",style: TextStyle(fontSize: 16.dw,color: AppColors.white),),
             IconButton(onPressed:(){
               Navigator.pop(context);
-            }, icon:  Icon(Icons.close,color: AppColors.white,size: 23.dw,)),
+            },
+            icon:  Icon(Icons.close,color: AppColors.white,size: 23.dw,),),
           ],
         ),),
       content:Row(
@@ -385,7 +386,8 @@ class _HomePageState extends State<HomePage> {
         children: [
           Expanded(
               flex: 1,
-              child: Image.asset("assets/images/silcaman.png")),
+              child: Image.asset("assets/images/silcaman.png"),
+          ),
           Expanded(
             flex: 3,
             child: Padding(

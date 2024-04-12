@@ -41,8 +41,9 @@ Future<void> main() async {
     Provider<ProfileService>(create:(_) => ProfileService()),
 
   ],
-    child:  MyApp(),
+    child:  const MyApp(),
   );
   runApp(myApp);
+  // git
 }
 

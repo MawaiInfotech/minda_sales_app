@@ -211,7 +211,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
                                 InkWell(
                                   onTap: () {
                                     user.value = list[index].name;
-                                    custCode.value = list[index].custCode;
+                                    custCode.value = list[index].tokenId;
                                     Navigator.pop(context);
                                     complainHistoryBloc.init(
                                       type1.value == "ALL" ? "" : type1.value,
@@ -666,26 +666,90 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          InkWell(
-            onTap: (){
-              _buildFullImage(model[index].image1);
-            },
-              child: Image.network(model[index].image1,height: 45.dw,width: 45.dw,)),
-          InkWell(
+          Container(
+            height: 70.dh,
+            decoration: BoxDecoration(
+                color: AppColors.grey.shade200,
+                borderRadius: BorderRadius.circular(5.dw)
+            ),
+            child: InkWell(
               onTap: (){
-                _buildFullImage(model[index].image2);
+                _buildFullImage(model[index].image1);
               },
-              child: Image.network(model[index].image2,height: 45.dw,width: 45.dw,)),
-          InkWell(
-              onTap: (){
-                _buildFullImage(model[index].image2);
-              },
-              child: Image.network(model[index].image3,height: 45.dw,width: 45.dw,)),
-          InkWell(
-              onTap: (){
-                _buildFullImage(model[index].image3);
-              },
-              child: Image.network(model[index].image4,height: 45.dw,width: 45.dw,)),
+                child:  Image.network(model[index].image1,
+                    errorBuilder: (BuildContext context,
+                        Object exception,
+                        StackTrace? stackTrace) {
+                      return Image.asset(
+                        "assets/images/no_image.png",
+                        fit: BoxFit.scaleDown,
+                      );
+                    }),
+            ),
+          ),
+          Container(
+            height: 70.dh,
+            decoration: BoxDecoration(
+                color: AppColors.grey.shade200,
+                borderRadius: BorderRadius.circular(5.dw)
+            ),
+            child: InkWell(
+                onTap: (){
+                  _buildFullImage(model[index].image2);
+                },
+                child:  Image.network(model[index].image2,
+                    errorBuilder: (BuildContext context,
+                        Object exception,
+                        StackTrace? stackTrace) {
+                      return Image.asset(
+                        "assets/images/no_image.png",
+                        fit: BoxFit.scaleDown,
+                      );
+                    }),
+            ),
+          ),
+          Container(
+            height: 70.dh,
+            decoration: BoxDecoration(
+                color: AppColors.grey.shade200,
+                borderRadius: BorderRadius.circular(5.dw)
+            ),
+            child: InkWell(
+                onTap: (){
+                  _buildFullImage(model[index].image2);
+                },
+                child:  Image.network(model[index].image3,
+                    errorBuilder: (BuildContext context,
+                        Object exception,
+                        StackTrace? stackTrace) {
+                      return Image.asset(
+                        "assets/images/no_image.png",
+                        fit: BoxFit.scaleDown,
+                      );
+                    }),
+            ),
+          ),
+          Container(
+            height: 70.dh,
+            decoration: BoxDecoration(
+                color: AppColors.grey.shade200,
+                borderRadius: BorderRadius.circular(5.dw)
+            ),
+            child: InkWell(
+                onTap: (){
+                  _buildFullImage(model[index].image3);
+                },
+                child:  Image.network(model[index].image4,
+                    errorBuilder: (BuildContext context,
+                        Object exception,
+                        StackTrace? stackTrace) {
+                      return Image.asset(
+                        "assets/images/no_image.png",
+                        fit: BoxFit.scaleDown,
+                      );
+                    }),
+            ),
+          ),
         ],
       ),
     );

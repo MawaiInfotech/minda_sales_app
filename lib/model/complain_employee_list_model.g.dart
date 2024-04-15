@@ -11,6 +11,7 @@ _$ComplainEmployeeListModelImpl _$$ComplainEmployeeListModelImplFromJson(
     _$ComplainEmployeeListModelImpl(
       custCode: json['cust_code'] as String? ?? "",
       name: json['name'] as String? ?? "",
+      tokenId: json['token'] as String? ?? "",
       mobileNo: json['mob_no'] as String? ?? "",
     );
 
@@ -19,5 +20,6 @@ Map<String, dynamic> _$$ComplainEmployeeListModelImplToJson(
     <String, dynamic>{
       'cust_code': instance.custCode,
       'name': instance.name,
+      'token': instance.tokenId,
       'mob_no': instance.mobileNo,
     };

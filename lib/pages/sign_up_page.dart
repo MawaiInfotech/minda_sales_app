@@ -37,6 +37,7 @@ class _SignUpPageState extends State<SignUpPage> {
   TextEditingController pinCodeController = TextEditingController();
   TextEditingController addressController = TextEditingController();
   TextEditingController phoneController = TextEditingController();
+  TextEditingController shopController = TextEditingController();
 
   ValueNotifier<String> stateName = ValueNotifier("Select State");
   ValueNotifier<String> stateCode = ValueNotifier("");
@@ -132,7 +133,10 @@ class _SignUpPageState extends State<SignUpPage> {
             children: [
               _buildTopTitleText(),
               _buildTitleText("Name*"),
-              _buildTextField(Icons.person, "Enter Name", false, nameController),
+              _buildTextField(Icons.person, "Enter Full Name", false, nameController),
+              SizedBox(height: 7.dh,),
+              _buildTitleText("Shop Name*"),
+              _buildTextField(Icons.shop_2, "Enter Shop/Firm Name", false, shopController),
               SizedBox(height: 7.dh,),
               _buildTitleText("Mobile*"),
               _buildTextField(Icons.phone, "Enter Mobile Number", false, phoneController),
@@ -584,7 +588,7 @@ class _SignUpPageState extends State<SignUpPage> {
                           ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Please select images")));
                         }
                         else {
-                          await signupBloc.init("","",nameController.text, phoneController.text, emailController.text, cityController.text, stateCode.value, pinCodeController.text, addressController.text, businessType.value,"", passwordController.text,"",cAddress, pickedImage?.path ,pickedImage1?.path );
+                          await signupBloc.init("","",nameController.text, phoneController.text, emailController.text, cityController.text, stateCode.value, pinCodeController.text, addressController.text, businessType.value,shopController.text, passwordController.text,"",cAddress, pickedImage?.path ,pickedImage1?.path );
                         }
                       },
                       icon:  Icon(

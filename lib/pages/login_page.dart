@@ -57,6 +57,7 @@ class _LoginPageState extends State<LoginPage> {
               duration: Duration(milliseconds: 500),
             ));
             Navigator.push(context, MaterialPageRoute(builder: (context) =>  DrawerScreen(true)),
+              // Navigator.push(context, MaterialPageRoute(builder: (context) =>  const LoginOtpPage()),
             );
           }
           final hasFailed = state.maybeWhen(failed: (_, __) => true, orElse: () => false);

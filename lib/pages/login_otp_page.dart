@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:minda_sales/bloc/login_otp_bloc.dart';
 import 'package:minda_sales/state/login_otp_state.dart';
+import 'package:minda_sales/widgets/app_top_bar.dart';
 import 'package:pinput/pinput.dart';
 import 'package:provider/provider.dart';
 import '../services/login_service.dart';
 import '../themes/app_colors.dart';
 import '../utils/screen_size_config.dart';
+import '../widgets/drawer_screen.dart';
 
 class LoginOtpPage extends StatefulWidget {
   const LoginOtpPage({super.key});
@@ -50,21 +52,8 @@ class _LoginOtpPageState extends State<LoginOtpPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        elevation: 0,
-        backgroundColor: Colors.transparent,
-        leading: IconButton(
-          icon: const Icon(
-            Icons.arrow_back,
-            color: AppColors.black,
-          ),
-          onPressed: () => Navigator.of(context).pop(),
-        ),
-        flexibleSpace: SizedBox(
-          width: ScreenSizeConfig.getFullWidth,
-          height: MediaQuery.of(context).size.height * 1,
-        ),
-      ),
+      backgroundColor: AppColors.white,
+      appBar: AppTopBar("OTP Verification"),
       body: _buildBody(),
     );
   }
@@ -81,7 +70,7 @@ class _LoginOtpPageState extends State<LoginOtpPage> {
             SizedBox(height: 50.dh),
             _buildHeaderText(),
             _buildText(),
-            _buildMobileText(),
+           // _buildMobileText(),
             _buildFormContainer(),
             SizedBox(height: 100.dh,)
           ],
@@ -115,7 +104,7 @@ class _LoginOtpPageState extends State<LoginOtpPage> {
     return Padding(
       padding: EdgeInsets.only(bottom: 20.dh),
       child: Text(
-        "Enter the code sent to the number",
+        "Enter the code sent to your number",
         style: TextStyle(color: AppColors.grey.shade800),
       ),
     );
@@ -139,6 +128,8 @@ class _LoginOtpPageState extends State<LoginOtpPage> {
               success: (_, message) {
                 ScaffoldMessenger.of(context).showSnackBar(SnackBar(
                     content: Text(message ?? "Logged In Successfully")));
+                Navigator.push(context, MaterialPageRoute(builder: (context) =>  DrawerScreen(true)));
+
               },
               failed: (_, message) {
                 ScaffoldMessenger.of(context)
@@ -162,12 +153,14 @@ class _LoginOtpPageState extends State<LoginOtpPage> {
               child: Padding(
                 padding:
                     EdgeInsets.symmetric(horizontal: 30.0.dw, vertical: 10.dw),
-                child: Text(
-                  "Verify",
-                  style: TextStyle(
-                      color: AppColors.white,
-                      fontSize: 18.dw,
-                      fontWeight: FontWeight.bold),
+                child: Center(
+                  child: Text(
+                    "Verify",
+                    style: TextStyle(
+                        color: AppColors.white,
+                        fontSize: 18.dw,
+                        fontWeight: FontWeight.bold),
+                  ),
                 ),
               ),
             );
@@ -229,7 +222,7 @@ class _LoginOtpPageState extends State<LoginOtpPage> {
             ),
           ),
           SizedBox(
-            height: 20.dh,
+            height: 30.dh,
           ),
           buildSubmitContainer()
         ],

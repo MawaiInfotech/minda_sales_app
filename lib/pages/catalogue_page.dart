@@ -92,7 +92,7 @@ class _CataloguePageState extends State<CataloguePage> {
                     catalogueModel[index].imagePath,
                     height: 40.dw,
                     width: 70.dw,
-                    fit: BoxFit.cover,
+                    fit: BoxFit.fill,
                       errorBuilder: (BuildContext context, Object exception,
                           StackTrace? stackTrace) {
                         return  Image.asset("assets/images/silcaman.jpg",width: 40.dw, height: 40.dw,scale: 2,fit: BoxFit.cover,);

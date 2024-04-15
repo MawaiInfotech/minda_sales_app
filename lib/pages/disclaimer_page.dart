@@ -34,13 +34,14 @@ class _DisclaimerPageState extends State<DisclaimerPage> {
 
 
   _buildImage() {
-    return SizedBox(
+    return Container(
+      padding: EdgeInsets.only(top: 10.dh),
       width: double.infinity,
       height: 140.dh,
       child: Center(
           child: Image.asset(
         "assets/images/warning.png",
-        scale: 3,
+        scale: 2,
       )),
     );
   }

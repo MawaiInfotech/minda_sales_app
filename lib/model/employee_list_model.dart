@@ -8,6 +8,7 @@ class EmployeeListModel with _$EmployeeListModel{
   const factory EmployeeListModel({
     @JsonKey(name: "cust_code") @Default("") String custCode,
     @JsonKey(name: "name") @Default("") String name,
+    @JsonKey(name: "mob_no") @Default("") String mobileNo,
   }) = _EmployeeListModel;
 
   factory EmployeeListModel.fromJson(Map<String, dynamic> json) => _$EmployeeListModelFromJson(json);

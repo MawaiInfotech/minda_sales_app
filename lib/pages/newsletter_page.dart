@@ -226,7 +226,7 @@ class _NewsletterPageState extends State<NewsletterPage> {
                   model[index].imagePath,
                   width: 70.dw,
                   height: 40.dw,
-                  fit: BoxFit.cover,
+                  fit: BoxFit.fill,
                   errorBuilder: (BuildContext context, Object exception,
                       StackTrace? stackTrace) {
                     return  Image.asset("assets/images/silcaman.jpg",width: 40.dw, height: 40.dw,scale: 2,fit: BoxFit.cover,);

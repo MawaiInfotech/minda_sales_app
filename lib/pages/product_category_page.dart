@@ -225,7 +225,7 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
                                     width: double.infinity,
                                     padding: EdgeInsets.all(5.0.dw),
                                     child: Text(
-                                      list[index].name,
+                                      "${list[index].name} - ${list[index].mobileNo}",
                                       style: TextStyle(fontSize: 15.dw),
                                     ),
                                   ),
@@ -500,7 +500,8 @@ class SearchableEmployeeListNotifier
       value = initialValue;
     } else {
       value = initialValue
-          .where((e) => e.name.toLowerCase().startsWith(query))
+          .where((e) => e.name.toLowerCase().startsWith(query)
+          || e.mobileNo.toLowerCase().startsWith(query))
           .toList();
     }
     notifyListeners();

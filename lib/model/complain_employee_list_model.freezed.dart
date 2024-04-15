@@ -25,6 +25,8 @@ mixin _$ComplainEmployeeListModel {
   String get custCode => throw _privateConstructorUsedError;
   @JsonKey(name: "name")
   String get name => throw _privateConstructorUsedError;
+  @JsonKey(name: "mob_no")
+  String get mobileNo => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -40,7 +42,8 @@ abstract class $ComplainEmployeeListModelCopyWith<$Res> {
   @useResult
   $Res call(
       {@JsonKey(name: "cust_code") String custCode,
-      @JsonKey(name: "name") String name});
+      @JsonKey(name: "name") String name,
+      @JsonKey(name: "mob_no") String mobileNo});
 }
 
 /// @nodoc
@@ -59,6 +62,7 @@ class _$ComplainEmployeeListModelCopyWithImpl<$Res,
   $Res call({
     Object? custCode = null,
     Object? name = null,
+    Object? mobileNo = null,
   }) {
     return _then(_value.copyWith(
       custCode: null == custCode
@@ -68,6 +72,10 @@ class _$ComplainEmployeeListModelCopyWithImpl<$Res,
       name: null == name
           ? _value.name
           : name // ignore: cast_nullable_to_non_nullable
+              as String,
+      mobileNo: null == mobileNo
+          ? _value.mobileNo
+          : mobileNo // ignore: cast_nullable_to_non_nullable
               as String,
     ) as $Val);
   }
@@ -84,7 +92,8 @@ abstract class _$$ComplainEmployeeListModelImplCopyWith<$Res>
   @useResult
   $Res call(
       {@JsonKey(name: "cust_code") String custCode,
-      @JsonKey(name: "name") String name});
+      @JsonKey(name: "name") String name,
+      @JsonKey(name: "mob_no") String mobileNo});
 }
 
 /// @nodoc
@@ -102,6 +111,7 @@ class __$$ComplainEmployeeListModelImplCopyWithImpl<$Res>
   $Res call({
     Object? custCode = null,
     Object? name = null,
+    Object? mobileNo = null,
   }) {
     return _then(_$ComplainEmployeeListModelImpl(
       custCode: null == custCode
@@ -112,6 +122,10 @@ class __$$ComplainEmployeeListModelImplCopyWithImpl<$Res>
           ? _value.name
           : name // ignore: cast_nullable_to_non_nullable
               as String,
+      mobileNo: null == mobileNo
+          ? _value.mobileNo
+          : mobileNo // ignore: cast_nullable_to_non_nullable
+              as String,
     ));
   }
 }
@@ -121,7 +135,8 @@ class __$$ComplainEmployeeListModelImplCopyWithImpl<$Res>
 class _$ComplainEmployeeListModelImpl implements _ComplainEmployeeListModel {
   const _$ComplainEmployeeListModelImpl(
       {@JsonKey(name: "cust_code") this.custCode = "",
-      @JsonKey(name: "name") this.name = ""});
+      @JsonKey(name: "name") this.name = "",
+      @JsonKey(name: "mob_no") this.mobileNo = ""});
 
   factory _$ComplainEmployeeListModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$ComplainEmployeeListModelImplFromJson(json);
@@ -132,10 +147,13 @@ class _$ComplainEmployeeListModelImpl implements _ComplainEmployeeListModel {
   @override
   @JsonKey(name: "name")
   final String name;
+  @override
+  @JsonKey(name: "mob_no")
+  final String mobileNo;
 
   @override
   String toString() {
-    return 'ComplainEmployeeListModel(custCode: $custCode, name: $name)';
+    return 'ComplainEmployeeListModel(custCode: $custCode, name: $name, mobileNo: $mobileNo)';
   }
 
   @override
@@ -145,12 +163,14 @@ class _$ComplainEmployeeListModelImpl implements _ComplainEmployeeListModel {
             other is _$ComplainEmployeeListModelImpl &&
             (identical(other.custCode, custCode) ||
                 other.custCode == custCode) &&
-            (identical(other.name, name) || other.name == name));
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.mobileNo, mobileNo) ||
+                other.mobileNo == mobileNo));
   }
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode => Object.hash(runtimeType, custCode, name);
+  int get hashCode => Object.hash(runtimeType, custCode, name, mobileNo);
 
   @JsonKey(ignore: true)
   @override
@@ -170,7 +190,8 @@ class _$ComplainEmployeeListModelImpl implements _ComplainEmployeeListModel {
 abstract class _ComplainEmployeeListModel implements ComplainEmployeeListModel {
   const factory _ComplainEmployeeListModel(
           {@JsonKey(name: "cust_code") final String custCode,
-          @JsonKey(name: "name") final String name}) =
+          @JsonKey(name: "name") final String name,
+          @JsonKey(name: "mob_no") final String mobileNo}) =
       _$ComplainEmployeeListModelImpl;
 
   factory _ComplainEmployeeListModel.fromJson(Map<String, dynamic> json) =
@@ -182,6 +203,9 @@ abstract class _ComplainEmployeeListModel implements ComplainEmployeeListModel {
   @override
   @JsonKey(name: "name")
   String get name;
+  @override
+  @JsonKey(name: "mob_no")
+  String get mobileNo;
   @override
   @JsonKey(ignore: true)
   _$$ComplainEmployeeListModelImplCopyWith<_$ComplainEmployeeListModelImpl>

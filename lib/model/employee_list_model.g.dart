@@ -11,6 +11,7 @@ _$EmployeeListModelImpl _$$EmployeeListModelImplFromJson(
     _$EmployeeListModelImpl(
       custCode: json['cust_code'] as String? ?? "",
       name: json['name'] as String? ?? "",
+      mobileNo: json['mob_no'] as String? ?? "",
     );
 
 Map<String, dynamic> _$$EmployeeListModelImplToJson(
@@ -18,4 +19,5 @@ Map<String, dynamic> _$$EmployeeListModelImplToJson(
     <String, dynamic>{
       'cust_code': instance.custCode,
       'name': instance.name,
+      'mob_no': instance.mobileNo,
     };

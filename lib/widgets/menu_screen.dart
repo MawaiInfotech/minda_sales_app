@@ -97,15 +97,15 @@ class _MenuScreenState extends State<MenuScreen> {
         margin: EdgeInsets.only(top: 50.dw),
         height: 100.dw,
         width: 100.dw,
-        padding: EdgeInsets.all(2.dw),
+        padding: EdgeInsets.all(0.5.dw),
         decoration: BoxDecoration(
             shape: BoxShape.circle,
             gradient: LinearGradient(
                 begin: Alignment.centerLeft,
                 end: Alignment.centerRight,
                 colors: [
-                  AppColors.orangeShade100,
-                  AppColors.lightBlue,
+                  AppColors.red,
+                  AppColors.red,
                 ])
         ),
         child: model.img.isNotEmpty ? Container(

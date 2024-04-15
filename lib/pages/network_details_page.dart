@@ -145,7 +145,7 @@ class _NetworkDetailsPageState extends State<NetworkDetailsPage> {
   _buildHeading(String heading) {
     return SizedBox(
       width: 120.dw,
-      child: _buildText(heading, Colors.orange),
+      child: _buildText(heading, AppColors.red),
     );
   }
 

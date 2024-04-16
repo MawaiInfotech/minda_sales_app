@@ -41,7 +41,7 @@ class _RouteDetailsPageState extends State<RouteDetailsPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppTopBar("My Report Details"),
+      appBar: AppTopBar("My Route Details"),
       body: _buildBody(),
     );
   }
@@ -65,23 +65,23 @@ class _RouteDetailsPageState extends State<RouteDetailsPage> {
   }
 
   Widget _buildContent(List<RouteDetailsModel> model){
-    return ListView.builder(
-      physics: const ScrollPhysics(),
-      shrinkWrap: true,
-      itemCount: model.length,
-      itemBuilder: (BuildContext context, int index) {
-        return Padding(
-          padding: EdgeInsets.all(10.dw),
-          child:  Card(
+    return Padding(
+      padding:  EdgeInsets.all(10.0.dw),
+      child: ListView.builder(
+        physics: const ScrollPhysics(),
+        shrinkWrap: true,
+        itemCount: model.length,
+        itemBuilder: (BuildContext context, int index) {
+          return Card(
             child: Row(
               children: [
                 _buildColorContainer(),
                 _buildContainer(model, index),
               ],
             ),
-          ),
-        );
-      },
+          );
+        },
+      ),
     );
   }
 

@@ -183,16 +183,21 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
         context: context,
         builder: (context) {
           return AlertDialog(
-            shape: const RoundedRectangleBorder(
-                borderRadius: BorderRadius.all(Radius.circular(10))),
+            shape:  RoundedRectangleBorder(
+                borderRadius: BorderRadius.all(Radius.circular(10.dw))),
+            titlePadding: EdgeInsets.symmetric(horizontal: 20.dw,vertical: 5.dh),
+            contentPadding: EdgeInsets.symmetric(horizontal: 20.dw,vertical: 5.dh),
             title: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  "Select or search User",
-                  style:
-                  TextStyle(fontSize: 16.dw, fontWeight: FontWeight.w500),
+                Center(
+                  child: Text(
+                    "Select or search User",
+                    style:
+                    TextStyle(fontSize: 18.dw, fontWeight: FontWeight.w500,color: AppColors.blue),
+                  ),
                 ),
+                SizedBox(height:10.dw),
                 TextFormField(
                   onChanged: listNotifier.filterBasedOn,
                   decoration:  InputDecoration(
@@ -218,7 +223,7 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
             ),
             content: SizedBox(
                 width: ScreenSizeConfig.getFullWidth,
-                height: 200.dw,
+               // height: 200.dw,
                 child:ValueListenableBuilder<List<EmployeeListModel>>(
                     valueListenable: listNotifier,
                     builder: (context, list, widget){
@@ -352,27 +357,9 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
                   Radius.circular(10),
                 ),
             ),
-            title: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text("Select or search Remark Type",
-                  style: TextStyle(fontSize: 16.dw, fontWeight: FontWeight.w500),
-                ),
-                TextFormField(
-                  onChanged       :  listNotifier.filterBasedOn,
-                  decoration      :  InputDecoration(
-                      hintText    :  "search here...",
-                      hintStyle   :  TextStyle(fontSize: 14.dw),
-                      prefixIcon  :  Icon(Icons.search,
-                        color     :  AppColors.black,
-                        size      :  22.dw,
-                      )),
-                )
-              ],
-            ),
             content: SizedBox(
                 width: ScreenSizeConfig.getFullWidth,
-                height: 200.dw,
+              //  height: 200.dw,
                 child:ValueListenableBuilder<List<RemarkTypeModel>>(
                     valueListenable: listNotifier,
                     builder: (context, list, widget){

@@ -78,17 +78,10 @@ class _EditRoutePageState extends State<EditRoutePage> {
     return  Flexible(
       child: Container(
         width: ScreenSizeConfig.getFullWidth,
-        padding: EdgeInsets.all(1.5.dw),
+        padding: EdgeInsets.all(1.dw),
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10.dw),
-            gradient: LinearGradient(
-                begin: Alignment.bottomLeft,
-                end: Alignment.topRight,
-                colors: [
-                  AppColors.blue,
-                  AppColors.orangeShade300
-                ],
-            ),
+           color: AppColors.blue
         ),
         child: Container(
           decoration: BoxDecoration(
@@ -134,13 +127,11 @@ class _EditRoutePageState extends State<EditRoutePage> {
     return  Flexible(
       child: Container(
         width: ScreenSizeConfig.getFullWidth,
-        padding: EdgeInsets.all(1.5.dw),
+        padding: EdgeInsets.all(1.dw),
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10.dw),
-            gradient: LinearGradient(
-                begin: Alignment.bottomLeft,
-                end: Alignment.topRight,
-                colors: [AppColors.blue, AppColors.orangeShade300])),
+          color: AppColors.blue
+          ),
         child: Container(
           decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(10.dw),
@@ -185,16 +176,11 @@ class _EditRoutePageState extends State<EditRoutePage> {
   _buildTextField(){
     return Container(
       width: ScreenSizeConfig.getFullWidth,
-      padding: EdgeInsets.all(1.5.dw),
+      padding: EdgeInsets.all(1.dw),
       decoration:BoxDecoration(
           borderRadius: BorderRadius.circular(10.dw),
-          gradient: LinearGradient(
-              begin: Alignment.bottomLeft,
-              end: Alignment.topRight,
-              colors: [
-                AppColors.blue,
-                AppColors.orangeShade300
-              ])),
+        color: AppColors.blue
+         ),
       child: Container(
         height: 55.dw,
         decoration: BoxDecoration(

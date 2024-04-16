@@ -142,13 +142,14 @@ class _ForgetPasswordPageState extends State<ForgetPasswordPage> {
               orElse: () {});
         },
         builder: (context, state) {
-          return state.maybeWhen(loading: (_) {
+          return state.maybeWhen(
+              loading: (_) {
             return const CircularProgressIndicator();
           }, orElse: () {
             return TextButton(onPressed: () {
-
               _sendOTP();
-            }, child:  Text("send OTP",style: TextStyle(fontSize: 14.dw,color: AppColors.blue),),);
+            },
+              child:  Text("send OTP",style: TextStyle(fontSize: 14.dw,color: AppColors.blue),),);
           });
         });
   }

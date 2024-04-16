@@ -195,24 +195,24 @@ class _EmpRouteDetailsPageState extends State<EmpRouteDetailsPage> {
   }
 
   _buildRouteList(List<RouteDetailsModel> model){
-    return ListView.builder(
-      physics: const ScrollPhysics(),
-      shrinkWrap: true,
-      itemCount: model.length,
+    return Padding(
+      padding:  EdgeInsets.all(10.0.dw),
+      child: ListView.builder(
+        physics: const ScrollPhysics(),
+        shrinkWrap: true,
+        itemCount: model.length,
 
-      itemBuilder: (BuildContext context, int index) {
-        return Padding(
-          padding: EdgeInsets.all(10.dw),
-          child:  Card(
+        itemBuilder: (BuildContext context, int index) {
+          return Card(
             child: Row(
               children: [
                 _buildColorContainer(),
                 _buildContainer(model, index),
               ],
             ),
-          ),
-        );
-      },
+          );
+        },
+      ),
     );
   }
   _buildColorContainer(){

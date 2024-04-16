@@ -106,7 +106,6 @@ class _ComplainProgressPageState extends State<ComplainProgressPage> {
               width: 3.dw,
             ),
           ),
-
           index == model.length-1 ? Padding(
             padding:  EdgeInsets.all(2.0.dw),
             child: Image.asset("assets/images/half_circle.png",scale: 24.dw,),
@@ -114,11 +113,14 @@ class _ComplainProgressPageState extends State<ComplainProgressPage> {
             padding:  EdgeInsets.all(2.dw),
             child: Image.asset("assets/images/circle.png",scale: 24.dw,),
           ),
-          Expanded(flex: 4,child: VerticalDivider(
-            color: AppColors.red,
-            thickness: 3.dw,
-            width: 3.dw,
-          ))
+          Expanded(
+              flex : 4,
+              child: VerticalDivider(
+              color: AppColors.red,
+              thickness: 3.dw,
+              width: 3.dw,
+          ),
+          )
         ],
       ),
     );
@@ -163,9 +165,7 @@ class _ComplainProgressPageState extends State<ComplainProgressPage> {
                         _buildFullImage(model, index);
                       },
                       child: Image.network(model[index].image,
-                          errorBuilder: (BuildContext context,
-                              Object exception,
-                              StackTrace? stackTrace) {
+                          errorBuilder: (BuildContext context, Object exception, StackTrace? stackTrace) {
                             return Image.asset(
                               "assets/images/no_image.png",
                               fit: BoxFit.scaleDown,
@@ -215,9 +215,11 @@ class _ComplainProgressPageState extends State<ComplainProgressPage> {
           insetPadding: EdgeInsets.all(20.dw),
           title: Container(
             alignment: Alignment.topRight,
-            child: IconButton(onPressed:(){
+            child: IconButton(onPressed:()
+            {
               Navigator.pop(context);
-            }, icon: const Icon(Icons.close)),),
+            },
+                icon: const Icon(Icons.close),),),
           content:SizedBox(
               width: double.maxFinite,
               child: PhotoView(

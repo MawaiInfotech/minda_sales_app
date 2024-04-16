@@ -197,7 +197,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
             ),
             content: SizedBox(
                 width: ScreenSizeConfig.getFullWidth,
-                height: 200.dw,
+                //height: 200.dw,
                 child:ValueListenableBuilder<List<ComplainEmployeeListModel>>(
                     valueListenable: listNotifier,
                     builder: (context, list, widget){
@@ -311,7 +311,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
             ),
             content: SizedBox(
                 width: ScreenSizeConfig.getFullWidth,
-                height: 160.dw,
+             //   height: 160.dw,
                 child:ListView.builder(
                     itemCount: typeName.length,
                     shrinkWrap: true,

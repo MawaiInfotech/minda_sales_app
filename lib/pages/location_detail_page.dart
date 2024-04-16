@@ -106,7 +106,7 @@ class _LocationDetailsPageState extends State<LocationDetailsPage> {
         child: Container(
           decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(10.dw),
-              color: AppColors.white
+              color: AppColors.white,
           ),
           child: TextFormField(
             cursorColor: AppColors.black,

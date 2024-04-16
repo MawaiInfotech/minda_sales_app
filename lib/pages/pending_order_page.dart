@@ -167,14 +167,19 @@ class _PendingOrderPageState extends State<PendingOrderPage> {
           return AlertDialog(
             shape: const RoundedRectangleBorder(
                 borderRadius: BorderRadius.all(Radius.circular(10))),
+            titlePadding: EdgeInsets.symmetric(horizontal: 20.dw,vertical: 5.dh),
+            contentPadding: EdgeInsets.symmetric(horizontal: 20.dw,vertical: 5.dh),
             title: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  "Select or search Customer",
-                  style:
-                  TextStyle(fontSize: 16.dw, fontWeight: FontWeight.w500),
+                Center(
+                  child: Text(
+                    "Select or search Customer",
+                    style:
+                    TextStyle(fontSize: 18.dw, fontWeight: FontWeight.w500,color: AppColors.blue),
+                  ),
                 ),
+                SizedBox(height: 10.dh,),
                 TextFormField(
                   onChanged: listNotifier.filterBasedOn,
                   decoration:  InputDecoration(
@@ -203,7 +208,7 @@ class _PendingOrderPageState extends State<PendingOrderPage> {
             ),
             content: SizedBox(
                 width: ScreenSizeConfig.getFullWidth,
-                height: 200.dw,
+              //  height: 200.dw,
                 child:ValueListenableBuilder<List<EmployeeListModel>>(
                     valueListenable: listNotifier,
                     builder: (context, list, widget){

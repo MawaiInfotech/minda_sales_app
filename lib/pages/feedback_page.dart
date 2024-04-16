@@ -334,7 +334,7 @@ class _FeedbackPageState extends State<FeedbackPage> {
   Widget  _buildUserTypeContent(List<FeedbackUserTypeModel> model){
     return SizedBox(
         width: ScreenSizeConfig.getFullWidth,
-        height: 160.dw,
+      //  height: 160.dw,
         child:ListView.builder(
             itemCount: model.length,
             shrinkWrap: true,
@@ -469,7 +469,7 @@ class _FeedbackPageState extends State<FeedbackPage> {
             ),
             content: SizedBox(
                 width: ScreenSizeConfig.getFullWidth,
-                height: 200.dw,
+             //   height: 200.dw,
                 child:ValueListenableBuilder<List<EmployeeListModel>>(
                     valueListenable: listNotifier,
                     builder: (context, list, widget){

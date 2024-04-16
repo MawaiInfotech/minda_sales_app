@@ -263,7 +263,8 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
           return AlertDialog(
             shape: const RoundedRectangleBorder(
                 borderRadius: BorderRadius.all(Radius.circular(10))),
-            titlePadding: EdgeInsets.symmetric(vertical: 10.dh,horizontal: 20.dw),
+            titlePadding: EdgeInsets.symmetric(horizontal: 20.dw,vertical: 5.dh),
+            contentPadding: EdgeInsets.symmetric(horizontal: 20.dw,vertical: 5.dh),
             title: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -271,10 +272,10 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
                   child: Text(
                     "Select or search State",
                     style:
-                    TextStyle(fontSize: 18.dw, fontWeight: FontWeight.w500),
+                    TextStyle(fontSize: 18.dw, fontWeight: FontWeight.w500,color: AppColors.blue),
                   ),
                 ),
-                SizedBox(height: 5.dh,),
+                SizedBox(height: 10.dh,),
                 TextFormField(
                   onChanged: listNotifier.filterBasedOn,
                   decoration:  InputDecoration(
@@ -300,7 +301,7 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
             ),
             content: SizedBox(
                 width: ScreenSizeConfig.getFullWidth,
-                height: 200.dw,
+             //   height: 200.dw,
                 child:ValueListenableBuilder<List<StateCodeModel>>(
                     valueListenable: listNotifier,
                     builder: (context, list, widget){
@@ -420,7 +421,7 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
                 borderRadius: BorderRadius.all(Radius.circular(10))),
             content: SizedBox(
                 width: ScreenSizeConfig.getFullWidth,
-                height: 150.dw,
+             //   height: 150.dw,
                 child:ListView.builder(
                     itemCount: model.length,
                     shrinkWrap: true,

@@ -242,13 +242,16 @@ class _SignUpPageState extends State<SignUpPage> {
         ),
         child: ValueListenableBuilder<String>(
           valueListenable: stateName,
-          builder: (context, value, child) => Text(
-            stateName.value,
-            style: TextStyle(
-                color: (stateName.value ==
-                    "Select State")
-                    ? AppColors.grey
-                    : AppColors.black,fontSize: 15.dw),
+          builder: (context, value, child) => Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                stateName.value,
+                style: TextStyle(
+                    color: AppColors.black,fontSize: 15.dw),
+              ),
+              const Icon(Icons.arrow_drop_down)
+            ],
           ),
         ),
       ),
@@ -278,14 +281,19 @@ class _SignUpPageState extends State<SignUpPage> {
     return AlertDialog(
       shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.all(Radius.circular(10))),
+      titlePadding: EdgeInsets.symmetric(horizontal: 20.dw,vertical: 5.dh),
+      contentPadding: EdgeInsets.symmetric(horizontal: 20.dw,vertical: 5.dh),
       title: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            "Select or search User",
-            style:
-            TextStyle(fontSize: 16.dw, fontWeight: FontWeight.w500),
+          Center(
+            child: Text(
+              "Select or search State",
+              style:
+              TextStyle(fontSize: 18.dw, fontWeight: FontWeight.w500,color: AppColors.blue),
+            ),
           ),
+          SizedBox(height: 10.dh,),
           TextFormField(
             onChanged: listNotifier.filterBasedOn,
             decoration:  InputDecoration(
@@ -301,7 +309,7 @@ class _SignUpPageState extends State<SignUpPage> {
       ),
       content: SizedBox(
           width: ScreenSizeConfig.getFullWidth,
-          height: 200.dw,
+        //  height: 200.dw,
           child:ValueListenableBuilder<List<StateCodeModel>>(
               valueListenable: listNotifier,
               builder: (context, list, widget){
@@ -400,13 +408,16 @@ class _SignUpPageState extends State<SignUpPage> {
         ),
         child: ValueListenableBuilder<String>(
           valueListenable: businessType,
-          builder: (context, value, child) => Text(
-            businessType.value,
-            style: TextStyle(
-                color: (businessType.value ==
-                    "Select Business Type")
-                    ? AppColors.grey
-                    : AppColors.black,fontSize: 15.dw),
+          builder: (context, value, child) => Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                businessType.value,
+                style: TextStyle(
+                    color: AppColors.black,fontSize: 15.dw),
+              ),
+              const Icon(Icons.arrow_drop_down)
+            ],
           ),
         ),
       ),
@@ -422,7 +433,7 @@ class _SignUpPageState extends State<SignUpPage> {
                 borderRadius: BorderRadius.all(Radius.circular(10))),
             content: SizedBox(
                 width: ScreenSizeConfig.getFullWidth,
-                height: 180.dw,
+              //  height: 180.dw,
                 child:ListView.builder(
                     itemCount: model.length,
                     shrinkWrap: true,

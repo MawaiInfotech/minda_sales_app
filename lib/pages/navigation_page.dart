@@ -200,7 +200,6 @@ class _NavigationPageState extends State<NavigationPage> {
                   scale: 20.dw,
                 ),
                 Text("Order History",style: TextStyle(fontSize: 11.dw),textAlign: TextAlign.center,)
-
               ],
             ),
             Column(
@@ -214,7 +213,6 @@ class _NavigationPageState extends State<NavigationPage> {
                   ),
                 ),
                 Text("Pending Order",style: TextStyle(fontSize: 11.dw),textAlign: TextAlign.center,)
-
               ],
             ),
             Column(
@@ -225,7 +223,6 @@ class _NavigationPageState extends State<NavigationPage> {
                   scale: 16.dw,
                 ),
                 Text("Wishlist",style: TextStyle(fontSize: 11.dw),textAlign: TextAlign.center,)
-
               ],
             ),
             Column(

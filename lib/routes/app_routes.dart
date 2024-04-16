@@ -7,7 +7,6 @@ import 'package:minda_sales/pages/complain_history_page.dart';
 import 'package:minda_sales/pages/complain_page.dart';
 import 'package:minda_sales/pages/contactus_page.dart';
 import 'package:minda_sales/pages/disclaimer_page.dart';
-import 'package:minda_sales/pages/edit_order_page.dart';
 import 'package:minda_sales/pages/emp_route_details_page.dart';
 import 'package:minda_sales/pages/employee_report_page.dart';
 import 'package:minda_sales/pages/event_page.dart';
@@ -20,19 +19,13 @@ import 'package:minda_sales/pages/login_otp_page.dart';
 import 'package:minda_sales/pages/minda_network_page.dart';
 import 'package:minda_sales/pages/new_enrollment_page.dart';
 import 'package:minda_sales/pages/newsletter_page.dart';
-import 'package:minda_sales/pages/order_details_page.dart';
 import 'package:minda_sales/pages/order_history_page.dart';
-import 'package:minda_sales/pages/popup_details_page.dart';
 import 'package:minda_sales/pages/privacy_policy_page.dart';
-import 'package:minda_sales/pages/product_page.dart';
 import 'package:minda_sales/pages/profile_page.dart';
 import 'package:minda_sales/pages/report_history_page.dart';
 import 'package:minda_sales/pages/route_details.dart';
 import 'package:minda_sales/pages/sign_up_page.dart';
-import 'package:minda_sales/pages/video_play_page.dart';
 import 'package:minda_sales/pages/wishlist_page.dart';
-import 'package:minda_sales/widgets/drawer_screen.dart';
-import '../pages/navigation_page.dart';
 import '../pages/login_page.dart';
 
 

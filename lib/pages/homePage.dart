@@ -311,8 +311,7 @@ class _HomePageState extends State<HomePage> {
         itemBuilder: (BuildContext context, int index, int realIndex) {
           return InkWell(
             onTap: (){
-              Navigator.push(context, MaterialPageRoute(builder: (context) =>  VideoPlayPage(banner[index].video_path)),
-              );
+              Navigator.push(context, MaterialPageRoute(builder: (context) =>  VideoPlayPage(banner[index].video_path)),);
             },
             child: Card(
               elevation: 2.dw,
@@ -380,7 +379,8 @@ class _HomePageState extends State<HomePage> {
             },
             icon:  Icon(Icons.close,color: AppColors.white,size: 23.dw,),),
           ],
-        ),),
+        ),
+      ),
       content:Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -418,8 +418,8 @@ class _HomePageState extends State<HomePage> {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Expanded(flex: 4,child: Text(text,style: TextStyle(fontSize: 13.dw,fontWeight:FontWeight.w500),)),
-          Expanded(flex: 3,child: Text(":  $value",style: TextStyle(fontSize: 13.dw),)),
+          Expanded(flex: 4, child: Text(text,style: TextStyle(fontSize: 13.dw,fontWeight:FontWeight.w500),),),
+          Expanded(flex: 3, child: Text(":  $value",style: TextStyle(fontSize: 13.dw),)),
         ],
       ),
     );

@@ -165,7 +165,6 @@ class _SignUpPageState extends State<SignUpPage> {
               _buildCurrentAddressBody(),
               SizedBox(height: 7.dh,),
               _buildImageRow(),
-
               buildSubmitContainer()
             ],
           ),

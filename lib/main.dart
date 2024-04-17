@@ -29,7 +29,8 @@ Future<void> main() async {
   await Hive.openBox('userFrom');
 
   final loginService = LoginService();
-  final myApp = MultiProvider(providers: [
+  final myApp = MultiProvider(
+    providers: [
     Provider<LoginService>(create: (_) => loginService),
     Provider<HomePageService>(create: (_) => HomePageService()),
     Provider<ProductService>(create:(_) => ProductService()),
@@ -39,11 +40,9 @@ Future<void> main() async {
     Provider<ForgetPasswordService>(create:(_) => ForgetPasswordService()),
     Provider<FeedbackService>(create:(_) => FeedbackService()),
     Provider<ProfileService>(create:(_) => ProfileService()),
-
   ],
     child:  const MyApp(),
   );
   runApp(myApp);
-  // git
 }
 

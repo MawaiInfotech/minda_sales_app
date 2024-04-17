@@ -21,6 +21,7 @@ import 'package:provider/provider.dart';
 
 import '../bloc/feedback_user_list.dart';
 import '../model/employee_list_model.dart';
+import '../prefbox.dart';
 import '../state/employee_list_state.dart';
 import '../themes/app_colors.dart';
 import '../utils/screen_size_config.dart';
@@ -67,21 +68,18 @@ class _ComplainPageState extends State<ComplainPage> {
 
   late ComplainTermsBloc complainTermsBloc;
 
-  var userType;
-  var userId;
+
 
   @override
   void initState() {
     super.initState();
     feedbackService = Provider.of<FeedbackService>(context, listen: false);
     loginService = Provider.of<LoginService>(context, listen: false);
-    userId = loginService.getCurrentUser?.userId;
-    userType = loginService.getCurrentUser?.userType;
     locationService = Provider.of<LocationService>(context, listen: false);
     feedbackUserTypeBloc = FeedbackUserTypeBloc(feedbackService);
     feedbackUserTypeBloc.init();
-    feedbackUserListBloc = FeedbackUserListBloc(feedbackService, loginService);
-    submitComplainBloc = SubmitComplainBloc(feedbackService, loginService);
+    feedbackUserListBloc = FeedbackUserListBloc(feedbackService,);
+    submitComplainBloc = SubmitComplainBloc(feedbackService,);
     complainTermsBloc = ComplainTermsBloc(feedbackService);
     complainTermsBloc.init();
     _showDialog();
@@ -830,7 +828,7 @@ class _ComplainPageState extends State<ComplainPage> {
                     else {
                       await submitComplainBloc.init(
                           userType == "E" ? custCode.value : "",
-                          userType == "E" ? (custCode.value == "OT" ? nameController.text : subCustCode.value) : userId,
+                          userType == "E" ? (custCode.value == "OT" ? nameController.text : subCustCode.value) : userCode,
                           feedbackController.text,
                           type1.value,
                           type1.value == "TECHNICAL" ? machineSerialNoController.text : "",

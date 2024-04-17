@@ -36,8 +36,11 @@ class LoginService{
       if (responseBody
       ["status"] == true) {
         _loginModel = LoginModel.fromJson(responseBody["data"]);
-        await prefsBox.put(kUserName, userCode);
+        await prefsBox.put(kUserCode, userCode);
         await prefsBox.put(kpassword, password);
+        await prefsBox.put(kToken, _loginModel?.token);
+        await prefsBox.put(kUserName, _loginModel?.userName);
+        await prefsBox.put(kUserType, _loginModel?.userType);
         if(shouldRemember)  await _box.put("user", _loginModel);
         return LoginModel.fromJson(responseBody["data"]);
       } else {
@@ -59,7 +62,7 @@ class LoginService{
       final response = await http.post(Uri.parse(url), body: json.encode(body), headers: headers);
       final responseBody = json.decode(response.body);
       if (responseBody['status'] == true) {
-        return responseBody ['message'];
+        return responseBody['message'];
       }else{
         throw ApiError.fromResponse(responseBody['message']);
       }

@@ -1,8 +1,14 @@
 import 'package:hive/hive.dart';
 
 const kPrefsBox = "prefs_box";
+const kUserCode = "user_code";
 const kUserName = "user_name";
-const kpassword = "Password";
+const kpassword = "password";
+const kUserType = "user_type";
+const kToken = "token";
 
-String get userCode => prefsBox.get(kUserName,defaultValue: "");
+String get userCode => prefsBox.get(kUserCode,defaultValue: "");
+String get userName => prefsBox.get(kUserName,defaultValue: "");
+String get token => prefsBox.get(kToken,defaultValue: "");
+String get userType => prefsBox.get(kUserType,defaultValue: "");
 final prefsBox = Hive.box(kPrefsBox);

@@ -11,6 +11,7 @@ import 'package:minda_sales/utils/screen_size_config.dart';
 import 'package:provider/provider.dart';
 
 import '../model/order_details_list_model.dart';
+import '../prefbox.dart';
 import '../themes/app_colors.dart';
 
 class OrderDetailsPage extends StatefulWidget {
@@ -30,7 +31,6 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
   late LoginService loginService;
   late OrderDetailsBloc orderDetailsBloc;
 
-  var token;
 
   final hasLoadedDataNotifier = ValueNotifier<bool>(false);
 
@@ -39,7 +39,6 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
     super.initState();
     orderService = Provider.of<OrderService>(context, listen: false);
     loginService = Provider.of<LoginService>(context, listen: false);
-    token = loginService.getCurrentUser!.token!;
     orderDetailsBloc = OrderDetailsBloc(orderService);
     orderDetailsBloc.init(token, widget.orderId);
   }
@@ -197,7 +196,7 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
            ),
         child: Card(
           margin: EdgeInsets.all(1.dw),
-          color: Colors.grey.shade100,
+          color: AppColors.grey.shade100,
           elevation: 5.dw,
           child: Column(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -286,7 +285,8 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
         style: TextStyle(
             fontSize: 12.dw,
             fontWeight: FontWeight.w600,
-            color: AppColors.grey),
+            color: AppColors.grey
+        ),
       ),
     );
   }
@@ -299,13 +299,10 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
         mainAxisSize: MainAxisSize.min,
         children: [
           RichText(
-            text:   TextSpan(
-
+            text: TextSpan(
               children: <TextSpan>[
                 TextSpan(text: "Total Price :  ₹ ",style: TextStyle(fontWeight: FontWeight.w500,color: AppColors.black,fontSize: 16.dw)),
-                TextSpan(text: model.totalAmount.toString(),
-                    style: TextStyle(color: AppColors.black,fontSize: 17.dw,fontWeight: FontWeight.w500)),
-
+                TextSpan(text: model.totalAmount.toString(), style: TextStyle(color: AppColors.black,fontSize: 17.dw,fontWeight: FontWeight.w500)),
               ],
             ),
           ),

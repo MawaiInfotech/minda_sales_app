@@ -7,19 +7,19 @@ import 'package:minda_sales/state/edit_route_state.dart';
 import 'package:minda_sales/state/order_confirm_state.dart';
 
 import '../error/api_error.dart';
+import '../prefbox.dart';
 
 
 class EditRouteBloc extends Cubit<EditRouteState>{
-  EditRouteBloc(this.profileService,this.loginService): super(EditRouteState.initial());
+  EditRouteBloc(this.profileService,): super(EditRouteState.initial());
 
   ProfileService profileService;
-  LoginService loginService;
 
   Future<void> init( String routeId,  String route, String fromDate,String toDate,)async{
     try{
-      final token = loginService.getCurrentUser?.token;
+    //  final token = loginService.getCurrentUser?.token;
       emit(EditRouteState.loading(state.editRouteModel));
-      final message = await profileService.editMarketRoute(token!, routeId, route, fromDate, toDate);
+      final message = await profileService.editMarketRoute(token, routeId, route, fromDate, toDate);
       emit(EditRouteState.success(state.editRouteModel, message));
     }on ApiError catch(error){
       emit(EditRouteState.failed(state.editRouteModel,  error.message));

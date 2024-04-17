@@ -3,20 +3,19 @@ import 'package:minda_sales/services/locartion_service.dart';
 import 'package:minda_sales/services/login_service.dart';
 import 'package:minda_sales/state/employee_list_state.dart';
 import '../error/api_error.dart';
+import '../prefbox.dart';
 
 class LocationEmployeeListBloc extends Cubit<EmployeeListState>{
-  LocationEmployeeListBloc(this.locationService,this.loginService) : super(EmployeeListState.initial());
+  LocationEmployeeListBloc(this.locationService,) : super(EmployeeListState.initial());
 
    LocationService locationService;
-
-  LoginService loginService;
 
   void init()async{
     emit(EmployeeListState.loading(state.employeeListModel));
     try{
-      final token= loginService.getCurrentUser!.token;
-      final userId= loginService.getCurrentUser!.userId;
-      final employeeList = await locationService.getEmployeeList(token!, userId!);
+    //  final token= loginService.getCurrentUser!.token;
+    //  final userId= loginService.getCurrentUser!.userId;
+      final employeeList = await locationService.getEmployeeList(token, userCode);
       emit(EmployeeListState.content(employeeList));
     }on ApiError catch(error){
       emit(EmployeeListState.failed(state.employeeListModel,  error.message));

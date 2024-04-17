@@ -11,7 +11,7 @@ class AppTextField extends StatefulWidget {
     this.text = '',
     this.error,
     this.isPassword = false,
-    this.borderColor = Colors.black,
+    this.borderColor = AppColors.black,
     Key? key,
     required this.icon,
   }) : super(key: key);

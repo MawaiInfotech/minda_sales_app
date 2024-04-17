@@ -24,7 +24,6 @@ class NetworkDetailsPage extends StatefulWidget {
 }
 
 class _NetworkDetailsPageState extends State<NetworkDetailsPage> {
-  late LoginService loginService;
 
   late HomePageService homePageService;
 
@@ -33,9 +32,8 @@ class _NetworkDetailsPageState extends State<NetworkDetailsPage> {
   @override
   void initState() {
     super.initState();
-    loginService = Provider.of<LoginService>(context, listen: false);
     homePageService = Provider.of<HomePageService>(context, listen: false);
-    networkDetailsBloc = NetworkDetailsBloc(homePageService, loginService);
+    networkDetailsBloc = NetworkDetailsBloc(homePageService);
     networkDetailsBloc.init(widget.userCode, widget.stateCode, widget.cityCode);
   }
 
@@ -86,8 +84,7 @@ class _NetworkDetailsPageState extends State<NetworkDetailsPage> {
           child: Card(
             color: AppColors.grey.shade100,
             child: Padding(
-              padding:
-                  EdgeInsets.only(left: 10.0.dw, bottom: 10.dw, top: 10.dw),
+              padding: EdgeInsets.only(left: 10.0.dw, bottom: 10.dw, top: 10.dw),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.start,
                 crossAxisAlignment: CrossAxisAlignment.start,

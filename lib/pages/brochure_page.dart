@@ -22,8 +22,6 @@ class BrochurePage extends StatefulWidget {
 
 class _BrochurePageState extends State<BrochurePage> {
 
-  late LoginService loginService;
-
   late HomePageService homePageService;
 
   late PopupMediaBloc popupMediaBloc;
@@ -33,9 +31,8 @@ class _BrochurePageState extends State<BrochurePage> {
   @override
   void initState() {
     super.initState();
-    loginService = Provider.of<LoginService>(context, listen: false);
     homePageService = Provider.of<HomePageService>(context, listen: false);
-    popupMediaBloc =PopupMediaBloc(homePageService, loginService);
+    popupMediaBloc =PopupMediaBloc(homePageService,);
     popupMediaBloc.init(widget.partId, "B");
   }
 

@@ -14,6 +14,7 @@ import 'package:minda_sales/state/cart_state.dart';
 import 'package:minda_sales/widgets/app_top_bar.dart';
 import 'package:provider/provider.dart';
 
+import '../prefbox.dart';
 import '../services/login_service.dart';
 import '../themes/app_colors.dart';
 import '../utils/screen_size_config.dart';
@@ -39,9 +40,6 @@ class _CartPageState extends State<CartPage> {
 
   late OrderConfirmBloc orderConfirmBloc;
 
-  var token;
-  var empCode;
-  var userType;
 
   ValueNotifier<String> user = ValueNotifier("Select User");
   ValueNotifier<String> custCode = ValueNotifier("");
@@ -50,15 +48,11 @@ class _CartPageState extends State<CartPage> {
   void initState() {
     super.initState();
     productService = Provider.of<ProductService>(context, listen: false);
-    final loginService = Provider.of<LoginService>(context, listen: false);
-    token = loginService.getCurrentUser!.token!;
-    empCode = loginService.getCurrentUser!.userId!;
-    userType = loginService.getCurrentUser!.userType!;
     cartBloc = CartBloc(productService);
-    userType == "E" ? null: cartBloc.init(token, empCode,empCode);
+    userType == "E" ? null: cartBloc.init(token, userCode,userCode);
     removeCartItemBloc = RemoveCartItemBloc(productService);
     cartEmployeeListBloc = CartEmployeeListBloc(productService);
-    cartEmployeeListBloc.init(token, empCode);
+    cartEmployeeListBloc.init(token, userCode);
     orderConfirmBloc = OrderConfirmBloc(productService);
   }
 
@@ -234,7 +228,7 @@ class _CartPageState extends State<CartPage> {
                                     user.value = list[index].customerName;
                                     custCode.value = list[index].custCode;
                                     Navigator.pop(context);
-                                    cartBloc.init(token, empCode, custCode.value);
+                                    cartBloc.init(token, userCode, custCode.value);
                                   },
                                   child: Container(
                                     width: double.infinity,
@@ -348,7 +342,7 @@ class _CartPageState extends State<CartPage> {
       text,
       style: TextStyle(
           fontSize: 11.dw,
-          color: Colors.grey.shade700,
+          color: AppColors.grey.shade700,
           fontWeight: FontWeight.w500),
     );
   }
@@ -375,16 +369,16 @@ class _CartPageState extends State<CartPage> {
   }
 
   _removeItem(List<CartListModel> model, int index) async {
-    await removeCartItemBloc.init(token, empCode, model[index].cartNo.toString());
+    await removeCartItemBloc.init(token, userCode, model[index].cartNo.toString());
     final state= removeCartItemBloc.state;
     state.maybeWhen(
         success: (removeModel, message){
-          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message!, style: const TextStyle(color: Colors.white),)));
-          cartBloc.init(token,empCode, userType == "E" ? custCode.value : empCode);
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message!, style: const TextStyle(color: AppColors.white),)));
+          cartBloc.init(token,userCode, userType == "E" ? custCode.value : userCode);
           if(model.length == 1) {
             user.value = "Select User";
             custCode.value = "";
-            cartEmployeeListBloc.init(token, empCode);
+            cartEmployeeListBloc.init(token, userCode);
           }
           },
         failed: (removeModel, message){
@@ -426,12 +420,12 @@ class _CartPageState extends State<CartPage> {
                 if(custCode.value.isNotEmpty || userType != "E"){
                   Navigator.push(
                     context,
-                    MaterialPageRoute(builder: (context) =>  CartAddressPage(token: token, userCode: userType == "E" ? custCode.value: empCode)),
+                    MaterialPageRoute(builder: (context) =>  CartAddressPage(token: token, userCode: userType == "E" ? custCode.value: userCode)),
                   );
 
                 }
                 else{
-                  ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("No Customer found!", style: TextStyle(color: Colors.white),)));
+                  ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("No Customer found!", style: TextStyle(color: AppColors.white),)));
                 }
               },
               child: const Center(child: Text("Proceed",)))

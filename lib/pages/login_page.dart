@@ -83,7 +83,7 @@ class _LoginPageState extends State<LoginPage> {
       children: [
         _buildContent(form),
         Container(
-            color: Colors.white.withOpacity(.3),
+            color: AppColors.white.withOpacity(.3),
             child: const Center(child: CircularProgressIndicator())),
       ],
     );
@@ -235,7 +235,8 @@ class _LoginPageState extends State<LoginPage> {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         const Text("New User? "),
-        TextButton(onPressed: (){
+        TextButton(onPressed: ()
+        {
           Navigator.pushNamed(context, AppRoutes.signUpPage);
         }, child: const Text("Sign Up"))
       ],
@@ -260,7 +261,8 @@ class _LoginPageState extends State<LoginPage> {
                   color: AppColors.black.withOpacity(.3),
                   spreadRadius: 1.5.dw,
                   blurRadius: 10.dw,
-                )]
+                ),
+                ]
             ),
             child: IconButton(
               onPressed: () {
@@ -341,8 +343,8 @@ class _LoginPageState extends State<LoginPage> {
 
   _showSnackBar(String message) {
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        backgroundColor: Colors.black,
-        content: Text(message, style: const TextStyle(color: Colors.white))));
+        backgroundColor: AppColors.black,
+        content: Text(message, style: const TextStyle(color: AppColors.white))));
   }
 }
 

@@ -44,11 +44,11 @@ class _EmpRouteDetailsPageState extends State<EmpRouteDetailsPage> {
     locationService = Provider.of<LocationService>(context, listen: false);
     profileService = Provider.of<ProfileService>(context, listen: false);
     loginService = Provider.of<LoginService>(context, listen: false);
-    routeDetailsBloc = RouteDetailsBloc(profileService, loginService);
+    routeDetailsBloc = RouteDetailsBloc(profileService);
     routeDetailsBloc.init("");
-    reportEmployeeListBloc = ReportEmployeeListBloc(locationService, loginService);
+    reportEmployeeListBloc = ReportEmployeeListBloc(locationService,);
     reportEmployeeListBloc.init();
-    approveRouteBloc = ApproveRouteBloc(profileService, loginService);
+    approveRouteBloc = ApproveRouteBloc(profileService);
   }
 
   @override
@@ -117,7 +117,7 @@ class _EmpRouteDetailsPageState extends State<EmpRouteDetailsPage> {
         padding: EdgeInsets.all(1.dw),
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10.dw),
-          color: Colors.blue
+          color: AppColors.blue
         ),
         child: Container(
           alignment: Alignment.centerLeft,
@@ -272,7 +272,7 @@ class _EmpRouteDetailsPageState extends State<EmpRouteDetailsPage> {
     final state= approveRouteBloc.state;
     state.maybeWhen(
         success: (model, message){
-          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message!, style: const TextStyle(color: Colors.white),)));
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message!, style: const TextStyle(color: AppColors.white),)));
           routeDetailsBloc.init(custCode.value);
         },
         failed: (model, message){

@@ -183,7 +183,7 @@ class _ForgetPasswordPageState extends State<ForgetPasswordPage> {
                _verifyOTP();
               },
               style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.red.shade700,
+                  backgroundColor: AppColors.red,
                   elevation: 0
               ),
               child: Padding(

@@ -11,6 +11,7 @@ import 'package:minda_sales/widgets/drawer_screen.dart';
 import 'package:provider/provider.dart';
 
 import '../bloc/order_confirm_bloc.dart';
+import '../prefbox.dart';
 import '../services/product_service.dart';
 import '../themes/app_colors.dart';
 import '../utils/screen_size_config.dart';
@@ -45,8 +46,6 @@ class _CartAddressPageState extends State<CartAddressPage> {
 
   late OrderConfirmBloc orderConfirmBloc;
 
-  var empCode;
-  var userType;
 
 
   @override
@@ -54,9 +53,6 @@ class _CartAddressPageState extends State<CartAddressPage> {
     super.initState();
     orderService = Provider.of<OrderService>(context, listen: false);
     productService = Provider.of<ProductService>(context, listen: false);
-    final loginService =  Provider.of<LoginService>(context, listen: false);
-    empCode = loginService.getCurrentUser!.userId!;
-    userType = loginService.getCurrentUser!.userType!;
     cartAddressBloc = CartAddressBloc(orderService);
     cartAddressBloc.init(widget.token, widget.userCode);
     orderConfirmBloc = OrderConfirmBloc(productService);
@@ -136,7 +132,7 @@ class _CartAddressPageState extends State<CartAddressPage> {
         ),
         const Text(
           'Shopping address is same as billing address',
-          style: TextStyle(fontSize: 14, color: Colors.black),
+          style: TextStyle(fontSize: 14, color: AppColors.black),
         )
       ],
     );
@@ -263,14 +259,14 @@ class _CartAddressPageState extends State<CartAddressPage> {
 
   _applyOrder() async {
     await orderConfirmBloc.init(
-        widget.token, empCode,
-        userType == "E" ? widget.userCode : empCode,nameController.text,addressController.text,
+        widget.token, userCode,
+        userType == "E" ? widget.userCode : userCode,nameController.text,addressController.text,
       cityController.text, stateController.text,pinCodeController.text,phoneController.text
     );
     final state= orderConfirmBloc.state;
     state.maybeWhen(
         success: (model, message){
-          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message!, style: const TextStyle(color: Colors.white),)));
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message!, style: const TextStyle(color: AppColors.white),)));
           Navigator.push(
             context,
             MaterialPageRoute(builder: (context) =>  DrawerScreen(false)),

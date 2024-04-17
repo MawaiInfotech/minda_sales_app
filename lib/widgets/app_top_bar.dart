@@ -13,7 +13,6 @@ class AppTopBar extends StatelessWidget implements PreferredSizeWidget {
       backgroundColor: AppColors.red,
       automaticallyImplyLeading: true,
       iconTheme:  IconThemeData(color: AppColors.white,size: 23.dw),
-    //  centerTitle: true,
       elevation: 1.dw,
       toolbarHeight: 60.dw,
       title: Text(text,style: TextStyle(color: AppColors.white,fontSize: 18.dw),)

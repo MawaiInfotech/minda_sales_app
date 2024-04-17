@@ -36,7 +36,7 @@ class _LocationDetailsPageState extends State<LocationDetailsPage> {
     locationService = Provider.of<LocationService>(context, listen: false);
     loginService = Provider.of<LoginService>(context, listen: false);
 
-    locationDetailsBloc = LocationDetailsBloc(locationService, loginService);
+    locationDetailsBloc = LocationDetailsBloc(locationService,);
     locationDetailsBloc.init("", "");
   }
 
@@ -332,7 +332,7 @@ class _LocationDetailsPageState extends State<LocationDetailsPage> {
   _buildHeading(String heading) {
     return SizedBox(
       width: 100.dw,
-      child: _buildText(heading, Colors.black),
+      child: _buildText(heading, AppColors.black),
     );
 
   }

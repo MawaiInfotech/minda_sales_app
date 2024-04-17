@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:minda_sales/bloc/logout_bloc.dart';
 import 'package:minda_sales/model/profile_model.dart';
+import 'package:minda_sales/prefbox.dart';
 import 'package:minda_sales/themes/app_colors.dart';
 import 'package:minda_sales/utils/screen_size_config.dart';
 import 'package:provider/provider.dart';
@@ -33,14 +34,13 @@ class _MenuScreenState extends State<MenuScreen> {
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
     loginService = Provider.of<LoginService>(context, listen: false);
     profileService = Provider.of<ProfileService>(context, listen: false);
     name = loginService.getCurrentUser?.userName;
     email = loginService.getCurrentUser?.emailId;
     logoutBloc = LogoutBloc(loginService);
-    profileBloc = ProfileBloc(profileService, loginService);
+    profileBloc = ProfileBloc(profileService);
     profileBloc.init();
   }
 
@@ -97,31 +97,27 @@ class _MenuScreenState extends State<MenuScreen> {
         margin: EdgeInsets.only(top: 50.dw),
         height: 100.dw,
         width: 100.dw,
-        padding: EdgeInsets.all(0.5.dw),
-        decoration: BoxDecoration(
+        padding: EdgeInsets.all(1.dw),
+        decoration: const BoxDecoration(
             shape: BoxShape.circle,
-            gradient: LinearGradient(
-                begin: Alignment.centerLeft,
-                end: Alignment.centerRight,
-                colors: [
-                  AppColors.red,
-                  AppColors.red,
-                ])
+            color: AppColors.blue
         ),
         child: model.img.isNotEmpty ? Container(
           decoration: BoxDecoration(
               shape: BoxShape.circle,
               color: AppColors.white,
-              image: DecorationImage(image:
-              NetworkImage(model.img) )
+              image: DecorationImage(
+                  image: NetworkImage(model.img),
+              )
           ),
         ) :
         Container(
           decoration: const BoxDecoration(
               shape: BoxShape.circle,
               color: AppColors.white,
-              image: DecorationImage(image:
-              AssetImage("assets/images/silcaman.png") )
+              image: DecorationImage(
+                image: AssetImage("assets/images/silcaman.png"),
+              )
           ),
         ),
       ),
@@ -223,14 +219,18 @@ class _MenuScreenState extends State<MenuScreen> {
     await logoutBloc.init();
     final state= logoutBloc.state;
     state.maybeWhen(
-        success: (model, message){
+        success: (model, message) async{
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message!, style: const TextStyle(color: Colors.white),)));
           Navigator.pushAndRemoveUntil(
               context,
               MaterialPageRoute(
                   builder: (BuildContext context) =>
                   const LoginPage()),
-                  (route) => false);
+                  (route) => false
+          );
+         await prefsBox.delete("user_name");
+         await prefsBox.delete("token");
+         await prefsBox.delete("user_type");
         },
         failed: (model, message){
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));

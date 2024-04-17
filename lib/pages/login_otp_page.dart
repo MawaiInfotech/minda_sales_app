@@ -135,7 +135,9 @@ class _LoginOtpPageState extends State<LoginOtpPage> {
                 ScaffoldMessenger.of(context)
                     .showSnackBar(SnackBar(content: Text(message)));
               },
-              orElse: () {});
+              orElse: () {
+
+              });
         },
         builder: (context, state) {
           return state.maybeWhen(loading: (_) {
@@ -206,7 +208,7 @@ class _LoginOtpPageState extends State<LoginOtpPage> {
               focusedPinTheme: defaultPinTheme.copyWith(
                 decoration: defaultPinTheme.decoration!.copyWith(
                   borderRadius: BorderRadius.circular(10.dw),
-                  border: Border.all(color: Colors.blue),
+                  border: Border.all(color: AppColors.blue),
                 ),
               ),
               submittedPinTheme: defaultPinTheme.copyWith(
@@ -217,7 +219,7 @@ class _LoginOtpPageState extends State<LoginOtpPage> {
                 ),
               ),
               errorPinTheme: defaultPinTheme.copyBorderWith(
-                border: Border.all(color: Colors.redAccent),
+                border: Border.all(color: AppColors.red),
               ),
             ),
           ),

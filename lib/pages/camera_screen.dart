@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:minda_sales/themes/app_colors.dart';
 import 'package:minda_sales/utils/screen_size_config.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -181,7 +182,7 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
       body: _isCameraPermissionGranted
           ? cameras.isNotEmpty && _isCameraInitialized
           ? Container(
-        color: Colors.black,
+        color: AppColors.black,
         //padding: const EdgeInsets.only(top: 50, left: 16, right: 16),
         child: Column(
           mainAxisSize: MainAxisSize.max,
@@ -210,9 +211,9 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
                         width: 200.dw,
                         height: 300,
                         decoration: BoxDecoration(
-                          color: Colors.black,
+                          color: AppColors.black,
                           border: Border.all(
-                            color: Colors.white,
+                            color: AppColors.white,
                             width: 2,
                           ),
                           image: _capturedImage != null
@@ -241,9 +242,9 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
                             !_isRearCameraSelected;
                           });
                         },
-                        child: Stack(
+                        child: const Stack(
                           alignment: Alignment.center,
-                          children: const [
+                          children: [
                             Padding(
                               padding: EdgeInsets.all(8.0),
                               child: Icon(
@@ -254,7 +255,7 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
                             ),
                             Icon(
                               Icons.flip_camera_android,
-                              color: Colors.white,
+                              color: AppColors.white,
                               size: 30,
                             ),
                           ],
@@ -262,7 +263,7 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
                       ),
                       const Spacer(),
                       Container(
-                        color: Colors.black.withOpacity(0.5),
+                        color: AppColors.black.withOpacity(0.5),
                         padding: const EdgeInsets.symmetric(
                             vertical: 16, horizontal: 24),
                         child: Row(
@@ -281,7 +282,7 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
                                 },
                                 child: const Icon(
                                   Icons.cancel,
-                                  color: Colors.white,
+                                  color: AppColors.white,
                                   size: 60,
                                 ),
                               ),
@@ -311,9 +312,9 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
 
                                   refreshAlreadyCapturedImages();
                                 },
-                                child: Stack(
+                                child: const Stack(
                                   alignment: Alignment.center,
-                                  children: const [
+                                  children: [
                                     Icon(
                                       Icons.circle,
                                       color: Colors.white38,
@@ -321,7 +322,7 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
                                     ),
                                     Icon(
                                       Icons.circle,
-                                      color: Colors.white,
+                                      color: AppColors.white,
                                       size: 65,
                                     ),
                                   ],
@@ -337,7 +338,7 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
                                 },
                                 child: const Icon(
                                   Icons.check_circle,
-                                  color: Colors.white,
+                                  color: AppColors.white,
                                   size: 60,
                                 ),
                               )
@@ -355,7 +356,7 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
           : const Center(
         child: Text(
           'LOADING',
-          style: TextStyle(color: Colors.white),
+          style: TextStyle(color: AppColors.white),
         ),
       )
           : Container(),

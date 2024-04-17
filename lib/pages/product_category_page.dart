@@ -13,6 +13,7 @@ import 'package:provider/provider.dart';
 
 import '../bloc/employee_list_bloc.dart';
 import '../model/employee_list_model.dart';
+import '../prefbox.dart';
 import '../state/employee_list_state.dart';
 import '../themes/app_colors.dart';
 import '../utils/screen_size_config.dart';
@@ -36,25 +37,18 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
 
   late BuildContext mainContext;
 
-  late String token;
 
   var category;
-  var userId;
-  var userType;
 
   @override
   void initState() {
     super.initState();
     final productService = Provider.of<ProductService>(context, listen: false);
-    final loginService = Provider.of<LoginService>(context, listen: false);
-    token = loginService.getCurrentUser!.token!;
-    userId = loginService.getCurrentUser!.userId!;
-    userType = loginService.getCurrentUser!.userType!;
     subCategoryBloc = SubCategoryBloc(productService);
     categoryBloc = CategoryBloc(productService);
     categoryBloc.init();
     employeeListBloc = EmployeeListBloc(productService);
-    employeeListBloc.init(token, userId);
+    employeeListBloc.init(token, userCode);
   }
 
   @override
@@ -325,13 +319,13 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
                                 builder: (context) => ProductPage(
                                     list[index].meaning,
                                     "ALL",
-                                    userType == "E" ? custCode.value : userId),
+                                    userType == "E" ? custCode.value : userCode),
                               ),
                             );
                           } else {
                             category = list[index].meaning;
                             subCategoryBloc.init(
-                                token, userId, list[index].controlCode);
+                                token, userCode, list[index].controlCode);
                             _buildShowDialog(context);
                           }
                         } else {

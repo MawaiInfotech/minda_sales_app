@@ -7,6 +7,7 @@ import 'package:minda_sales/state/newletter_state.dart';
 import 'package:photo_view/photo_view.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../prefbox.dart';
 import '../services/homepage_service.dart';
 import '../services/login_service.dart';
 import '../themes/app_colors.dart';
@@ -27,14 +28,11 @@ class _NewsletterPageState extends State<NewsletterPage> {
 
   late NewletterBloc newletterBloc;
 
-  var token;
 
   @override
   void initState() {
     super.initState();
     final homePageService = Provider.of<HomePageService>(context, listen: false);
-    final loginService = Provider.of<LoginService>(context, listen: false);
-    token = loginService.getCurrentUser!.token!;
     newletterBloc = NewletterBloc(homePageService);
     newletterBloc.init(token, "", "");
   }
@@ -245,7 +243,7 @@ class _NewsletterPageState extends State<NewsletterPage> {
                   style: ElevatedButton.styleFrom(
                       padding: EdgeInsets.zero,
                       minimumSize: Size.zero,
-                      backgroundColor: Colors.red.shade600,
+                      backgroundColor: AppColors.red,
                       fixedSize: Size(40.dw, 40.dh)),
                   onPressed: () async {
                     final url = model[index].pdfPath;

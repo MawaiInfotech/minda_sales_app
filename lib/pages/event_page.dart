@@ -3,12 +3,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:minda_sales/bloc/event_bloc.dart';
 import 'package:minda_sales/model/event_model.dart';
 import 'package:minda_sales/services/homepage_service.dart';
-import 'package:minda_sales/services/login_service.dart';
 import 'package:minda_sales/state/event_state.dart';
 import 'package:minda_sales/themes/app_colors.dart';
 import 'package:minda_sales/utils/screen_size_config.dart';
 import 'package:minda_sales/widgets/app_top_bar.dart';
 import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class EventPage extends StatefulWidget {
   const EventPage({super.key});
@@ -19,8 +19,6 @@ class EventPage extends StatefulWidget {
 
 class _EventPageState extends State<EventPage> {
 
-
-  late LoginService loginService;
   late HomePageService homePageService;
 
   late EventBloc eventBloc;
@@ -29,8 +27,7 @@ class _EventPageState extends State<EventPage> {
   void initState() {
     super.initState();
      homePageService = Provider.of<HomePageService>(context, listen: false);
-     loginService = Provider.of<LoginService>(context, listen: false);
-     eventBloc = EventBloc(homePageService, loginService);
+     eventBloc = EventBloc(homePageService);
      eventBloc.init("");
   }
 
@@ -148,7 +145,14 @@ class _EventPageState extends State<EventPage> {
                 padding: EdgeInsets.zero,
                 tapTargetSize: MaterialTapTargetSize.shrinkWrap
             ),
-            onPressed: () {  },
+            onPressed: () async {
+              final url = model[index].link;
+              if (await canLaunchUrl(Uri.parse(url))) {
+              await launch(url);
+              } else {
+              throw 'Could not launch : $url';
+              }
+            },
             child: Text("+ click to join",style: TextStyle(fontSize: 15.dw,color: AppColors.blue,),
             ),
           ),

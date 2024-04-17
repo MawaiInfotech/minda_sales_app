@@ -25,6 +25,7 @@ import 'package:provider/provider.dart';
 import 'package:badges/badges.dart' as badges;
 
 import '../model/cart_count_model.dart';
+import '../prefbox.dart';
 import '../routes/app_routes.dart';
 import '../services/homepage_service.dart';
 import '../state/cart_count_state.dart';
@@ -52,7 +53,7 @@ class _NavigationPageState extends State<NavigationPage> {
     const OrderHistoryPage(),
     const PendingOrderPage(),
     const WishlistPage(),
-     CartPage(1),
+    const CartPage(1),
   ];
 
   late String currentTitle;
@@ -65,12 +66,12 @@ class _NavigationPageState extends State<NavigationPage> {
 
   late OrderService orderService;
   late PendingQtyCountBloc pendingQtyCountBloc;
-  var userType;
+
 
   void _setAppBarContent() {
     switch(pageIndex) {
       case 0:
-          currentTitle = "Home";
+          currentTitle = userName;
         break;
       case 1:
           currentTitle = "Products Category";
@@ -100,13 +101,12 @@ class _NavigationPageState extends State<NavigationPage> {
     final homePageService = Provider.of<HomePageService>(context, listen: false);
     final loginService = Provider.of<LoginService>(context, listen: false);
     orderService = Provider.of<OrderService>(context,listen: false);
-    userType = loginService.getCurrentUser?.userType;
     homePageBloc = HomePageBloc(homePageService);
     homePageBloc.init();
     popUpBloc = PopUpBloc(homePageService);
     popUpBloc.init();
     logoutBloc = LogoutBloc(loginService);
-    pendingQtyCountBloc = PendingQtyCountBloc(orderService, loginService);
+    pendingQtyCountBloc = PendingQtyCountBloc(orderService);
     pendingQtyCountBloc.init();
     widget.isLogin ? _showDialog() : null;
     _setAppBarContent();
@@ -141,7 +141,7 @@ class _NavigationPageState extends State<NavigationPage> {
         return showExitPopup();
       },
       child: Scaffold(
-        backgroundColor: Colors.grey.shade200,
+        backgroundColor: AppColors.grey.shade200,
         appBar:AppBar(
           backgroundColor: AppColors.red,
           automaticallyImplyLeading: true,
@@ -248,6 +248,7 @@ class _NavigationPageState extends State<NavigationPage> {
     );
   }
 
+
   Future<bool> showExitPopup() async {
     return await showDialog(
         context: context,
@@ -299,7 +300,7 @@ class _NavigationPageState extends State<NavigationPage> {
     final state= logoutBloc.state;
     state.maybeWhen(
         success: (model, message){
-          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message!, style: const TextStyle(color: Colors.white),)));
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message!, style: const TextStyle(color: AppColors.white),)));
           Navigator.pushAndRemoveUntil(
               context,
               MaterialPageRoute(
@@ -429,7 +430,7 @@ class _NavigationPageState extends State<NavigationPage> {
                     );
                   },
                   style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.red,
+                      backgroundColor: AppColors.red,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(30.dw),
                       )

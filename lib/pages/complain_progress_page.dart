@@ -41,9 +41,8 @@ class _ComplainProgressPageState extends State<ComplainProgressPage> {
     // TODO: implement initState
     super.initState();
     feedbackService = Provider.of<FeedbackService>(context, listen: false);
-    loginService =  Provider.of<LoginService>(context, listen: false);
-    addComplainProgressBloc = AddComplainProgressBloc(feedbackService, loginService);
-    complainProgressBloc = ComplainProgressBloc(feedbackService, loginService);
+    addComplainProgressBloc = AddComplainProgressBloc(feedbackService);
+    complainProgressBloc = ComplainProgressBloc(feedbackService);
     complainProgressBloc.init(widget.complainId);
   }
 
@@ -184,7 +183,7 @@ class _ComplainProgressPageState extends State<ComplainProgressPage> {
                     child: InkWell(
                       onTap: () async {
                         if(model[index].link.isEmpty){
-                          ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("No video found !", style: TextStyle(color: Colors.white),)));
+                          ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("No video found !", style: TextStyle(color: AppColors.white),)));
                         }
                         else{
                           final url = model[index].link;
@@ -315,7 +314,7 @@ class _ComplainProgressPageState extends State<ComplainProgressPage> {
     final state= addComplainProgressBloc.state;
     state.maybeWhen(
         success: (model, message){
-          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message!, style: const TextStyle(color: Colors.white),)));
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message!, style: const TextStyle(color: AppColors.white),)));
           complainProgressBloc.init(widget.complainId);
           textController.clear();
         },

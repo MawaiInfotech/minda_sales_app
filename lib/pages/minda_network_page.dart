@@ -32,8 +32,6 @@ class _MindaNetworkPageState extends State<MindaNetworkPage> {
   ValueNotifier<String> usertype = ValueNotifier("Dealer");
   ValueNotifier<String> userCode = ValueNotifier("DE");
 
-  late LoginService loginService;
-  
   late HomePageService homePageService;
   
   late CityListBloc cityListBloc;
@@ -43,11 +41,10 @@ class _MindaNetworkPageState extends State<MindaNetworkPage> {
   @override
   void initState() {
     super.initState();
-    loginService = Provider.of<LoginService>(context, listen: false);
     homePageService = Provider.of<HomePageService>(context, listen: false);
     networkStateBloc = NetworkStateBloc(homePageService);
     networkStateBloc.init();
-    cityListBloc = CityListBloc(homePageService, loginService);
+    cityListBloc = CityListBloc(homePageService);
     cityListBloc.init("UTPR", "DE");
   }
 
@@ -343,7 +340,7 @@ class _MindaNetworkPageState extends State<MindaNetworkPage> {
             child: Container(
               padding: EdgeInsets.symmetric(horizontal: 20.dw,vertical: 15.dh),
               decoration: BoxDecoration(
-                color: (index % 2 == 0) ? Colors.grey.shade50: AppColors.blue.shade50
+                color: (index % 2 == 0) ? AppColors.grey.shade50: AppColors.blue.shade50
               ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,

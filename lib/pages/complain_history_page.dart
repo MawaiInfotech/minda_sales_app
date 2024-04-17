@@ -12,6 +12,7 @@ import 'package:minda_sales/widgets/app_top_bar.dart';
 import 'package:photo_view/photo_view.dart';
 import 'package:provider/provider.dart';
 
+import '../prefbox.dart';
 import '../routes/app_routes.dart';
 import '../services/login_service.dart';
 import '../state/complain_history_state.dart';
@@ -51,20 +52,17 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
 
   int selectedOption = 1;
 
-  var userType;
-  var userId;
+
 
   @override
   void initState() {
     super.initState();
      feedbackService = Provider.of<FeedbackService>(context, listen: false);
     loginService = Provider.of<LoginService>(context, listen: false);
-    userId = loginService.getCurrentUser?.userId;
-    userType = loginService.getCurrentUser?.userType;
     complainEmployeeListBloc = ComplainEmployeeListBloc(feedbackService, loginService);
     complainEmployeeListBloc.init();
     complainHistoryBloc = ComplainHistoryBloc(feedbackService, loginService);
-    complainHistoryBloc.init("",userType == "E"?"" : userId, "", "", "");
+    complainHistoryBloc.init("",userType == "E"?"" : userCode, "", "", "");
     statusValue = "ALL";
   }
 
@@ -215,7 +213,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
                                     Navigator.pop(context);
                                     complainHistoryBloc.init(
                                       type1.value == "ALL" ? "" : type1.value,
-                                        userType == "E" ? custCode.value : userId,
+                                        userType == "E" ? custCode.value : userCode,
                                         statusValue,
                                         startDateInput.text,
                                         endDateInput.text);
@@ -325,7 +323,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
                               Navigator.pop(context);
                               complainHistoryBloc.init(
                                   type1.value == "ALL" ? "" : type1.value,
-                                  userType == "E" ? custCode.value : userId,
+                                  userType == "E" ? custCode.value : userCode,
                                   statusValue,
                                   startDateInput.text,
                                   endDateInput.text);
@@ -419,7 +417,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
                 });
 
                 if(startDateInput.text.isNotEmpty && endDateInput.text.isNotEmpty){
-                  complainHistoryBloc.init( type1.value == "ALL" ? "" : type1.value, userType == "E" ? custCode.value : userId, statusValue, startDateInput.text, endDateInput.text);
+                  complainHistoryBloc.init( type1.value == "ALL" ? "" : type1.value, userType == "E" ? custCode.value : userCode, statusValue, startDateInput.text, endDateInput.text);
 
                 }
               } else {
@@ -481,7 +479,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
                   endDateInput.text = formattedDate; //set output date to TextField value.
                 });
                 if(startDateInput.text.isNotEmpty && endDateInput.text.isNotEmpty){
-                  complainHistoryBloc.init(type1.value == "ALL" ? "" : type1.value, userType == "E" ? custCode.value : userId, statusValue, startDateInput.text, endDateInput.text);
+                  complainHistoryBloc.init(type1.value == "ALL" ? "" : type1.value, userType == "E" ? custCode.value : userCode, statusValue, startDateInput.text, endDateInput.text);
                 }
               } else
               {
@@ -559,7 +557,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
                             statusValue = statusName[index];
                           });
                           Navigator.pop(context);
-                          complainHistoryBloc.init(type1.value == "ALL" ? "" : type1.value,userType == "E" ? custCode.value : userId, statusValue, startDateInput.text, endDateInput.text);
+                          complainHistoryBloc.init(type1.value == "ALL" ? "" : type1.value,userType == "E" ? custCode.value : userCode, statusValue, startDateInput.text, endDateInput.text);
                         },
                         child: Container(
                           width: double.infinity,
@@ -807,7 +805,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
   _buildHeading(String heading) {
     return SizedBox(
       width: 80.dw,
-      child: _buildText(heading, Colors.black),
+      child: _buildText(heading, AppColors.black),
     );
 
   }

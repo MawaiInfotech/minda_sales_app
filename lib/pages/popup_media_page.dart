@@ -23,7 +23,6 @@ class PopupMediaPage extends StatefulWidget {
 
 class _PopupMediaPageState extends State<PopupMediaPage> {
 
-  late LoginService loginService;
 
   late HomePageService homePageService;
 
@@ -34,9 +33,8 @@ class _PopupMediaPageState extends State<PopupMediaPage> {
   @override
   void initState() {
     super.initState();
-    loginService = Provider.of<LoginService>(context, listen: false);
     homePageService = Provider.of<HomePageService>(context, listen: false);
-    popupMediaBloc =PopupMediaBloc(homePageService, loginService);
+    popupMediaBloc =PopupMediaBloc(homePageService,);
     popupMediaBloc.init(widget.partId, "I");
   }
 
@@ -69,7 +67,7 @@ class _PopupMediaPageState extends State<PopupMediaPage> {
                           side:  BorderSide(color: AppColors.red)
                         )
                       ),
-                      child:  Center(child: Text("Image",style: TextStyle(color: buttonIndex == 0 ? Colors.white : AppColors.red),))),
+                      child:  Center(child: Text("Image",style: TextStyle(color: buttonIndex == 0 ? AppColors.white : AppColors.red),))),
                 ),
                 Expanded(
                   child: ElevatedButton(onPressed: (){
@@ -88,7 +86,7 @@ class _PopupMediaPageState extends State<PopupMediaPage> {
                               side:  BorderSide(color: AppColors.red)
                           )
                       ),
-                      child:  Center(child: Text("Video",style: TextStyle(color: buttonIndex == 1 ? Colors.white : AppColors.red),))),
+                      child:  Center(child: Text("Video",style: TextStyle(color: buttonIndex == 1 ? AppColors.white : AppColors.red),))),
                 ),
               ],
             ),

@@ -11,6 +11,7 @@ import '../bloc/signup_bloc.dart';
 import '../bloc/state_code_bloc.dart';
 import '../model/customer_category_model.dart';
 import '../model/state_code_model.dart';
+import '../prefbox.dart';
 import '../services/login_service.dart';
 import '../services/profile_service.dart';
 import '../state/customer_category_state.dart';
@@ -59,16 +60,14 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
   XFile? pickedImage;
   XFile? pickedImage1;
 
-  var token;
-  var userId;
 
   var cAddress;
 
   @override
   void initState() {
     loginService = Provider.of<LoginService>(context, listen: false);
-    token = loginService.getCurrentUser?.token;
-    userId = loginService.getCurrentUser?.userId;
+   // token = loginService.getCurrentUser?.token;
+   // userId = loginService.getCurrentUser?.userId;
     profileService = Provider.of<ProfileService>(context, listen: false);
     customerCategoryBloc = CustomerCategoryBloc(profileService);
     customerCategoryBloc.init();
@@ -118,7 +117,7 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
           _buildBusinessTypeBody(),
           SizedBox(height: 8.dh,),
           _buildTextField(Icons.shop_2, "Enter Shop/Firm Name", false, shopController),
-          _buildTextField(Icons.person_outline_outlined, "Enter Name", false, nameController),
+          _buildTextField(Icons.person_outline_outlined, "Enter Full Name", false, nameController),
           _buildTextField(Icons.phone_outlined, "Enter Mobile Number", false, phoneController),
           _buildTextField(Icons.email_outlined, "Enter email", false, emailController),
           _buildTextField(Icons.location_history_outlined, "Enter Address", false, addressController),
@@ -574,7 +573,7 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
                         else {
                           await signupBloc.init(
                               token,
-                              userId,
+                              userCode,
                               nameController.text,
                               phoneController.text,
                               emailController.text,

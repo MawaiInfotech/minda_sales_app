@@ -8,7 +8,6 @@ import 'package:minda_sales/pages/complain_page.dart';
 import 'package:minda_sales/pages/contactus_page.dart';
 import 'package:minda_sales/pages/disclaimer_page.dart';
 import 'package:minda_sales/pages/emp_route_details_page.dart';
-import 'package:minda_sales/pages/employee_report_page.dart';
 import 'package:minda_sales/pages/event_page.dart';
 import 'package:minda_sales/pages/feedback_page.dart';
 import 'package:minda_sales/pages/forget_password_page.dart';
@@ -43,7 +42,6 @@ class AppRoutes {
   static const feedbackPage = '/feedbackPage';
   static const complainHistoryPage = '/complainHistoryPage';
   static const complainPage = '/complainPage';
-  static const employeeReportPage = '/employeeReportPage';
   static const reportHistoryPage = '/reportHistoryPage';
   static const profilePage = '/profilePage';
   static const contactUsScreen = '/contactUsScreen';
@@ -74,7 +72,6 @@ class AppRoutes {
       feedbackPage: (_) => const FeedbackPage(),
       complainHistoryPage: (_) => const ComplainHistoryPage(),
       complainPage: (_) => const ComplainPage(),
-      employeeReportPage: (_) => const EmployeeReportPage(),
       reportHistoryPage: (_) => const ReportHistoryPage(),
       profilePage: (_) => const ProfilePage(),
       contactUsScreen: (_) => const ContactUsPage(),

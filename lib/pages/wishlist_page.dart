@@ -13,7 +13,7 @@ import 'package:provider/provider.dart';
 
 import '../bloc/wl_employee_list_bloc.dart';
 import '../model/wl_employee_list_model.dart';
-import '../services/login_service.dart';
+import '../prefbox.dart';
 import '../themes/app_colors.dart';
 import '../utils/screen_size_config.dart';
 
@@ -39,10 +39,6 @@ class _WishlistPageState extends State<WishlistPage> {
 
   late RemoveWishlistBloc removeWishlistBloc;
 
-  var token;
-  var empCode;
-  var userType;
-
   ValueNotifier<String> user = ValueNotifier("Select User");
   ValueNotifier<String> custCode = ValueNotifier("");
 
@@ -51,14 +47,10 @@ class _WishlistPageState extends State<WishlistPage> {
     super.initState();
      productService = Provider.of<ProductService>(context, listen: false);
     wishlistService = Provider.of<WishlistService>(context, listen: false);
-    final loginService = Provider.of<LoginService>(context, listen: false);
-    token = loginService.getCurrentUser!.token!;
-    empCode = loginService.getCurrentUser!.userId!;
-    userType = loginService.getCurrentUser!.userType!;
-    wishlistViewBloc = WishlistViewBloc(wishlistService, loginService);
-    userType == "E" ? null: wishlistViewBloc.init(empCode);
+    wishlistViewBloc = WishlistViewBloc(wishlistService);
+    userType == "E" ? null: wishlistViewBloc.init(userCode);
     removeWishlistBloc = RemoveWishlistBloc(wishlistService);
-    wlEmployeeListBloc = WlEmployeeListBloc(wishlistService,loginService);
+    wlEmployeeListBloc = WlEmployeeListBloc(wishlistService);
     wlEmployeeListBloc.init();
     addToCartBloc = AddToCartBloc(productService);
   }
@@ -397,8 +389,8 @@ class _WishlistPageState extends State<WishlistPage> {
     final state= removeWishlistBloc.state;
     state.maybeWhen(
         success: (model, message){
-          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message!, style: const TextStyle(color: Colors.white),)));
-          wishlistViewBloc.init(userType == "E" ? custCode.value : empCode);
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message!, style: const TextStyle(color: AppColors.white),)));
+          wishlistViewBloc.init(userType == "E" ? custCode.value : userCode);
           wlEmployeeListBloc.init();
           if(wlModel.length == 1) {
             user.value = "Select User";
@@ -419,25 +411,28 @@ class _WishlistPageState extends State<WishlistPage> {
       child: ElevatedButton(
           onPressed: ()  {
             if(_controllers[index].text.isEmpty){
-              ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Please Enter Quantity !", style: TextStyle(color: Colors.white),)));
+              ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Please Enter Quantity !", style: TextStyle(color: AppColors.white),)));
             }
             else if((int.parse(_controllers[index].text) % int.parse(model[index].moq)) == 0){
               _applyAddToCart(model,index);
             }
             else{
-              ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Quantity should be multiple of moq ", style: TextStyle(color: Colors.white),)));
+              ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Quantity should be multiple of moq ", style: TextStyle(color: AppColors.white),)));
             }
           },
-          style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
-          child: const Text("Add To Cart")),
+          style:  ElevatedButton.styleFrom(
+              backgroundColor: Colors.yellow.shade800,
+              side: const BorderSide(color: AppColors.black,width: 0.5)
+          ),
+          child: const Text("Add To Cart",style: TextStyle(color: AppColors.black))),
     );
   }
 
   _applyAddToCart(List<WishlistViewModel> model,int index) async {
     final data = {
       "token": token,
-      "user_id": empCode,
-      "cust_code" : userType == "E" ? custCode.value : empCode,
+      "user_id": userCode,
+      "cust_code" : userType == "E" ? custCode.value : userCode,
       "product_code": model[index].partNo,
       "description": model[index].description,
       "quantity":_controllers[index].text,
@@ -451,8 +446,8 @@ class _WishlistPageState extends State<WishlistPage> {
     final state= addToCartBloc.state;
     state.maybeWhen(
         success: (cartModel, message){
-          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message!, style: const TextStyle(color: Colors.white),)));
-          wishlistViewBloc.init(userType == "E" ? custCode.value : empCode);
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message!, style: const TextStyle(color: AppColors.white),)));
+          wishlistViewBloc.init(userType == "E" ? custCode.value : userCode);
           if(model.length == 1) {
             user.value = "Select User";
             custCode.value = "";
@@ -518,7 +513,7 @@ class _WishlistPageState extends State<WishlistPage> {
       text,
       style: TextStyle(
           fontSize: 13.dw,
-          color: Colors.grey.shade700,
+          color: AppColors.grey.shade700,
           fontWeight: FontWeight.w500),
     );
   }

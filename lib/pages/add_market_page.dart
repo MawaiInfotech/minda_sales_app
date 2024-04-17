@@ -23,7 +23,6 @@ class _AddMarketPageState extends State<AddMarketPage> {
   TextEditingController endDateInput = TextEditingController();
   TextEditingController marketController = TextEditingController();
 
-  late LoginService loginService;
   late ProfileService profileService;
 
   late AddMarketBloc addMarketBloc;
@@ -32,8 +31,7 @@ class _AddMarketPageState extends State<AddMarketPage> {
   void initState() {
     super.initState();
     profileService = Provider.of<ProfileService>(context, listen: false);
-    loginService =  Provider.of<LoginService>(context, listen: false);
-    addMarketBloc = AddMarketBloc(profileService, loginService);
+    addMarketBloc = AddMarketBloc(profileService,);
   }
 
   @override
@@ -75,7 +73,7 @@ class _AddMarketPageState extends State<AddMarketPage> {
         padding: EdgeInsets.all(1.dw),
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10.dw),
-           color: Colors.blue),
+           color: AppColors.blue),
         child: Container(
           decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(10.dw),
@@ -124,7 +122,7 @@ class _AddMarketPageState extends State<AddMarketPage> {
         padding: EdgeInsets.all(1.dw),
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10.dw),
-          color: Colors.blue
+          color: AppColors.blue
             ),
         child: Container(
           decoration: BoxDecoration(
@@ -171,7 +169,7 @@ class _AddMarketPageState extends State<AddMarketPage> {
       padding: EdgeInsets.all(1.dw),
       decoration:BoxDecoration(
           borderRadius: BorderRadius.circular(10.dw),
-        color: Colors.blue
+        color: AppColors.blue
       ),
       child: Container(
         height: 55.dw,
@@ -214,7 +212,7 @@ class _AddMarketPageState extends State<AddMarketPage> {
     final state= addMarketBloc.state;
     state.maybeWhen(
         success: (model, message){
-          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message!, style: const TextStyle(color: Colors.white),)));
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message!, style: const TextStyle(color: AppColors.white),)));
           Navigator.pop(context);
         },
         failed: (model, message){

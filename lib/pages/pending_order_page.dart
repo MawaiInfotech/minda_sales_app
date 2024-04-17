@@ -13,6 +13,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../bloc/employee_list_bloc.dart';
 import '../model/employee_list_model.dart';
+import '../prefbox.dart';
 import '../services/login_service.dart';
 import '../state/employee_list_state.dart';
 import '../themes/app_colors.dart';
@@ -40,25 +41,18 @@ class _PendingOrderPageState extends State<PendingOrderPage> {
 
   late PendingOrderPdfBloc pendingOrderPdfBloc;
 
-  var token;
-  var userId;
-  var userType;
 
   @override
   void initState() {
     super.initState();
      productService = Provider.of<ProductService>(context, listen: false);
      orderService = Provider.of<OrderService>(context, listen: false);
-     final loginService = Provider.of<LoginService>(context, listen: false);
-     token = loginService.getCurrentUser!.token!;
-     userId = loginService.getCurrentUser!.userId!;
-     userType = loginService.getCurrentUser!.userType!;
      employeeListBloc = EmployeeListBloc(productService);
-     employeeListBloc.init(token, userId);
-     pendingQtyBloc = PendingQtyBloc(orderService, loginService);
+     employeeListBloc.init(token, userCode);
+     pendingQtyBloc = PendingQtyBloc(orderService,);
      pendingQtyBloc.init(custCode.value);
-     pendingOrderPdfBloc = PendingOrderPdfBloc(orderService, loginService);
-     pendingOrderPdfBloc.init(userType == "E" ? custCode.value : userId);
+     pendingOrderPdfBloc = PendingOrderPdfBloc(orderService,);
+     pendingOrderPdfBloc.init(userType == "E" ? custCode.value : userCode);
   }
 
   @override

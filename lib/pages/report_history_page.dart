@@ -5,7 +5,6 @@ import 'package:minda_sales/bloc/report_employee_list_bloc.dart';
 import 'package:minda_sales/bloc/report_history_bloc.dart';
 import 'package:minda_sales/model/report_history_model.dart';
 import 'package:minda_sales/services/locartion_service.dart';
-import 'package:minda_sales/services/login_service.dart';
 import 'package:minda_sales/state/report_history_state.dart';
 import 'package:minda_sales/widgets/app_top_bar.dart';
 import 'package:provider/provider.dart';
@@ -37,8 +36,6 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
 
   late LocationService locationService;
 
-  late LoginService loginService;
-
   late ReportEmployeeListBloc reportEmployeeListBloc;
 
   late ReportHistoryBloc reportHistoryBloc;
@@ -51,12 +48,11 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
   void initState() {
     super.initState();
     locationService = Provider.of<LocationService>(context, listen: false);
-    loginService = Provider.of<LoginService>(context, listen: false);
-    reportEmployeeListBloc = ReportEmployeeListBloc(locationService, loginService);
+    reportEmployeeListBloc = ReportEmployeeListBloc(locationService);
     reportEmployeeListBloc.init();
-    reportHistoryBloc = ReportHistoryBloc(locationService, loginService);
+    reportHistoryBloc = ReportHistoryBloc(locationService);
     reportHistoryBloc.init("", "","", "");
-    locationEmployeeListBloc = LocationEmployeeListBloc(locationService, loginService);
+    locationEmployeeListBloc = LocationEmployeeListBloc(locationService);
     locationEmployeeListBloc.init();
     remarkTypeBloc = RemarkTypeBloc(locationService);
     remarkTypeBloc.init();
@@ -133,7 +129,7 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
         padding: EdgeInsets.all(1.dw),
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10.dw),
-           color: Colors.blue),
+           color: AppColors.blue),
         child: Container(
           alignment: Alignment.centerLeft,
           padding: EdgeInsets.all(10.dw),
@@ -301,7 +297,7 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
         padding: EdgeInsets.all(1.dw),
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10.dw),
-          color: Colors.blue),
+          color: AppColors.blue),
         child: Container(
           alignment: Alignment.centerLeft,
           padding: EdgeInsets.all(10.dw),
@@ -514,7 +510,7 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
   _buildHeading(String heading) {
     return SizedBox(
       width: 120.dw,
-      child: _buildText(heading, Colors.orange),
+      child: _buildText(heading, AppColors.orange),
     );
 
   }
@@ -655,7 +651,7 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
 class SearchableEmployeeListNotifier extends ValueNotifier<List<EmployeeListModel>> {
   SearchableEmployeeListNotifier(super.value) {
     initialValue = value;
-    print("INITIAL VALUE WAS $value");
+    //print("INITIAL VALUE WAS $value");
   }
 
   late List<EmployeeListModel> initialValue;

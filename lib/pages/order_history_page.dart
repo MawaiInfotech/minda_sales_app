@@ -9,7 +9,7 @@ import 'package:minda_sales/state/order_history_state.dart';
 import 'package:minda_sales/utils/screen_size_config.dart';
 import 'package:provider/provider.dart';
 
-import '../services/login_service.dart';
+import '../prefbox.dart';
 import '../themes/app_colors.dart';
 
 class OrderHistoryPage extends StatefulWidget {
@@ -24,18 +24,13 @@ class _OrderHistoryPageState extends State<OrderHistoryPage> {
   late OrderService orderService;
   late OrderHistoryBloc orderHistoryBloc;
 
-  var token;
-  var userId;
 
   @override
   void initState() {
     super.initState();
     orderService = Provider.of<OrderService>(context, listen: false);
-    final loginService = Provider.of<LoginService>(context, listen: false);
-    token = loginService.getCurrentUser!.token!;
-    userId = loginService.getCurrentUser!.userId!;
     orderHistoryBloc = OrderHistoryBloc(orderService);
-    orderHistoryBloc.init(token, userId);
+    orderHistoryBloc.init(token, userCode);
   }
 
 
@@ -84,7 +79,7 @@ class _OrderHistoryPageState extends State<OrderHistoryPage> {
           child: Container(
             decoration:BoxDecoration(
               borderRadius: BorderRadius.circular(5.dw),
-              color: Colors.blue
+              color: AppColors.blue
             ),
             child: Card(
               margin: EdgeInsets.all(1.dw),
@@ -179,7 +174,7 @@ class _OrderHistoryPageState extends State<OrderHistoryPage> {
         child: ElevatedButton(
           onPressed: () {
             Navigator.push(context, CupertinoPageRoute(
-                builder: (context) =>  OrderDetailsPage(orderId: model[index].orderNo,))).whenComplete(() => orderHistoryBloc.init(token, userId),
+                builder: (context) =>  OrderDetailsPage(orderId: model[index].orderNo,))).whenComplete(() => orderHistoryBloc.init(token, userCode),
             );
           },
           style: ElevatedButton.styleFrom(

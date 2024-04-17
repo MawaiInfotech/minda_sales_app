@@ -18,6 +18,7 @@ import 'package:provider/provider.dart';
 
 import '../bloc/feedback_user_list.dart';
 import '../model/employee_list_model.dart';
+import '../prefbox.dart';
 import '../state/employee_list_state.dart';
 import '../themes/app_colors.dart';
 import '../utils/screen_size_config.dart';
@@ -49,28 +50,21 @@ class _FeedbackPageState extends State<FeedbackPage> {
 
 
   late FeedbackService feedbackService;
-  late LoginService loginService;
   late LocationService locationService;
   late FeedbackUserTypeBloc feedbackUserTypeBloc;
   late FeedbackUserListBloc feedbackUserListBloc;
   
   late SubmitFeedbackBloc submitFeedbackBloc;
 
-  var userType;
-  var userId;
 
   @override
   void initState() {
     super.initState();
-    feedbackService = Provider.of<FeedbackService>(context, listen: false);
-    loginService = Provider.of<LoginService>(context, listen: false);
-    userId = loginService.getCurrentUser?.userId;
-    userType = loginService.getCurrentUser?.userType;
-    locationService = Provider.of<LocationService>(context, listen: false);
+    feedbackService = Provider.of<FeedbackService>(context, listen: false);locationService = Provider.of<LocationService>(context, listen: false);
     feedbackUserTypeBloc = FeedbackUserTypeBloc(feedbackService);
     feedbackUserTypeBloc.init();
-    feedbackUserListBloc = FeedbackUserListBloc(feedbackService, loginService);
-    submitFeedbackBloc = SubmitFeedbackBloc(feedbackService, loginService);
+    feedbackUserListBloc = FeedbackUserListBloc(feedbackService,);
+    submitFeedbackBloc = SubmitFeedbackBloc(feedbackService);
   }
 
   void clear(){
@@ -564,7 +558,7 @@ class _FeedbackPageState extends State<FeedbackPage> {
       padding: EdgeInsets.all(1.dw),
       decoration:BoxDecoration(
           borderRadius: BorderRadius.circular(10.dw),
-         color: Colors.blue),
+         color: AppColors.blue),
       child: Container(
         decoration: BoxDecoration(
             color: AppColors.white,
@@ -729,7 +723,7 @@ class _FeedbackPageState extends State<FeedbackPage> {
                     else {
                       await submitFeedbackBloc.init(
                           userType == "E" ? custCode.value : "",
-                          userType == "E" ? (custCode.value == "OT" ? nameController.text : subCustCode.value) : userId,
+                          userType == "E" ? (custCode.value == "OT" ? nameController.text : subCustCode.value) : userType,
                           feedbackController.text,
                           pickedImage?.path,
                           pickedImage1?.path,

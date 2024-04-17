@@ -33,8 +33,6 @@ class _PopupDetailsPageState extends State<PopupDetailsPage> with TickerProvider
 
   late TabController _tabController;
 
-  late LoginService loginService;
-
   late HomePageService homePageService;
 
   late WishlistService wishlistService;
@@ -50,10 +48,9 @@ class _PopupDetailsPageState extends State<PopupDetailsPage> with TickerProvider
     super.initState();
     _tabController = TabController(length: 2, vsync: this);
      homePageService = Provider.of<HomePageService>(context, listen: false);
-     loginService = Provider.of<LoginService>(context, listen: false);
      wishlistService = Provider.of<WishlistService>(context, listen: false);
      addWislistBloc = AddWislistBloc(wishlistService);
-     popUpDetailBloc = PopUpDetailBloc(homePageService, loginService);
+     popUpDetailBloc = PopUpDetailBloc(homePageService);
      popUpDetailBloc.init(widget.partNo);
   }
   @override
@@ -94,7 +91,7 @@ class _PopupDetailsPageState extends State<PopupDetailsPage> with TickerProvider
           child:  Row(
             children: [
               const Expanded(flex:1,child: Text("Part number")),
-              Expanded(flex:2,child: Text(model.partNo,style: const TextStyle(color: Colors.red),)),
+              Expanded(flex:2,child: Text(model.partNo,style:  TextStyle(color: AppColors.red),)),
             ],
           ),
         ),
@@ -103,7 +100,7 @@ class _PopupDetailsPageState extends State<PopupDetailsPage> with TickerProvider
           child:  Row(
             children: [
               const Expanded(flex:1,child: Text("Billing Price")),
-              Expanded(flex:2,child: Text("INR ${model.mainPrice} + GST(per piece)",style: const TextStyle(color: Colors.red),)),
+              Expanded(flex:2,child: Text("INR ${model.mainPrice} + GST(per piece)",style:  TextStyle(color: AppColors.red),)),
             ],
           ),
         ),

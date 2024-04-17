@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:minda_sales/bloc/route_details_bloc.dart';
 import 'package:minda_sales/pages/edit_route_page.dart';
+import 'package:minda_sales/prefbox.dart';
 import 'package:minda_sales/services/profile_service.dart';
 import 'package:minda_sales/utils/screen_size_config.dart';
 import 'package:minda_sales/widgets/app_top_bar.dart';
 import 'package:provider/provider.dart';
 import '../model/route_details_model.dart';
-import '../services/login_service.dart';
 import '../state/route_details_state.dart';
 import '../themes/app_colors.dart';
 
@@ -22,20 +22,15 @@ class _RouteDetailsPageState extends State<RouteDetailsPage> {
 
   late ProfileService profileService;
 
-  late LoginService loginService;
-
   late RouteDetailsBloc routeDetailsBloc;
 
-  var userId;
 
   @override
   void initState() {
     super.initState();
     profileService = Provider.of<ProfileService>(context, listen: false);
-    loginService = Provider.of<LoginService>(context, listen: false);
-    userId =  loginService.getCurrentUser?.userId;
-    routeDetailsBloc = RouteDetailsBloc(profileService, loginService);
-    routeDetailsBloc.init(userId);
+    routeDetailsBloc = RouteDetailsBloc(profileService);
+    routeDetailsBloc.init(userCode);
   }
 
   @override
@@ -131,7 +126,7 @@ class _RouteDetailsPageState extends State<RouteDetailsPage> {
                   context,
                   MaterialPageRoute(
                       builder: (context) => EditRoutePage(model[index].id.toString(),model[index].fromDate,model[index].toDate,model[index].route))) as bool;
-             if(shouldInit != null && shouldInit) routeDetailsBloc.init(userId);
+             if(shouldInit) routeDetailsBloc.init(userCode);
              }, child: Row(
               children: [
                 Icon(Icons.edit,size: 20.dw,),

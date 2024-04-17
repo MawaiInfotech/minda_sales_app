@@ -179,7 +179,7 @@ class _EditOrderPageState extends State<EditOrderPage> {
       text,
       style: TextStyle(
           fontSize: 11.dw,
-          color: Colors.grey.shade700,
+          color: AppColors.grey.shade700,
           fontWeight: FontWeight.w500),
     );
   }
@@ -205,7 +205,7 @@ class _EditOrderPageState extends State<EditOrderPage> {
     final state= updateOrderItemBloc.state;
     state.maybeWhen(
         success: (model, message){
-          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message!, style: const TextStyle(color: Colors.white),)));
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message!, style: const TextStyle(color: AppColors.white),)));
           orderDetailsBloc.init(widget.token, widget.orderId);
           _controllers[index].clear();
         },
@@ -223,18 +223,18 @@ class _EditOrderPageState extends State<EditOrderPage> {
       child: ElevatedButton(
           onPressed: () {
             if(_controllers[index].text.isEmpty){
-              ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Please Enter Quantity !", style: TextStyle(color: Colors.white),)));
+              ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Please Enter Quantity !", style: TextStyle(color: AppColors.white),)));
             }
             else if((int.parse(_controllers[index].text) % int.parse(model[index].moq)) == 0){
               updateItem(model, index);
             }
             else{
-              ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Quantity should be multiple of moq ", style: TextStyle(color: Colors.white),)));
+              ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Quantity should be multiple of moq ", style: TextStyle(color: AppColors.white),)));
             }
           },
           style: ElevatedButton.styleFrom(
             elevation: 2,
-              backgroundColor: Colors.red,
+              backgroundColor: AppColors.red,
           ),
           child:  Center(child: Text(" UPDATE",style: TextStyle(color: AppColors.white,fontSize: 15.dw,fontWeight: FontWeight.w500),))),
     );
@@ -245,7 +245,7 @@ class _EditOrderPageState extends State<EditOrderPage> {
     final state= updateOrderItemBloc.state;
     state.maybeWhen(
         success: (model, message){
-          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message!, style: const TextStyle(color: Colors.white),)));
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message!, style: const TextStyle(color: AppColors.white),)));
           orderDetailsBloc.init(widget.token, widget.orderId);
           _controllers[index].clear();
         },

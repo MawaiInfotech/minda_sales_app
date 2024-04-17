@@ -12,7 +12,6 @@ import 'package:minda_sales/pages/popup_details_page.dart';
 import 'package:minda_sales/pages/product_page.dart';
 import 'package:minda_sales/pages/video_play_page.dart';
 import 'package:minda_sales/services/homepage_service.dart';
-import 'package:minda_sales/services/login_service.dart';
 import 'package:minda_sales/state/homepage_state.dart';
 import 'package:minda_sales/state/outstanding_state.dart';
 import 'package:minda_sales/utils/screen_size_config.dart';
@@ -34,8 +33,6 @@ class _HomePageState extends State<HomePage> {
   int currentIndex = 0;
 
   late HomePageBloc homePageBloc;
-
-  late LoginService loginService;
   late HomePageService homePageService;
 
   late OutstandingBloc outstandingBloc;
@@ -46,10 +43,9 @@ class _HomePageState extends State<HomePage> {
   void initState() {
     super.initState();
     homePageService = Provider.of<HomePageService>(context, listen: false);
-    loginService = Provider.of<LoginService>(context, listen: false);
     homePageBloc = HomePageBloc(homePageService);
     homePageBloc.init();
-    outstandingBloc = OutstandingBloc(homePageService, loginService);
+    outstandingBloc = OutstandingBloc(homePageService,);
     outstandingBloc.init();
   }
 
@@ -61,6 +57,7 @@ class _HomePageState extends State<HomePage> {
         body: _buildBody()
     );
   }
+
   _buildBody(){
     return BlocConsumer<HomePageBloc, HomepageState>(
       bloc: homePageBloc,
@@ -154,7 +151,7 @@ class _HomePageState extends State<HomePage> {
               margin: EdgeInsets.all(10.dw),
               decoration:BoxDecoration(
                   borderRadius: BorderRadius.circular(10.dw),
-                  color: Colors.red
+                  color: AppColors.red
                   ),
               child: Card(
                 margin: EdgeInsets.all(1.5.dw),
@@ -195,8 +192,8 @@ class _HomePageState extends State<HomePage> {
             return InkWell(
               onTap: (){
                 if(homeDataModel[index].file_id == "MAS0000000015"){
-                          Navigator.pushNamed(context, AppRoutes.cataloguePage);
-                        }
+                  Navigator.pushNamed(context, AppRoutes.cataloguePage);
+                }
                 if(homeDataModel[index].file_id == "MAS0000000016"){
                   Navigator.pushNamed(context, AppRoutes.newsletterPage);
                 }
@@ -419,7 +416,7 @@ class _HomePageState extends State<HomePage> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Expanded(flex: 4, child: Text(text,style: TextStyle(fontSize: 13.dw,fontWeight:FontWeight.w500),),),
-          Expanded(flex: 3, child: Text(":  $value",style: TextStyle(fontSize: 13.dw),)),
+          Expanded(flex: 3, child: Text(":  $value",style: TextStyle(fontSize: 13.dw),),),
         ],
       ),
     );

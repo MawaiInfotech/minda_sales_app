@@ -205,7 +205,7 @@ class _ContactUsPageState extends State<ContactUsPage> {
                 color: AppColors.white,
                   boxShadow: [
                     BoxShadow(
-                    color: Colors.grey,
+                    color: AppColors.grey,
                     blurRadius: 5.0.dw,
                   ),
                   ],

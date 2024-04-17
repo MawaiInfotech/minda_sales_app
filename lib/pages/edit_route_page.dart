@@ -27,7 +27,6 @@ class _EditRoutePageState extends State<EditRoutePage> {
   TextEditingController endDateInput = TextEditingController();
   TextEditingController marketController = TextEditingController();
 
-  late LoginService loginService;
   late ProfileService profileService;
 
   late EditRouteBloc editRouteBloc;
@@ -36,8 +35,7 @@ class _EditRoutePageState extends State<EditRoutePage> {
   void initState() {
     super.initState();
     profileService = Provider.of<ProfileService>(context, listen: false);
-    loginService =  Provider.of<LoginService>(context, listen: false);
-    editRouteBloc = EditRouteBloc(profileService, loginService);
+    editRouteBloc = EditRouteBloc(profileService);
     startDateInput.text = widget.startDate;
     endDateInput.text = widget.endDate;
     marketController.text = widget.route;
@@ -222,7 +220,7 @@ class _EditRoutePageState extends State<EditRoutePage> {
     final state= editRouteBloc.state;
     state.maybeWhen(
         success: (model, message){
-          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message!, style: const TextStyle(color: Colors.white),)));
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message!, style: const TextStyle(color: AppColors.white),)));
           Navigator.pop(context,true);
         },
         failed: (model, message){

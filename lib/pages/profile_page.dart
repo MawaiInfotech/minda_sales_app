@@ -5,12 +5,12 @@ import 'package:image_picker/image_picker.dart';
 import 'package:minda_sales/bloc/profile_bloc.dart';
 import 'package:minda_sales/bloc/upload_image_bloc.dart';
 import 'package:minda_sales/model/profile_model.dart';
-import 'package:minda_sales/services/login_service.dart';
 import 'package:minda_sales/services/profile_service.dart';
 import 'package:minda_sales/state/profile_state.dart';
 import 'package:minda_sales/utils/screen_size_config.dart';
 import 'package:provider/provider.dart';
 
+import '../prefbox.dart';
 import '../routes/app_routes.dart';
 import '../themes/app_colors.dart';
 
@@ -28,22 +28,18 @@ class _ProfilePageState extends State<ProfilePage> {
 
   XFile? pickedImage;
 
-  late LoginService loginService;
   late ProfileService profileService;
   late ProfileBloc profileBloc;
   late UploadImageBloc uploadImageBloc;
 
-  var userType;
 
   @override
   void initState() {
     super.initState();
-    loginService = Provider.of<LoginService>(context, listen: false);
     profileService = Provider.of<ProfileService>(context, listen: false);
-    userType = loginService.getCurrentUser?.userType;
-   profileBloc = ProfileBloc(profileService, loginService);
+   profileBloc = ProfileBloc(profileService);
    profileBloc.init();
-   uploadImageBloc = UploadImageBloc(profileService, loginService);
+   uploadImageBloc = UploadImageBloc(profileService,);
   }
 
   Future getImageFromGallery() async {
@@ -107,7 +103,7 @@ class _ProfilePageState extends State<ProfilePage> {
             onTap: (){
               Navigator.pushNamed(context, AppRoutes.newEnrollmentPage);
             },
-              child: const Icon(Icons.person_add,color: Colors.white,)
+              child: const Icon(Icons.person_add,color: AppColors.white,)
           ) : const SizedBox(),
           SizedBox(width: 10.dw,)
         ],
@@ -283,7 +279,7 @@ class _ProfilePageState extends State<ProfilePage> {
     final state= uploadImageBloc.state;
     state.maybeWhen(
         success: (model, message){
-          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message!, style: const TextStyle(color: Colors.white),)));
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message!, style: const TextStyle(color: AppColors.white),)));
           profileBloc.init();
         },
         failed: (model, message){

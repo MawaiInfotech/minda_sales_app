@@ -19,6 +19,7 @@ import 'package:permission_handler/permission_handler.dart';
 import 'package:provider/provider.dart';
 import '../model/checkinout_list_model.dart';
 import '../model/employee_list_model.dart';
+import '../prefbox.dart';
 import '../state/employee_list_state.dart';
 import '../themes/app_colors.dart';
 import '../utils/screen_size_config.dart';
@@ -44,7 +45,6 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
 
   late LocationService locationService;
 
-  late LoginService loginService;
 
   late FindLocationBloc findLocationBloc;
 
@@ -54,9 +54,6 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
 
   late RemarkTypeBloc remarkTypeBloc;
 
-  var token;
-  var userId;
-
   bool isNewSite = false;
 
 
@@ -64,14 +61,12 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
   void initState() {
     super.initState();
     locationService = Provider.of<LocationService>(context, listen: false);
-    loginService = Provider.of<LoginService>(context, listen: false);
-    token = loginService.getCurrentUser!.token!;
-    userId = loginService.getCurrentUser!.userId!;
-    findLocationBloc = FindLocationBloc(locationService,loginService);
-    locationEmployeeListBloc = LocationEmployeeListBloc(locationService, loginService);
+
+    findLocationBloc = FindLocationBloc(locationService);
+    locationEmployeeListBloc = LocationEmployeeListBloc(locationService);
     locationEmployeeListBloc.init();
     checkInOutBloc = CheckInOutBloc(locationService);
-    checkInOutBloc.init(token, userId);
+    checkInOutBloc.init(token, userCode);
     remarkTypeBloc = RemarkTypeBloc(locationService);
     remarkTypeBloc.init();
     Geolocator.requestPermission();
@@ -518,7 +513,7 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
           state.maybeWhen(
               success: (_, message) {
                 ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message ?? "Something")));
-                checkInOutBloc.init(token, userId);
+                checkInOutBloc.init(token, userCode);
                 user.value = "Select User";
                 custCode.value = "";
                 remarkController.clear();
@@ -561,7 +556,7 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
           state.maybeWhen(
               success: (_, message) {
                 ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message ?? "Something")));
-                checkInOutBloc.init(token, userId);
+                checkInOutBloc.init(token, userCode);
                 user.value = "Select User";
                 custCode.value = "";
                 remarkController.clear();
@@ -581,7 +576,7 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
             return Center(
               child: ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.orange
+                      backgroundColor: AppColors.orange
                   ),
                   onPressed: () async{
                     XFile? imagePicture = await launchCustomImagePicker(context);

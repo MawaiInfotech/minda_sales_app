@@ -67,7 +67,7 @@ class _PrivacyPolicyPageState extends State<PrivacyPolicyPage> {
 
   _buildContainer(){
     return Container(
-      color: Colors.grey.shade200,
+      color: AppColors.grey.shade200,
       margin: EdgeInsets.symmetric(vertical: 10.dw,horizontal: 10),
       padding: EdgeInsets.symmetric(vertical: 10.dw,horizontal: 10.dw),
       child: Column(
@@ -123,7 +123,7 @@ class _PrivacyPolicyPageState extends State<PrivacyPolicyPage> {
 
   _buildContainer1(){
     return Container(
-      color: Colors.grey.shade200,
+      color: AppColors.grey.shade200,
       margin: EdgeInsets.symmetric(vertical: 10.dw,horizontal: 10),
       padding: EdgeInsets.symmetric(vertical: 10.dw,horizontal: 10.dw),
       child: Column(
@@ -157,7 +157,7 @@ class _PrivacyPolicyPageState extends State<PrivacyPolicyPage> {
 
   _buildContainer2(){
     return Container(
-      color: Colors.grey.shade200,
+      color: AppColors.grey.shade200,
       margin: EdgeInsets.symmetric(vertical: 10.dw,horizontal: 10),
       padding: EdgeInsets.symmetric(vertical: 10.dw,horizontal: 10.dw),
       child: Column(

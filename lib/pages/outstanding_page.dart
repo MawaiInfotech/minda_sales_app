@@ -211,7 +211,7 @@ class _OutstandingPageState extends State<OutstandingPage> {
       text,
       style: TextStyle(
           fontSize: 14.dw,
-          color: Colors.grey.shade700,
+          color: AppColors.grey.shade700,
           fontWeight: FontWeight.w500),
     );
   }

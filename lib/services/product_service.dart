@@ -133,7 +133,6 @@ class ProductService {
     try{
       final responseBody = json.decode(response.body);
       if(responseBody["status"] == true){
-
         return responseBody["message"];
       }else{
         throw ApiError.fromResponse(responseBody["message"]);

@@ -24,6 +24,12 @@ mixin _$WishlistViewModel {
   int get id => throw _privateConstructorUsedError;
   @JsonKey(name: "part")
   String get part => throw _privateConstructorUsedError;
+  @JsonKey(name: "schemflag")
+  String get schemflag => throw _privateConstructorUsedError;
+  @JsonKey(name: "schemeid")
+  String get schemeid => throw _privateConstructorUsedError;
+  @JsonKey(name: "schemremark")
+  String get schemremark => throw _privateConstructorUsedError;
   @JsonKey(name: "part_no")
   String get partNo => throw _privateConstructorUsedError;
   @JsonKey(name: "description")
@@ -62,6 +68,9 @@ abstract class $WishlistViewModelCopyWith<$Res> {
   $Res call(
       {@JsonKey(name: "id") int id,
       @JsonKey(name: "part") String part,
+      @JsonKey(name: "schemflag") String schemflag,
+      @JsonKey(name: "schemeid") String schemeid,
+      @JsonKey(name: "schemremark") String schemremark,
       @JsonKey(name: "part_no") String partNo,
       @JsonKey(name: "description") String description,
       @JsonKey(name: "hsn") String hsn,
@@ -90,6 +99,9 @@ class _$WishlistViewModelCopyWithImpl<$Res, $Val extends WishlistViewModel>
   $Res call({
     Object? id = null,
     Object? part = null,
+    Object? schemflag = null,
+    Object? schemeid = null,
+    Object? schemremark = null,
     Object? partNo = null,
     Object? description = null,
     Object? hsn = null,
@@ -110,6 +122,18 @@ class _$WishlistViewModelCopyWithImpl<$Res, $Val extends WishlistViewModel>
       part: null == part
           ? _value.part
           : part // ignore: cast_nullable_to_non_nullable
+              as String,
+      schemflag: null == schemflag
+          ? _value.schemflag
+          : schemflag // ignore: cast_nullable_to_non_nullable
+              as String,
+      schemeid: null == schemeid
+          ? _value.schemeid
+          : schemeid // ignore: cast_nullable_to_non_nullable
+              as String,
+      schemremark: null == schemremark
+          ? _value.schemremark
+          : schemremark // ignore: cast_nullable_to_non_nullable
               as String,
       partNo: null == partNo
           ? _value.partNo
@@ -170,6 +194,9 @@ abstract class _$$WishlistViewModelImplCopyWith<$Res>
   $Res call(
       {@JsonKey(name: "id") int id,
       @JsonKey(name: "part") String part,
+      @JsonKey(name: "schemflag") String schemflag,
+      @JsonKey(name: "schemeid") String schemeid,
+      @JsonKey(name: "schemremark") String schemremark,
       @JsonKey(name: "part_no") String partNo,
       @JsonKey(name: "description") String description,
       @JsonKey(name: "hsn") String hsn,
@@ -196,6 +223,9 @@ class __$$WishlistViewModelImplCopyWithImpl<$Res>
   $Res call({
     Object? id = null,
     Object? part = null,
+    Object? schemflag = null,
+    Object? schemeid = null,
+    Object? schemremark = null,
     Object? partNo = null,
     Object? description = null,
     Object? hsn = null,
@@ -216,6 +246,18 @@ class __$$WishlistViewModelImplCopyWithImpl<$Res>
       part: null == part
           ? _value.part
           : part // ignore: cast_nullable_to_non_nullable
+              as String,
+      schemflag: null == schemflag
+          ? _value.schemflag
+          : schemflag // ignore: cast_nullable_to_non_nullable
+              as String,
+      schemeid: null == schemeid
+          ? _value.schemeid
+          : schemeid // ignore: cast_nullable_to_non_nullable
+              as String,
+      schemremark: null == schemremark
+          ? _value.schemremark
+          : schemremark // ignore: cast_nullable_to_non_nullable
               as String,
       partNo: null == partNo
           ? _value.partNo
@@ -271,6 +313,9 @@ class _$WishlistViewModelImpl implements _WishlistViewModel {
   const _$WishlistViewModelImpl(
       {@JsonKey(name: "id") this.id = 0,
       @JsonKey(name: "part") this.part = "",
+      @JsonKey(name: "schemflag") this.schemflag = "",
+      @JsonKey(name: "schemeid") this.schemeid = "",
+      @JsonKey(name: "schemremark") this.schemremark = "",
       @JsonKey(name: "part_no") this.partNo = "",
       @JsonKey(name: "description") this.description = "",
       @JsonKey(name: "hsn") this.hsn = "",
@@ -292,6 +337,15 @@ class _$WishlistViewModelImpl implements _WishlistViewModel {
   @override
   @JsonKey(name: "part")
   final String part;
+  @override
+  @JsonKey(name: "schemflag")
+  final String schemflag;
+  @override
+  @JsonKey(name: "schemeid")
+  final String schemeid;
+  @override
+  @JsonKey(name: "schemremark")
+  final String schemremark;
   @override
   @JsonKey(name: "part_no")
   final String partNo;
@@ -328,7 +382,7 @@ class _$WishlistViewModelImpl implements _WishlistViewModel {
 
   @override
   String toString() {
-    return 'WishlistViewModel(id: $id, part: $part, partNo: $partNo, description: $description, hsn: $hsn, category: $category, subCategory: $subCategory, segment: $segment, oem: $oem, model: $model, moq: $moq, image: $image, mainPrice: $mainPrice)';
+    return 'WishlistViewModel(id: $id, part: $part, schemflag: $schemflag, schemeid: $schemeid, schemremark: $schemremark, partNo: $partNo, description: $description, hsn: $hsn, category: $category, subCategory: $subCategory, segment: $segment, oem: $oem, model: $model, moq: $moq, image: $image, mainPrice: $mainPrice)';
   }
 
   @override
@@ -338,6 +392,12 @@ class _$WishlistViewModelImpl implements _WishlistViewModel {
             other is _$WishlistViewModelImpl &&
             (identical(other.id, id) || other.id == id) &&
             (identical(other.part, part) || other.part == part) &&
+            (identical(other.schemflag, schemflag) ||
+                other.schemflag == schemflag) &&
+            (identical(other.schemeid, schemeid) ||
+                other.schemeid == schemeid) &&
+            (identical(other.schemremark, schemremark) ||
+                other.schemremark == schemremark) &&
             (identical(other.partNo, partNo) || other.partNo == partNo) &&
             (identical(other.description, description) ||
                 other.description == description) &&
@@ -357,8 +417,24 @@ class _$WishlistViewModelImpl implements _WishlistViewModel {
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode => Object.hash(runtimeType, id, part, partNo, description,
-      hsn, category, subCategory, segment, oem, model, moq, image, mainPrice);
+  int get hashCode => Object.hash(
+      runtimeType,
+      id,
+      part,
+      schemflag,
+      schemeid,
+      schemremark,
+      partNo,
+      description,
+      hsn,
+      category,
+      subCategory,
+      segment,
+      oem,
+      model,
+      moq,
+      image,
+      mainPrice);
 
   @JsonKey(ignore: true)
   @override
@@ -379,6 +455,9 @@ abstract class _WishlistViewModel implements WishlistViewModel {
   const factory _WishlistViewModel(
           {@JsonKey(name: "id") final int id,
           @JsonKey(name: "part") final String part,
+          @JsonKey(name: "schemflag") final String schemflag,
+          @JsonKey(name: "schemeid") final String schemeid,
+          @JsonKey(name: "schemremark") final String schemremark,
           @JsonKey(name: "part_no") final String partNo,
           @JsonKey(name: "description") final String description,
           @JsonKey(name: "hsn") final String hsn,
@@ -401,6 +480,15 @@ abstract class _WishlistViewModel implements WishlistViewModel {
   @override
   @JsonKey(name: "part")
   String get part;
+  @override
+  @JsonKey(name: "schemflag")
+  String get schemflag;
+  @override
+  @JsonKey(name: "schemeid")
+  String get schemeid;
+  @override
+  @JsonKey(name: "schemremark")
+  String get schemremark;
   @override
   @JsonKey(name: "part_no")
   String get partNo;

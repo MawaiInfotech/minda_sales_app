@@ -234,6 +234,14 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
                       _buildText(model[index].quantity)
                     ],
                   ),
+                  model[index].schm_type == "Y" ?  Column(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      _buildHeadingText("Discount"),
+                      _buildText(model[index].discount)
+                    ],
+                  ): const SizedBox(),
                   Column(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     crossAxisAlignment: CrossAxisAlignment.center,

@@ -11,6 +11,9 @@ _$WishlistViewModelImpl _$$WishlistViewModelImplFromJson(
     _$WishlistViewModelImpl(
       id: json['id'] as int? ?? 0,
       part: json['part'] as String? ?? "",
+      schemflag: json['schemflag'] as String? ?? "",
+      schemeid: json['schemeid'] as String? ?? "",
+      schemremark: json['schemremark'] as String? ?? "",
       partNo: json['part_no'] as String? ?? "",
       description: json['description'] as String? ?? "",
       hsn: json['hsn'] as String? ?? "",
@@ -29,6 +32,9 @@ Map<String, dynamic> _$$WishlistViewModelImplToJson(
     <String, dynamic>{
       'id': instance.id,
       'part': instance.part,
+      'schemflag': instance.schemflag,
+      'schemeid': instance.schemeid,
+      'schemremark': instance.schemremark,
       'part_no': instance.partNo,
       'description': instance.description,
       'hsn': instance.hsn,

@@ -28,6 +28,8 @@ class _WishlistPageState extends State<WishlistPage> {
 
   final List<TextEditingController> _controllers = [];
 
+  List<bool> checkedValue = [];
+
   late ProductService productService;
   late WlEmployeeListBloc wlEmployeeListBloc;
 
@@ -90,6 +92,7 @@ class _WishlistPageState extends State<WishlistPage> {
             shrinkWrap: true,
             itemBuilder: (BuildContext context, int index) {
               _controllers.add(TextEditingController());
+              checkedValue.add(false);
               return _buildCard(model, index);
             },
           ),
@@ -343,9 +346,8 @@ class _WishlistPageState extends State<WishlistPage> {
                 height: 10.dw,
               ),
               _buildItemQuantityRow(index),
-              SizedBox(
-                height: 10.dh,
-              ),
+              model[index].schemflag == "Y" ? _buildSchemes(model, index) : SizedBox(height: 10.dh,),
+
             ],
           ),
         ));
@@ -439,7 +441,9 @@ class _WishlistPageState extends State<WishlistPage> {
       "rate": model[index].mainPrice,
       "moq": model[index].moq,
       "type" : "W",
-      "wish_id" : model[index].id
+      "wish_id" : model[index].id,
+      "schemflag" : checkedValue[index].toString(),
+      "schemeid" : checkedValue[index] ? model[index].schemeid : ""
     };
     await addToCartBloc.init(data);
     _controllers[index].clear();
@@ -535,6 +539,69 @@ class _WishlistPageState extends State<WishlistPage> {
         ),
         _buildQtyTextField(index)
       ],
+    );
+  }
+
+  _buildSchemes(List<WishlistViewModel> model, int index){
+    return Column(
+      children: [
+        TextButton(
+            onPressed: (){
+              _buildSchemeDialog(model, index);
+            },
+            style: TextButton.styleFrom(
+                padding: EdgeInsets.zero,
+                minimumSize: Size(50.dh, 35.dw),
+                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                alignment: Alignment.centerLeft),
+            child: Text("See our scheme in this product >>",style: TextStyle(color: AppColors.green,fontSize: 13.dw),)),
+
+      ],
+    );
+  }
+
+  _buildSchemeDialog(List<WishlistViewModel> model, int index){
+    return showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return StatefulBuilder(
+          builder: (BuildContext context, void Function(void Function()) setState) {
+            return AlertDialog(
+              title: const Text("Scheme",style: TextStyle(color: AppColors.blue),),
+              titlePadding: EdgeInsets.symmetric(vertical: 10.dw,horizontal: 20.dw),
+              actionsPadding: EdgeInsets.symmetric(vertical: 10.dw,horizontal: 10.dw),
+              contentPadding: EdgeInsets.symmetric(vertical: 0.dw,horizontal: 20.dw),
+              content: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(model[index].schemremark,style: TextStyle(fontSize: 14.dw),),
+                  Row(
+                    children: [
+                      const Text("Apply Scheme"),
+                      Checkbox(
+                        value: checkedValue[index],
+                        onChanged: (bool? value) {
+                          setState(() {
+                            checkedValue[index] = value!;
+                          });
+                        },
+                      )
+                    ],
+                  )
+                ],
+              ),
+              actions: [
+                TextButton(
+                  child: const Text("OK"),
+                  onPressed: () {
+                    Navigator.of(context).pop();
+                  },
+                ),
+              ],
+            );
+          },
+        );
+      },
     );
   }
 

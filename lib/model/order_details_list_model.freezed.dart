@@ -35,6 +35,10 @@ mixin _$OrderDetailsListModel {
   String get lineId => throw _privateConstructorUsedError;
   @JsonKey(name: "moq")
   String get moq => throw _privateConstructorUsedError;
+  @JsonKey(name: "discount")
+  String get discount => throw _privateConstructorUsedError;
+  @JsonKey(name: "schm_type")
+  String get schm_type => throw _privateConstructorUsedError;
   @JsonKey(name: "imagepath")
   String get imagePath => throw _privateConstructorUsedError;
 
@@ -58,6 +62,8 @@ abstract class $OrderDetailsListModelCopyWith<$Res> {
       @JsonKey(name: "ammount") String amount,
       @JsonKey(name: "line_id") String lineId,
       @JsonKey(name: "moq") String moq,
+      @JsonKey(name: "discount") String discount,
+      @JsonKey(name: "schm_type") String schm_type,
       @JsonKey(name: "imagepath") String imagePath});
 }
 
@@ -82,6 +88,8 @@ class _$OrderDetailsListModelCopyWithImpl<$Res,
     Object? amount = null,
     Object? lineId = null,
     Object? moq = null,
+    Object? discount = null,
+    Object? schm_type = null,
     Object? imagePath = null,
   }) {
     return _then(_value.copyWith(
@@ -113,6 +121,14 @@ class _$OrderDetailsListModelCopyWithImpl<$Res,
           ? _value.moq
           : moq // ignore: cast_nullable_to_non_nullable
               as String,
+      discount: null == discount
+          ? _value.discount
+          : discount // ignore: cast_nullable_to_non_nullable
+              as String,
+      schm_type: null == schm_type
+          ? _value.schm_type
+          : schm_type // ignore: cast_nullable_to_non_nullable
+              as String,
       imagePath: null == imagePath
           ? _value.imagePath
           : imagePath // ignore: cast_nullable_to_non_nullable
@@ -138,6 +154,8 @@ abstract class _$$OrderDetailsListModelImplCopyWith<$Res>
       @JsonKey(name: "ammount") String amount,
       @JsonKey(name: "line_id") String lineId,
       @JsonKey(name: "moq") String moq,
+      @JsonKey(name: "discount") String discount,
+      @JsonKey(name: "schm_type") String schm_type,
       @JsonKey(name: "imagepath") String imagePath});
 }
 
@@ -160,6 +178,8 @@ class __$$OrderDetailsListModelImplCopyWithImpl<$Res>
     Object? amount = null,
     Object? lineId = null,
     Object? moq = null,
+    Object? discount = null,
+    Object? schm_type = null,
     Object? imagePath = null,
   }) {
     return _then(_$OrderDetailsListModelImpl(
@@ -191,6 +211,14 @@ class __$$OrderDetailsListModelImplCopyWithImpl<$Res>
           ? _value.moq
           : moq // ignore: cast_nullable_to_non_nullable
               as String,
+      discount: null == discount
+          ? _value.discount
+          : discount // ignore: cast_nullable_to_non_nullable
+              as String,
+      schm_type: null == schm_type
+          ? _value.schm_type
+          : schm_type // ignore: cast_nullable_to_non_nullable
+              as String,
       imagePath: null == imagePath
           ? _value.imagePath
           : imagePath // ignore: cast_nullable_to_non_nullable
@@ -210,6 +238,8 @@ class _$OrderDetailsListModelImpl implements _OrderDetailsListModel {
       @JsonKey(name: "ammount") this.amount = "",
       @JsonKey(name: "line_id") this.lineId = "",
       @JsonKey(name: "moq") this.moq = "",
+      @JsonKey(name: "discount") this.discount = "",
+      @JsonKey(name: "schm_type") this.schm_type = "",
       @JsonKey(name: "imagepath") this.imagePath = ""});
 
   factory _$OrderDetailsListModelImpl.fromJson(Map<String, dynamic> json) =>
@@ -237,12 +267,18 @@ class _$OrderDetailsListModelImpl implements _OrderDetailsListModel {
   @JsonKey(name: "moq")
   final String moq;
   @override
+  @JsonKey(name: "discount")
+  final String discount;
+  @override
+  @JsonKey(name: "schm_type")
+  final String schm_type;
+  @override
   @JsonKey(name: "imagepath")
   final String imagePath;
 
   @override
   String toString() {
-    return 'OrderDetailsListModel(productCode: $productCode, description: $description, quantity: $quantity, rate: $rate, amount: $amount, lineId: $lineId, moq: $moq, imagePath: $imagePath)';
+    return 'OrderDetailsListModel(productCode: $productCode, description: $description, quantity: $quantity, rate: $rate, amount: $amount, lineId: $lineId, moq: $moq, discount: $discount, schm_type: $schm_type, imagePath: $imagePath)';
   }
 
   @override
@@ -260,6 +296,10 @@ class _$OrderDetailsListModelImpl implements _OrderDetailsListModel {
             (identical(other.amount, amount) || other.amount == amount) &&
             (identical(other.lineId, lineId) || other.lineId == lineId) &&
             (identical(other.moq, moq) || other.moq == moq) &&
+            (identical(other.discount, discount) ||
+                other.discount == discount) &&
+            (identical(other.schm_type, schm_type) ||
+                other.schm_type == schm_type) &&
             (identical(other.imagePath, imagePath) ||
                 other.imagePath == imagePath));
   }
@@ -267,7 +307,7 @@ class _$OrderDetailsListModelImpl implements _OrderDetailsListModel {
   @JsonKey(ignore: true)
   @override
   int get hashCode => Object.hash(runtimeType, productCode, description,
-      quantity, rate, amount, lineId, moq, imagePath);
+      quantity, rate, amount, lineId, moq, discount, schm_type, imagePath);
 
   @JsonKey(ignore: true)
   @override
@@ -293,6 +333,8 @@ abstract class _OrderDetailsListModel implements OrderDetailsListModel {
           @JsonKey(name: "ammount") final String amount,
           @JsonKey(name: "line_id") final String lineId,
           @JsonKey(name: "moq") final String moq,
+          @JsonKey(name: "discount") final String discount,
+          @JsonKey(name: "schm_type") final String schm_type,
           @JsonKey(name: "imagepath") final String imagePath}) =
       _$OrderDetailsListModelImpl;
 
@@ -320,6 +362,12 @@ abstract class _OrderDetailsListModel implements OrderDetailsListModel {
   @override
   @JsonKey(name: "moq")
   String get moq;
+  @override
+  @JsonKey(name: "discount")
+  String get discount;
+  @override
+  @JsonKey(name: "schm_type")
+  String get schm_type;
   @override
   @JsonKey(name: "imagepath")
   String get imagePath;

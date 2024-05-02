@@ -46,6 +46,10 @@ mixin _$CartListModel {
   String get empCode => throw _privateConstructorUsedError;
   @JsonKey(name: "cart_date")
   String get cartDate => throw _privateConstructorUsedError;
+  @JsonKey(name: "dis_amt")
+  String get dis_amt => throw _privateConstructorUsedError;
+  @JsonKey(name: "schmeapply")
+  String get schmeapply => throw _privateConstructorUsedError;
   @JsonKey(name: "image_path")
   String get imagePath => throw _privateConstructorUsedError;
 
@@ -75,6 +79,8 @@ abstract class $CartListModelCopyWith<$Res> {
       @JsonKey(name: "lead_time") String leadTime,
       @JsonKey(name: "emp_cd") String empCode,
       @JsonKey(name: "cart_date") String cartDate,
+      @JsonKey(name: "dis_amt") String dis_amt,
+      @JsonKey(name: "schmeapply") String schmeapply,
       @JsonKey(name: "image_path") String imagePath});
 }
 
@@ -104,6 +110,8 @@ class _$CartListModelCopyWithImpl<$Res, $Val extends CartListModel>
     Object? leadTime = null,
     Object? empCode = null,
     Object? cartDate = null,
+    Object? dis_amt = null,
+    Object? schmeapply = null,
     Object? imagePath = null,
   }) {
     return _then(_value.copyWith(
@@ -159,6 +167,14 @@ class _$CartListModelCopyWithImpl<$Res, $Val extends CartListModel>
           ? _value.cartDate
           : cartDate // ignore: cast_nullable_to_non_nullable
               as String,
+      dis_amt: null == dis_amt
+          ? _value.dis_amt
+          : dis_amt // ignore: cast_nullable_to_non_nullable
+              as String,
+      schmeapply: null == schmeapply
+          ? _value.schmeapply
+          : schmeapply // ignore: cast_nullable_to_non_nullable
+              as String,
       imagePath: null == imagePath
           ? _value.imagePath
           : imagePath // ignore: cast_nullable_to_non_nullable
@@ -189,6 +205,8 @@ abstract class _$$CartListModelImplCopyWith<$Res>
       @JsonKey(name: "lead_time") String leadTime,
       @JsonKey(name: "emp_cd") String empCode,
       @JsonKey(name: "cart_date") String cartDate,
+      @JsonKey(name: "dis_amt") String dis_amt,
+      @JsonKey(name: "schmeapply") String schmeapply,
       @JsonKey(name: "image_path") String imagePath});
 }
 
@@ -216,6 +234,8 @@ class __$$CartListModelImplCopyWithImpl<$Res>
     Object? leadTime = null,
     Object? empCode = null,
     Object? cartDate = null,
+    Object? dis_amt = null,
+    Object? schmeapply = null,
     Object? imagePath = null,
   }) {
     return _then(_$CartListModelImpl(
@@ -271,6 +291,14 @@ class __$$CartListModelImplCopyWithImpl<$Res>
           ? _value.cartDate
           : cartDate // ignore: cast_nullable_to_non_nullable
               as String,
+      dis_amt: null == dis_amt
+          ? _value.dis_amt
+          : dis_amt // ignore: cast_nullable_to_non_nullable
+              as String,
+      schmeapply: null == schmeapply
+          ? _value.schmeapply
+          : schmeapply // ignore: cast_nullable_to_non_nullable
+              as String,
       imagePath: null == imagePath
           ? _value.imagePath
           : imagePath // ignore: cast_nullable_to_non_nullable
@@ -296,6 +324,8 @@ class _$CartListModelImpl implements _CartListModel {
       @JsonKey(name: "lead_time") this.leadTime = "",
       @JsonKey(name: "emp_cd") this.empCode = "",
       @JsonKey(name: "cart_date") this.cartDate = "",
+      @JsonKey(name: "dis_amt") this.dis_amt = "",
+      @JsonKey(name: "schmeapply") this.schmeapply = "",
       @JsonKey(name: "image_path") this.imagePath = ""});
 
   factory _$CartListModelImpl.fromJson(Map<String, dynamic> json) =>
@@ -341,12 +371,18 @@ class _$CartListModelImpl implements _CartListModel {
   @JsonKey(name: "cart_date")
   final String cartDate;
   @override
+  @JsonKey(name: "dis_amt")
+  final String dis_amt;
+  @override
+  @JsonKey(name: "schmeapply")
+  final String schmeapply;
+  @override
   @JsonKey(name: "image_path")
   final String imagePath;
 
   @override
   String toString() {
-    return 'CartListModel(cartNo: $cartNo, productCode: $productCode, description: $description, quantity: $quantity, rate: $rate, ammount: $ammount, moq: $moq, custCode: $custCode, netRate: $netRate, orderDate: $orderDate, leadTime: $leadTime, empCode: $empCode, cartDate: $cartDate, imagePath: $imagePath)';
+    return 'CartListModel(cartNo: $cartNo, productCode: $productCode, description: $description, quantity: $quantity, rate: $rate, ammount: $ammount, moq: $moq, custCode: $custCode, netRate: $netRate, orderDate: $orderDate, leadTime: $leadTime, empCode: $empCode, cartDate: $cartDate, dis_amt: $dis_amt, schmeapply: $schmeapply, imagePath: $imagePath)';
   }
 
   @override
@@ -374,6 +410,9 @@ class _$CartListModelImpl implements _CartListModel {
             (identical(other.empCode, empCode) || other.empCode == empCode) &&
             (identical(other.cartDate, cartDate) ||
                 other.cartDate == cartDate) &&
+            (identical(other.dis_amt, dis_amt) || other.dis_amt == dis_amt) &&
+            (identical(other.schmeapply, schmeapply) ||
+                other.schmeapply == schmeapply) &&
             (identical(other.imagePath, imagePath) ||
                 other.imagePath == imagePath));
   }
@@ -395,6 +434,8 @@ class _$CartListModelImpl implements _CartListModel {
       leadTime,
       empCode,
       cartDate,
+      dis_amt,
+      schmeapply,
       imagePath);
 
   @JsonKey(ignore: true)
@@ -426,6 +467,8 @@ abstract class _CartListModel implements CartListModel {
           @JsonKey(name: "lead_time") final String leadTime,
           @JsonKey(name: "emp_cd") final String empCode,
           @JsonKey(name: "cart_date") final String cartDate,
+          @JsonKey(name: "dis_amt") final String dis_amt,
+          @JsonKey(name: "schmeapply") final String schmeapply,
           @JsonKey(name: "image_path") final String imagePath}) =
       _$CartListModelImpl;
 
@@ -471,6 +514,12 @@ abstract class _CartListModel implements CartListModel {
   @override
   @JsonKey(name: "cart_date")
   String get cartDate;
+  @override
+  @JsonKey(name: "dis_amt")
+  String get dis_amt;
+  @override
+  @JsonKey(name: "schmeapply")
+  String get schmeapply;
   @override
   @JsonKey(name: "image_path")
   String get imagePath;

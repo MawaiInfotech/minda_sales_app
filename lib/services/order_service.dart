@@ -3,17 +3,16 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
-import 'package:flutter/cupertino.dart';
 import 'package:http/http.dart' as http;
 import 'package:minda_sales/model/cart_address_model.dart';
 import 'package:minda_sales/model/order_details_model.dart';
 import 'package:minda_sales/model/order_history_model.dart';
 import 'package:minda_sales/model/pending_order_pdf_model.dart';
 import 'package:minda_sales/model/pending_qty_model.dart';
-
 import '../error/api_error.dart';
 import '../model/cart_count_model.dart';
 import 'constant.dart';
+
 
 class OrderService{
 

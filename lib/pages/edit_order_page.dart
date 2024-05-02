@@ -113,7 +113,7 @@ class _EditOrderPageState extends State<EditOrderPage> {
                   _buildDetailsColumn(model,index)
                 ],
               ),
-              _buildButtonRow(model,index)
+              model[index].schm_type == "Y" ? const SizedBox() :_buildButtonRow(model,index)
             ],
           ),
         ),
@@ -233,7 +233,7 @@ class _EditOrderPageState extends State<EditOrderPage> {
             }
           },
           style: ElevatedButton.styleFrom(
-            elevation: 2,
+              elevation: 2,
               backgroundColor: AppColors.red,
           ),
           child:  Center(child: Text(" UPDATE",style: TextStyle(color: AppColors.white,fontSize: 15.dw,fontWeight: FontWeight.w500),))),
@@ -275,11 +275,10 @@ class _EditOrderPageState extends State<EditOrderPage> {
           ),
           Align(alignment:Alignment.centerRight,child: Text("*Excluding GST",style: TextStyle(color: AppColors.red,fontSize: 12.dw),)),
           RichText(
-            text:   TextSpan(
-
+            text: TextSpan(
               children: <TextSpan>[
                 TextSpan(text: "Disclaimer", style: TextStyle(fontWeight: FontWeight.bold,color: AppColors.red,fontSize: 13.dw)),
-                TextSpan(text: ' : Prices & the availability of products are subject to change at the time of Invoicing. Management reserves the right to accept and exicute any order.',
+                TextSpan(text: ' : Prices & the availability of products are subject to change at the time of Invoicing. Management reserves the right to accept and execute any order.',
                   style: TextStyle(color: AppColors.red,fontSize: 12.dw),
                 ),
 

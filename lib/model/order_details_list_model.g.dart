@@ -16,6 +16,8 @@ _$OrderDetailsListModelImpl _$$OrderDetailsListModelImplFromJson(
       amount: json['ammount'] as String? ?? "",
       lineId: json['line_id'] as String? ?? "",
       moq: json['moq'] as String? ?? "",
+      discount: json['discount'] as String? ?? "",
+      schm_type: json['schm_type'] as String? ?? "",
       imagePath: json['imagepath'] as String? ?? "",
     );
 
@@ -29,5 +31,7 @@ Map<String, dynamic> _$$OrderDetailsListModelImplToJson(
       'ammount': instance.amount,
       'line_id': instance.lineId,
       'moq': instance.moq,
+      'discount': instance.discount,
+      'schm_type': instance.schm_type,
       'imagepath': instance.imagePath,
     };

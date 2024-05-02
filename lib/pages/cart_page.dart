@@ -275,7 +275,8 @@ class _CartPageState extends State<CartPage> {
       margin: EdgeInsets.all(10.dw),
       decoration:BoxDecoration(
           borderRadius: BorderRadius.circular(5.dw),
-          color: AppColors.red),
+          color: AppColors.red
+      ),
       child: Card(
         margin: EdgeInsets.all(1.dw),
         child: Padding(
@@ -313,12 +314,15 @@ class _CartPageState extends State<CartPage> {
   _buildDetailsColumn(List<CartListModel> model, int index){
     return Expanded(
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _buildDetailsRow("Cart Id", model[index].cartNo.toString()),
           _buildDetailsRow("Desc", model[index].description),
           _buildDetailsRow("MOQ", "${model[index].moq} (per box)"),
           _buildDetailsRow("Billing Price", "INR ${model[index].netRate} + GST(per piece)"),
           _buildDetailsRow("Piece", model[index].quantity),
+          model[index].schmeapply == "Y" ?_buildDetailsRow("Discount Amt", "INR ${model[index].dis_amt}") : const SizedBox(),
+          model[index].schmeapply == "Y" ? _buildOfferApplyText(): const SizedBox(),
           _buildRemoveButton(model, index)
         ],
       ),
@@ -334,6 +338,15 @@ class _CartPageState extends State<CartPage> {
           Expanded(flex:4,child: _buildText(value))
         ],
       ),
+    );
+  }
+
+  _buildOfferApplyText(){
+    return Row(
+      children: [
+        Text("Scheme Applied ",style: TextStyle(color: AppColors.green,fontSize: 14.dw),),
+        Icon(Icons.check_circle,color: AppColors.green,size: 20.dw,)
+      ],
     );
   }
 

@@ -140,7 +140,7 @@ class _ProfilePageState extends State<ProfilePage> {
           _buildUploadImage(),
           _buildName(model),
           _buildEmailRow(Icons.email_outlined,model.email_id),
-          userType == "E" ?_buildEmailRow(Icons.person,model.reportmane_empid) : const SizedBox(),
+          //userType == "E" ?_buildEmailRow(Icons.person,model.reportmane_empid) : const SizedBox(),
           userType == "E" ? _buildEmailRow(Icons.phone_android,model.mob_no) : const SizedBox(),
           userType == "E" ? _buildEmailRow(Icons.contact_page_outlined,model.designation) : const SizedBox(),
           SizedBox(height: 40.dh,),
@@ -212,6 +212,7 @@ class _ProfilePageState extends State<ProfilePage> {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
            Icon(icon,size: 20.dw,),
+          SizedBox(width: 5.dw,),
           Text(text,style: TextStyle(color: AppColors.grey.shade800),),
         ],
       ),

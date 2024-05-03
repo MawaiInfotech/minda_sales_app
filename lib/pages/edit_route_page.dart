@@ -4,8 +4,6 @@ import 'package:minda_sales/bloc/edit_route_bloc.dart';
 import 'package:minda_sales/utils/screen_size_config.dart';
 import 'package:minda_sales/widgets/app_top_bar.dart';
 import 'package:provider/provider.dart';
-
-import '../services/login_service.dart';
 import '../services/profile_service.dart';
 import '../themes/app_colors.dart';
 

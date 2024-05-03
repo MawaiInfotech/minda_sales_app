@@ -306,7 +306,8 @@ class _NavigationPageState extends State<NavigationPage> {
               MaterialPageRoute(
                   builder: (BuildContext context) =>
                   const LoginPage()),
-                  (route) => false);
+                  (route) => false
+          );
         },
         failed: (model, message){
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
@@ -417,7 +418,6 @@ class _NavigationPageState extends State<NavigationPage> {
                   child: Image.network(
                     model[index].imagePath,
                     fit: BoxFit.cover,
-
                     width: double.infinity,
                   ),
                 ),

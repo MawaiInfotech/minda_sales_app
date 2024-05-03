@@ -431,7 +431,6 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
                           InkWell(
                             onTap: () {
                               businessType.value = model[index].cust_grp_desc;
-
                               Navigator.pop(context);
                             },
                             child: Padding(

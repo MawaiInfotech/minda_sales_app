@@ -129,11 +129,9 @@ class _LoginOtpPageState extends State<LoginOtpPage> {
                 ScaffoldMessenger.of(context).showSnackBar(SnackBar(
                     content: Text(message ?? "Logged In Successfully")));
                 Navigator.push(context, MaterialPageRoute(builder: (context) =>  DrawerScreen(true)));
-
               },
               failed: (_, message) {
-                ScaffoldMessenger.of(context)
-                    .showSnackBar(SnackBar(content: Text(message)));
+                ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
               },
               orElse: () {
 

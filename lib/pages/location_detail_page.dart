@@ -332,9 +332,8 @@ class _LocationDetailsPageState extends State<LocationDetailsPage> {
   _buildHeading(String heading) {
     return SizedBox(
       width: 100.dw,
-      child: _buildText(heading, AppColors.black),
+      child: _buildText(heading, AppColors.red),
     );
-
   }
 
   _buildColon() {

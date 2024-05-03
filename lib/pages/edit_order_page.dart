@@ -143,7 +143,6 @@ class _EditOrderPageState extends State<EditOrderPage> {
           _buildDetailsRow("Billing Price", "INR ${model[index].rate} +GST(per piece)"),
           _buildQuantityRow(model, index),
           _buildDetailsRow("Piece", model[index].quantity),
-
         ],
       ),
     );

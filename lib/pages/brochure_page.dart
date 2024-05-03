@@ -8,7 +8,6 @@ import 'package:url_launcher/url_launcher.dart';
 import '../bloc/popup_media_bloc.dart';
 import '../model/popup_media_model.dart';
 import '../services/homepage_service.dart';
-import '../services/login_service.dart';
 import '../state/popup_media_state.dart';
 import '../themes/app_colors.dart';
 

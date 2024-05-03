@@ -10,7 +10,6 @@ import 'package:minda_sales/bloc/submit_feedback_bloc.dart';
 import 'package:minda_sales/model/feedback_user_type_model.dart';
 import 'package:minda_sales/services/feedback_service.dart';
 import 'package:minda_sales/services/locartion_service.dart';
-import 'package:minda_sales/services/login_service.dart';
 import 'package:minda_sales/state/feedback_user_type_state.dart';
 import 'package:minda_sales/state/submit_feedback_state.dart';
 import 'package:minda_sales/widgets/app_top_bar.dart';

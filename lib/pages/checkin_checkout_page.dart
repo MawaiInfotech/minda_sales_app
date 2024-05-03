@@ -576,7 +576,7 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
             return Center(
               child: ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.orange
+                      backgroundColor: Colors.orange
                   ),
                   onPressed: () async{
                     XFile? imagePicture = await launchCustomImagePicker(context);

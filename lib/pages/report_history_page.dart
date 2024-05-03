@@ -32,7 +32,7 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
 
   ValueNotifier<String> user = ValueNotifier("Select Customer");
   ValueNotifier<String> custCode = ValueNotifier("");
-  ValueNotifier<String> remarkType = ValueNotifier("ALL");
+  ValueNotifier<String> remarkType = ValueNotifier("All");
 
   late LocationService locationService;
 
@@ -224,7 +224,7 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
                                     Navigator.pop(context);
                                     reportHistoryBloc.init(
                                         custCode.value,
-                                        remarkType.value ==  "ALL" ? "" : remarkType.value,
+                                        remarkType.value ==  "All" ? "" : remarkType.value,
                                         startDateInput.text,
                                         endDateInput.text
                                     );
@@ -343,7 +343,7 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
                               Navigator.pop(context);
                               reportHistoryBloc.init(
                                   custCode.value,
-                                  remarkType.value ==  "ALL" ? "" : remarkType.value,
+                                  remarkType.value ==  "All" ? "" : remarkType.value,
                                   startDateInput.text,
                                   endDateInput.text);
                             },
@@ -510,7 +510,7 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
   _buildHeading(String heading) {
     return SizedBox(
       width: 120.dw,
-      child: _buildText(heading, AppColors.orange),
+      child: _buildText(heading, AppColors.red),
     );
 
   }
@@ -573,7 +573,7 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
                 if(startDateInput.text.isNotEmpty && endDateInput.text.isNotEmpty){
                 reportHistoryBloc.init(
                     custCode.value,
-                    remarkType.value ==  "ALL" ? "" : remarkType.value,
+                    remarkType.value ==  "All" ? "" : remarkType.value,
                     startDateInput.text,
                     endDateInput.text);
                 }
@@ -631,7 +631,7 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
                 if(startDateInput.text.isNotEmpty && endDateInput.text.isNotEmpty){
                   reportHistoryBloc.init(
                       custCode.value,
-                      remarkType.value,
+                      remarkType.value ==  "All" ? "" : remarkType.value,
                       startDateInput.text,
                       endDateInput.text
                   );

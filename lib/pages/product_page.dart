@@ -495,11 +495,22 @@ class _ProductPageState extends State<ProductPage> {
     final state= addToCartBloc.state;
     state.maybeWhen(
         success: (model, message){
-          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message!, style: const TextStyle(color: AppColors.white),)));
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+              behavior: SnackBarBehavior.floating,
+             // margin: EdgeInsets.only(bottom: 100.0),
+              content: Text(message!, style: const TextStyle(color: AppColors.white),)));
           cartCountBloc.init(widget.custCode);
         },
         failed: (model, message){
-          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+              behavior: SnackBarBehavior.floating,
+              backgroundColor: AppColors.red,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10.0.dw),
+              ),
+              padding: EdgeInsets.all(20.dw),
+              margin: EdgeInsets.only(bottom: 100.0.dw,left: 20.dw,right: 20.dw),
+              content: Text(message,style: const TextStyle(color: AppColors.white),)));
         },
         orElse: (){
 

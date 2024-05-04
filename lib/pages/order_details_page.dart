@@ -252,6 +252,8 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
                   ),
                 ],
               ),
+              model[index].schm_type == "Y" ? _buildOfferApplyText(): const SizedBox(),
+
             ],
           ),
         ),
@@ -271,6 +273,18 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
             color: AppColors.blue,
 
         ),
+      ),
+    );
+  }
+
+  _buildOfferApplyText(){
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 10.dw,vertical: 5.dh),
+      child: Row(
+        children: [
+          Text("Scheme Applied ",style: TextStyle(color: AppColors.green,fontSize: 14.dw),),
+          Icon(Icons.check_circle,color: AppColors.green,size: 20.dw,)
+        ],
       ),
     );
   }

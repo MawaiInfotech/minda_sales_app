@@ -228,7 +228,7 @@ class _MenuScreenState extends State<MenuScreen> {
                   const LoginPage()),
                   (route) => false
           );
-         await prefsBox.delete("user_name");
+         await prefsBox.delete("user_code");
          await prefsBox.delete("token");
          await prefsBox.delete("user_type");
         },

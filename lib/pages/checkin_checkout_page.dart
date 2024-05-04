@@ -10,7 +10,6 @@ import 'package:minda_sales/bloc/remark_type_bloc.dart';
 import 'package:minda_sales/model/checkinout_model.dart';
 import 'package:minda_sales/model/remark_type_model.dart';
 import 'package:minda_sales/services/locartion_service.dart';
-import 'package:minda_sales/services/login_service.dart';
 import 'package:minda_sales/state/checkinout_state.dart';
 import 'package:minda_sales/state/find_location_state.dart';
 import 'package:minda_sales/state/remark_type_state.dart';
@@ -37,31 +36,22 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
   ValueNotifier<String> user = ValueNotifier("Select User");
   ValueNotifier<String> custCode = ValueNotifier("");
   ValueNotifier<String> remarkType = ValueNotifier("Select Remark Type");
-
   TextEditingController remarkController = TextEditingController();
   TextEditingController purposeController = TextEditingController();
   TextEditingController siteNameController = TextEditingController();
 
-
   late LocationService locationService;
-
-
   late FindLocationBloc findLocationBloc;
-
   late CheckInOutBloc checkInOutBloc;
-
   late LocationEmployeeListBloc locationEmployeeListBloc;
-
   late RemarkTypeBloc remarkTypeBloc;
 
   bool isNewSite = false;
-
 
   @override
   void initState() {
     super.initState();
     locationService = Provider.of<LocationService>(context, listen: false);
-
     findLocationBloc = FindLocationBloc(locationService);
     locationEmployeeListBloc = LocationEmployeeListBloc(locationService);
     locationEmployeeListBloc.init();
@@ -70,7 +60,6 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
     remarkTypeBloc = RemarkTypeBloc(locationService);
     remarkTypeBloc.init();
     Geolocator.requestPermission();
-
   }
 
   @override
@@ -313,16 +302,16 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
         padding: EdgeInsets.all(1.dw),
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10.dw),
-           color: AppColors.blue
+            color: AppColors.blue
         ),
         child: Container(
           alignment: Alignment.centerLeft,
-           height: 60.dh,
+          height: 60.dh,
           padding: EdgeInsets.all(10.dw),
           width: double.infinity,
           decoration: BoxDecoration(
             color: AppColors.white,
-            borderRadius: BorderRadius.circular(8.0),
+            borderRadius: BorderRadius.circular(8.0.dw),
           ),
           child: ValueListenableBuilder<String>(
             valueListenable: remarkType,
@@ -416,14 +405,15 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
       padding: EdgeInsets.all(1.dw),
       decoration:BoxDecoration(
           borderRadius: BorderRadius.circular(10.dw),
-          color: AppColors.blue),
+          color: AppColors.blue,
+      ),
       child: Container(
         height: 60.dw,
         decoration: BoxDecoration(
             color: AppColors.white,
             borderRadius: BorderRadius.circular(10.dw)
         ),
-        child: TextField(
+        child:TextField(
           controller: purposeController,
           decoration: InputDecoration(
               hintText: "Purpose of visit",
@@ -576,7 +566,7 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
             return Center(
               child: ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.orange
+                      backgroundColor: AppColors.orange,
                   ),
                   onPressed: () async{
                     XFile? imagePicture = await launchCustomImagePicker(context);

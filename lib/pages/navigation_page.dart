@@ -127,8 +127,7 @@ class _NavigationPageState extends State<NavigationPage> {
 
   void onTabTapped(int index) {
     pageController.jumpToPage(index);
-    pageController.animateToPage(index,
-        duration: const Duration(milliseconds: 500), curve: Curves.linear);
+    pageController.animateToPage(index, duration: const Duration(milliseconds: 500), curve: Curves.linear);
     _setAppBarContent();
   }
 

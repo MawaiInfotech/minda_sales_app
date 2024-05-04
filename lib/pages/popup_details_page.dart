@@ -6,7 +6,6 @@ import 'package:minda_sales/pages/brochure_page.dart';
 import 'package:minda_sales/pages/popup_media_page.dart';
 import 'package:minda_sales/pages/product_info_page.dart';
 import 'package:minda_sales/services/homepage_service.dart';
-import 'package:minda_sales/services/login_service.dart';
 import 'package:minda_sales/state/popup_detail_state.dart';
 import 'package:minda_sales/themes/app_colors.dart';
 import 'package:minda_sales/utils/screen_size_config.dart';

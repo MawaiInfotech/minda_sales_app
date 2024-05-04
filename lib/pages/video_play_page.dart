@@ -155,8 +155,6 @@ class _VideoPlayPageState extends State<VideoPlayPage> {
               ],
             );
           } else {
-            // If the VideoPlayerController is still initializing, show a
-            // loading spinner.
             return const Center(
               child: CircularProgressIndicator(),
             );

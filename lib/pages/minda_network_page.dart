@@ -8,9 +8,7 @@ import 'package:minda_sales/services/homepage_service.dart';
 import 'package:minda_sales/state/city_list_state.dart';
 import 'package:minda_sales/widgets/app_top_bar.dart';
 import 'package:provider/provider.dart';
-
 import '../model/state_code_model.dart';
-import '../services/login_service.dart';
 import '../state/state_code_state.dart';
 import '../themes/app_colors.dart';
 import '../utils/screen_size_config.dart';
@@ -283,7 +281,8 @@ class _MindaNetworkPageState extends State<MindaNetworkPage> {
                               Navigator.pop(context);
                               cityListBloc.init(stateCode.value, userCode.value);
                             },
-                            child: Padding(
+                            child: Container(
+                              width: double.infinity,
                               padding: EdgeInsets.all(5.0.dw),
                               child: Text(user[index],style: TextStyle(fontSize: 15.dw),),
                             ),
@@ -331,7 +330,8 @@ class _MindaNetworkPageState extends State<MindaNetworkPage> {
         physics: const ScrollPhysics(),
         itemBuilder: (BuildContext context, int index) {
           return InkWell(
-            onTap: (){
+            onTap: ()
+            {
               Navigator.push(
                   context,
                   MaterialPageRoute(

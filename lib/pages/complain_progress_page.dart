@@ -9,7 +9,6 @@ import 'package:minda_sales/widgets/app_top_bar.dart';
 import 'package:photo_view/photo_view.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
-
 import '../model/complain_progress_model.dart';
 import '../services/login_service.dart';
 import '../themes/app_colors.dart';

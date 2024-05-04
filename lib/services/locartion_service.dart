@@ -123,10 +123,7 @@ class LocationService {
 
   Future<List<EmployeeListModel>> getEmployeeList(String token, String userId) async {
     const url = '${root}dashboard/customerdetails';
-    final body = {
-      "token" : token,
-      "user_id" : userId,
-    };
+    final body = {"token" : token, "user_id" : userId,};
     try {
       final response = await http.post(Uri.parse(url), headers: headers, body: json.encode(body));
       final responseBody = json.decode(response.body);

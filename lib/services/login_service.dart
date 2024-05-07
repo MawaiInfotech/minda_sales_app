@@ -45,7 +45,7 @@ class LoginService{
       } else {
         throw ApiError.fromResponse(responseBody['message']);
       }
-    } catch (e, trace) {
+    } catch (e) {
       _handleError(e);
     }
     return null;

@@ -3,9 +3,9 @@ import 'package:flutter/material.dart';
 import '../themes/app_colors.dart';
 
 class AppTopBar extends StatelessWidget implements PreferredSizeWidget {
-   AppTopBar(this.text,{key}) : super(key: key);
+   const AppTopBar(this.text,{key}) : super(key: key);
 
-  String text;
+  final String text;
 
   @override
   Widget build(BuildContext context) {

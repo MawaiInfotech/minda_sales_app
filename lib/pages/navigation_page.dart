@@ -65,6 +65,7 @@ class _NavigationPageState extends State<NavigationPage> {
   late LogoutBloc logoutBloc;
 
   late OrderService orderService;
+
   late PendingQtyCountBloc pendingQtyCountBloc;
 
 
@@ -188,7 +189,6 @@ class _NavigationPageState extends State<NavigationPage> {
                   scale: 16.dw,
                 ),
                 Text("Products",style: TextStyle(fontSize: 11.dw),textAlign: TextAlign.center,)
-
               ],
             ),
             Column(
@@ -278,7 +278,7 @@ class _NavigationPageState extends State<NavigationPage> {
                           backgroundColor: AppColors.blue,
                           shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(30.dw)
-                          )
+                          ),
                       ),
                       onPressed: () {
                         //exit(0);
@@ -423,10 +423,7 @@ class _NavigationPageState extends State<NavigationPage> {
               ),
               ElevatedButton(
                   onPressed: (){
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (context) =>  PopupDetailsPage(partNo: model[index].partNo)),
-                    );
+                    Navigator.push(context, MaterialPageRoute(builder: (context) =>  PopupDetailsPage(partNo: model[index].partNo)),);
                   },
                   style: ElevatedButton.styleFrom(
                       backgroundColor: AppColors.red,

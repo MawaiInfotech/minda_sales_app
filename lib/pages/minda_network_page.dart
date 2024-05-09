@@ -49,7 +49,7 @@ class _MindaNetworkPageState extends State<MindaNetworkPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar:  AppTopBar("Near-by City"),
+      appBar:  const AppTopBar("Near-by City"),
       body: Column(
         children: [
           _buildStateListBody(),

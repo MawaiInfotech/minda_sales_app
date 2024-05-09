@@ -56,7 +56,7 @@ class _PopupDetailsPageState extends State<PopupDetailsPage> with TickerProvider
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.white,
-      appBar:  AppTopBar("Details"),
+      appBar:  const AppTopBar("Details"),
       body: _buildBody(),
     );
   }
@@ -83,7 +83,7 @@ class _PopupDetailsPageState extends State<PopupDetailsPage> with TickerProvider
     return Column(
       children: [
         _buildImage(model),
-        _buildHeaderText(model),
+      //  _buildHeaderText(model),
         _buildEnlargeText(model),
         Padding(
           padding:  EdgeInsets.symmetric(vertical: 10.0.dw,horizontal: 15.dw),
@@ -202,7 +202,7 @@ class _PopupDetailsPageState extends State<PopupDetailsPage> with TickerProvider
       child: Stack(
         children: [
           Container(
-              height: 250.dh,
+              height: 300.dh,
               alignment: Alignment.center,
               padding:  EdgeInsets.all(8.0.dw),
               child: Image.network(model.image,fit: BoxFit.fill,),

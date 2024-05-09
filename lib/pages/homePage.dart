@@ -180,7 +180,7 @@ class _HomePageState extends State<HomePage> {
 
   _buildTiles(List<HomeDataModel> homeDataModel) {
     return Container(
-      height: 160.dh,
+      height: 170.dh,
       alignment: Alignment.center,
       padding:  EdgeInsets.all(10.0.dw),
       child: ListView.builder(
@@ -247,7 +247,7 @@ class _HomePageState extends State<HomePage> {
             child: homeDataModel[index].iconImage.isNotEmpty ? Image.network(
               homeDataModel[index].iconImage,
               fit: BoxFit.cover,
-              scale: 19.dw,
+              scale: 16.dw,
             ) : Image.asset("assets/images/catalogue.png")),
       ),
     );
@@ -256,7 +256,7 @@ class _HomePageState extends State<HomePage> {
   _buildTileName(List<HomeDataModel> homeDataModel, int index){
     return Container(
       padding: EdgeInsets.all(10.0.dw),
-      width: 75.dw,
+      width: 77.dw,
       child: Text(
         homeDataModel[index].fileName,
         maxLines: 2,
@@ -264,7 +264,7 @@ class _HomePageState extends State<HomePage> {
         style: TextStyle(
             fontWeight: FontWeight.bold,
             color: AppColors.black,
-            fontSize: 9.dw
+            fontSize: 10.dw
         ),
       ),
     );

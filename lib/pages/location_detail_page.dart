@@ -43,7 +43,7 @@ class _LocationDetailsPageState extends State<LocationDetailsPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppTopBar("Employee Report"),
+      appBar: const AppTopBar("Employee Report"),
       body:_buildBody()
 
     );

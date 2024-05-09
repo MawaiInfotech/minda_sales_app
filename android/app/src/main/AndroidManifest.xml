@@ -5,7 +5,7 @@
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-permission android:name="android.permission.INTERNET"/> <!-- Add this -->
     <application
-        android:label="Minda Silca"
+        android:label="Minda Silca E-Mitra"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

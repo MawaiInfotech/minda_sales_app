@@ -61,7 +61,7 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar:  AppTopBar("Report History"),
+      appBar:  const AppTopBar("Report History"),
       body: _buildBody(),
     );
   }
@@ -146,10 +146,8 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
                 Text(
                   user.value,
                   style: TextStyle(
-                      color: (user.value ==
-                          "Select Customer")
-                          ? AppColors.grey
-                          : AppColors.black),
+                      color: (user.value == "Select Customer") ? AppColors.grey : AppColors.black
+                  ),
                 ),
                 const Icon(Icons.arrow_drop_down)
               ],
@@ -571,11 +569,7 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
                       formattedDate; //set output date to TextField value.
                 });
                 if(startDateInput.text.isNotEmpty && endDateInput.text.isNotEmpty){
-                reportHistoryBloc.init(
-                    custCode.value,
-                    remarkType.value ==  "All" ? "" : remarkType.value,
-                    startDateInput.text,
-                    endDateInput.text);
+                reportHistoryBloc.init(custCode.value, remarkType.value ==  "All" ? "" : remarkType.value, startDateInput.text, endDateInput.text);
                 }
               } else {
               }
@@ -629,11 +623,7 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
                       formattedDate; //set output date to TextField value.
                 });
                 if(startDateInput.text.isNotEmpty && endDateInput.text.isNotEmpty){
-                  reportHistoryBloc.init(
-                      custCode.value,
-                      remarkType.value ==  "All" ? "" : remarkType.value,
-                      startDateInput.text,
-                      endDateInput.text
+                  reportHistoryBloc.init(custCode.value, remarkType.value ==  "All" ? "" : remarkType.value, startDateInput.text, endDateInput.text
                   );
                 }
               } else {

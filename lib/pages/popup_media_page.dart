@@ -40,7 +40,7 @@ class _PopupMediaPageState extends State<PopupMediaPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppTopBar("Media"),
+      appBar: const AppTopBar("Media"),
       body: Column(
         children: [
           Padding(

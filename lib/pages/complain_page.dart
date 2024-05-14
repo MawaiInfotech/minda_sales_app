@@ -232,7 +232,7 @@ class _ComplainPageState extends State<ComplainPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar:  AppTopBar("Complaint"),
+      appBar:  const AppTopBar("Complaint"),
       body: _buildBody(),
     );
   }

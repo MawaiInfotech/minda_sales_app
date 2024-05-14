@@ -15,7 +15,7 @@ class _DisclaimerPageState extends State<DisclaimerPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar:  AppTopBar("Disclaimer"),
+      appBar:  const AppTopBar("Disclaimer"),
       body: _buildBody(),
     );
   }

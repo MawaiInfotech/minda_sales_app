@@ -1,5 +1,3 @@
-
-
 import 'package:flutter/material.dart';
 import 'package:badges/badges.dart' as badges;
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -7,13 +5,16 @@ import 'package:minda_sales/bloc/add_to_cart_bloc.dart';
 import 'package:minda_sales/bloc/addwishtlist_bloc.dart';
 import 'package:minda_sales/bloc/cart_count_bloc.dart';
 import 'package:minda_sales/bloc/product_list_bloc.dart';
+import 'package:minda_sales/bloc/scheme_list_bloc.dart';
 import 'package:minda_sales/model/cart_count_model.dart';
+import 'package:minda_sales/model/scheme_list_model.dart';
 import 'package:minda_sales/pages/cart_page.dart';
 import 'package:minda_sales/pages/popup_details_page.dart';
 import 'package:minda_sales/services/product_service.dart';
 import 'package:minda_sales/services/wishlist_service.dart';
 import 'package:minda_sales/state/cart_count_state.dart';
 import 'package:minda_sales/state/product_list_state.dart';
+import 'package:minda_sales/state/scheme_list_state.dart';
 import 'package:minda_sales/utils/screen_size_config.dart';
 import 'package:provider/provider.dart';
 import '../model/product_list_model.dart';
@@ -21,11 +22,12 @@ import '../prefbox.dart';
 import '../themes/app_colors.dart';
 
 class ProductPage extends StatefulWidget {
-  const ProductPage(this.category, this.subCategory,this.custCode, {super.key});
+  const ProductPage(this.category, this.subCategory, this.custCode,
+      {super.key});
 
- final String category;
- final String subCategory;
- final String custCode;
+  final String category;
+  final String subCategory;
+  final String custCode;
 
   @override
   State<ProductPage> createState() => _ProductPageState();
@@ -36,13 +38,13 @@ class _ProductPageState extends State<ProductPage> {
 
   List<bool> isWishlisted = [];
 
-
   final scaffoldKey = GlobalKey<ScaffoldState>();
 
   List<bool> checkedValue = [];
 
-  List category =
-  [
+  late String _groupValue = "";
+
+  List category = [
     "All",
     "2 Wheeler",
     "3 Wheeler",
@@ -83,7 +85,6 @@ class _ProductPageState extends State<ProductPage> {
     },
   ];
 
-
   void onPressed(Map button) {
     setState(() {
       for (var element in buttonList) {
@@ -105,6 +106,8 @@ class _ProductPageState extends State<ProductPage> {
 
   late CartCountBloc cartCountBloc;
 
+  late SchemeListBloc schemeListBloc;
+
   @override
   void initState() {
     super.initState();
@@ -113,46 +116,50 @@ class _ProductPageState extends State<ProductPage> {
     productListBloc = ProductListBloc(productService);
     addToCartBloc = AddToCartBloc(productService);
     addWislistBloc = AddWislistBloc(wishlistService);
-    productListBloc.init( widget.category, widget.subCategory, "");
+    productListBloc.init(widget.category, widget.subCategory, "");
     cartCountBloc = CartCountBloc(productService);
     cartCountBloc.init(widget.custCode);
+    schemeListBloc = SchemeListBloc(productService);
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar:  AppBar(
+        appBar: AppBar(
           backgroundColor: AppColors.red,
           automaticallyImplyLeading: true,
           iconTheme: const IconThemeData(color: AppColors.white),
           elevation: 0.dw,
           toolbarHeight: 60.dw,
-          title:  Text("Products",style: TextStyle(color: AppColors.white,fontSize: 18.dw),),
+          title: Text(
+            "Products",
+            style: TextStyle(color: AppColors.white, fontSize: 18.dw),
+          ),
           actions: [
             InkWell(
-              onTap: (){
+              onTap: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (context) =>  const CartPage(2)),
+                  MaterialPageRoute(builder: (context) => const CartPage(2)),
                 );
               },
-                child: Center(
-                  child: badges.Badge(
-                    badgeStyle:  const badges.BadgeStyle(
-                      badgeColor: Colors.lightGreen
-                    ),
+              child: Center(
+                child: badges.Badge(
+                    badgeStyle:
+                        const badges.BadgeStyle(badgeColor: Colors.lightGreen),
                     badgeContent: _buildCountBody(),
-                      child: const Icon(Icons.add_shopping_cart_outlined)
-                  ),
-                ),
+                    child: const Icon(Icons.add_shopping_cart_outlined)),
+              ),
             ),
-            SizedBox(width: 20.dw,)
+            SizedBox(
+              width: 20.dw,
+            )
           ],
         ),
         body: _buildBody());
   }
 
-  _buildCountBody(){
+  _buildCountBody() {
     return BlocConsumer<CartCountBloc, CartCountState>(
       bloc: cartCountBloc,
       listener: (_, state) {},
@@ -167,14 +174,18 @@ class _ProductPageState extends State<ProductPage> {
   }
 
   Widget _buildCartCountLoading(CartCountModel model) {
-    return Text(model.data.toString(),style: TextStyle(color: AppColors.white,fontSize: 12.dw),);
+    return Text(
+      model.data.toString(),
+      style: TextStyle(color: AppColors.white, fontSize: 12.dw),
+    );
   }
 
   Widget _buildCartCountContent(CartCountModel model) {
-    return Text(model.data.toString(),style: TextStyle(color: AppColors.white,fontSize: 12.dw),);
+    return Text(
+      model.data.toString(),
+      style: TextStyle(color: AppColors.white, fontSize: 12.dw),
+    );
   }
-
-
 
   _buildBody() {
     return BlocConsumer<ProductListBloc, ProductListState>(
@@ -198,29 +209,28 @@ class _ProductPageState extends State<ProductPage> {
     final listNotifier = SearchableListNotifier(model);
     return Column(
       children: [
-       widget.category == "ALL" ? const SizedBox() : _buildCategoryButton(),
-        _buildSearchField(model,listNotifier),
+        widget.category == "ALL" ? const SizedBox() : _buildCategoryButton(),
+        _buildSearchField(model, listNotifier),
         Expanded(
           child: ValueListenableBuilder<List<ProductListModel>>(
-              valueListenable: listNotifier,
-              builder: (context, list, widget) {
-                return ListView.builder(
-                  itemCount: list.length,
-                  shrinkWrap: true,
-                  itemBuilder: (BuildContext context, int index) {
-                    _controllers.add(TextEditingController());
-                    isWishlisted.add(false);
-                    checkedValue.add(false);
-                    return _buildCard(list, index);
-                  },
-                );
-              },
+            valueListenable: listNotifier,
+            builder: (context, list, widget) {
+              return ListView.builder(
+                itemCount: list.length,
+                shrinkWrap: true,
+                itemBuilder: (BuildContext context, int index) {
+                  _controllers.add(TextEditingController());
+                  isWishlisted.add(false);
+                  checkedValue.add(false);
+                  return _buildCard(list, index);
+                },
+              );
+            },
           ),
         ),
       ],
     );
   }
-
 
   _buildCategoryButton() {
     return SizedBox(
@@ -252,16 +262,19 @@ class _ProductPageState extends State<ProductPage> {
                     productListBloc.init(widget.category, widget.subCategory, "3 WHEELER");
                   }
                   if (index == 3) {
-                    productListBloc.init( widget.category, widget.subCategory, "4 WHEELER");
+                    productListBloc.init(widget.category, widget.subCategory, "4 WHEELER");
                   }
                   if (index == 4) {
-                    productListBloc.init(widget.category, widget.subCategory, "DOMESTIC");
+                    productListBloc.init(
+                        widget.category, widget.subCategory, "DOMESTIC");
                   }
                   if (index == 5) {
-                    productListBloc.init(widget.category, widget.subCategory, "HCV LCV");
+                    productListBloc.init(
+                        widget.category, widget.subCategory, "HCV LCV");
                   }
                   if (index == 6) {
-                    productListBloc.init( widget.category, widget.subCategory, "EXCAVATORS");
+                    productListBloc.init(
+                        widget.category, widget.subCategory, "EXCAVATORS");
                   }
                 },
                 child: Text(category[index])),
@@ -271,19 +284,17 @@ class _ProductPageState extends State<ProductPage> {
     );
   }
 
-  _buildSearchField(List<ProductListModel> model, SearchableListNotifier listNotifier) {
+  _buildSearchField(
+      List<ProductListModel> model, SearchableListNotifier listNotifier) {
     return Container(
       width: ScreenSizeConfig.getFullWidth,
       margin: EdgeInsets.all(10.dw),
       padding: EdgeInsets.all(1.dw),
       decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(10.dw),
-         color: AppColors.blue),
+          borderRadius: BorderRadius.circular(10.dw), color: AppColors.blue),
       child: Container(
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(10.dw),
-          color: AppColors.white
-        ),
+            borderRadius: BorderRadius.circular(10.dw), color: AppColors.white),
         child: TextField(
           style: TextStyle(fontSize: 14.dw),
           onChanged: listNotifier.filterBasedOn,
@@ -302,15 +313,13 @@ class _ProductPageState extends State<ProductPage> {
     );
   }
 
-
   _buildCard(List<ProductListModel> model, int index) {
     return Container(
       padding: EdgeInsets.all(1.5.dw),
       margin: EdgeInsets.all(10.dw),
       width: ScreenSizeConfig.getFullWidth,
       decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(5.dw),
-          color: AppColors.blue),
+          borderRadius: BorderRadius.circular(5.dw), color: AppColors.blue),
       child: Container(
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(5.dw), color: AppColors.white),
@@ -327,7 +336,7 @@ class _ProductPageState extends State<ProductPage> {
                     _buildProductDetailsColumn(model, index)
                   ],
                 ),
-               widget.custCode == "Home" ? const SizedBox() : _buildCartButtonRow(model,index),
+                widget.custCode == "Home" ? const SizedBox() : _buildCartButtonRow(model, index),
               ],
             ),
           ),
@@ -338,24 +347,27 @@ class _ProductPageState extends State<ProductPage> {
 
   _buildImageRow(List<ProductListModel> model, int index) {
     return InkWell(
-      onTap: (){
+      onTap: () {
         Navigator.push(
           context,
-          MaterialPageRoute(builder: (context) =>  PopupDetailsPage(partNo: model[index].partNo)),
+          MaterialPageRoute(
+              builder: (context) =>
+                  PopupDetailsPage(partNo: model[index].partNo)),
         );
       },
       child: SizedBox(
         width: 150.dw,
         height: 180.dw,
-        child: Image.network(
-          model[index].imagePath,
-          alignment: Alignment.center,
-          fit: BoxFit.fill,
-            errorBuilder: (BuildContext context, Object exception,
-                StackTrace? stackTrace) {
-              return  Image.asset("assets/images/silcaman.jpg",scale: 4,fit: BoxFit.cover,);
-            }
-        ),
+        child: Image.network(model[index].imagePath,
+            alignment: Alignment.center,
+            fit: BoxFit.fill, errorBuilder: (BuildContext context,
+                Object exception, StackTrace? stackTrace) {
+          return Image.asset(
+            "assets/images/silcaman.jpg",
+            scale: 4,
+            fit: BoxFit.cover,
+          );
+        }),
       ),
     );
   }
@@ -374,34 +386,40 @@ class _ProductPageState extends State<ProductPage> {
                 height: 10.dh,
               ),
               _buildDescriptionRow(model, index),
-              SizedBox(height: 10.dh,),
+              SizedBox(
+                height: 10.dh,
+              ),
               _buildPriceRow(model, index),
               SizedBox(
                 height: 10.dw,
               ),
-              widget.custCode == "Home" ? const SizedBox() : _buildItemQuantityRow(index),
-              model[index].schemflag == "Y" ?_buildSchemes(model, index) : SizedBox(height: 10.dh,),
-
+              widget.custCode == "Home"
+                  ? const SizedBox()
+                  : _buildItemQuantityRow(index),
+              model[index].schemflag == "Y"
+                  ? _buildSchemes(model, index)
+                  : SizedBox(
+                      height: 10.dh,
+                    ),
             ],
           ),
         ));
   }
 
-
-  _buildCartButtonRow(List<ProductListModel> model,int index) {
+  _buildCartButtonRow(List<ProductListModel> model, int index) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       children: [
-        _buildWishlistButton(model,index),
+        _buildWishlistButton(model, index),
         SizedBox(
           width: 10.dw,
         ),
-        _buildAddToCartButton(model,index)
+        _buildAddToCartButton(model, index)
       ],
     );
   }
 
-  _buildWishlistButton(List<ProductListModel> model,int index) {
+  _buildWishlistButton(List<ProductListModel> model, int index) {
     return Expanded(
       child: ElevatedButton(
           onPressed: () {
@@ -414,94 +432,122 @@ class _ProductPageState extends State<ProductPage> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Icon(
-                isWishlisted[index] ? Icons.favorite :(model[index].wishlistStatus? Icons.favorite :Icons.favorite_border),
-                color: isWishlisted[index] ? AppColors.red : (model[index].wishlistStatus ? AppColors.red : AppColors.black),
+                isWishlisted[index]
+                    ? Icons.favorite
+                    : (model[index].wishlistStatus
+                        ? Icons.favorite
+                        : Icons.favorite_border),
+                color: isWishlisted[index]
+                    ? AppColors.red
+                    : (model[index].wishlistStatus
+                        ? AppColors.red
+                        : AppColors.black),
                 size: 20.dw,
               ),
               Text(
-                isWishlisted[index] ?" WISHLISTED" : (model[index].wishlistStatus ? " WISHLISTED" : " WISHLIST"),
-                style: TextStyle(color:isWishlisted[index] ? AppColors.red : (model[index].wishlistStatus ? AppColors.red : AppColors.black), fontSize: 14.dw),
+                isWishlisted[index]
+                    ? " WISHLISTED"
+                    : (model[index].wishlistStatus
+                        ? " WISHLISTED"
+                        : " WISHLIST"),
+                style: TextStyle(
+                    color: isWishlisted[index]
+                        ? AppColors.red
+                        : (model[index].wishlistStatus
+                            ? AppColors.red
+                            : AppColors.black),
+                    fontSize: 14.dw),
               ),
             ],
           )),
     );
   }
 
-  _applyWishList(List<ProductListModel> model,int index) async {
+  _applyWishList(List<ProductListModel> model, int index) async {
     final data = {
-      "token" : token,
-      "user_id" : userCode,
-      "cust_code" : userType == "E" ? widget.custCode : userCode,
-      "product_code" : model[index].partNo
+      "token": token,
+      "user_id": userCode,
+      "cust_code": userType == "E" ? widget.custCode : userCode,
+      "product_code": model[index].partNo
     };
     await addWislistBloc.init(data);
-    final state= addWislistBloc.state;
+    final state = addWislistBloc.state;
     state.maybeWhen(
-        success: (model, message){
-          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message!, style: const TextStyle(color: AppColors.white),)));
+        success: (model, message) {
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+              content: Text(
+            message!,
+            style: const TextStyle(color: AppColors.white),
+          )));
           setState(() {
             isWishlisted[index] = true;
           });
         },
-        failed: (model, message){
-          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
+        failed: (model, message) {
+          ScaffoldMessenger.of(context)
+              .showSnackBar(SnackBar(content: Text(message)));
         },
-        orElse: (){
-
-        });
+        orElse: () {});
   }
 
-  _buildAddToCartButton(List<ProductListModel> model,int index){
-      return Expanded(
-        child: ElevatedButton(
-            onPressed: ()  {
-              if(_controllers[index].text.isEmpty)
-              {
-                ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Please Enter Quantity !", style: TextStyle(color: AppColors.white),)));
-              }
-              else if((int.parse(_controllers[index].text) % int.parse(model[index].moq)) == 0)
-              {
-                _applyAddToCart(model,index);
-              }
-              else{
-                ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Quantity should be multiple of moq ", style: TextStyle(color: AppColors.white),)));
-              }
-            },
-            style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.yellow.shade800,
-              side: const BorderSide(color: AppColors.black,width: 0.5)
-            ),
-            child: const Text("Add To Cart",style: TextStyle(color: AppColors.black),)),
-      );
+  _buildAddToCartButton(List<ProductListModel> model, int index) {
+    return Expanded(
+      child: ElevatedButton(
+          onPressed: () {
+            if (_controllers[index].text.isEmpty) {
+              ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+                  content: Text("Please Enter Quantity !",
+                style: TextStyle(color: AppColors.white),
+              )));
+            } else if ((int.parse(_controllers[index].text) % int.parse(model[index].moq)) == 0) {
+              _applyAddToCart(model, index);
+            } else {
+              ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+                  content: Text("Quantity should be multiple of moq ",
+                style: TextStyle(color: AppColors.white),
+              )));
+            }
+          },
+          style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.yellow.shade800,
+              side: const BorderSide(color: AppColors.black, width: 0.5)),
+          child: const Text(
+            "Add To Cart",
+            style: TextStyle(color: AppColors.black),
+          )),
+    );
   }
 
-  _applyAddToCart(List<ProductListModel> model,int index) async {
+  _applyAddToCart(List<ProductListModel> model, int index) async {
     final data = {
       "token": token,
       "user_id": userCode,
-      "cust_code" : userType == "E" ? widget.custCode : userCode,
+      "cust_code": userType == "E" ? widget.custCode : userCode,
       "product_code": model[index].partNo,
       "description": model[index].description,
-      "quantity":_controllers[index].text,
+      "quantity": _controllers[index].text,
       "rate": model[index].mainPrice,
       "moq": model[index].moq,
-      "type" : "",
-      "wish_id" : "",
-      "schemflag" : checkedValue[index].toString(),
-      "schemeid" : checkedValue[index] ? model[index].schemeid : ""
+      "type": "",
+      "wish_id": "",
+      "schemflag": checkedValue[index].toString(),
+      "schemeid": checkedValue[index] ? model[index].schemeid : ""
     };
     await addToCartBloc.init(data);
     _controllers[index].clear();
-    final state= addToCartBloc.state;
+    final state = addToCartBloc.state;
     state.maybeWhen(
-        success: (model, message){
+        success: (model, message) {
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(
               behavior: SnackBarBehavior.floating,
-             // margin: EdgeInsets.only(bottom: 100.0),
-              content: Text(message!, style: const TextStyle(color: AppColors.white),)));
+              // margin: EdgeInsets.only(bottom: 100.0),
+              content: Text(
+                message!,
+                style: const TextStyle(color: AppColors.white),
+              )));
           cartCountBloc.init(widget.custCode);
         },
-        failed: (model, message){
+        failed: (model, message) {
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(
               behavior: SnackBarBehavior.floating,
               backgroundColor: AppColors.red,
@@ -509,12 +555,14 @@ class _ProductPageState extends State<ProductPage> {
                 borderRadius: BorderRadius.circular(10.0.dw),
               ),
               padding: EdgeInsets.all(20.dw),
-              margin: EdgeInsets.only(bottom: 100.0.dw,left: 20.dw,right: 20.dw),
-              content: Text(message,style: const TextStyle(color: AppColors.white),)));
+              margin:
+                  EdgeInsets.only(bottom: 100.0.dw, left: 20.dw, right: 20.dw),
+              content: Text(
+                message,
+                style: const TextStyle(color: AppColors.white),
+              )));
         },
-        orElse: (){
-
-        });
+        orElse: () {});
   }
 
   _buildPartNumberRow(List<ProductListModel> model, int index) {
@@ -552,11 +600,12 @@ class _ProductPageState extends State<ProductPage> {
     );
   }
 
-  _buildSchemes(List<ProductListModel> model, int index){
+  _buildSchemes(List<ProductListModel> model, int index) {
     return Column(
       children: [
         TextButton(
-            onPressed: (){
+            onPressed: () {
+              schemeListBloc.init(token, model[index].partNo);
               _buildSchemeDialog(model, index);
             },
             style: TextButton.styleFrom(
@@ -564,56 +613,109 @@ class _ProductPageState extends State<ProductPage> {
                 minimumSize: Size(50.dh, 35.dw),
                 tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                 alignment: Alignment.centerLeft),
-            child: Text("See our scheme in this product >>",style: TextStyle(color: AppColors.green,fontSize: 13.dw),)),
-
+            child: Text(
+              "See our scheme in this product >>",
+              style: TextStyle(color: AppColors.green, fontSize: 13.dw),
+            )),
       ],
     );
   }
 
-  _buildSchemeDialog(List<ProductListModel> model, int index){
+  _buildSchemeDialog(List<ProductListModel> model, int index) {
     return showDialog(
       context: context,
       builder: (BuildContext context) {
-        return StatefulBuilder(
-          builder: (BuildContext context, void Function(void Function()) setState) {
-            return AlertDialog(
-              title: const Text("Scheme",style: TextStyle(color: AppColors.blue),),
-              titlePadding: EdgeInsets.symmetric(vertical: 10.dw,horizontal: 20.dw),
-              actionsPadding: EdgeInsets.symmetric(vertical: 10.dw,horizontal: 10.dw),
-              contentPadding: EdgeInsets.symmetric(vertical: 0.dw,horizontal: 20.dw),
-              content: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(model[index].schemremark,style: TextStyle(fontSize: 14.dw),),
-                  Row(
-                    children: [
-                      const Text("Apply Scheme"),
-                      Checkbox(
-                        value: checkedValue[index],
-                        onChanged: (bool? value) {
-                          setState(() {
-                            checkedValue[index] = value!;
-                          });
-                        },
-                      )
-                    ],
-                  )
-                ],
-              ),
-              actions: [
-                TextButton(
-                  child: const Text("OK"),
-                  onPressed: () {
-                    Navigator.of(context).pop();
-                  },
-                ),
-              ],
-            );
-          },
-        );
+        return  _buildSchemeListBody();
       },
     );
   }
+
+  _buildSchemeListBody(){
+    return BlocConsumer<SchemeListBloc, SchemeListState>(
+      bloc: schemeListBloc,
+      listener: (_, state){},
+      builder: (_, state){
+        return state.when(
+            loading: _buildSchemeLoading,
+            content: _buildSchemeContent,
+            success: _buildSchemeContent,
+            failed: (form, __) => _buildSchemeContent(form));
+      },
+    );
+  }
+
+  Widget _buildSchemeLoading(List<SchemeListModel> model){
+    return const Center(child: CircularProgressIndicator(),);
+  }
+
+  Widget  _buildSchemeContent(List<SchemeListModel> model){
+    return StatefulBuilder(
+        builder: (context,StateSetter setState) {
+          return AlertDialog(
+            title: const Text(
+              "Scheme",
+              style: TextStyle(color: AppColors.blue),
+            ),
+            titlePadding:
+            EdgeInsets.symmetric(vertical: 10.dw, horizontal: 20.dw),
+            actionsPadding:
+            EdgeInsets.symmetric(vertical: 10.dw, horizontal: 10.dw),
+            contentPadding:
+            EdgeInsets.symmetric(vertical: 0.dw, horizontal: 20.dw),
+            content:  SizedBox(
+                width: double.infinity,
+                //height: 300,
+                child:ListView.builder(
+                    itemCount: model.length,
+                    shrinkWrap: true,
+                    itemBuilder: (context, index) {
+                            return Column(
+                              mainAxisSize: MainAxisSize.min,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  children: [
+                                    Radio(
+                                      groupValue: _groupValue,
+                                      onChanged: (value) => setState(() {
+                                        _groupValue = value!;
+                                        print(_groupValue);
+                                      }
+                                      ),
+                                      value: model[index].schemeid,
+                                    ),
+                                    Expanded(child: Text(model[index].remark,style: TextStyle(
+                                        fontSize: 14.dw
+                                    ),),)
+                                  ],
+                                ),
+                                Padding(
+                                  padding: EdgeInsets.all(5.0.dw),
+                                  child: Divider(
+                                    height: 0.8.dw,
+                                    thickness: 1.dw,
+                                    color: AppColors.grey,
+                                  ),
+                                )
+                              ],
+                            );
+
+                    })
+            ),
+            actions: [
+              TextButton(
+                child: const Text("OK"),
+                onPressed: () {
+                  Navigator.of(context).pop();
+                },
+              ),
+            ],
+
+          );
+        }
+      );
+  }
+
 
 
   _buildPriceRow(List<ProductListModel> model, int index) {
@@ -639,7 +741,8 @@ class _ProductPageState extends State<ProductPage> {
   _buildText(String text) {
     return Text(
       text,
-      style: TextStyle(fontSize: 14.dw, color: AppColors.black, fontWeight: FontWeight.w500),
+      style: TextStyle(
+          fontSize: 14.dw, color: AppColors.black, fontWeight: FontWeight.w500),
     );
   }
 
@@ -675,8 +778,9 @@ class _ProductPageState extends State<ProductPage> {
   }
 
   _border() => OutlineInputBorder(
-      borderRadius: BorderRadius.circular(10.dh),
-      borderSide: const BorderSide(color: AppColors.black),);
+        borderRadius: BorderRadius.circular(10.dh),
+        borderSide: const BorderSide(color: AppColors.black),
+      );
 }
 
 class SearchableListNotifier extends ValueNotifier<List<ProductListModel>> {
@@ -690,12 +794,12 @@ class SearchableListNotifier extends ValueNotifier<List<ProductListModel>> {
     if (query.isEmpty) {
       value = initialValue;
     } else {
-      value = initialValue.where((e) => e.partNo.toLowerCase().startsWith(query)
-          || e.description.toLowerCase().startsWith(query))
+      value = initialValue
+          .where((e) =>
+              e.partNo.toLowerCase().startsWith(query) ||
+              e.description.toLowerCase().startsWith(query))
           .toList();
     }
     notifyListeners();
   }
 }
-
-

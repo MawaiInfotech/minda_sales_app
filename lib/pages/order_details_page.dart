@@ -203,8 +203,7 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     _buildHeadingText("Part Number"),
-                    _buildText(
-                        "${model[index].productCode} - ${model[index].description}")
+                    _buildText("${model[index].productCode} - ${model[index].description}")
                   ],
                 ),
                 Divider(
@@ -254,6 +253,7 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
                 model[index].schm_type == "Y"
                     ? _buildOfferApplyText()
                     : const SizedBox(),
+                model[index].schemeRemark.isNotEmpty ? _buildSchemeRemarkText(model, index) : const SizedBox(),
               ],
             ),
           ),
@@ -293,6 +293,13 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
           )
         ],
       ),
+    );
+  }
+
+  _buildSchemeRemarkText(List<OrderDetailsListModel> model, int index){
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 10.dw, vertical: 5.dh),
+      child: Text(model[index].schemeRemark , style:  TextStyle(color: Colors.blueAccent,fontSize: 13.dw,fontWeight: FontWeight.bold),),
     );
   }
 

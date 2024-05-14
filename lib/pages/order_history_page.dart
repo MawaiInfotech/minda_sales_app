@@ -90,6 +90,25 @@ class _OrderHistoryPageState extends State<OrderHistoryPage> {
                   mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    if(model[index].schemeflag == "Y")
+                      Align(
+                        alignment: Alignment.center,
+                        child: Container(
+                        padding: EdgeInsets.symmetric(vertical:2.dw,horizontal: 10.dw),
+                        decoration: BoxDecoration(
+                            color: AppColors.green,
+                            borderRadius: BorderRadius.circular(30.dw)
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text("Scheme Applied  ",style: TextStyle(color: Colors.white
+                                ,fontSize: 12.dw,fontWeight: FontWeight.w500),),
+                            Icon(Icons.check_circle,color: AppColors.white,size: 20.dw,)
+                          ],
+                        ),
+                    ),
+                      ),
                    _buildStatusRow(model,index),
                    _buildCardRow("Order id", model[index].orderNo),
                    _buildCardRow("Total Amount", model[index].totalAmount),
@@ -116,6 +135,7 @@ class _OrderHistoryPageState extends State<OrderHistoryPage> {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         _buildText("Status", AppColors.black),
+
         Image.asset("assets/images/${model[index].orderStatus}.png", scale: 20.dw,)
       ],
     );

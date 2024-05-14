@@ -54,7 +54,7 @@ class _EmpRouteDetailsPageState extends State<EmpRouteDetailsPage> {
   @override
   Widget build(BuildContext context) {
     return  Scaffold(
-      appBar: AppTopBar("Employee Route Report"),
+      appBar: const AppTopBar("Employee Route Report"),
       body: _buildBody(),
     );
   }

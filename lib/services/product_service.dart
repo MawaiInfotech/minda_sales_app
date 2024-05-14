@@ -6,6 +6,7 @@ import 'package:minda_sales/model/cart_model.dart';
 import 'package:minda_sales/model/category_model.dart';
 import 'package:minda_sales/model/employee_list_model.dart';
 import 'package:minda_sales/model/product_list_model.dart';
+import 'package:minda_sales/model/scheme_list_model.dart';
 import 'package:minda_sales/model/sub_category_model.dart';
 import '../error/api_error.dart';
 import '../model/cart_employee_list_model.dart';
@@ -237,6 +238,25 @@ class ProductService {
       _handleError(e);
     }
     return const CartCountModel();
+  }
+
+  Future<List<SchemeListModel>> getSchemeList(String token, String partNo) async {
+    const url = '${root}product/schemedetails';
+    final body = {
+      "token" : token,
+      "part_no" : partNo,
+    };
+    try {
+      final response = await http.post(Uri.parse(url), headers: headers, body: json.encode(body));
+      final responseBody = json.decode(response.body);
+      if (responseBody['status'] == true) {
+        final itemList = responseBody['data'] as List;
+        return itemList.map((e) => SchemeListModel.fromJson(e)).toList();
+      }
+    } catch (e) {
+      _handleError(e);
+    }
+    return [];
   }
 
 

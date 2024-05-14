@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:minda_sales/bloc/login_otp_bloc.dart';
+import 'package:minda_sales/prefbox.dart';
 import 'package:minda_sales/state/login_otp_state.dart';
 import 'package:minda_sales/widgets/app_top_bar.dart';
 import 'package:pinput/pinput.dart';
@@ -53,7 +54,7 @@ class _LoginOtpPageState extends State<LoginOtpPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.white,
-      appBar: AppTopBar("OTP Verification"),
+      appBar: const AppTopBar("OTP Verification"),
       body: _buildBody(),
     );
   }
@@ -70,7 +71,7 @@ class _LoginOtpPageState extends State<LoginOtpPage> {
             SizedBox(height: 50.dh),
             _buildHeaderText(),
             _buildText(),
-           // _buildMobileText(),
+            _buildMobileText(),
             _buildFormContainer(),
             SizedBox(height: 100.dh,)
           ],
@@ -113,9 +114,9 @@ class _LoginOtpPageState extends State<LoginOtpPage> {
   _buildMobileText() {
     return Padding(
       padding: EdgeInsets.only(bottom: 40.dh),
-      child: const Text(
-        "+919001529900",
-        style: TextStyle(fontWeight: FontWeight.bold),
+      child:  Text(
+        mobileNo.isEmpty ? "" : mobileNo.replaceRange(2, 8,"******"),
+        style: const TextStyle(fontWeight: FontWeight.bold),
       ),
     );
   }
@@ -128,7 +129,7 @@ class _LoginOtpPageState extends State<LoginOtpPage> {
               success: (_, message) {
                 ScaffoldMessenger.of(context).showSnackBar(SnackBar(
                     content: Text(message ?? "Logged In Successfully")));
-                Navigator.push(context, MaterialPageRoute(builder: (context) =>  DrawerScreen(true)));
+                Navigator.push(context, MaterialPageRoute(builder: (context) =>  const DrawerScreen(true)));
               },
               failed: (_, message) {
                 ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));

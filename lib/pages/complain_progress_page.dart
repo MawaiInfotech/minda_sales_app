@@ -49,7 +49,7 @@ class _ComplainProgressPageState extends State<ComplainProgressPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.white,
-      appBar: AppTopBar("Complain Progress"),
+      appBar: const AppTopBar("Complain Progress"),
       bottomNavigationBar: _buildBottomBar(),
       body: _buildBody(),
     );

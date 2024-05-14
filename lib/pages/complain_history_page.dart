@@ -70,7 +70,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.grey.shade100,
-      appBar:  AppTopBar("Complain History"),
+      appBar:  const AppTopBar("Complain History"),
       bottomNavigationBar: _buildBottomBar(),
       body: _buildBody(),
     );
@@ -129,6 +129,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
   Widget _buildEmployeeLoading(List<ComplainEmployeeListModel> model){
     return const Center(child: CircularProgressIndicator(),);
   }
+
 
   Widget  _buildEmployeeContent(List<ComplainEmployeeListModel> model){
     return InkWell(
@@ -857,7 +858,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
 class SearchableEmployeeListNotifier extends ValueNotifier<List<ComplainEmployeeListModel>> {
   SearchableEmployeeListNotifier(super.value) {
     initialValue = value;
-    print("INITIAL VALUE WAS $value");
+   // print("INITIAL VALUE WAS $value");
   }
 
   late List<ComplainEmployeeListModel> initialValue;

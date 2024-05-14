@@ -36,7 +36,7 @@ class _CataloguePageState extends State<CataloguePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.grey.shade100,
-        appBar:  AppTopBar("Catalogue"), body: _buildBody()
+        appBar:  const AppTopBar("Catalogue"), body: _buildBody()
     );
   }
 
@@ -93,9 +93,8 @@ class _CataloguePageState extends State<CataloguePage> {
                     height: 40.dw,
                     width: 70.dw,
                     fit: BoxFit.fill,
-                      errorBuilder: (BuildContext context, Object exception,
-                          StackTrace? stackTrace) {
-                        return  Image.asset("assets/images/silcaman.jpg",width: 40.dw, height: 40.dw,scale: 2,fit: BoxFit.cover,);
+                      errorBuilder: (BuildContext context, Object exception, StackTrace? stackTrace) {
+                              return Image.asset("assets/images/silcaman.jpg",width: 40.dw, height: 40.dw,scale: 2,fit: BoxFit.cover,);
                       }
                   ),
                 ),
@@ -119,7 +118,8 @@ class _CataloguePageState extends State<CataloguePage> {
                     final url = catalogueModel[index].pdfPath;
                     if (await canLaunchUrl(Uri.parse(url))) {
                       await launch(url);
-                    } else {
+                    } else
+                    {
                       throw 'Could not launch : $url';
                     }
                   },

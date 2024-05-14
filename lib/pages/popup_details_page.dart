@@ -215,9 +215,7 @@ class _PopupDetailsPageState extends State<PopupDetailsPage> with TickerProvider
                   setState(() {
                     isFavourite = !isFavourite;
                   });
-                  _controller
-                      .reverse()
-                      .then((value) => _controller.forward());
+                  _controller.reverse().then((value) => _controller.forward());
                 },
                 child: Container(height: 55.dw,width: 55.dw,
                 decoration: BoxDecoration(
@@ -227,7 +225,7 @@ class _PopupDetailsPageState extends State<PopupDetailsPage> with TickerProvider
                   child: ScaleTransition(
                       scale: Tween(begin: 0.7, end: 1.0).animate(
                           CurvedAnimation(parent: _controller, curve: Curves.easeInOut),),
-                      child: Icon(isFavourite? Icons.favorite : Icons.favorite_border,size: 30.dw,color: isFavourite? AppColors.red : AppColors.grey,)),
+                      child: Icon(isFavourite ? Icons.favorite : Icons.favorite_border,size: 30.dw,color: isFavourite? AppColors.red : AppColors.grey,)),
           ),
               ))
         ],
@@ -271,13 +269,4 @@ class _PopupDetailsPageState extends State<PopupDetailsPage> with TickerProvider
     );
   }
 
-  _buildHeaderText(PopUpDetailModel model){
-    return Padding(
-      padding:  EdgeInsets.all(8.0.dw),
-      child: Text(model.partNo,style: TextStyle(
-        fontSize: 22.dw,
-        fontWeight: FontWeight.bold
-      ),),
-    );
-  }
 }

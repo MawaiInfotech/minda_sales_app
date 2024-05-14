@@ -6,9 +6,11 @@ const kUserName = "user_name";
 const kpassword = "password";
 const kUserType = "user_type";
 const kToken = "token";
+const kMobile = "mobile";
 
 String get userCode => prefsBox.get(kUserCode,defaultValue: "");
 String get userName => prefsBox.get(kUserName,defaultValue: "");
 String get token => prefsBox.get(kToken,defaultValue: "");
 String get userType => prefsBox.get(kUserType,defaultValue: "");
+String get mobileNo => prefsBox.get(kMobile,defaultValue: "");
 final prefsBox = Hive.box(kPrefsBox);

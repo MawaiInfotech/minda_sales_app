@@ -71,7 +71,7 @@ class _EditOrderPageState extends State<EditOrderPage> {
 
   Widget _buildContent(OrderDetailsModel model){
     return   Scaffold(
-      appBar:  AppTopBar("Edit Order"),
+      appBar:  const AppTopBar("Edit Order"),
       bottomNavigationBar: _bottomNavContainer(model),
       body: Column(
         children: [

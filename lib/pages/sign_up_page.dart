@@ -95,7 +95,7 @@ class _SignUpPageState extends State<SignUpPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar:  AppTopBar("Sign Up"),
+      appBar:  const AppTopBar("Sign Up"),
       body: Container(
         width: ScreenSizeConfig.getFullWidth,
         height: MediaQuery.of(context).size.height*1,
@@ -219,6 +219,7 @@ class _SignUpPageState extends State<SignUpPage> {
         borderSide:  BorderSide(color: AppColors.blue.shade100, width: 1.dw),
         borderRadius: BorderRadius.circular(10.dw));
   }
+
   _focusBorder(){
     return OutlineInputBorder(
         borderSide:  BorderSide(color: AppColors.blue, width: 1.dw),
@@ -324,7 +325,6 @@ class _SignUpPageState extends State<SignUpPage> {
                             onTap: () {
                               stateName.value = list[index].name;
                               stateCode.value = list[index].code;
-
                               Navigator.pop(context);
                             },
                             child: Padding(

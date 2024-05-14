@@ -90,14 +90,10 @@ class _NewPasswordPageState extends State<NewPasswordPage> {
           child: Column(
             children: [
               _buildHeadingText(),
-              _buildTextField(
-                  Icons.person, "password", false, passwordController),
-              SizedBox(
-                height: 15.dh,
-              ),
-              _buildTextField(
-                  Icons.key, "confirm password", true, confPasswordController),
-              buildSubmitContainer()
+              _buildTextField(Icons.person, "password", false, passwordController),
+              SizedBox(height: 15.dh,),
+              _buildTextField(Icons.key, "confirm password", true, confPasswordController),
+              _buildSubmitContainer()
             ],
           ),
         ),
@@ -136,7 +132,7 @@ class _NewPasswordPageState extends State<NewPasswordPage> {
     );
   }
 
-  buildSubmitContainer() {
+  _buildSubmitContainer() {
     return BlocConsumer<NewPasswordBloc, NewPasswordState>(
         bloc: newPasswordBloc,
         listener: (_, state) {
@@ -151,8 +147,7 @@ class _NewPasswordPageState extends State<NewPasswordPage> {
                     (route) => false);
               },
               failed: (_, message) {
-                ScaffoldMessenger.of(context)
-                    .showSnackBar(SnackBar(content: Text(message)));
+                ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
               },
               orElse: () {});
         },

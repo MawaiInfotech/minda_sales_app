@@ -23,6 +23,7 @@ _$CartListModelImpl _$$CartListModelImplFromJson(Map<String, dynamic> json) =>
       cartDate: json['cart_date'] as String? ?? "",
       dis_amt: json['dis_amt'] as String? ?? "",
       schmeapply: json['schmeapply'] as String? ?? "",
+      schemeRemark: json['schm_remark'] as String? ?? "",
       imagePath: json['image_path'] as String? ?? "",
     );
 
@@ -43,5 +44,6 @@ Map<String, dynamic> _$$CartListModelImplToJson(_$CartListModelImpl instance) =>
       'cart_date': instance.cartDate,
       'dis_amt': instance.dis_amt,
       'schmeapply': instance.schmeapply,
+      'schm_remark': instance.schemeRemark,
       'image_path': instance.imagePath,
     };

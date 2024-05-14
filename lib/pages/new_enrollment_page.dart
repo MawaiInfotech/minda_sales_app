@@ -66,8 +66,6 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
   @override
   void initState() {
     loginService = Provider.of<LoginService>(context, listen: false);
-   // token = loginService.getCurrentUser?.token;
-   // userId = loginService.getCurrentUser?.userId;
     profileService = Provider.of<ProfileService>(context, listen: false);
     customerCategoryBloc = CustomerCategoryBloc(profileService);
     customerCategoryBloc.init();
@@ -97,12 +95,10 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar:  AppTopBar("New Enrollment"),
+      appBar:  const AppTopBar("New Enrollment"),
       body: SingleChildScrollView(
         child: buildSignupSection(),
       )
-
-
     );
   }
 
@@ -156,7 +152,8 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
               focusedBorder: _focusedBorder(),
               contentPadding:  EdgeInsets.symmetric(horizontal:10.dw),
               hintText: hintText,
-              hintStyle:  TextStyle(fontSize: 16.dw, color: AppColors.grey)),
+              hintStyle:  TextStyle(fontSize: 16.dw, color: AppColors.grey),
+          ),
         ),
       ),
     );
@@ -399,8 +396,7 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
                 valueListenable: businessType,
                 builder: (context, value, child) => Text(
                   businessType.value,
-                  style: TextStyle(
-                      color: AppColors.black,fontSize: 16.dw),
+                  style: TextStyle(color: AppColors.black,fontSize: 16.dw,),
                 ),
               ),
               const Icon(Icons.arrow_drop_down)
@@ -551,7 +547,7 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
                   width: 60.dw,
                   decoration: BoxDecoration(
                       color: AppColors.white,
-                      borderRadius: BorderRadius.circular(60.dw)),
+                      borderRadius: BorderRadius.circular(60.dw),),
                   child: Container(
                     decoration: BoxDecoration(
                         color: AppColors.red,

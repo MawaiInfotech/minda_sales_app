@@ -21,6 +21,7 @@ class CartListModel with _$CartListModel{
     @JsonKey(name: "cart_date") @Default("") String cartDate,
     @JsonKey(name: "dis_amt") @Default("") String dis_amt,
     @JsonKey(name: "schmeapply") @Default("") String schmeapply,
+    @JsonKey(name: "schm_remark") @Default("") String schemeRemark,
     @JsonKey(name: "image_path") @Default("") String imagePath,
   }) = _CartListModel;
 

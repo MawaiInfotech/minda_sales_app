@@ -87,6 +87,10 @@ class LoginModel{
   @JsonKey(name: 'token')
   late final String? token;
 
+  @HiveField(20)
+  @JsonKey(name: 'mob_no')
+  late final String? mobNo;
+
   LoginModel({
     this.userId = '',
     this.userName = '',
@@ -107,7 +111,8 @@ class LoginModel{
     this.status,
     this.id,
     this.genrateOn,
-    this.token
+    this.token,
+    this.mobNo
   });
 
   factory LoginModel.fromJson(Map<String, dynamic> json) => _$LoginModelFromJson(json);

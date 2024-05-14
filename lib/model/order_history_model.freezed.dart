@@ -32,6 +32,8 @@ mixin _$OrderHistoryModel {
   String get custName => throw _privateConstructorUsedError;
   @JsonKey(name: "order_status")
   String get orderStatus => throw _privateConstructorUsedError;
+  @JsonKey(name: "schemeflag")
+  String get schemeflag => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -51,7 +53,8 @@ abstract class $OrderHistoryModelCopyWith<$Res> {
       @JsonKey(name: "customer_code") String custCode,
       @JsonKey(name: "totalAmount") String totalAmount,
       @JsonKey(name: "customer_name") String custName,
-      @JsonKey(name: "order_status") String orderStatus});
+      @JsonKey(name: "order_status") String orderStatus,
+      @JsonKey(name: "schemeflag") String schemeflag});
 }
 
 /// @nodoc
@@ -73,6 +76,7 @@ class _$OrderHistoryModelCopyWithImpl<$Res, $Val extends OrderHistoryModel>
     Object? totalAmount = null,
     Object? custName = null,
     Object? orderStatus = null,
+    Object? schemeflag = null,
   }) {
     return _then(_value.copyWith(
       orderNo: null == orderNo
@@ -99,6 +103,10 @@ class _$OrderHistoryModelCopyWithImpl<$Res, $Val extends OrderHistoryModel>
           ? _value.orderStatus
           : orderStatus // ignore: cast_nullable_to_non_nullable
               as String,
+      schemeflag: null == schemeflag
+          ? _value.schemeflag
+          : schemeflag // ignore: cast_nullable_to_non_nullable
+              as String,
     ) as $Val);
   }
 }
@@ -117,7 +125,8 @@ abstract class _$$OrderHistoryModelImplCopyWith<$Res>
       @JsonKey(name: "customer_code") String custCode,
       @JsonKey(name: "totalAmount") String totalAmount,
       @JsonKey(name: "customer_name") String custName,
-      @JsonKey(name: "order_status") String orderStatus});
+      @JsonKey(name: "order_status") String orderStatus,
+      @JsonKey(name: "schemeflag") String schemeflag});
 }
 
 /// @nodoc
@@ -137,6 +146,7 @@ class __$$OrderHistoryModelImplCopyWithImpl<$Res>
     Object? totalAmount = null,
     Object? custName = null,
     Object? orderStatus = null,
+    Object? schemeflag = null,
   }) {
     return _then(_$OrderHistoryModelImpl(
       orderNo: null == orderNo
@@ -163,6 +173,10 @@ class __$$OrderHistoryModelImplCopyWithImpl<$Res>
           ? _value.orderStatus
           : orderStatus // ignore: cast_nullable_to_non_nullable
               as String,
+      schemeflag: null == schemeflag
+          ? _value.schemeflag
+          : schemeflag // ignore: cast_nullable_to_non_nullable
+              as String,
     ));
   }
 }
@@ -176,7 +190,8 @@ class _$OrderHistoryModelImpl implements _OrderHistoryModel {
       @JsonKey(name: "customer_code") this.custCode = "",
       @JsonKey(name: "totalAmount") this.totalAmount = "",
       @JsonKey(name: "customer_name") this.custName = "",
-      @JsonKey(name: "order_status") this.orderStatus = ""});
+      @JsonKey(name: "order_status") this.orderStatus = "",
+      @JsonKey(name: "schemeflag") this.schemeflag = ""});
 
   factory _$OrderHistoryModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$OrderHistoryModelImplFromJson(json);
@@ -199,10 +214,13 @@ class _$OrderHistoryModelImpl implements _OrderHistoryModel {
   @override
   @JsonKey(name: "order_status")
   final String orderStatus;
+  @override
+  @JsonKey(name: "schemeflag")
+  final String schemeflag;
 
   @override
   String toString() {
-    return 'OrderHistoryModel(orderNo: $orderNo, orderDate: $orderDate, custCode: $custCode, totalAmount: $totalAmount, custName: $custName, orderStatus: $orderStatus)';
+    return 'OrderHistoryModel(orderNo: $orderNo, orderDate: $orderDate, custCode: $custCode, totalAmount: $totalAmount, custName: $custName, orderStatus: $orderStatus, schemeflag: $schemeflag)';
   }
 
   @override
@@ -220,13 +238,15 @@ class _$OrderHistoryModelImpl implements _OrderHistoryModel {
             (identical(other.custName, custName) ||
                 other.custName == custName) &&
             (identical(other.orderStatus, orderStatus) ||
-                other.orderStatus == orderStatus));
+                other.orderStatus == orderStatus) &&
+            (identical(other.schemeflag, schemeflag) ||
+                other.schemeflag == schemeflag));
   }
 
   @JsonKey(ignore: true)
   @override
   int get hashCode => Object.hash(runtimeType, orderNo, orderDate, custCode,
-      totalAmount, custName, orderStatus);
+      totalAmount, custName, orderStatus, schemeflag);
 
   @JsonKey(ignore: true)
   @override
@@ -250,7 +270,8 @@ abstract class _OrderHistoryModel implements OrderHistoryModel {
           @JsonKey(name: "customer_code") final String custCode,
           @JsonKey(name: "totalAmount") final String totalAmount,
           @JsonKey(name: "customer_name") final String custName,
-          @JsonKey(name: "order_status") final String orderStatus}) =
+          @JsonKey(name: "order_status") final String orderStatus,
+          @JsonKey(name: "schemeflag") final String schemeflag}) =
       _$OrderHistoryModelImpl;
 
   factory _OrderHistoryModel.fromJson(Map<String, dynamic> json) =
@@ -274,6 +295,9 @@ abstract class _OrderHistoryModel implements OrderHistoryModel {
   @override
   @JsonKey(name: "order_status")
   String get orderStatus;
+  @override
+  @JsonKey(name: "schemeflag")
+  String get schemeflag;
   @override
   @JsonKey(ignore: true)
   _$$OrderHistoryModelImplCopyWith<_$OrderHistoryModelImpl> get copyWith =>

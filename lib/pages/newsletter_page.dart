@@ -9,7 +9,6 @@ import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../prefbox.dart';
 import '../services/homepage_service.dart';
-import '../services/login_service.dart';
 import '../themes/app_colors.dart';
 import '../utils/screen_size_config.dart';
 import '../widgets/app_top_bar.dart';
@@ -42,7 +41,7 @@ class _NewsletterPageState extends State<NewsletterPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.grey.shade100,
-      appBar:  AppTopBar("Newsletter"),
+      appBar:  const AppTopBar("Newsletter"),
       body: _buildBody()
     );
   }

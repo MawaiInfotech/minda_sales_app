@@ -42,7 +42,7 @@ class _EditRoutePageState extends State<EditRoutePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppTopBar("Edit Market/Route"),
+      appBar: const AppTopBar("Edit Market/Route"),
       body: Padding(
         padding:  EdgeInsets.all(20.0.dw),
         child: Column(

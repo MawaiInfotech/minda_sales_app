@@ -38,7 +38,7 @@ class _BrochurePageState extends State<BrochurePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppTopBar("Brochure"),
+      appBar: const AppTopBar("Brochure"),
       body: _buildBody(),
     );
   }
@@ -88,10 +88,7 @@ class _BrochurePageState extends State<BrochurePage> {
                   Expanded(
                     child: Padding(
                       padding: EdgeInsets.only(left: 8.0.dw),
-                      child: Text(
-                        model[index].name,
-                        style: TextStyle(color: AppColors.black, fontSize: 15.dw),
-                      ),
+                      child: Text(model[index].name, style: TextStyle(color: AppColors.black, fontSize: 15.dw),),
                     ),
                   ),
                   ElevatedButton(

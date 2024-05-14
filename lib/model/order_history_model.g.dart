@@ -15,6 +15,7 @@ _$OrderHistoryModelImpl _$$OrderHistoryModelImplFromJson(
       totalAmount: json['totalAmount'] as String? ?? "",
       custName: json['customer_name'] as String? ?? "",
       orderStatus: json['order_status'] as String? ?? "",
+      schemeflag: json['schemeflag'] as String? ?? "",
     );
 
 Map<String, dynamic> _$$OrderHistoryModelImplToJson(
@@ -26,4 +27,5 @@ Map<String, dynamic> _$$OrderHistoryModelImplToJson(
       'totalAmount': instance.totalAmount,
       'customer_name': instance.custName,
       'order_status': instance.orderStatus,
+      'schemeflag': instance.schemeflag,
     };

@@ -60,7 +60,7 @@ class _CartAddressPageState extends State<CartAddressPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar:  AppTopBar("Address"),
+      appBar:  const AppTopBar("Address"),
       body: _buildBody(),
     );
   }
@@ -144,7 +144,7 @@ class _CartAddressPageState extends State<CartAddressPage> {
       padding: EdgeInsets.all(1.5.dw),
       decoration:BoxDecoration(
           borderRadius: BorderRadius.circular(10.dw),
-        color: AppColors.blue
+          color: AppColors.blue
          ),
       child: Container(
         decoration: BoxDecoration(
@@ -176,7 +176,8 @@ class _CartAddressPageState extends State<CartAddressPage> {
       padding: EdgeInsets.all(1.5.dw),
       decoration:BoxDecoration(
           borderRadius: BorderRadius.circular(10.dw),
-         color: AppColors.blue),
+         color: AppColors.blue,
+      ),
       child: Container(
         decoration: BoxDecoration(
             color: AppColors.white,
@@ -211,11 +212,12 @@ class _CartAddressPageState extends State<CartAddressPage> {
       padding: EdgeInsets.all(1.5.dw),
       decoration:BoxDecoration(
           borderRadius: BorderRadius.circular(10.dw),
-          color: AppColors.blue),
+          color: AppColors.blue,
+      ),
       child: Container(
         decoration: BoxDecoration(
             color: AppColors.white,
-            borderRadius: BorderRadius.circular(10.dw)
+            borderRadius: BorderRadius.circular(10.dw),
         ),
         child: TextField(
           controller: addressController,
@@ -266,9 +268,7 @@ class _CartAddressPageState extends State<CartAddressPage> {
     state.maybeWhen(
         success: (model, message){
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message!, style: const TextStyle(color: AppColors.white),)));
-          Navigator.push(
-            context,
-            MaterialPageRoute(builder: (context) =>  DrawerScreen(false)),
+          Navigator.push(context, MaterialPageRoute(builder: (context) =>  const DrawerScreen(false)),
           );
         },
         failed: (model, message){

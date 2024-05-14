@@ -37,7 +37,7 @@ class _ContactUsPageState extends State<ContactUsPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.white,
-      appBar:  AppTopBar("Contact Us"),
+      appBar:  const AppTopBar("Contact Us"),
       body: _buildBody(),
     );
   }

@@ -42,7 +42,7 @@ class _SplashScreenState extends State<SplashScreen> {
   void initState() {
     super.initState();
     Timer(const Duration(seconds: 5),
-            ()=>Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => userCode.isEmpty ? const LoginPage() : DrawerScreen(true)))
+            ()=>Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => token.isEmpty ? const LoginPage() : const DrawerScreen(true)))
     );
   }
 

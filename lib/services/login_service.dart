@@ -40,6 +40,7 @@ class LoginService{
         await prefsBox.put(kToken, _loginModel?.token);
         await prefsBox.put(kUserName, _loginModel?.userName);
         await prefsBox.put(kUserType, _loginModel?.userType);
+        await prefsBox.put(kMobile, _loginModel?.mobNo);
         if(shouldRemember)  await _box.put("user", _loginModel);
         return LoginModel.fromJson(responseBody["data"]);
       } else {
@@ -61,6 +62,9 @@ class LoginService{
       final response = await http.post(Uri.parse(url), body: json.encode(body), headers: headers);
       final responseBody = json.decode(response.body);
       if (responseBody['status'] == true) {
+        await prefsBox.put(kToken, _loginModel?.token);
+        await prefsBox.put(kUserName, _loginModel?.userName);
+        await prefsBox.put(kUserType, _loginModel?.userType);
         return responseBody['message'];
       }else{
         throw ApiError.fromResponse(responseBody['message']);

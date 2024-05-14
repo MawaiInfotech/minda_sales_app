@@ -81,7 +81,7 @@ class _CartPageState extends State<CartPage> {
   Widget _buildContent(CartModel model){
     return Scaffold(
       bottomNavigationBar: _bottomNavContainer(model),
-      appBar: widget.count == 2 ?  AppTopBar("My Cart"): null,
+      appBar: widget.count == 2 ?  const AppTopBar("My Cart"): null,
       body:  Column(
         children: [
          userType == "E" ? _buildCartEmployeeListBody() : const SizedBox(),
@@ -143,16 +143,14 @@ class _CartPageState extends State<CartPage> {
             builder: (context, value, child) => Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(
-                  user.value,
+                Text(user.value,
                   style: TextStyle(
-                      color: (user.value ==
-                          "Select User")
+                      color: (user.value == "Select User")
                           ? AppColors.grey.shade700
-                          : AppColors.black),
+                          : AppColors.black,
+                  ),
                 ),
                 const Icon(Icons.arrow_drop_down)
-
               ],
             ),
           ),
@@ -320,8 +318,9 @@ class _CartPageState extends State<CartPage> {
           _buildDetailsRow("MOQ", "${model[index].moq} (per box)"),
           _buildDetailsRow("Billing Price", "INR ${model[index].netRate} + GST(per piece)"),
           _buildDetailsRow("Piece", model[index].quantity),
-          model[index].schmeapply == "Y" ?_buildDetailsRow("Discount Amt", "INR ${model[index].dis_amt}") : const SizedBox(),
+          model[index].schmeapply == "Y" ? _buildDetailsRow("Discount Amt", "INR ${model[index].dis_amt}") : const SizedBox(),
           model[index].schmeapply == "Y" ? _buildOfferApplyText(): const SizedBox(),
+          model[index].schemeRemark.isNotEmpty ? _buildSchemeRemarkText(model, index) : const SizedBox(),
           _buildRemoveButton(model, index)
         ],
       ),
@@ -334,7 +333,7 @@ class _CartPageState extends State<CartPage> {
       child: Row(
         children: [
           Expanded(flex:2,child: _buildTitleText(text)),
-          Expanded(flex:4,child: _buildText(value))
+          Expanded(flex:4,child: _buildText(value)),
         ],
       ),
     );
@@ -349,6 +348,10 @@ class _CartPageState extends State<CartPage> {
     );
   }
 
+  _buildSchemeRemarkText(List<CartListModel> model, int index){
+    return Text(model[index].schemeRemark , style:  TextStyle(color: Colors.blueAccent,fontSize: 13.dw,fontWeight: FontWeight.bold),);
+  }
+
   _buildTitleText(String text){
     return  Text(
       text,
@@ -360,10 +363,13 @@ class _CartPageState extends State<CartPage> {
   }
 
   _buildText(String text){
-    return  Text(text,style: TextStyle(
+    return  Text(
+      text,
+      style: TextStyle(
         fontSize: 11.dw,
         color: AppColors.black,
-        fontWeight: FontWeight.w500),);
+        fontWeight: FontWeight.w500),
+    );
   }
 
   _buildRemoveButton(List<CartListModel> model, int index) {
@@ -388,9 +394,9 @@ class _CartPageState extends State<CartPage> {
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message!, style: const TextStyle(color: AppColors.white),)));
           cartBloc.init(token,userCode, userType == "E" ? custCode.value : userCode);
           if(model.length == 1) {
-            user.value = "Select User";
-            custCode.value = "";
-            cartEmployeeListBloc.init(token, userCode);
+             user.value = "Select User";
+             custCode.value = "";
+             cartEmployeeListBloc.init(token, userCode);
           }
           },
         failed: (removeModel, message){

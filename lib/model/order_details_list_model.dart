@@ -15,6 +15,7 @@ class OrderDetailsListModel with _$OrderDetailsListModel {
     @JsonKey(name: "moq") @Default("") String moq,
     @JsonKey(name: "discount") @Default("") String discount,
     @JsonKey(name: "schm_type") @Default("") String schm_type,
+    @JsonKey(name: "schm_remark") @Default("") String schemeRemark,
     @JsonKey(name: "imagepath") @Default("") String imagePath,
   }) = _OrderDetailsListModel;
 

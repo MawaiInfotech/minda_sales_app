@@ -65,7 +65,7 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar:  AppTopBar("Daily Report"),
+      appBar:  const AppTopBar("Daily Report"),
 
       body: _buildBody(),
     );
@@ -135,7 +135,8 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
         padding: EdgeInsets.all(1.dw),
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10.dw),
-            color: AppColors.blue),
+            color: AppColors.blue,
+        ),
         child: Container(
           alignment: Alignment.centerLeft,
            height: 60.dh,

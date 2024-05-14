@@ -82,8 +82,6 @@ class OrderService{
       _handleError(e);
     }
     return null;
-    // return const ApplyBiddingModel();
-
   }
 
   /// shipping address details api

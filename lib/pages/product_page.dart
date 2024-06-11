@@ -29,6 +29,7 @@ class ProductPage extends StatefulWidget {
   final String subCategory;
   final String custCode;
 
+
   @override
   State<ProductPage> createState() => _ProductPageState();
 }
@@ -43,6 +44,8 @@ class _ProductPageState extends State<ProductPage> {
   List<bool> checkedValue = [];
 
   late String _groupValue = "";
+
+  var schemeindex;
 
   List category = [
     "All",
@@ -432,30 +435,17 @@ class _ProductPageState extends State<ProductPage> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Icon(
-                isWishlisted[index]
-                    ? Icons.favorite
-                    : (model[index].wishlistStatus
-                        ? Icons.favorite
-                        : Icons.favorite_border),
-                color: isWishlisted[index]
-                    ? AppColors.red
-                    : (model[index].wishlistStatus
-                        ? AppColors.red
-                        : AppColors.black),
+                isWishlisted[index] ? Icons.favorite :
+                (model[index].wishlistStatus ? Icons.favorite : Icons.favorite_border),
+                color: isWishlisted[index] ? AppColors.red : (model[index].wishlistStatus ? AppColors.red : AppColors.black),
                 size: 20.dw,
               ),
               Text(
                 isWishlisted[index]
                     ? " WISHLISTED"
                     : (model[index].wishlistStatus
-                        ? " WISHLISTED"
-                        : " WISHLIST"),
-                style: TextStyle(
-                    color: isWishlisted[index]
-                        ? AppColors.red
-                        : (model[index].wishlistStatus
-                            ? AppColors.red
-                            : AppColors.black),
+                        ? " WISHLISTED" : " WISHLIST"),
+                style: TextStyle(color: isWishlisted[index] ? AppColors.red : (model[index].wishlistStatus ? AppColors.red : AppColors.black),
                     fontSize: 14.dw),
               ),
             ],
@@ -531,7 +521,7 @@ class _ProductPageState extends State<ProductPage> {
       "type": "",
       "wish_id": "",
       "schemflag": checkedValue[index].toString(),
-      "schemeid": checkedValue[index] ? model[index].schemeid : ""
+      "schemeid":  checkedValue[index] ? _groupValue : ""
     };
     await addToCartBloc.init(data);
     _controllers[index].clear();
@@ -622,6 +612,7 @@ class _ProductPageState extends State<ProductPage> {
   }
 
   _buildSchemeDialog(List<ProductListModel> model, int index) {
+    schemeindex = index;
     return showDialog(
       context: context,
       builder: (BuildContext context) {
@@ -679,7 +670,8 @@ class _ProductPageState extends State<ProductPage> {
                                       groupValue: _groupValue,
                                       onChanged: (value) => setState(() {
                                         _groupValue = value!;
-                                        print(_groupValue);
+                                        checkedValue[schemeindex] = true;
+                                       //  print(_groupValue);
                                       }
                                       ),
                                       value: model[index].schemeid,

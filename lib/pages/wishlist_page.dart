@@ -11,9 +11,12 @@ import 'package:minda_sales/state/wishlist_view_state.dart';
 import 'package:minda_sales/state/wl_employee_list_state.dart';
 import 'package:provider/provider.dart';
 
+import '../bloc/scheme_list_bloc.dart';
 import '../bloc/wl_employee_list_bloc.dart';
+import '../model/scheme_list_model.dart';
 import '../model/wl_employee_list_model.dart';
 import '../prefbox.dart';
+import '../state/scheme_list_state.dart';
 import '../themes/app_colors.dart';
 import '../utils/screen_size_config.dart';
 
@@ -30,6 +33,8 @@ class _WishlistPageState extends State<WishlistPage> {
 
   List<bool> checkedValue = [];
 
+  late String _groupValue = "";
+
   late ProductService productService;
   late WlEmployeeListBloc wlEmployeeListBloc;
 
@@ -39,7 +44,11 @@ class _WishlistPageState extends State<WishlistPage> {
 
   late AddToCartBloc addToCartBloc;
 
+  var schemeIndex;
+
   late RemoveWishlistBloc removeWishlistBloc;
+
+  late SchemeListBloc schemeListBloc;
 
   ValueNotifier<String> user = ValueNotifier("Select User");
   ValueNotifier<String> custCode = ValueNotifier("");
@@ -47,7 +56,7 @@ class _WishlistPageState extends State<WishlistPage> {
   @override
   void initState() {
     super.initState();
-     productService = Provider.of<ProductService>(context, listen: false);
+    productService = Provider.of<ProductService>(context, listen: false);
     wishlistService = Provider.of<WishlistService>(context, listen: false);
     wishlistViewBloc = WishlistViewBloc(wishlistService);
     userType == "E" ? null: wishlistViewBloc.init(userCode);
@@ -55,6 +64,7 @@ class _WishlistPageState extends State<WishlistPage> {
     wlEmployeeListBloc = WlEmployeeListBloc(wishlistService);
     wlEmployeeListBloc.init();
     addToCartBloc = AddToCartBloc(productService);
+    schemeListBloc = SchemeListBloc(productService);
   }
 
   @override
@@ -443,7 +453,7 @@ class _WishlistPageState extends State<WishlistPage> {
       "type" : "W",
       "wish_id" : model[index].id,
       "schemflag" : checkedValue[index].toString(),
-      "schemeid" : checkedValue[index] ? model[index].schemeid : ""
+      "schemeid" :  checkedValue[index] ? _groupValue : ""
     };
     await addToCartBloc.init(data);
     _controllers[index].clear();
@@ -547,6 +557,7 @@ class _WishlistPageState extends State<WishlistPage> {
       children: [
         TextButton(
             onPressed: (){
+              schemeListBloc.init(token, model[index].partNo);
               _buildSchemeDialog(model, index);
             },
             style: TextButton.styleFrom(
@@ -560,50 +571,103 @@ class _WishlistPageState extends State<WishlistPage> {
     );
   }
 
-  _buildSchemeDialog(List<WishlistViewModel> model, int index){
+  _buildSchemeDialog(List<WishlistViewModel> model, int index) {
+    schemeIndex = index;
     return showDialog(
       context: context,
       builder: (BuildContext context) {
-        return StatefulBuilder(
-          builder: (BuildContext context, void Function(void Function()) setState) {
-            return AlertDialog(
-              title: const Text("Scheme",style: TextStyle(color: AppColors.blue),),
-              titlePadding: EdgeInsets.symmetric(vertical: 10.dw,horizontal: 20.dw),
-              actionsPadding: EdgeInsets.symmetric(vertical: 10.dw,horizontal: 10.dw),
-              contentPadding: EdgeInsets.symmetric(vertical: 0.dw,horizontal: 20.dw),
-              content: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(model[index].schemremark,style: TextStyle(fontSize: 14.dw),),
-                  Row(
-                    children: [
-                      const Text("Apply Scheme"),
-                      Checkbox(
-                        value: checkedValue[index],
-                        onChanged: (bool? value) {
-                          setState(() {
-                            checkedValue[index] = value!;
-                          });
-                        },
-                      )
-                    ],
-                  )
-                ],
-              ),
-              actions: [
-                TextButton(
-                  child: const Text("OK"),
-                  onPressed: () {
-                    Navigator.of(context).pop();
-                  },
-                ),
-              ],
-            );
-          },
-        );
+        return  _buildSchemeListBody();
       },
     );
   }
+
+  _buildSchemeListBody(){
+    return BlocConsumer<SchemeListBloc, SchemeListState>(
+      bloc: schemeListBloc,
+      listener: (_, state){},
+      builder: (_, state){
+        return state.when(
+            loading: _buildSchemeLoading,
+            content: _buildSchemeContent,
+            success: _buildSchemeContent,
+            failed: (form, __) => _buildSchemeContent(form));
+      },
+    );
+  }
+
+  Widget _buildSchemeLoading(List<SchemeListModel> model){
+    return const Center(child: CircularProgressIndicator(),);
+  }
+
+  Widget  _buildSchemeContent(List<SchemeListModel> model){
+    return StatefulBuilder(
+        builder: (context,StateSetter setState) {
+          return AlertDialog(
+            title: const Text(
+              "Scheme",
+              style: TextStyle(color: AppColors.blue),
+            ),
+            titlePadding:
+            EdgeInsets.symmetric(vertical: 10.dw, horizontal: 20.dw),
+            actionsPadding:
+            EdgeInsets.symmetric(vertical: 10.dw, horizontal: 10.dw),
+            contentPadding:
+            EdgeInsets.symmetric(vertical: 0.dw, horizontal: 20.dw),
+            content:  SizedBox(
+                width: double.infinity,
+                //height: 300,
+                child:ListView.builder(
+                    itemCount: model.length,
+                    shrinkWrap: true,
+                    itemBuilder: (context, index) {
+                      return Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              Radio(
+                                groupValue: _groupValue,
+                                onChanged: (value) => setState(() {
+                                  _groupValue = value!;
+                                  checkedValue[index] = true;
+                                  //  print(_groupValue);
+                                }
+                                ),
+                                value: model[index].schemeid,
+                              ),
+                              Expanded(child: Text(model[index].remark,style: TextStyle(
+                                  fontSize: 14.dw
+                              ),),)
+                            ],
+                          ),
+                          Padding(
+                            padding: EdgeInsets.all(5.0.dw),
+                            child: Divider(
+                              height: 0.8.dw,
+                              thickness: 1.dw,
+                              color: AppColors.grey,
+                            ),
+                          )
+                        ],
+                      );
+
+                    })
+            ),
+            actions: [
+              TextButton(
+                child: const Text("OK"),
+                onPressed: () {
+                  Navigator.of(context).pop();
+                },
+              ),
+            ],
+
+          );
+        }
+    );
+  }
+
 
   _buildQtyTextField(int index) {
     return Expanded(

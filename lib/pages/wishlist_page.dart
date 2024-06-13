@@ -35,6 +35,9 @@ class _WishlistPageState extends State<WishlistPage> {
 
   late String _groupValue = "";
 
+
+  String schemePartNo =  "";
+
   late ProductService productService;
   late WlEmployeeListBloc wlEmployeeListBloc;
 
@@ -441,6 +444,11 @@ class _WishlistPageState extends State<WishlistPage> {
   }
 
   _applyAddToCart(List<WishlistViewModel> model,int index) async {
+    String val = '';String  partNo = "";
+    if(schemePartNo.isNotEmpty) {
+      val = schemePartNo.split(" ")[0];
+      partNo = schemePartNo.split(" ")[1];
+    }
     final data = {
       "token": token,
       "user_id": userCode,
@@ -452,8 +460,8 @@ class _WishlistPageState extends State<WishlistPage> {
       "moq": model[index].moq,
       "type" : "W",
       "wish_id" : model[index].id,
-      "schemflag" : checkedValue[index].toString(),
-      "schemeid" :  checkedValue[index] ? _groupValue : ""
+      "schemflag": (model[index].partNo == partNo) ? true : false,
+      "schemeid":  (model[index].partNo == partNo) ? val : ""
     };
     await addToCartBloc.init(data);
     _controllers[index].clear();
@@ -576,21 +584,21 @@ class _WishlistPageState extends State<WishlistPage> {
     return showDialog(
       context: context,
       builder: (BuildContext context) {
-        return  _buildSchemeListBody();
+        return  _buildSchemeListBody(model[index]);
       },
     );
   }
 
-  _buildSchemeListBody(){
+  _buildSchemeListBody(WishlistViewModel productListModel){
     return BlocConsumer<SchemeListBloc, SchemeListState>(
       bloc: schemeListBloc,
       listener: (_, state){},
       builder: (_, state){
         return state.when(
             loading: _buildSchemeLoading,
-            content: _buildSchemeContent,
-            success: _buildSchemeContent,
-            failed: (form, __) => _buildSchemeContent(form));
+            content:(content) => _buildSchemeContent(content,productListModel),
+            success:(success) => _buildSchemeContent(success,productListModel),
+            failed: (form, __) => _buildSchemeContent(form,productListModel));
       },
     );
   }
@@ -599,7 +607,7 @@ class _WishlistPageState extends State<WishlistPage> {
     return const Center(child: CircularProgressIndicator(),);
   }
 
-  Widget  _buildSchemeContent(List<SchemeListModel> model){
+  Widget  _buildSchemeContent(List<SchemeListModel> model,WishlistViewModel wishlistViewModel){
     return StatefulBuilder(
         builder: (context,StateSetter setState) {
           return AlertDialog(
@@ -630,8 +638,8 @@ class _WishlistPageState extends State<WishlistPage> {
                                 groupValue: _groupValue,
                                 onChanged: (value) => setState(() {
                                   _groupValue = value!;
-                                  checkedValue[index] = true;
-                                  //  print(_groupValue);
+                                  checkedValue[schemeIndex] = true;
+                                  schemePartNo ="$value ${wishlistViewModel.partNo}";
                                 }
                                 ),
                                 value: model[index].schemeid,
@@ -651,7 +659,6 @@ class _WishlistPageState extends State<WishlistPage> {
                           )
                         ],
                       );
-
                     })
             ),
             actions: [

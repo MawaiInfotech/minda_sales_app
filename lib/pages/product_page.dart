@@ -47,6 +47,8 @@ class _ProductPageState extends State<ProductPage> {
 
   var schemeindex;
 
+  String schemePartNo =  "";
+
   List category = [
     "All",
     "2 Wheeler",
@@ -97,7 +99,7 @@ class _ProductPageState extends State<ProductPage> {
     });
   }
 
-  late ProductListBloc productListBloc;
+  late ProductListBloc  productListBloc;
 
   late WishlistService wishlistService;
 
@@ -149,7 +151,7 @@ class _ProductPageState extends State<ProductPage> {
               child: Center(
                 child: badges.Badge(
                     badgeStyle:
-                        const badges.BadgeStyle(badgeColor: Colors.lightGreen),
+                    const badges.BadgeStyle(badgeColor: Colors.lightGreen),
                     badgeContent: _buildCountBody(),
                     child: const Icon(Icons.add_shopping_cart_outlined)),
               ),
@@ -365,12 +367,12 @@ class _ProductPageState extends State<ProductPage> {
             alignment: Alignment.center,
             fit: BoxFit.fill, errorBuilder: (BuildContext context,
                 Object exception, StackTrace? stackTrace) {
-          return Image.asset(
-            "assets/images/silcaman.jpg",
-            scale: 4,
-            fit: BoxFit.cover,
-          );
-        }),
+              return Image.asset(
+                "assets/images/silcaman.jpg",
+                scale: 4,
+                fit: BoxFit.cover,
+              );
+            }),
       ),
     );
   }
@@ -402,8 +404,8 @@ class _ProductPageState extends State<ProductPage> {
               model[index].schemflag == "Y"
                   ? _buildSchemes(model, index)
                   : SizedBox(
-                      height: 10.dh,
-                    ),
+                height: 10.dh,
+              ),
             ],
           ),
         ));
@@ -444,7 +446,7 @@ class _ProductPageState extends State<ProductPage> {
                 isWishlisted[index]
                     ? " WISHLISTED"
                     : (model[index].wishlistStatus
-                        ? " WISHLISTED" : " WISHLIST"),
+                    ? " WISHLISTED" : " WISHLIST"),
                 style: TextStyle(color: isWishlisted[index] ? AppColors.red : (model[index].wishlistStatus ? AppColors.red : AppColors.black),
                     fontSize: 14.dw),
               ),
@@ -466,9 +468,9 @@ class _ProductPageState extends State<ProductPage> {
         success: (model, message) {
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(
               content: Text(
-            message!,
-            style: const TextStyle(color: AppColors.white),
-          )));
+                message!,
+                style: const TextStyle(color: AppColors.white),
+              )));
           setState(() {
             isWishlisted[index] = true;
           });
@@ -487,15 +489,15 @@ class _ProductPageState extends State<ProductPage> {
             if (_controllers[index].text.isEmpty) {
               ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
                   content: Text("Please Enter Quantity !",
-                style: TextStyle(color: AppColors.white),
-              )));
+                    style: TextStyle(color: AppColors.white),
+                  )));
             } else if ((int.parse(_controllers[index].text) % int.parse(model[index].moq)) == 0) {
               _applyAddToCart(model, index);
             } else {
               ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
                   content: Text("Quantity should be multiple of moq ",
-                style: TextStyle(color: AppColors.white),
-              )));
+                    style: TextStyle(color: AppColors.white),
+                  )));
             }
           },
           style: ElevatedButton.styleFrom(
@@ -509,6 +511,11 @@ class _ProductPageState extends State<ProductPage> {
   }
 
   _applyAddToCart(List<ProductListModel> model, int index) async {
+    String val = '';String  partNo = "";
+    if(schemePartNo.isNotEmpty) {
+      val = schemePartNo.split(" ")[0];
+      partNo = schemePartNo.split(" ")[1];
+    }
     final data = {
       "token": token,
       "user_id": userCode,
@@ -520,9 +527,10 @@ class _ProductPageState extends State<ProductPage> {
       "moq": model[index].moq,
       "type": "",
       "wish_id": "",
-      "schemflag": checkedValue[index].toString(),
-      "schemeid":  checkedValue[index] ? _groupValue : ""
+      "schemflag": (model[index].partNo == partNo) ? true : false,
+      "schemeid":  (model[index].partNo == partNo) ? val : ""
     };
+
     await addToCartBloc.init(data);
     _controllers[index].clear();
     final state = addToCartBloc.state;
@@ -536,6 +544,8 @@ class _ProductPageState extends State<ProductPage> {
                 style: const TextStyle(color: AppColors.white),
               )));
           cartCountBloc.init(widget.custCode);
+          schemePartNo = "";
+          _groupValue = "";
         },
         failed: (model, message) {
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(
@@ -546,7 +556,7 @@ class _ProductPageState extends State<ProductPage> {
               ),
               padding: EdgeInsets.all(20.dw),
               margin:
-                  EdgeInsets.only(bottom: 100.0.dw, left: 20.dw, right: 20.dw),
+              EdgeInsets.only(bottom: 100.0.dw, left: 20.dw, right: 20.dw),
               content: Text(
                 message,
                 style: const TextStyle(color: AppColors.white),
@@ -616,21 +626,21 @@ class _ProductPageState extends State<ProductPage> {
     return showDialog(
       context: context,
       builder: (BuildContext context) {
-        return  _buildSchemeListBody();
+        return  _buildSchemeListBody(model[index]);
       },
     );
   }
 
-  _buildSchemeListBody(){
+  _buildSchemeListBody(ProductListModel productListModel){
     return BlocConsumer<SchemeListBloc, SchemeListState>(
       bloc: schemeListBloc,
       listener: (_, state){},
       builder: (_, state){
         return state.when(
             loading: _buildSchemeLoading,
-            content: _buildSchemeContent,
-            success: _buildSchemeContent,
-            failed: (form, __) => _buildSchemeContent(form));
+            content:(content) => _buildSchemeContent(content,productListModel),
+            success:(success) => _buildSchemeContent(success,productListModel),
+            failed: (form, __) => _buildSchemeContent(form,productListModel));
       },
     );
   }
@@ -639,7 +649,7 @@ class _ProductPageState extends State<ProductPage> {
     return const Center(child: CircularProgressIndicator(),);
   }
 
-  Widget  _buildSchemeContent(List<SchemeListModel> model){
+  Widget  _buildSchemeContent(List<SchemeListModel> model,ProductListModel productListModel){
     return StatefulBuilder(
         builder: (context,StateSetter setState) {
           return AlertDialog(
@@ -660,38 +670,37 @@ class _ProductPageState extends State<ProductPage> {
                     itemCount: model.length,
                     shrinkWrap: true,
                     itemBuilder: (context, index) {
-                            return Column(
-                              mainAxisSize: MainAxisSize.min,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Row(
-                                  children: [
-                                    Radio(
-                                      groupValue: _groupValue,
-                                      onChanged: (value) => setState(() {
-                                        _groupValue = value!;
-                                        checkedValue[schemeindex] = true;
-                                       //  print(_groupValue);
-                                      }
-                                      ),
-                                      value: model[index].schemeid,
-                                    ),
-                                    Expanded(child: Text(model[index].remark,style: TextStyle(
-                                        fontSize: 14.dw
-                                    ),),)
-                                  ],
+                      return Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              Radio(
+                                groupValue: _groupValue,
+                                onChanged: (value) => setState(() {
+                                  _groupValue = value!;
+                                  checkedValue[schemeindex] = true;
+                                  schemePartNo ="$value ${productListModel.partNo}";
+                                }
                                 ),
-                                Padding(
-                                  padding: EdgeInsets.all(5.0.dw),
-                                  child: Divider(
-                                    height: 0.8.dw,
-                                    thickness: 1.dw,
-                                    color: AppColors.grey,
-                                  ),
-                                )
-                              ],
-                            );
-
+                                value: model[index].schemeid,
+                              ),
+                              Expanded(child: Text(model[index].remark,style: TextStyle(
+                                  fontSize: 14.dw
+                              ),),)
+                            ],
+                          ),
+                          Padding(
+                            padding: EdgeInsets.all(5.0.dw),
+                            child: Divider(
+                              height: 0.8.dw,
+                              thickness: 1.dw,
+                              color: AppColors.grey,
+                            ),
+                          )
+                        ],
+                      );
                     })
             ),
             actions: [
@@ -705,7 +714,7 @@ class _ProductPageState extends State<ProductPage> {
 
           );
         }
-      );
+    );
   }
 
 
@@ -770,9 +779,9 @@ class _ProductPageState extends State<ProductPage> {
   }
 
   _border() => OutlineInputBorder(
-        borderRadius: BorderRadius.circular(10.dh),
-        borderSide: const BorderSide(color: AppColors.black),
-      );
+    borderRadius: BorderRadius.circular(10.dh),
+    borderSide: const BorderSide(color: AppColors.black),
+  );
 }
 
 class SearchableListNotifier extends ValueNotifier<List<ProductListModel>> {
@@ -788,8 +797,8 @@ class SearchableListNotifier extends ValueNotifier<List<ProductListModel>> {
     } else {
       value = initialValue
           .where((e) =>
-              e.partNo.toLowerCase().startsWith(query) ||
-              e.description.toLowerCase().startsWith(query))
+      e.partNo.toLowerCase().startsWith(query) ||
+          e.description.toLowerCase().startsWith(query))
           .toList();
     }
     notifyListeners();

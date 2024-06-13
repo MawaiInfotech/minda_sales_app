@@ -113,7 +113,7 @@ class _EditOrderPageState extends State<EditOrderPage> {
                   _buildDetailsColumn(model,index)
                 ],
               ),
-              model[index].schm_type == "Y" ? const SizedBox() :_buildButtonRow(model,index)
+              (model[index].schm_type == "Y" || model[index].schm_type == "F") ? const SizedBox() :_buildButtonRow(model,index)
             ],
           ),
         ),

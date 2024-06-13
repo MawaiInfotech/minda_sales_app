@@ -139,7 +139,7 @@ class _PopupDetailsPageState extends State<PopupDetailsPage> with TickerProvider
                       onTap: (){
                         Navigator.push(
                           context,
-                          MaterialPageRoute(builder: (context) =>   ProductInfoPage(model.partId.toString())),
+                          MaterialPageRoute(builder: (context) =>ProductInfoPage(model.partId.toString())),
                         );
                       },
                       child: Column(

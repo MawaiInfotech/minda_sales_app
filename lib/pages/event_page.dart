@@ -35,7 +35,7 @@ class _EventPageState extends State<EventPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppTopBar("Upcoming Events"),
+      appBar: const AppTopBar("Upcoming Events"),
       body: _buildBody(),
     );
   }

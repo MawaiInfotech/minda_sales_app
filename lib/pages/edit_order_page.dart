@@ -155,7 +155,6 @@ class _EditOrderPageState extends State<EditOrderPage> {
         children: [
           Expanded(flex:2,child: _buildTitleText(text)),
           Expanded(flex:4,child: _buildText(value))
-
         ],
       ),
     );
@@ -174,9 +173,7 @@ class _EditOrderPageState extends State<EditOrderPage> {
   }
 
   _buildTitleText(String text){
-    return  Text(
-      text,
-      style: TextStyle(
+    return  Text( text, style: TextStyle(
           fontSize: 11.dw,
           color: AppColors.grey.shade700,
           fontWeight: FontWeight.w500),
@@ -220,6 +217,7 @@ class _EditOrderPageState extends State<EditOrderPage> {
   _buildUpdateButton(List<OrderDetailsListModel> model,int index) {
     return Expanded(
       child: ElevatedButton(
+
           onPressed: () {
             if(_controllers[index].text.isEmpty){
               ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Please Enter Quantity !", style: TextStyle(color: AppColors.white),)));
@@ -235,7 +233,7 @@ class _EditOrderPageState extends State<EditOrderPage> {
               elevation: 2,
               backgroundColor: AppColors.red,
           ),
-          child:  Center(child: Text(" UPDATE",style: TextStyle(color: AppColors.white,fontSize: 15.dw,fontWeight: FontWeight.w500),))),
+          child:  Center(child: Text("UPDATE",style: TextStyle(color: AppColors.white,fontSize: 15.dw,fontWeight: FontWeight.w500),))),
     );
   }
 

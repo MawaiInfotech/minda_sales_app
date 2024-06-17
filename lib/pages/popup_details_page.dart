@@ -17,7 +17,7 @@ import '../bloc/addwishtlist_bloc.dart';
 import '../services/wishlist_service.dart';
 
 class PopupDetailsPage extends StatefulWidget {
-   const PopupDetailsPage({super.key,required this.partNo});
+  const PopupDetailsPage({super.key, required this.partNo});
 
   final String partNo;
 
@@ -25,8 +25,8 @@ class PopupDetailsPage extends StatefulWidget {
   State<PopupDetailsPage> createState() => _PopupDetailsPageState();
 }
 
-class _PopupDetailsPageState extends State<PopupDetailsPage> with TickerProviderStateMixin {
-
+class _PopupDetailsPageState extends State<PopupDetailsPage>
+    with TickerProviderStateMixin {
   late final AnimationController _controller = AnimationController(
       duration: const Duration(milliseconds: 200), vsync: this, value: 1.0);
 
@@ -40,23 +40,24 @@ class _PopupDetailsPageState extends State<PopupDetailsPage> with TickerProvider
 
   late AddWislistBloc addWislistBloc;
 
- bool isFavourite = false;
+  bool isFavourite = false;
 
   @override
   void initState() {
     super.initState();
     _tabController = TabController(length: 2, vsync: this);
-     homePageService = Provider.of<HomePageService>(context, listen: false);
-     wishlistService = Provider.of<WishlistService>(context, listen: false);
-     addWislistBloc = AddWislistBloc(wishlistService);
-     popUpDetailBloc = PopUpDetailBloc(homePageService);
-     popUpDetailBloc.init(widget.partNo);
+    homePageService = Provider.of<HomePageService>(context, listen: false);
+    wishlistService = Provider.of<WishlistService>(context, listen: false);
+    addWislistBloc = AddWislistBloc(wishlistService);
+    popUpDetailBloc = PopUpDetailBloc(homePageService);
+    popUpDetailBloc.init(widget.partNo);
   }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.white,
-      appBar:  const AppTopBar("Details"),
+      appBar: const AppTopBar("Details"),
       body: _buildBody(),
     );
   }
@@ -79,45 +80,54 @@ class _PopupDetailsPageState extends State<PopupDetailsPage> with TickerProvider
     return const Center(child: CircularProgressIndicator());
   }
 
-  Widget _buildContent(PopUpDetailModel model){
+  Widget _buildContent(PopUpDetailModel model) {
     return Column(
       children: [
         _buildImage(model),
-      //  _buildHeaderText(model),
+        //  _buildHeaderText(model),
         _buildEnlargeText(model),
         Padding(
-          padding:  EdgeInsets.symmetric(vertical: 10.0.dw,horizontal: 15.dw),
-          child:  Row(
+          padding: EdgeInsets.symmetric(vertical: 10.0.dw, horizontal: 15.dw),
+          child: Row(
             children: [
-              const Expanded(flex:1,child: Text("Part number")),
-              Expanded(flex:2,child: Text(model.partNo,style:  TextStyle(color: AppColors.red),)),
+              const Expanded(flex: 1, child: Text("Part number")),
+              Expanded(
+                  flex: 2,
+                  child: Text(
+                    model.partNo,
+                    style: TextStyle(color: AppColors.red),
+                  )),
             ],
           ),
         ),
         Padding(
-          padding:  EdgeInsets.symmetric(vertical: 10.0.dw,horizontal: 15.dw),
-          child:  Row(
+          padding: EdgeInsets.symmetric(vertical: 10.0.dw, horizontal: 15.dw),
+          child: Row(
             children: [
-              const Expanded(flex:1,child: Text("Billing Price")),
-              Expanded(flex:2,child: Text("INR ${model.mainPrice} + GST(per piece)",style:  TextStyle(color: AppColors.red),)),
+              const Expanded(flex: 1, child: Text("Billing Price")),
+              Expanded(
+                  flex: 2,
+                  child: Text(
+                    "INR ${model.mainPrice} + GST(per piece)",
+                    style: TextStyle(color: AppColors.red),
+                  )),
             ],
           ),
         ),
         TabBar(
           unselectedLabelColor: AppColors.black,
           labelColor: AppColors.black,
-         indicatorPadding: EdgeInsets.symmetric( horizontal: model.productType != "KEYS" ? 0.dw :100.dw),
-          labelStyle: const TextStyle(
-              fontWeight: FontWeight.bold
-          ),
-          tabs:  [
+          indicatorPadding: EdgeInsets.symmetric(
+              horizontal: model.productType != "KEYS" ? 0.dw : 100.dw),
+          labelStyle: const TextStyle(fontWeight: FontWeight.bold),
+          tabs: [
             const Tab(
               text: "DETAILS",
             ),
-            if(model.productType != "KEYS")
+            if (model.productType != "KEYS")
               const Tab(
-              text: "OTHER",
-            )
+                text: "OTHER",
+              )
           ],
           controller: _tabController,
           indicatorSize: TabBarIndicatorSize.tab,
@@ -127,68 +137,87 @@ class _PopupDetailsPageState extends State<PopupDetailsPage> with TickerProvider
             controller: _tabController,
             children: [
               Padding(
-                padding:  EdgeInsets.all(10.0.dw),
-                child:  Text(model.description,style: const TextStyle(color: AppColors.black),),
-              ),
-              if(model.productType != "KEYS")
-              Padding(padding: EdgeInsets.all(10.dw),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  children: [
-                    InkWell(
-                      onTap: (){
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(builder: (context) =>ProductInfoPage(model.partId.toString())),
-                        );
-                      },
-                      child: Column(
-                        children: [
-                          Image.asset("assets/images/info.png",scale: 8,),
-                          Padding(
-                            padding: EdgeInsets.symmetric(vertical: 8.0.dh),
-                            child: const Text("Information"),
-                          )
-                        ],
-                      ),
-                    ),
-                    InkWell(
-                      onTap: (){
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(builder: (context) =>   PopupMediaPage(model.partId.toString())),
-                        );
-                      },
-                      child: Column(
-                        children: [
-                          Image.asset("assets/images/media.png",scale: 8,),
-                          Padding(
-                            padding:  EdgeInsets.symmetric(vertical: 8.0.dw),
-                            child: const Text("Media"),
-                          )
-                        ],
-                      ),
-                    ),
-                    InkWell(
-                      onTap: (){
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(builder: (context) =>   BrochurePage(model.partId.toString())),
-                        );
-                      },
-                      child: Column(
-                        children: [
-                          Image.asset("assets/images/brochure.png",scale: 8,),
-                          Padding(
-                            padding:  EdgeInsets.symmetric(vertical: 8.0.dw),
-                            child: const Text("Brochure"),
-                          )
-                        ],
-                      ),
-                    )
-                  ],
+                padding: EdgeInsets.all(10.0.dw),
+                child: Text(
+                  model.description,
+                  style: const TextStyle(color: AppColors.black),
                 ),
               ),
+              if (model.productType != "KEYS")
+                Padding(
+                  padding: EdgeInsets.all(10.dw),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: [
+                      InkWell(
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                                builder: (context) =>
+                                    ProductInfoPage(model.partId.toString())),
+                          );
+                        },
+                        child: Column(
+                          children: [
+                            Image.asset(
+                              "assets/images/info.png",
+                              scale: 8,
+                            ),
+                            Padding(
+                              padding: EdgeInsets.symmetric(vertical: 8.0.dh),
+                              child: const Text("Information"),
+                            )
+                          ],
+                        ),
+                      ),
+                      InkWell(
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                                builder: (context) =>
+                                    PopupMediaPage(model.partId.toString())),
+                          );
+                        },
+                        child: Column(
+                          children: [
+                            Image.asset(
+                              "assets/images/media.png",
+                              scale: 8,
+                            ),
+                            Padding(
+                              padding: EdgeInsets.symmetric(vertical: 8.0.dw),
+                              child: const Text("Media"),
+                            )
+                          ],
+                        ),
+                      ),
+                      InkWell(
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                                builder: (context) =>
+                                    BrochurePage(model.partId.toString())),
+                          );
+                        },
+                        child: Column(
+                          children: [
+                            Image.asset(
+                              "assets/images/brochure.png",
+                              scale: 8,
+                            ),
+                            Padding(
+                              padding: EdgeInsets.symmetric(vertical: 8.0.dw),
+                              child: const Text("Brochure"),
+                            )
+                          ],
+                        ),
+                      )
+                    ],
+                  ),
+                ),
             ],
           ),
         ),
@@ -196,77 +225,89 @@ class _PopupDetailsPageState extends State<PopupDetailsPage> with TickerProvider
     );
   }
 
-  _buildImage(PopUpDetailModel model){
+  _buildImage(PopUpDetailModel model) {
     return SizedBox(
       width: double.infinity,
       child: Stack(
         children: [
           Container(
-              height: 300.dh,
-              alignment: Alignment.center,
-              padding:  EdgeInsets.all(8.0.dw),
-              child: Image.network(model.image,fit: BoxFit.fill,),
+            height: 300.dh,
+            alignment: Alignment.center,
+            padding: EdgeInsets.all(8.0.dw),
+            child: Image.network(
+              model.image,
+              fit: BoxFit.fill,
+            ),
           ),
           Positioned(
-            right: 50.dw,
+              right: 50.dw,
               top: 10.dh,
               child: InkWell(
-                onTap: (){
+                onTap: () {
                   setState(() {
                     isFavourite = !isFavourite;
                   });
                   _controller.reverse().then((value) => _controller.forward());
                 },
-                child: Container(height: 55.dw,width: 55.dw,
-                decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                border: Border.all(color:isFavourite? AppColors.red : AppColors.grey)
-            ),
+                child: Container(
+                  height: 55.dw,
+                  width: 55.dw,
+                  decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                          color: isFavourite ? AppColors.red : AppColors.grey)),
                   child: ScaleTransition(
                       scale: Tween(begin: 0.7, end: 1.0).animate(
-                          CurvedAnimation(parent: _controller, curve: Curves.easeInOut),),
-                      child: Icon(isFavourite ? Icons.favorite : Icons.favorite_border,size: 30.dw,color: isFavourite? AppColors.red : AppColors.grey,)),
-          ),
+                        CurvedAnimation(
+                            parent: _controller, curve: Curves.easeInOut),
+                      ),
+                      child: Icon(
+                        isFavourite ? Icons.favorite : Icons.favorite_border,
+                        size: 30.dw,
+                        color: isFavourite ? AppColors.red : AppColors.grey,
+                      )),
+                ),
               ))
         ],
       ),
     );
   }
 
-  _buildEnlargeText(PopUpDetailModel model){
-    return  TextButton(
+  _buildEnlargeText(PopUpDetailModel model) {
+    return TextButton(
       onPressed: () {
         _buildFullImage(model);
       },
-      child: const Text("Click to enlarge",),
+      child: const Text(
+        "Click to enlarge",
+      ),
     );
   }
 
-  _buildFullImage(PopUpDetailModel model){
-    return  showDialog(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        titlePadding:  EdgeInsets.all(0.dw),
-        contentPadding: EdgeInsets.all(20.dw),
-        insetPadding: EdgeInsets.all(20.dw),
-        title: Container(
-          alignment: Alignment.topRight,
-          child: IconButton(
-            onPressed:(){
-            Navigator.pop(context);
-          },
-            icon: const Icon(Icons.close),
-          ),
-        ),
-        content:SizedBox(
-          width: double.maxFinite,
-          child: PhotoView(
-            tightMode: true,
-            imageProvider:  NetworkImage(model.image,),
-          )
-        ),
-      )
-    );
+  _buildFullImage(PopUpDetailModel model) {
+    return showDialog(
+        context: context,
+        builder: (ctx) => AlertDialog(
+              titlePadding: EdgeInsets.all(0.dw),
+              contentPadding: EdgeInsets.all(20.dw),
+              insetPadding: EdgeInsets.all(20.dw),
+              title: Container(
+                alignment: Alignment.topRight,
+                child: IconButton(
+                  onPressed: () {
+                    Navigator.pop(context);
+                  },
+                  icon: const Icon(Icons.close),
+                ),
+              ),
+              content: SizedBox(
+                  width: double.maxFinite,
+                  child: PhotoView(
+                    tightMode: true,
+                    imageProvider: NetworkImage(
+                      model.image,
+                    ),
+                  )),
+            ));
   }
-
 }

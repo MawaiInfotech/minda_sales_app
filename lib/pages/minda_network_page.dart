@@ -137,8 +137,7 @@ class _MindaNetworkPageState extends State<MindaNetworkPage> {
                 Center(
                   child: Text(
                     "Select or search State",
-                    style:
-                    TextStyle(fontSize: 18.dw, fontWeight: FontWeight.w500,color: AppColors.blue),
+                    style: TextStyle(fontSize: 18.dw, fontWeight: FontWeight.w500,color: AppColors.blue),
                   ),
                 ),
                 SizedBox(height: 10.dh,),

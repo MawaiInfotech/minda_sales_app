@@ -8,7 +8,7 @@ class FindLocationState with _$FindLocationState {
   const factory FindLocationState.loading(FindLocationModel findLocationModel) = _Loading;
   const factory FindLocationState.content(FindLocationModel findLocationModel) = _Content;
   const factory FindLocationState.success(FindLocationModel findLocationModel, String? message) = _Success;
-  const factory FindLocationState.failed(FindLocationModel findLocationModel, String message) = _Failed;
+  const factory FindLocationState.failed( FindLocationModel findLocationModel, String message) = _Failed;
 
   factory FindLocationState.initial() => const FindLocationState.content(FindLocationModel());
 }

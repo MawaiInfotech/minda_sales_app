@@ -149,13 +149,11 @@ class _EditRoutePageState extends State<EditRoutePage> {
               DateTime? pickedDate = await showDatePicker(
                 context: context, initialDate: DateTime.now(),
                 firstDate: DateTime(2000),
-                lastDate: DateTime
-                    .now(), //DateTime.now() - not to allow to choose after today.
+                lastDate: DateTime.now(), //DateTime.now() - not to allow to choose after today.
               );
               if (pickedDate != null) {
                 //  print(pickedDate);  pickedDate output format => 2021-03-10 00:00:00.000
-                String formattedDate =
-                DateFormat('yyyy-MM-dd').format(pickedDate);
+                String formattedDate = DateFormat('yyyy-MM-dd').format(pickedDate);
                 //  print(formattedDate); //formatted date output using intl package =>  2021-03-16
                 setState(() {
                   endDateInput.text = formattedDate; //set output date to TextField value.

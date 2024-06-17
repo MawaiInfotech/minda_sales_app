@@ -48,7 +48,6 @@ class LocationService {
 
       final location = await Geolocator.getCurrentPosition();
 
-
       final body = {
         "token" : token,
         "user_id" : userId,
@@ -88,7 +87,6 @@ class LocationService {
     final response = await http.post(Uri.parse(url), headers: headers, body: json.encode(body));
     final responseBody = json.decode(response.body);
     try {
-
       if (responseBody['status'] == true) {
         return CheckInOutModel.fromJson(responseBody);
       }

@@ -12,7 +12,6 @@ import '../model/login_form.dart';
 import '../services/login_service.dart';
 import '../state/login_state.dart';
 import '../widgets/app_textfield.dart';
-import 'login_otp_page.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({Key? key}) : super(key: key);
@@ -80,7 +79,8 @@ class _LoginPageState extends State<LoginPage> {
   }
 
   Widget _buildLoading(LoginForm form) {
-    return Stack(
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
       children: [
         _buildContent(form),
         Container(

@@ -36,7 +36,7 @@ class _AddMarketPageState extends State<AddMarketPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar:  AppTopBar("Add Market/Route"),
+      appBar:  const AppTopBar("Add Market/Route"),
       bottomNavigationBar: _buildBottomRowButton(),
       body: Padding(
         padding:  EdgeInsets.all(20.0.dw),

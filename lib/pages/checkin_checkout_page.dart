@@ -94,7 +94,7 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
       child: Column(
         children: [
           _buildEmployeeListBody(),
-          isNewSite ?_buildNSField() : const SizedBox(),
+          isNewSite ? _buildNSField() : const SizedBox(),
           _buildPurposeField(),
           _buildRemarkTypeBody(),
           _buildDetailsTextField(),

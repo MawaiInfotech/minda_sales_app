@@ -38,8 +38,8 @@ class ProfileService{
           return 'unknown';
       }
     }
-    String type = getBase64FileExtension(img64);
 
+    String type = getBase64FileExtension(img64);
 
     final body = {
       "token" : token,

@@ -41,11 +41,7 @@ class _ProductPageState extends State<ProductPage> {
 
   final scaffoldKey = GlobalKey<ScaffoldState>();
 
-  List<bool> checkedValue = [];
-
   late String _groupValue = "";
-
-  var schemeindex;
 
   String schemePartNo =  "";
 
@@ -226,7 +222,6 @@ class _ProductPageState extends State<ProductPage> {
                 itemBuilder: (BuildContext context, int index) {
                   _controllers.add(TextEditingController());
                   isWishlisted.add(false);
-                  checkedValue.add(false);
                   return _buildCard(list, index);
                 },
               );
@@ -622,7 +617,6 @@ class _ProductPageState extends State<ProductPage> {
   }
 
   _buildSchemeDialog(List<ProductListModel> model, int index) {
-    schemeindex = index;
     return showDialog(
       context: context,
       builder: (BuildContext context) {
@@ -680,7 +674,6 @@ class _ProductPageState extends State<ProductPage> {
                                 groupValue: _groupValue,
                                 onChanged: (value) => setState(() {
                                   _groupValue = value!;
-                                  checkedValue[schemeindex] = true;
                                   schemePartNo ="$value ${productListModel.partNo}";
                                 }
                                 ),
@@ -797,9 +790,7 @@ class SearchableListNotifier extends ValueNotifier<List<ProductListModel>> {
     } else {
       value = initialValue
           .where((e) =>
-      e.partNo.toLowerCase().startsWith(query) ||
-          e.description.toLowerCase().startsWith(query))
-          .toList();
+      e.partNo.toLowerCase().startsWith(query) || e.description.toLowerCase().startsWith(query)).toList();
     }
     notifyListeners();
   }

@@ -190,8 +190,9 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
                         Icons.search,
                         color: AppColors.black,
                         size: 22.dw,
-                      )),
-                )
+                      ),
+                  ),
+                ),
               ],
             ),
             content: SizedBox(

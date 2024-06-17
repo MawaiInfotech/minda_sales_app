@@ -17,7 +17,6 @@ class LoginService{
 
   final _box = Hive.box('login_box');
   LoginModel? _loginModel;
-  final _userFrom = Hive.box("userFrom");
 
   LoginService(){
     _loginModel = _box.get('user') as LoginModel?;
@@ -113,12 +112,11 @@ class LoginService{
           return 'webp';
         case 'J':
           return 'pdf';
-        default:
+        default :
           return 'unknown';
       }
     }
     String type = getBase64FileExtension(img64);
-
     final bytes1 = Io.File(file1).readAsBytesSync();
     String img65 = base64Encode(bytes1);
     String type1 = getBase64FileExtension(img65);
@@ -142,13 +140,15 @@ class LoginService{
         "image1" :"data:image/$type;base64,$img64",
         "image2" : "data:image/$type1;base64,$img65"
       };
+
       final response = await http.post(Uri.parse(url),body: json.encode(body), headers: headers);
-
       final responseBody = json.decode(response.body);
-      if(responseBody["status"] == true){
-
+      if(responseBody["status"] == true)
+      {
         return responseBody["message"];
-      }else{
+      }
+      else
+      {
         throw ApiError.fromResponse(responseBody["message"]);
       }
     }catch(e){
@@ -190,17 +190,17 @@ class LoginService{
       "latitude" : location.latitude,
       "longitude" : location.longitude
     };
+
     final response = await http.post(Uri.parse(url), headers: headers, body: json.encode(body));
     final responseBody = json.decode(response.body);
-    try {
 
+    try {
       if (responseBody['status'] == true) {
         return SignupAddressModel.fromJson(responseBody);
       }
     } catch (e) {
       _handleError(e);
     }
-    // return [];
     return const SignupAddressModel();
   }
 

@@ -216,7 +216,7 @@ class _FeedbackPageState extends State<FeedbackPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar:  AppTopBar("Feedback"),
+      appBar:  const AppTopBar("Feedback"),
       body: _buildBody(),
     );
   }
@@ -263,10 +263,10 @@ class _FeedbackPageState extends State<FeedbackPage> {
             builder: (context, value, child) => Text(
               user.value,
               style: TextStyle(
-                  color: (user.value ==
-                      "Select User Type")
+                  color: (user.value == "Select User Type")
                       ? AppColors.grey
-                      : AppColors.black),
+                      : AppColors.black
+              ),
             ),
           ),
         ),

@@ -8,12 +8,17 @@ import 'package:minda_sales/services/locartion_service.dart';
 import 'package:minda_sales/state/report_history_state.dart';
 import 'package:minda_sales/widgets/app_top_bar.dart';
 import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
 
+import '../bloc/feedback_user_type_bloc.dart';
 import '../bloc/location_employee_list_bloc.dart';
 import '../bloc/remark_type_bloc.dart';
 import '../model/employee_list_model.dart';
+import '../model/feedback_user_type_model.dart';
 import '../model/remark_type_model.dart';
+import '../services/feedback_service.dart';
 import '../state/employee_list_state.dart';
+import '../state/feedback_user_type_state.dart';
 import '../state/remark_type_state.dart';
 import '../themes/app_colors.dart';
 import '../utils/screen_size_config.dart';
@@ -30,40 +35,40 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
   TextEditingController startDateInput = TextEditingController();
   TextEditingController endDateInput = TextEditingController();
 
+  ValueNotifier<String> userType = ValueNotifier("Select User Type");
+  ValueNotifier<String> userTypeCode = ValueNotifier("");
   ValueNotifier<String> user = ValueNotifier("Select Customer");
   ValueNotifier<String> custCode = ValueNotifier("");
   ValueNotifier<String> remarkType = ValueNotifier("All");
 
   late LocationService locationService;
-
+  late FeedbackService feedbackService;
+  late FeedbackUserTypeBloc feedbackUserTypeBloc;
   late ReportEmployeeListBloc reportEmployeeListBloc;
-
   late ReportHistoryBloc reportHistoryBloc;
-
   late LocationEmployeeListBloc locationEmployeeListBloc;
-
   late RemarkTypeBloc remarkTypeBloc;
 
   @override
   void initState() {
     super.initState();
     locationService = Provider.of<LocationService>(context, listen: false);
+    feedbackService = Provider.of<FeedbackService>(context, listen: false);
     reportEmployeeListBloc = ReportEmployeeListBloc(locationService);
     reportEmployeeListBloc.init();
     reportHistoryBloc = ReportHistoryBloc(locationService);
     reportHistoryBloc.init("", "","", "");
+    feedbackUserTypeBloc = FeedbackUserTypeBloc(feedbackService);
+    feedbackUserTypeBloc.init();
     locationEmployeeListBloc = LocationEmployeeListBloc(locationService);
-    locationEmployeeListBloc.init();
+  //  locationEmployeeListBloc.init();
     remarkTypeBloc = RemarkTypeBloc(locationService);
     remarkTypeBloc.init();
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar:  const AppTopBar("Report History"),
-      body: _buildBody(),
-    );
+    return _buildBody();
   }
 
   _buildBody() {
@@ -85,18 +90,162 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
   }
 
   Widget _buildContent(List<ReportHistoryModel> model){
-    return SingleChildScrollView(
-      child: Column(
-        children: [
-          _buildEmployeeListBody(),
-          _buildRemarkTypeBody(),
-          _buildDateInputRow(),
-          _buildReportHistoryList(model)
-        ],
+    return  Scaffold(
+      appBar:  const AppTopBar("Report History"),
+      floatingActionButton: _buildFloatingButton(model),
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            _buildUserTypeDropdown(),
+            _buildEmployeeListBody(),
+            _buildRemarkTypeBody(),
+            _buildDateInputRow(),
+            _buildReportHistoryList(model)
+          ],
+        ),
+      ),
+    );
+
+
+  }
+
+  /// Build User Type List Dialog
+
+  _buildUserTypeDropdown(){
+    return InkWell(
+      onTap: (){
+        _buildUserTypeListDialog();
+      },
+      child: Container(
+        width: ScreenSizeConfig.getFullWidth,
+        margin: EdgeInsets.all(10.dw),
+        padding: EdgeInsets.all(1.dw),
+        decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(10.dw),
+            color: AppColors.blue),
+        child: Container(
+          alignment: Alignment.centerLeft,
+          padding: EdgeInsets.all(10.dw),
+          width: double.infinity,
+          decoration: BoxDecoration(
+            color: AppColors.white,
+            borderRadius: BorderRadius.circular(8.0),
+          ),
+          child: ValueListenableBuilder<String>(
+            valueListenable: userType,
+            builder: (context, value, child) => Text(
+              userType.value,
+              style: TextStyle(
+                  color: (userType.value == "Select User Type") ? AppColors.grey : AppColors.black
+              ),
+            ),
+          ),
+        ),
       ),
     );
   }
 
+  _buildUserTypeListDialog() {
+    return showDialog(
+        context: context,
+        builder: (context) {
+          return AlertDialog(
+            shape: const RoundedRectangleBorder(
+                borderRadius: BorderRadius.all(Radius.circular(10))),
+            title: Text(
+              "Select User Type",
+              style:
+              TextStyle(fontSize: 20.dw, fontWeight: FontWeight.w500),
+            ),
+            content: _buildUserTypeDropdownBody(),
+            actionsPadding: EdgeInsets.symmetric(vertical: 0.dw),
+            actions: [
+              Align(
+                alignment: Alignment.centerRight,
+                child: TextButton(
+                  onPressed: () {
+                    Navigator.pop(context);
+                  },
+                  child: Text(
+                    "close",
+                    style: TextStyle(color: AppColors.black, fontSize: 18.dw),
+                  ),
+                ),
+              )
+            ],
+          );
+        });
+  }
+
+  _buildUserTypeDropdownBody(){
+    return BlocConsumer<FeedbackUserTypeBloc, FeedbackUserTypeState>(
+      bloc: feedbackUserTypeBloc,
+      listener: (_, state){},
+      builder: (_, state){
+        return state.when(
+            loading: _buildUserTypeLoading,
+            content: _buildUserTypeContent,
+            success: _buildUserTypeContent,
+            failed: (form, __) => _buildUserTypeContent(form));
+      },
+    );
+  }
+
+  Widget _buildUserTypeLoading(List<FeedbackUserTypeModel> model){
+    return const Center(child: CircularProgressIndicator(),);
+  }
+
+  Widget  _buildUserTypeContent(List<FeedbackUserTypeModel> model){
+    return SizedBox(
+        width: ScreenSizeConfig.getFullWidth,
+        height: 160.dw,
+        child:ListView.builder(
+            itemCount: model.length,
+            shrinkWrap: true,
+            itemBuilder: (context, index) {
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  InkWell(
+                    onTap: () {
+                      userType.value = model[index].name;
+                      userTypeCode.value = model[index].code;
+                      locationEmployeeListBloc.init(userTypeCode.value);
+                      // feedbackUserListBloc.init(custCode.value);
+                      // subUser.value ="Select Customer";
+                      // subCustCode.value = "";
+                      // if(custCode.value == "OT"){
+                      //   setState(() {
+                      //     isOther = true;
+                      //   });
+                      // }
+                      // else{
+                      //   setState(() {
+                      //     isOther = false;
+                      //   });
+                      // }
+                      Navigator.pop(context);
+                    },
+                    child: Padding(
+                      padding: EdgeInsets.all(5.0.dw),
+                      child: Text(model[index].name,style: TextStyle(fontSize: 15.dw),),
+                    ),
+                  ),
+                  Padding(
+                    padding: EdgeInsets.all(5.0.dw),
+                    child: Divider(
+                      height: 0.8.dh,
+                      thickness: 1.dw,
+                      color: AppColors.grey,
+                    ),
+                  )
+                ],
+              );
+            })
+    );
+  }
+
+  /// Build Employee List
 
 
 
@@ -230,7 +379,7 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
                                   child: Container(
                                     width: double.infinity,
                                     padding: EdgeInsets.all(5.0.dw),
-                                    child: Text(list[index].name,style: TextStyle(fontSize: 15.dw),),
+                                    child: Text("${list[index].name} - ${list[index].mobileNo}",style: TextStyle(fontSize: 15.dw),),
                                   ),
                                 ),
                                 Padding(
@@ -295,7 +444,7 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
         padding: EdgeInsets.all(1.dw),
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10.dw),
-          color: AppColors.blue),
+          color: AppColors.blue,),
         child: Container(
           alignment: Alignment.centerLeft,
           padding: EdgeInsets.all(10.dw),
@@ -308,8 +457,7 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
             valueListenable: remarkType,
             builder: (context, value, child) => Text(
               remarkType.value,
-              style: const TextStyle(
-                  color:  AppColors.black),
+              style: const TextStyle(color:  AppColors.black),
             ),
           ),
         ),
@@ -323,8 +471,7 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
         builder: (context) {
           return AlertDialog(
             shape: const RoundedRectangleBorder(
-                borderRadius: BorderRadius.all(Radius.circular(10))),
-
+                borderRadius: BorderRadius.all(Radius.circular(10),),),
             content: SizedBox(
                 width: ScreenSizeConfig.getFullWidth,
                 height: 170.dw,
@@ -343,7 +490,8 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
                                   custCode.value,
                                   remarkType.value ==  "All" ? "" : remarkType.value,
                                   startDateInput.text,
-                                  endDateInput.text);
+                                  endDateInput.text
+                              );
                             },
                             child: Container(
                               width: double.infinity,
@@ -635,6 +783,23 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
     );
   }
 
+  _buildFloatingButton(List<ReportHistoryModel> model){
+    return FloatingActionButton(
+      onPressed: () async {
+        final url = model[0].downloadLink;
+        if (await canLaunchUrl(Uri.parse(url))) {
+          await launch(url);
+        } else {
+          throw 'Could not launch : $url';
+        }
+      },
+      backgroundColor: Colors.red.shade200,
+      child: Image.asset(
+        "assets/images/download_pdf.png",
+        scale: 18.dw,
+      ),
+    );
+  }
 
 }
 

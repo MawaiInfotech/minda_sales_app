@@ -10,12 +10,12 @@ class LocationEmployeeListBloc extends Cubit<EmployeeListState>{
 
    LocationService locationService;
 
-  void init()async{
+  void init(String userType)async{
     emit(EmployeeListState.loading(state.employeeListModel));
     try{
     //  final token= loginService.getCurrentUser!.token;
     //  final userId= loginService.getCurrentUser!.userId;
-      final employeeList = await locationService.getEmployeeList(token, userCode);
+      final employeeList = await locationService.getEmployeeList(token,userType, userCode);
       emit(EmployeeListState.content(employeeList));
     }on ApiError catch(error){
       emit(EmployeeListState.failed(state.employeeListModel,  error.message));

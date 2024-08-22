@@ -25,6 +25,7 @@ _$ReportHistoryModelImpl _$$ReportHistoryModelImplFromJson(
       timeFormatted: json['timeFormatted'] as String? ?? "",
       imagePath: json['imagepath'] as String? ?? "",
       punchTypeMain: json['p_type_main'] as String? ?? "",
+      downloadLink: json['download_link'] as String? ?? "",
     );
 
 Map<String, dynamic> _$$ReportHistoryModelImplToJson(
@@ -46,4 +47,5 @@ Map<String, dynamic> _$$ReportHistoryModelImplToJson(
       'timeFormatted': instance.timeFormatted,
       'imagepath': instance.imagePath,
       'p_type_main': instance.punchTypeMain,
+      'download_link': instance.downloadLink,
     };

@@ -16,10 +16,14 @@ import 'package:minda_sales/state/remark_type_state.dart';
 import 'package:minda_sales/widgets/app_top_bar.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:provider/provider.dart';
+import '../bloc/feedback_user_type_bloc.dart';
 import '../model/checkinout_list_model.dart';
 import '../model/employee_list_model.dart';
+import '../model/feedback_user_type_model.dart';
 import '../prefbox.dart';
+import '../services/feedback_service.dart';
 import '../state/employee_list_state.dart';
+import '../state/feedback_user_type_state.dart';
 import '../themes/app_colors.dart';
 import '../utils/screen_size_config.dart';
 import 'camera_screen.dart';
@@ -33,6 +37,8 @@ class CheckInCheckOutPage extends StatefulWidget {
 
 class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
 
+  ValueNotifier<String> userType = ValueNotifier("Select User Type");
+  ValueNotifier<String> userTypeCode = ValueNotifier("");
   ValueNotifier<String> user = ValueNotifier("Select User");
   ValueNotifier<String> custCode = ValueNotifier("");
   ValueNotifier<String> remarkType = ValueNotifier("Select Remark Type");
@@ -42,9 +48,12 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
 
   late LocationService locationService;
   late FindLocationBloc findLocationBloc;
+  late FeedbackUserTypeBloc feedbackUserTypeBloc;
   late CheckInOutBloc checkInOutBloc;
   late LocationEmployeeListBloc locationEmployeeListBloc;
   late RemarkTypeBloc remarkTypeBloc;
+  late FeedbackService feedbackService;
+
 
   bool isNewSite = false;
 
@@ -52,9 +61,12 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
   void initState() {
     super.initState();
     locationService = Provider.of<LocationService>(context, listen: false);
+    feedbackService = Provider.of<FeedbackService>(context, listen: false);
     findLocationBloc = FindLocationBloc(locationService);
+    feedbackUserTypeBloc = FeedbackUserTypeBloc(feedbackService);
+    feedbackUserTypeBloc.init();
     locationEmployeeListBloc = LocationEmployeeListBloc(locationService);
-    locationEmployeeListBloc.init();
+
     checkInOutBloc = CheckInOutBloc(locationService);
     checkInOutBloc.init(token, userCode);
     remarkTypeBloc = RemarkTypeBloc(locationService);
@@ -93,6 +105,7 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
     return SingleChildScrollView(
       child: Column(
         children: [
+          _buildUserTypeDropdown(),
           _buildEmployeeListBody(),
           isNewSite ? _buildNSField() : const SizedBox(),
           _buildPurposeField(),
@@ -105,6 +118,143 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
     );
   }
 
+  /// Build User Type List Dialog
+
+  _buildUserTypeDropdown(){
+    return InkWell(
+      onTap: (){
+        _buildUserTypeListDialog();
+      },
+      child: Container(
+        width: ScreenSizeConfig.getFullWidth,
+        margin: EdgeInsets.all(10.dw),
+        padding: EdgeInsets.all(1.dw),
+        decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(10.dw),
+            color: AppColors.blue),
+        child: Container(
+          alignment: Alignment.centerLeft,
+          padding: EdgeInsets.all(10.dw),
+          width: double.infinity,
+          decoration: BoxDecoration(
+            color: AppColors.white,
+            borderRadius: BorderRadius.circular(8.0),
+          ),
+          child: ValueListenableBuilder<String>(
+            valueListenable: userType,
+            builder: (context, value, child) => Text(
+              userType.value,
+              style: TextStyle(
+                  color: (userType.value == "Select User Type") ? AppColors.grey : AppColors.black
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  _buildUserTypeListDialog() {
+    return showDialog(
+        context: context,
+        builder: (context) {
+          return AlertDialog(
+            shape: const RoundedRectangleBorder(
+                borderRadius: BorderRadius.all(Radius.circular(10))),
+            title: Text(
+              "Select User Type",
+              style:
+              TextStyle(fontSize: 20.dw, fontWeight: FontWeight.w500),
+            ),
+            content: _buildUserTypeDropdownBody(),
+            actionsPadding: EdgeInsets.symmetric(vertical: 0.dw),
+            actions: [
+              Align(
+                alignment: Alignment.centerRight,
+                child: TextButton(
+                  onPressed: () {
+                    Navigator.pop(context);
+                  },
+                  child: Text(
+                    "close",
+                    style: TextStyle(color: AppColors.black, fontSize: 18.dw),
+                  ),
+                ),
+              )
+            ],
+          );
+        });
+  }
+
+  _buildUserTypeDropdownBody(){
+    return BlocConsumer<FeedbackUserTypeBloc, FeedbackUserTypeState>(
+      bloc: feedbackUserTypeBloc,
+      listener: (_, state){},
+      builder: (_, state){
+        return state.when(
+            loading: _buildUserTypeLoading,
+            content: _buildUserTypeContent,
+            success: _buildUserTypeContent,
+            failed: (form, __) => _buildUserTypeContent(form));
+      },
+    );
+  }
+
+  Widget _buildUserTypeLoading(List<FeedbackUserTypeModel> model){
+    return const Center(child: CircularProgressIndicator(),);
+  }
+
+  Widget  _buildUserTypeContent(List<FeedbackUserTypeModel> model){
+    return SizedBox(
+        width: ScreenSizeConfig.getFullWidth,
+        height: 160.dw,
+        child:ListView.builder(
+            itemCount: model.length,
+            shrinkWrap: true,
+            itemBuilder: (context, index) {
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  InkWell(
+                    onTap: () {
+                      userType.value = model[index].name;
+                      userTypeCode.value = model[index].code;
+                      locationEmployeeListBloc.init(userTypeCode.value);
+                      // feedbackUserListBloc.init(custCode.value);
+                      // subUser.value ="Select Customer";
+                      // subCustCode.value = "";
+                      // if(custCode.value == "OT"){
+                      //   setState(() {
+                      //     isOther = true;
+                      //   });
+                      // }
+                      // else{
+                      //   setState(() {
+                      //     isOther = false;
+                      //   });
+                      // }
+                      Navigator.pop(context);
+                    },
+                    child: Padding(
+                      padding: EdgeInsets.all(5.0.dw),
+                      child: Text(model[index].name,style: TextStyle(fontSize: 15.dw),),
+                    ),
+                  ),
+                  Padding(
+                    padding: EdgeInsets.all(5.0.dw),
+                    child: Divider(
+                      height: 0.8.dh,
+                      thickness: 1.dw,
+                      color: AppColors.grey,
+                    ),
+                  )
+                ],
+              );
+            })
+    );
+  }
+
+  /// Build Employee List
 
   _buildEmployeeListBody(){
     return BlocConsumer<LocationEmployeeListBloc, EmployeeListState>(
@@ -238,7 +388,8 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
                                   child: Container(
                                     width: double.infinity,
                                     padding: EdgeInsets.all(5.0.dw),
-                                    child: Text(list[index].name,style: TextStyle(fontSize: 15.dw),),
+                                    child: Text(
+                                      "${list[index].name} - ${list[index].mobileNo}",style: TextStyle(fontSize: 15.dw),),
                                   ),
                                 ),
                                 Padding(

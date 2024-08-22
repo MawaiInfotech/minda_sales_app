@@ -668,6 +668,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
         children: [
           Container(
             height: 70.dh,
+            width: 70.dh,
             decoration: BoxDecoration(
                 color: AppColors.grey.shade200,
                 borderRadius: BorderRadius.circular(5.dw)
@@ -682,7 +683,8 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
                         StackTrace? stackTrace) {
                       return Image.asset(
                         "assets/images/no_image.png",
-                        fit: BoxFit.scaleDown,
+                        fit: BoxFit.fill,
+                        width: 70.dh,
                       );
                     }),
             ),

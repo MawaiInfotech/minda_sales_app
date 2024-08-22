@@ -236,13 +236,30 @@ class FeedbackService{
     return [];
   }
 
-  Future<String?> addComplainProgress(String token, String complainId, String status,String remark )async{
+  Future<String?> addComplainProgress(filePath,String token, String complainId, String status,String remark )async{
     const url = "${root}order/complaindetailadd";
+
+
+    String? base64File;
+
+    // Check if the file is selected
+    if (filePath != null && filePath.isNotEmpty) {
+      File file = File(filePath);
+
+      // Ensure the file exists
+      if (await file.exists()) {
+        List<int> fileBytes = await file.readAsBytes();
+        base64File = base64Encode(fileBytes);
+      } else {
+        throw Exception('File not found at the given path');
+      }
+    }
     final body = {
       "token" : token,
       "com_token" : complainId,
       "status" : status,
-      "remark" : remark
+      "remark" : remark,
+      "pdf" : base64File
     };
     final response = await http.post(Uri.parse(url),body: json.encode(body), headers: headers);
     try{

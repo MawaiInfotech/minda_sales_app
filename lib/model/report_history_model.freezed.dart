@@ -52,6 +52,8 @@ mixin _$ReportHistoryModel {
   String get imagePath => throw _privateConstructorUsedError;
   @JsonKey(name: "p_type_main")
   String get punchTypeMain => throw _privateConstructorUsedError;
+  @JsonKey(name: "download_link")
+  String get downloadLink => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -81,7 +83,8 @@ abstract class $ReportHistoryModelCopyWith<$Res> {
       @JsonKey(name: "dateFormatted") String dateFormatted,
       @JsonKey(name: "timeFormatted") String timeFormatted,
       @JsonKey(name: "imagepath") String imagePath,
-      @JsonKey(name: "p_type_main") String punchTypeMain});
+      @JsonKey(name: "p_type_main") String punchTypeMain,
+      @JsonKey(name: "download_link") String downloadLink});
 }
 
 /// @nodoc
@@ -113,6 +116,7 @@ class _$ReportHistoryModelCopyWithImpl<$Res, $Val extends ReportHistoryModel>
     Object? timeFormatted = null,
     Object? imagePath = null,
     Object? punchTypeMain = null,
+    Object? downloadLink = null,
   }) {
     return _then(_value.copyWith(
       empCode: null == empCode
@@ -179,6 +183,10 @@ class _$ReportHistoryModelCopyWithImpl<$Res, $Val extends ReportHistoryModel>
           ? _value.punchTypeMain
           : punchTypeMain // ignore: cast_nullable_to_non_nullable
               as String,
+      downloadLink: null == downloadLink
+          ? _value.downloadLink
+          : downloadLink // ignore: cast_nullable_to_non_nullable
+              as String,
     ) as $Val);
   }
 }
@@ -207,7 +215,8 @@ abstract class _$$ReportHistoryModelImplCopyWith<$Res>
       @JsonKey(name: "dateFormatted") String dateFormatted,
       @JsonKey(name: "timeFormatted") String timeFormatted,
       @JsonKey(name: "imagepath") String imagePath,
-      @JsonKey(name: "p_type_main") String punchTypeMain});
+      @JsonKey(name: "p_type_main") String punchTypeMain,
+      @JsonKey(name: "download_link") String downloadLink});
 }
 
 /// @nodoc
@@ -237,6 +246,7 @@ class __$$ReportHistoryModelImplCopyWithImpl<$Res>
     Object? timeFormatted = null,
     Object? imagePath = null,
     Object? punchTypeMain = null,
+    Object? downloadLink = null,
   }) {
     return _then(_$ReportHistoryModelImpl(
       empCode: null == empCode
@@ -303,6 +313,10 @@ class __$$ReportHistoryModelImplCopyWithImpl<$Res>
           ? _value.punchTypeMain
           : punchTypeMain // ignore: cast_nullable_to_non_nullable
               as String,
+      downloadLink: null == downloadLink
+          ? _value.downloadLink
+          : downloadLink // ignore: cast_nullable_to_non_nullable
+              as String,
     ));
   }
 }
@@ -326,7 +340,8 @@ class _$ReportHistoryModelImpl implements _ReportHistoryModel {
       @JsonKey(name: "dateFormatted") this.dateFormatted = "",
       @JsonKey(name: "timeFormatted") this.timeFormatted = "",
       @JsonKey(name: "imagepath") this.imagePath = "",
-      @JsonKey(name: "p_type_main") this.punchTypeMain = ""});
+      @JsonKey(name: "p_type_main") this.punchTypeMain = "",
+      @JsonKey(name: "download_link") this.downloadLink = ""});
 
   factory _$ReportHistoryModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$ReportHistoryModelImplFromJson(json);
@@ -379,10 +394,13 @@ class _$ReportHistoryModelImpl implements _ReportHistoryModel {
   @override
   @JsonKey(name: "p_type_main")
   final String punchTypeMain;
+  @override
+  @JsonKey(name: "download_link")
+  final String downloadLink;
 
   @override
   String toString() {
-    return 'ReportHistoryModel(empCode: $empCode, appId: $appId, officePunch: $officePunch, address: $address, punchType: $punchType, cust_cd: $cust_cd, remark: $remark, purpose: $purpose, cust_name_ns: $cust_name_ns, remarkType: $remarkType, name: $name, mobile: $mobile, dateFormatted: $dateFormatted, timeFormatted: $timeFormatted, imagePath: $imagePath, punchTypeMain: $punchTypeMain)';
+    return 'ReportHistoryModel(empCode: $empCode, appId: $appId, officePunch: $officePunch, address: $address, punchType: $punchType, cust_cd: $cust_cd, remark: $remark, purpose: $purpose, cust_name_ns: $cust_name_ns, remarkType: $remarkType, name: $name, mobile: $mobile, dateFormatted: $dateFormatted, timeFormatted: $timeFormatted, imagePath: $imagePath, punchTypeMain: $punchTypeMain, downloadLink: $downloadLink)';
   }
 
   @override
@@ -413,7 +431,9 @@ class _$ReportHistoryModelImpl implements _ReportHistoryModel {
             (identical(other.imagePath, imagePath) ||
                 other.imagePath == imagePath) &&
             (identical(other.punchTypeMain, punchTypeMain) ||
-                other.punchTypeMain == punchTypeMain));
+                other.punchTypeMain == punchTypeMain) &&
+            (identical(other.downloadLink, downloadLink) ||
+                other.downloadLink == downloadLink));
   }
 
   @JsonKey(ignore: true)
@@ -435,7 +455,8 @@ class _$ReportHistoryModelImpl implements _ReportHistoryModel {
       dateFormatted,
       timeFormatted,
       imagePath,
-      punchTypeMain);
+      punchTypeMain,
+      downloadLink);
 
   @JsonKey(ignore: true)
   @override
@@ -469,7 +490,8 @@ abstract class _ReportHistoryModel implements ReportHistoryModel {
           @JsonKey(name: "dateFormatted") final String dateFormatted,
           @JsonKey(name: "timeFormatted") final String timeFormatted,
           @JsonKey(name: "imagepath") final String imagePath,
-          @JsonKey(name: "p_type_main") final String punchTypeMain}) =
+          @JsonKey(name: "p_type_main") final String punchTypeMain,
+          @JsonKey(name: "download_link") final String downloadLink}) =
       _$ReportHistoryModelImpl;
 
   factory _ReportHistoryModel.fromJson(Map<String, dynamic> json) =
@@ -523,6 +545,9 @@ abstract class _ReportHistoryModel implements ReportHistoryModel {
   @override
   @JsonKey(name: "p_type_main")
   String get punchTypeMain;
+  @override
+  @JsonKey(name: "download_link")
+  String get downloadLink;
   @override
   @JsonKey(ignore: true)
   _$$ReportHistoryModelImplCopyWith<_$ReportHistoryModelImpl> get copyWith =>

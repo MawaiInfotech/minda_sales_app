@@ -22,6 +22,7 @@ class ReportHistoryModel with _$ReportHistoryModel{
     @JsonKey(name: "timeFormatted") @Default("") String timeFormatted,
     @JsonKey(name: "imagepath") @Default("") String imagePath,
     @JsonKey(name: "p_type_main") @Default("") String punchTypeMain,
+    @JsonKey(name: "download_link") @Default("") String downloadLink,
   }) = _ReportHistoryModel;
 
   factory ReportHistoryModel.fromJson(Map<String, dynamic> json) => _$ReportHistoryModelFromJson(json);

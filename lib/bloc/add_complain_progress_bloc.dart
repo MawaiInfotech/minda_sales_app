@@ -11,11 +11,11 @@ class AddComplainProgressBloc extends Cubit<AddComplainProgressState>{
 
   FeedbackService feedbackService;
 
-  Future<void> init(String complainId, String status,String remark)async{
+  Future<void> init(filePath,String complainId, String status,String remark)async{
     try{
     //  final token = loginService.getCurrentUser?.token;
       emit(AddComplainProgressState.loading(state.addComplainProgressModel));
-      final message = await feedbackService.addComplainProgress(token, complainId, status, remark);
+      final message = await feedbackService.addComplainProgress(filePath,token, complainId, status, remark);
       emit(AddComplainProgressState.success(state.addComplainProgressModel, message));
     }on ApiError catch(error){
       emit(AddComplainProgressState.failed(state.addComplainProgressModel,  error.message));

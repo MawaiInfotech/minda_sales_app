@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:minda_sales/bloc/add_complain_progress_bloc.dart';
 import 'package:minda_sales/bloc/complain_progress_bloc.dart';
+import 'package:minda_sales/prefbox.dart';
 import 'package:minda_sales/services/feedback_service.dart';
 import 'package:minda_sales/state/complain_progress_state.dart';
 import 'package:minda_sales/utils/screen_size_config.dart';
@@ -12,6 +13,8 @@ import 'package:url_launcher/url_launcher.dart';
 import '../model/complain_progress_model.dart';
 import '../services/login_service.dart';
 import '../themes/app_colors.dart';
+import 'package:file_picker/file_picker.dart';
+
 
 class ComplainProgressPage extends StatefulWidget {
    const ComplainProgressPage(this.complainId,{super.key});
@@ -25,6 +28,7 @@ class ComplainProgressPage extends StatefulWidget {
 class _ComplainProgressPageState extends State<ComplainProgressPage> {
 
   String status = "PENDING";
+  late  String fileName="";
 
   TextEditingController textController = TextEditingController();
 
@@ -43,6 +47,23 @@ class _ComplainProgressPageState extends State<ComplainProgressPage> {
     addComplainProgressBloc = AddComplainProgressBloc(feedbackService);
     complainProgressBloc = ComplainProgressBloc(feedbackService);
     complainProgressBloc.init(widget.complainId);
+  }
+
+  void openFiles() async {
+    FilePickerResult? resultFile = await FilePicker.platform.pickFiles(
+      // allowedExtensions: ['pdf', 'doc'],
+    );
+    if(resultFile != null){
+      PlatformFile file = resultFile.files.first;
+      fileName = file.path!;
+      setState(() {
+
+      });
+      // print(file.path);
+    }
+    else{
+
+    }
   }
 
   @override
@@ -239,10 +260,37 @@ class _ComplainProgressPageState extends State<ComplainProgressPage> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-           _buildRadioButtonRow(),
+           userCode == "E1744" ? _buildRadioButtonRow() : Container(),
+            // Padding(
+            //   padding: EdgeInsets.all(8.0.dw),
+            //   child: Row(
+            //     children: [
+            //       _buildUploadFileButton(),
+            //       SizedBox(
+            //           width: 200.dw,
+            //           child: Text(fileName, overflow: TextOverflow.ellipsis,maxLines: 2,)),
+            //
+            //     ],
+            //   ),
+            // ),
             _buildTextFieldRow()
           ],
         ),
+      ),
+    );
+  }
+
+  _buildUploadFileButton() {
+    return Padding(
+      padding: EdgeInsets.all(8.0.dw),
+      child: ElevatedButton(
+        style: ElevatedButton.styleFrom(
+            minimumSize: Size(60.dw, 60.dh),
+            elevation: 10.dw),
+        onPressed: () {
+          openFiles();
+        },
+        child: Text("Upload Resume",style: TextStyle(fontSize: 14.dw),),
       ),
     );
   }
@@ -281,10 +329,13 @@ class _ComplainProgressPageState extends State<ComplainProgressPage> {
               const Text("REJECTED"),
             ],
           ),
+
         ],
       ),
     );
   }
+
+
 
   _buildTextFieldRow(){
     return Padding(
@@ -309,7 +360,12 @@ class _ComplainProgressPageState extends State<ComplainProgressPage> {
   }
 
   addComplain() async{
-    await addComplainProgressBloc.init(widget.complainId, status, textController.text);
+    await addComplainProgressBloc.init(
+      fileName,
+        widget.complainId,
+        userCode == "E1744" ? status : "",
+        textController.text
+    );
     final state= addComplainProgressBloc.state;
     state.maybeWhen(
         success: (model, message){
@@ -342,7 +398,13 @@ class _ComplainProgressPageState extends State<ComplainProgressPage> {
               contentPadding:  EdgeInsets.symmetric(horizontal:10.dw),
               hintText: hintText,
               hintStyle:  TextStyle(fontSize: 16.dw, color: AppColors.grey),
+            suffixIcon: userType == "E" ? IconButton(
+              onPressed: () => openFiles(),
+              icon: Icon(Icons.upload_file),
+
+            ) : null,
           ),
+
         ),
       ),
     );

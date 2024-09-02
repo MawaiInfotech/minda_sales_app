@@ -265,8 +265,7 @@ class _ProductPageState extends State<ProductPage> {
                     productListBloc.init(widget.category, widget.subCategory, "4 WHEELER");
                   }
                   if (index == 4) {
-                    productListBloc.init(
-                        widget.category, widget.subCategory, "DOMESTIC");
+                    productListBloc.init(widget.category, widget.subCategory, "DOMESTIC");
                   }
                   if (index == 5) {
                     productListBloc.init(

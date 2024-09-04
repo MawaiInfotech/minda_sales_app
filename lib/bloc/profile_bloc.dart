@@ -1,8 +1,5 @@
 import 'package:bloc/bloc.dart';
-import 'package:minda_sales/services/login_service.dart';
-import 'package:minda_sales/services/order_service.dart';
 import 'package:minda_sales/services/profile_service.dart';
-import 'package:minda_sales/state/cart_address_state.dart';
 import 'package:minda_sales/state/profile_state.dart';
 
 import '../error/api_error.dart';

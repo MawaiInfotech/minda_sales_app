@@ -1,6 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:minda_sales/services/homepage_service.dart';
-import 'package:minda_sales/services/login_service.dart';
 import 'package:minda_sales/state/popup_media_state.dart';
 import '../error/api_error.dart';
 import '../prefbox.dart';
@@ -10,7 +9,7 @@ class PopupMediaBloc extends Cubit<PopupMediaState>{
 
   HomePageService homePageService;
 
-  void init(String partId, String type)async{
+  Future<void> init(String partId, String type)async{
     emit(PopupMediaState.loading(state.popupMediaModel));
     try{
     //  final token = loginService.getCurrentUser?.token;

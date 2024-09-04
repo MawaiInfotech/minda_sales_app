@@ -78,19 +78,48 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
   _buildBody() {
     return BlocConsumer<ComplainHistoryBloc, ComplainHistoryState>(
       bloc: complainHistoryBloc,
-      listener: (_, state) {},
+      listener: (_, state) {
+        print('Current state: $state');
+      },
       builder: (_, state) {
         return state.when(
             loading: _buildLoading,
             content: _buildContent,
             success: _buildContent,
-            failed: (form, __) => _buildContent(form));
+            failed: (form, error) => _buildError(error));
       },
     );
   }
 
   Widget _buildLoading(List<ComplainHistoryModel> model) {
     return const Center(child: CircularProgressIndicator());
+  }
+
+  Widget _buildError(String errorMessage) {
+    return Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Text(
+            errorMessage, // Display the error message
+
+          ),
+          ElevatedButton(
+            onPressed: () {
+              // Retry fetching data
+              complainHistoryBloc.init(
+                  "",
+                  userType == "E" ? "" : userCode,
+                  "",
+                  "",
+                  ""
+              );
+            },
+            child: const Text('Retry'),
+          ),
+        ],
+      ),
+    );
   }
 
   Widget _buildContent(List<ComplainHistoryModel> model){
@@ -667,8 +696,8 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
-            height: 70.dw,
-            width: 70.dh,
+            height: 70.dh,
+            width: 60.dw,
             decoration: BoxDecoration(
                 color: AppColors.grey.shade200,
                 borderRadius: BorderRadius.circular(5.dw)
@@ -683,8 +712,8 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
                         StackTrace? stackTrace) {
                       return Image.asset(
                         "assets/images/no_image.png",
-                        fit: BoxFit.scaleDown,
-                        width: 70.dw,
+                        fit: BoxFit.cover,
+                        width: 60.dw,
                         height: 70.dh,
                       );
                     }),
@@ -692,6 +721,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
           ),
           Container(
             height: 70.dh,
+            width: 60.dw,
             decoration: BoxDecoration(
                 color: AppColors.grey.shade200,
                 borderRadius: BorderRadius.circular(5.dw)
@@ -706,13 +736,16 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
                         StackTrace? stackTrace) {
                       return Image.asset(
                         "assets/images/no_image.png",
-                        fit: BoxFit.scaleDown,
+                        fit: BoxFit.cover,
+                        width: 60.dw,
+                        height: 70.dh,
                       );
                     }),
             ),
           ),
           Container(
             height: 70.dh,
+            width: 60.dw,
             decoration: BoxDecoration(
                 color: AppColors.grey.shade200,
                 borderRadius: BorderRadius.circular(5.dw)
@@ -727,13 +760,16 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
                         StackTrace? stackTrace) {
                       return Image.asset(
                         "assets/images/no_image.png",
-                        fit: BoxFit.scaleDown,
+                        fit: BoxFit.cover,
+                        height: 70.dh,
+                        width: 60.dw,
                       );
                     }),
             ),
           ),
           Container(
             height: 70.dh,
+            width: 60.dw,
             decoration: BoxDecoration(
                 color: AppColors.grey.shade200,
                 borderRadius: BorderRadius.circular(5.dw)
@@ -748,7 +784,9 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
                         StackTrace? stackTrace) {
                       return Image.asset(
                         "assets/images/no_image.png",
-                        fit: BoxFit.scaleDown,
+                        fit: BoxFit.cover,
+                        height: 70.dh,
+                        width: 60.dw,
                       );
                     }),
             ),

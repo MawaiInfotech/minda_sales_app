@@ -1,5 +1,4 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:minda_sales/services/login_service.dart';
 import 'package:minda_sales/services/profile_service.dart';
 import 'package:minda_sales/state/route_details_state.dart';
 import '../error/api_error.dart';
@@ -10,7 +9,7 @@ class RouteDetailsBloc extends Cubit<RouteDetailsState>{
 
   ProfileService profileService;
 
-  void init(String userId)async{
+  Future<void> init(String userId)async{
     emit(RouteDetailsState.loading(state.routeDetailsModel));
     try{
     //  final token = loginService.getCurrentUser?.token;

@@ -11,7 +11,7 @@ class ComplainEmployeeListBloc extends Cubit<ComplainEmployeeListState>{
   final FeedbackService feedbackService;
   final LoginService loginService;
 
-  void init()async{
+  Future<void> init()async{
     emit(ComplainEmployeeListState.loading(state.complainEmployeeListModel));
     try{
     //  final token = loginService.getCurrentUser?.token;

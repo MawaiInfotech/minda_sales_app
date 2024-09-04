@@ -1,7 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:minda_sales/prefbox.dart';
 import 'package:minda_sales/services/feedback_service.dart';
-import 'package:minda_sales/services/login_service.dart';
 import 'package:minda_sales/state/complain_progress_state.dart';
 import '../error/api_error.dart';
 
@@ -10,7 +9,7 @@ class ComplainProgressBloc extends Cubit<ComplainProgressState>{
 
   FeedbackService feedbackService;
 
-  void init(String complainId)async{
+  Future<void> init(String complainId)async{
     emit(ComplainProgressState.loading(state.complainProgressModel));
     try{
       final progressList = await feedbackService.getComplainProgressData(token, complainId,userType);

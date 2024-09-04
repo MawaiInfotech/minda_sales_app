@@ -1,6 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:minda_sales/prefbox.dart';
-import 'package:minda_sales/services/login_service.dart';
 import 'package:minda_sales/services/order_service.dart';
 import 'package:minda_sales/state/pending_qty_state.dart';
 import '../error/api_error.dart';
@@ -10,7 +9,7 @@ class PendingQtyBloc extends Cubit<PendingQtyState>{
 
   OrderService orderService;
 
-  void init(String custCode)async{
+  Future<void> init(String custCode)async{
     emit(PendingQtyState.loading(state.pendingQtyModel));
     try{
     //  final token = loginService.getCurrentUser?.token;

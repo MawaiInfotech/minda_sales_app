@@ -8,7 +8,7 @@ class SignupAddressBloc extends Cubit<SignupAddressState>{
 
   final LoginService loginService;
 
-  void init(String token)async{
+  Future<void> init(String token)async{
     emit(SignupAddressState.loading(state.signupAddressModel));
     try{
       final outstandingData = await loginService.getCurrentAddress(token);

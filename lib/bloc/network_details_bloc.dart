@@ -9,7 +9,7 @@ class NetworkDetailsBloc extends Cubit<NetworkDetailsState>{
   NetworkDetailsBloc(this.homePageService,) : super(NetworkDetailsState.initial());
 
   HomePageService homePageService;
-  void init(String userType, String stateCode,String cityCode)async{
+  Future<void> init(String userType, String stateCode,String cityCode)async{
     emit(NetworkDetailsState.loading(state.networkDetailsModel));
     try{
      // final token = loginService.getCurrentUser?.token;

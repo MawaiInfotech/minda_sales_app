@@ -8,7 +8,7 @@ class CheckInOutBloc extends Cubit<CheckInOutState>{
 
   final LocationService locationService;
 
-  void init(String token, String userId)async{
+  Future<void> init(String token, String userId)async{
     emit(CheckInOutState.loading(state.checkInOutModel));
     try{
       final attendanceList = await locationService.getAttendanceList(token, userId);

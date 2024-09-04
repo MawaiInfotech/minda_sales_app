@@ -9,7 +9,7 @@ class FeedbackUserTypeBloc extends Cubit<FeedbackUserTypeState> {
 
   final FeedbackService feedbackService;
 
-  void init() async {
+  Future<void> init() async {
     emit(FeedbackUserTypeState.loading(state.feedbackUserTypeModel));
     try {
       final userType = await feedbackService.getUserType();

@@ -248,7 +248,7 @@ class _HomePageState extends State<HomePage> {
               homeDataModel[index].iconImage,
               fit: BoxFit.cover,
               scale: 16.dw,
-            ) : Image.asset("assets/images/catalogue.png")),
+            ) : Image.asset("assets/images/catalogue.png",scale: 16,)),
       ),
     );
   }

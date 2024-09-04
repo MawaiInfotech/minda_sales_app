@@ -10,7 +10,7 @@ class FeedbackUserListBloc extends Cubit<EmployeeListState>{
 
   FeedbackService feedbackService;
 
-  void init(String userType)async{
+  Future<void> init(String userType)async{
     emit(EmployeeListState.loading(state.employeeListModel));
     try{
     //  final token= loginService.getCurrentUser!.token;

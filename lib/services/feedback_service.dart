@@ -222,6 +222,7 @@ class FeedbackService{
       "frm_date" : fromDate,
       "to_date" : toDate
     };
+    print(body);
     try {
       final response = await http.post(Uri.parse(url), headers: headers,body: json.encode(body));
 
@@ -236,7 +237,7 @@ class FeedbackService{
     return [];
   }
 
-  Future<String?> addComplainProgress(filePath,String token, String complainId, String status,String remark )async{
+  Future<String?> addComplainProgress(filePath,String token, String complainId, String status,String remark,String visible )async{
     const url = "${root}order/complaindetailadd";
 
 
@@ -259,7 +260,8 @@ class FeedbackService{
       "com_token" : complainId,
       "status" : status,
       "remark" : remark,
-      "pdf" : base64File
+      "pdf" : base64File,
+      "visible_mode" : visible
     };
     final response = await http.post(Uri.parse(url),body: json.encode(body), headers: headers);
     try{

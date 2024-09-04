@@ -1,5 +1,4 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:minda_sales/services/login_service.dart';
 import 'package:minda_sales/services/wishlist_service.dart';
 import 'package:minda_sales/state/wishlist_view_state.dart';
 import '../error/api_error.dart';
@@ -10,7 +9,7 @@ class WishlistViewBloc extends Cubit<WishlistViewState>{
 
   final WishlistService wishlistService;
 
-  void init(String catCode)async{
+  Future<void> init(String catCode)async{
     emit(WishlistViewState.loading(state.wishlistViewState));
     try{
       final subCategoryData = await wishlistService.getWishlistData(token,userCode,catCode);

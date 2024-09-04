@@ -8,7 +8,7 @@ class SubCategoryBloc extends Cubit<SubCategoryState>{
 
   final ProductService productService;
 
-  void init(String token,String userId, String catCode)async{
+  Future<void> init(String token,String userId, String catCode)async{
     emit(SubCategoryState.loading(state.subCategoryModel));
     try{
       final subCategoryData = await productService.getSubCategoryData(token,userId,catCode);

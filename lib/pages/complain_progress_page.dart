@@ -27,10 +27,13 @@ class ComplainProgressPage extends StatefulWidget {
 
 class _ComplainProgressPageState extends State<ComplainProgressPage> {
 
-  String status = "PENDING";
+  String status = "ACCEPT";
   late  String fileName="";
 
+  List viewOnly = ["Customer", "Internal"];
+
   TextEditingController textController = TextEditingController();
+  ValueNotifier<String> viewOnlyName = ValueNotifier("Customer");
 
   late LoginService loginService;
   late FeedbackService feedbackService;
@@ -269,106 +272,14 @@ class _ComplainProgressPageState extends State<ComplainProgressPage> {
   }
 
 
-  _buildBottomBar(){
-    return Container(
-      color: AppColors.white,
-      padding: MediaQuery.of(context).viewInsets,
-      child: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-           userCode == "E1744" ? _buildRadioButtonRow() : Container(),
-            // Padding(
-            //   padding: EdgeInsets.all(8.0.dw),
-            //   child: Row(
-            //     children: [
-            //       _buildUploadFileButton(),
-            //       SizedBox(
-            //           width: 200.dw,
-            //           child: Text(fileName, overflow: TextOverflow.ellipsis,maxLines: 2,)),
-            //
-            //     ],
-            //   ),
-            // ),
-            _buildTextFieldRow()
-          ],
-        ),
-      ),
-    );
-  }
-
-
-  _buildRadioButtonRow(){
-    return  SizedBox(
-      width: MediaQuery.of(context).size.width*0.7,
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceAround,
-        children: [
-          Row(
-            children: [
-              Radio(
-                value: "PENDING",
-                groupValue: status,
-                onChanged: ( value) {
-                  setState(() {
-                    status = value!;
-                  });
-                },
-              ),
-              const Text("PENDING"),
-            ],
-          ),
-          Row(
-            children: [
-              Radio(
-                value: "REJECTED",
-                groupValue: status,
-                onChanged: ( value) {
-                  setState(() {
-                    status = value!;
-                  });
-                },
-              ),
-              const Text("REJECTED"),
-            ],
-          ),
-
-        ],
-      ),
-    );
-  }
-
-
-
-  _buildTextFieldRow(){
-    return Padding(
-      padding:  EdgeInsets.only(bottom: 10.0.dw,left: 10.dw),
-      child: Row(
-        children: [
-          _buildTextField("Enter Text..", textController),
-          ElevatedButton(
-              onPressed: (){
-                addComplain();
-              },
-              style: ElevatedButton.styleFrom(
-                shape: const CircleBorder()
-              ),
-              child: Padding(
-                padding:  EdgeInsets.all(12.0.dw),
-                child: Icon(Icons.send_sharp,size: 28.dw,),
-              ))
-        ],
-      ),
-    );
-  }
 
   addComplain() async{
     await addComplainProgressBloc.init(
       fileName,
         widget.complainId,
         userCode == "E1744" ? status : "",
-        textController.text
+        textController.text,
+      viewOnlyName.value == "Customer" ? "C" : "I"
     );
     final state= addComplainProgressBloc.state;
     state.maybeWhen(
@@ -376,6 +287,7 @@ class _ComplainProgressPageState extends State<ComplainProgressPage> {
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message!, style: const TextStyle(color: AppColors.white),)));
           complainProgressBloc.init(widget.complainId);
           textController.clear();
+          viewOnlyName.value = "Customer";
         },
         failed: (model, message){
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
@@ -402,11 +314,11 @@ class _ComplainProgressPageState extends State<ComplainProgressPage> {
               contentPadding:  EdgeInsets.symmetric(horizontal:10.dw),
               hintText: hintText,
               hintStyle:  TextStyle(fontSize: 16.dw, color: AppColors.grey),
-            suffixIcon: userType == "E" ? IconButton(
+            suffixIcon:  IconButton(
               onPressed: () => openFiles(),
-              icon: Icon(Icons.upload_file),
+              icon: const Icon(Icons.upload_file),
 
-            ) : null,
+            ) ,
           ),
 
         ),
@@ -425,5 +337,185 @@ class _ComplainProgressPageState extends State<ComplainProgressPage> {
         borderSide:  BorderSide(color: AppColors.blue, width: 1.dw),
         borderRadius: BorderRadius.circular(30.dw));
   }
+
+  _buildBottomBar(){
+    return Container(
+      color: AppColors.white,
+      padding: MediaQuery.of(context).viewInsets,
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            userCode == "E1744" ? _buildRadioButtonRow() : Container(),
+            // Padding(
+            //   padding: EdgeInsets.all(8.0.dw),
+            //   child: Row(
+            //     children: [
+            //       _buildUploadFileButton(),
+            //       SizedBox(
+            //           width: 200.dw,
+            //           child: Text(fileName, overflow: TextOverflow.ellipsis,maxLines: 2,)),
+            //
+            //     ],
+            //   ),
+            // ),
+            userType == "E" ? _buildViewByDropdown() : Container(),
+            _buildTextFieldRow()
+          ],
+        ),
+      ),
+    );
+  }
+
+  _buildViewByDropdown(){
+    return InkWell(
+      onTap: (){
+        _buildTypeListDialog();
+      },
+      child: Container(
+        width: ScreenSizeConfig.getFullWidth,
+        margin: EdgeInsets.only(left:10.dw,right: 10.dw,bottom: 10.dw),
+        padding: EdgeInsets.all(1.dw),
+        decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(10.dw),
+            color: AppColors.blue),
+        child: Container(
+          alignment: Alignment.centerLeft,
+          padding: EdgeInsets.all(10.dw),
+          width: double.infinity,
+          decoration: BoxDecoration(
+            color: AppColors.white,
+            borderRadius: BorderRadius.circular(8.0),
+          ),
+          child: ValueListenableBuilder<String>(
+            valueListenable: viewOnlyName,
+            builder: (context, value, child) => Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  viewOnlyName.value,
+                  style: const TextStyle(color: AppColors.black),
+                ),
+                const Icon(Icons.arrow_drop_down),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  _buildTypeListDialog() {
+    return showDialog(
+        context: context,
+        builder: (context) {
+          return AlertDialog(
+            shape: const RoundedRectangleBorder(
+                borderRadius: BorderRadius.all(Radius.circular(10))),
+            title: Text(
+              "Select User Type",
+              style:
+              TextStyle(fontSize: 20.dw, fontWeight: FontWeight.w500),
+            ),
+            content: SizedBox(
+                width: ScreenSizeConfig.getFullWidth,
+                //   height: 160.dw,
+                child:ListView.builder(
+                    itemCount: viewOnly.length,
+                    shrinkWrap: true,
+                    itemBuilder: (context, index) {
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          InkWell(
+                            onTap: () {
+                              viewOnlyName.value = viewOnly[index];
+                              Navigator.pop(context);
+                            },
+                            child: Container(
+                              padding: EdgeInsets.all(5.0.dw),
+                              width: double.infinity,
+                              child: Text(viewOnly[index],style: TextStyle(fontSize: 15.dw),),
+                            ),
+                          ),
+                          Padding(
+                            padding: EdgeInsets.all(5.0.dw),
+                            child: Divider(
+                              height: 0.8.dh,
+                              thickness: 1.dw,
+                              color: AppColors.grey,
+                            ),
+                          )
+                        ],
+                      );
+                    })
+            ),
+          );
+        });
+  }
+
+  _buildRadioButtonRow(){
+    return  SizedBox(
+      width: MediaQuery.of(context).size.width*0.7,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceAround,
+        children: [
+          Row(
+            children: [
+              Radio(
+                value: "ACCEPT",
+                groupValue: status,
+                onChanged: ( value) {
+                  setState(() {
+                    status = value!;
+                  });
+                },
+              ),
+              const Text("ACCEPT"),
+            ],
+          ),
+          Row(
+            children: [
+              Radio(
+                value: "REJECTED",
+                groupValue: status,
+                onChanged: ( value) {
+                  setState(() {
+                    status = value!;
+                  });
+                },
+              ),
+              const Text("REJECTED"),
+            ],
+          ),
+
+        ],
+      ),
+    );
+  }
+
+  _buildTextFieldRow(){
+    return Padding(
+      padding:  EdgeInsets.only(bottom: 10.0.dw,left: 10.dw),
+      child: Row(
+        children: [
+          _buildTextField("Enter Text..", textController),
+          ElevatedButton(
+              onPressed: (){
+                addComplain();
+              },
+              style: ElevatedButton.styleFrom(
+                  shape: const CircleBorder()
+              ),
+              child: Padding(
+                padding:  EdgeInsets.all(12.0.dw),
+                child: Icon(Icons.send_sharp,size: 28.dw,),
+              ))
+        ],
+      ),
+    );
+  }
+
 
 }

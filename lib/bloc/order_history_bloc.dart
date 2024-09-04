@@ -8,7 +8,7 @@ class OrderHistoryBloc extends Cubit<OrderHistoryState>{
 
   final OrderService orderService;
 
-  void init(String token, String userId)async{
+  Future<void> init(String token, String userId)async{
     emit(OrderHistoryState.loading(state.orderHistoryModel));
     try{
       final orderList = await orderService.getOrderHistoryData(token, userId);

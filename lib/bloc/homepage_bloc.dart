@@ -9,7 +9,7 @@ class HomePageBloc extends Cubit<HomepageState>{
 
   late HomePageService homePageService;
 
-  void init()async{
+  Future<void> init()async{
     emit(HomepageState.loading(state.dashboardModel));
     try{
       final homePageDetails = await homePageService.getHomePageData();

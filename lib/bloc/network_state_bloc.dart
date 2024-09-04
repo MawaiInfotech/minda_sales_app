@@ -9,7 +9,7 @@ class NetworkStateBloc extends Cubit<StateCodeState>{
 
   final HomePageService homePageService;
 
-  void init()async{
+  Future<void> init()async{
     emit(StateCodeState.loading(state.stateCodeModel));
     try{
       final stateCode = await homePageService.getStateCode();

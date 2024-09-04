@@ -1,7 +1,5 @@
 import 'package:bloc/bloc.dart';
-import 'package:minda_sales/services/product_service.dart';
 import 'package:minda_sales/services/wishlist_service.dart';
-import 'package:minda_sales/state/add_to_cart_state.dart';
 import 'package:minda_sales/state/addwishlist_state.dart';
 
 import '../error/api_error.dart';

@@ -8,7 +8,7 @@ class CategoryBloc extends Cubit<CategoryState>{
 
  final ProductService productService;
 
-  void init()async{
+  Future<void> init()async{
     emit(CategoryState.loading(state.categoryModel));
     try{
       final categoryData = await productService.getCategoryData();

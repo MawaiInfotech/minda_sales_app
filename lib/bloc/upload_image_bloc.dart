@@ -1,5 +1,4 @@
 import 'package:bloc/bloc.dart';
-import 'package:minda_sales/services/login_service.dart';
 import 'package:minda_sales/services/profile_service.dart';
 import 'package:minda_sales/state/upload_image_state.dart';
 

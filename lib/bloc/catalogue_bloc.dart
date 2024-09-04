@@ -8,7 +8,7 @@ class CatalogueBloc extends Cubit<CatalogueState>{
 
   final HomePageService homePageService;
 
-  void init()async {
+  Future<void> init()async {
     emit(CatalogueState.loading(state.catalogueModel));
     try {
       final categoryData = await homePageService.getCatalogueData();

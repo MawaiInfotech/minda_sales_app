@@ -1,5 +1,4 @@
 import 'package:bloc/bloc.dart';
-import 'package:minda_sales/services/login_service.dart';
 import 'package:minda_sales/state/popup_detail_state.dart';
 import '../error/api_error.dart';
 import '../prefbox.dart';
@@ -10,7 +9,7 @@ class PopUpDetailBloc extends Cubit<PopUpDetailState>{
   PopUpDetailBloc(this.homePageService, ): super(PopUpDetailState.initial());
 
   late HomePageService homePageService;
-  void init(String partNo)async{
+  Future<void> init(String partNo)async{
     emit(PopUpDetailState.loading(state.popUpDetailModel));
     try{
       final popUpData = await homePageService.getPopUpDetail(token, userCode, partNo);

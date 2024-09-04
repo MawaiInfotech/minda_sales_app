@@ -10,7 +10,7 @@ class LocationDetailsBloc extends Cubit<LocationDetailsState>{
 
    LocationService locationService;
 
-  void init(String toDate, String fromDate)async{
+  Future<void> init(String toDate, String fromDate)async{
     emit(LocationDetailsState.loading(state.locationDetailsModel));
     try{
     //  final token = loginService.getCurrentUser?.token;

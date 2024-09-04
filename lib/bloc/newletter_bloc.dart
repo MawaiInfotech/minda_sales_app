@@ -8,7 +8,7 @@ class NewletterBloc extends Cubit<NewletterState>{
 
   final HomePageService homePageService;
 
-  void init(String token, String fromDate, String toDate)async{
+  Future<void> init(String token, String fromDate, String toDate)async{
     emit(NewletterState.loading(state.newletterModel));
     try{
       final newletterList = await homePageService.getNewletterData(token,fromDate,toDate);

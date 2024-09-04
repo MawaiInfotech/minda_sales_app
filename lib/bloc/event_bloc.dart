@@ -11,7 +11,7 @@ class EventBloc extends Cubit<EventState>{
 
   HomePageService homePageService;
 
-  void init(String date)async{
+  Future<void> init(String date)async{
     emit(EventState.loading(state.eventModel));
     try{
     //  final token = loginService.getCurrentUser?.token;

@@ -8,7 +8,7 @@ class HolidayBloc extends Cubit<HolidayState>{
 
   final HomePageService homePageService;
 
-  void init()async {
+  Future<void> init()async {
     emit(HolidayState.loading(state.holidayModel));
     try {
       final holidayData = await homePageService.getHolidayData();

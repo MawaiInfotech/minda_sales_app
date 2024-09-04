@@ -12,7 +12,7 @@ class ComplainHistoryBloc extends Cubit<ComplainHistoryState>{
 
   LoginService loginService;
 
-  void init(String complainType, String custCode,String status, String fromDate, String toDate)async{
+  Future<void> init(String complainType, String custCode,String status, String fromDate, String toDate)async{
     emit(ComplainHistoryState.loading(state.complainHistoryModel));
     try{
 

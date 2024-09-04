@@ -8,7 +8,7 @@ class CartEmployeeListBloc extends Cubit<CartEmployeeListState>{
 
   final ProductService productService;
 
-  void init(String token, String empCode)async{
+  Future<void> init(String token, String empCode)async{
     emit(CartEmployeeListState.loading(state.cartEmployeeListModel));
     try{
       final cartEmployeeList = await productService.getCartEmployeeListData(token, empCode);

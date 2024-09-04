@@ -8,7 +8,7 @@ class RemarkTypeBloc extends Cubit<RemarkTypeState>{
 
   final LocationService locationService;
 
-  void init()async{
+  Future<void> init()async{
     emit(RemarkTypeState.loading(state.remarkTypeModel));
     try{
       final remarkType = await locationService.getRemarkType();

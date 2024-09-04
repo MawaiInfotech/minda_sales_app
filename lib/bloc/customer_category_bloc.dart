@@ -8,7 +8,7 @@ class CustomerCategoryBloc extends Cubit<CustomerCategoryState>{
 
   final ProfileService profileService;
 
-  void init()async{
+  Future<void> init()async{
     emit(CustomerCategoryState.loading(state.customerCategoryModel));
     try{
       final custList = await profileService.getCustomerCategory();

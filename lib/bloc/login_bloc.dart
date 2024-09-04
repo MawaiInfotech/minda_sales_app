@@ -35,7 +35,7 @@ class LoginPageBloc extends Cubit<LoginState>{
     emit(LoginState.content(form));
   }
 
-  void logIn() async{
+  Future<void> logIn() async{
     _validate();
     var form = state.loginModel;
     if(form.errors.isNotEmpty) return;

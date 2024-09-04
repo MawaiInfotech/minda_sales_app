@@ -8,7 +8,7 @@ class StateCodeBloc extends Cubit<StateCodeState>{
 
   final LoginService loginService;
 
-  void init()async{
+  Future<void> init()async{
     emit(StateCodeState.loading(state.stateCodeModel));
     try{
       final stateCode = await loginService.getStateCode();

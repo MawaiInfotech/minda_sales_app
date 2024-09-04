@@ -1,5 +1,4 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:minda_sales/services/login_service.dart';
 import 'package:minda_sales/services/product_service.dart';
 import 'package:minda_sales/state/cart_count_state.dart';
 import '../error/api_error.dart';
@@ -9,7 +8,7 @@ class CartCountBloc extends Cubit<CartCountState>{
   CartCountBloc(this.productService,) : super(CartCountState.initial());
 
   final ProductService productService;
-  void init( String custCode)async{
+  Future<void> init( String custCode)async{
     emit(CartCountState.loading(state.cartCountModel));
     try{
 

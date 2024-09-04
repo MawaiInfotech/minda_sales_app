@@ -169,6 +169,24 @@ class _ComplainProgressPageState extends State<ComplainProgressPage> {
                   Expanded(flex: 3,child: Text(model[index].status,style: TextStyle(fontSize: 15.dw,fontWeight: FontWeight.w500),)),
                 ],
               ),
+              SizedBox(height: 5.dh,),
+              model[index].pdf.isNotEmpty ?
+              Row(
+                children: [
+                  Expanded(flex: 1,child: Text("File",style: TextStyle(fontSize: 15.dw,fontWeight: FontWeight.w500),)),
+                  const Text(":   "),
+                   Expanded(flex: 3,child: GestureDetector(
+                     onTap: () async{
+                       final url = model[index].pdf;
+                       if (await canLaunchUrl(Uri.parse(url))) {
+                       await launch(url);
+                       } else {
+                       throw 'Could not launch : $url';
+                       }
+                     },
+                       child: const Text("View File",style: TextStyle(color: AppColors.blue),))),
+                ],
+              ) : Container(),
               SizedBox(height: 10.dh,),
               Row(
                 children: [
@@ -280,20 +298,6 @@ class _ComplainProgressPageState extends State<ComplainProgressPage> {
     );
   }
 
-  _buildUploadFileButton() {
-    return Padding(
-      padding: EdgeInsets.all(8.0.dw),
-      child: ElevatedButton(
-        style: ElevatedButton.styleFrom(
-            minimumSize: Size(60.dw, 60.dh),
-            elevation: 10.dw),
-        onPressed: () {
-          openFiles();
-        },
-        child: Text("Upload Resume",style: TextStyle(fontSize: 14.dw),),
-      ),
-    );
-  }
 
   _buildRadioButtonRow(){
     return  SizedBox(

@@ -667,7 +667,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
-            height: 70.dh,
+            height: 70.dw,
             width: 70.dh,
             decoration: BoxDecoration(
                 color: AppColors.grey.shade200,
@@ -683,8 +683,9 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
                         StackTrace? stackTrace) {
                       return Image.asset(
                         "assets/images/no_image.png",
-                        fit: BoxFit.fill,
-                        width: 70.dh,
+                        fit: BoxFit.scaleDown,
+                        width: 70.dw,
+                        height: 70.dh,
                       );
                     }),
             ),

@@ -19,6 +19,7 @@ _$ComplainProgressModelImpl _$$ComplainProgressModelImplFromJson(
       visibleMode: json['visible_mode'] as String? ?? "",
       image: json['image'] as String? ?? "",
       link: json['link'] as String? ?? "",
+      pdf: json['pdf'] as String? ?? "",
     );
 
 Map<String, dynamic> _$$ComplainProgressModelImplToJson(
@@ -34,4 +35,5 @@ Map<String, dynamic> _$$ComplainProgressModelImplToJson(
       'visible_mode': instance.visibleMode,
       'image': instance.image,
       'link': instance.link,
+      'pdf': instance.pdf,
     };

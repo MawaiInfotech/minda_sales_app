@@ -41,6 +41,8 @@ mixin _$ComplainProgressModel {
   String get image => throw _privateConstructorUsedError;
   @JsonKey(name: "link")
   String get link => throw _privateConstructorUsedError;
+  @JsonKey(name: "pdf")
+  String get pdf => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -64,7 +66,8 @@ abstract class $ComplainProgressModelCopyWith<$Res> {
       @JsonKey(name: "sub_type") String subType,
       @JsonKey(name: "visible_mode") String visibleMode,
       @JsonKey(name: "image") String image,
-      @JsonKey(name: "link") String link});
+      @JsonKey(name: "link") String link,
+      @JsonKey(name: "pdf") String pdf});
 }
 
 /// @nodoc
@@ -91,6 +94,7 @@ class _$ComplainProgressModelCopyWithImpl<$Res,
     Object? visibleMode = null,
     Object? image = null,
     Object? link = null,
+    Object? pdf = null,
   }) {
     return _then(_value.copyWith(
       id: null == id
@@ -133,6 +137,10 @@ class _$ComplainProgressModelCopyWithImpl<$Res,
           ? _value.link
           : link // ignore: cast_nullable_to_non_nullable
               as String,
+      pdf: null == pdf
+          ? _value.pdf
+          : pdf // ignore: cast_nullable_to_non_nullable
+              as String,
     ) as $Val);
   }
 }
@@ -156,7 +164,8 @@ abstract class _$$ComplainProgressModelImplCopyWith<$Res>
       @JsonKey(name: "sub_type") String subType,
       @JsonKey(name: "visible_mode") String visibleMode,
       @JsonKey(name: "image") String image,
-      @JsonKey(name: "link") String link});
+      @JsonKey(name: "link") String link,
+      @JsonKey(name: "pdf") String pdf});
 }
 
 /// @nodoc
@@ -181,6 +190,7 @@ class __$$ComplainProgressModelImplCopyWithImpl<$Res>
     Object? visibleMode = null,
     Object? image = null,
     Object? link = null,
+    Object? pdf = null,
   }) {
     return _then(_$ComplainProgressModelImpl(
       id: null == id
@@ -223,6 +233,10 @@ class __$$ComplainProgressModelImplCopyWithImpl<$Res>
           ? _value.link
           : link // ignore: cast_nullable_to_non_nullable
               as String,
+      pdf: null == pdf
+          ? _value.pdf
+          : pdf // ignore: cast_nullable_to_non_nullable
+              as String,
     ));
   }
 }
@@ -240,7 +254,8 @@ class _$ComplainProgressModelImpl implements _ComplainProgressModel {
       @JsonKey(name: "sub_type") this.subType = "",
       @JsonKey(name: "visible_mode") this.visibleMode = "",
       @JsonKey(name: "image") this.image = "",
-      @JsonKey(name: "link") this.link = ""});
+      @JsonKey(name: "link") this.link = "",
+      @JsonKey(name: "pdf") this.pdf = ""});
 
   factory _$ComplainProgressModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$ComplainProgressModelImplFromJson(json);
@@ -275,10 +290,13 @@ class _$ComplainProgressModelImpl implements _ComplainProgressModel {
   @override
   @JsonKey(name: "link")
   final String link;
+  @override
+  @JsonKey(name: "pdf")
+  final String pdf;
 
   @override
   String toString() {
-    return 'ComplainProgressModel(id: $id, tokenId: $tokenId, remark: $remark, status: $status, date: $date, time: $time, subType: $subType, visibleMode: $visibleMode, image: $image, link: $link)';
+    return 'ComplainProgressModel(id: $id, tokenId: $tokenId, remark: $remark, status: $status, date: $date, time: $time, subType: $subType, visibleMode: $visibleMode, image: $image, link: $link, pdf: $pdf)';
   }
 
   @override
@@ -296,13 +314,14 @@ class _$ComplainProgressModelImpl implements _ComplainProgressModel {
             (identical(other.visibleMode, visibleMode) ||
                 other.visibleMode == visibleMode) &&
             (identical(other.image, image) || other.image == image) &&
-            (identical(other.link, link) || other.link == link));
+            (identical(other.link, link) || other.link == link) &&
+            (identical(other.pdf, pdf) || other.pdf == pdf));
   }
 
   @JsonKey(ignore: true)
   @override
   int get hashCode => Object.hash(runtimeType, id, tokenId, remark, status,
-      date, time, subType, visibleMode, image, link);
+      date, time, subType, visibleMode, image, link, pdf);
 
   @JsonKey(ignore: true)
   @override
@@ -330,7 +349,8 @@ abstract class _ComplainProgressModel implements ComplainProgressModel {
       @JsonKey(name: "sub_type") final String subType,
       @JsonKey(name: "visible_mode") final String visibleMode,
       @JsonKey(name: "image") final String image,
-      @JsonKey(name: "link") final String link}) = _$ComplainProgressModelImpl;
+      @JsonKey(name: "link") final String link,
+      @JsonKey(name: "pdf") final String pdf}) = _$ComplainProgressModelImpl;
 
   factory _ComplainProgressModel.fromJson(Map<String, dynamic> json) =
       _$ComplainProgressModelImpl.fromJson;
@@ -365,6 +385,9 @@ abstract class _ComplainProgressModel implements ComplainProgressModel {
   @override
   @JsonKey(name: "link")
   String get link;
+  @override
+  @JsonKey(name: "pdf")
+  String get pdf;
   @override
   @JsonKey(ignore: true)
   _$$ComplainProgressModelImplCopyWith<_$ComplainProgressModelImpl>

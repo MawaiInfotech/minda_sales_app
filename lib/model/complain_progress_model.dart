@@ -16,6 +16,7 @@ class ComplainProgressModel with _$ComplainProgressModel{
     @JsonKey(name: "visible_mode") @Default("") String visibleMode,
     @JsonKey(name: "image") @Default("") String image,
     @JsonKey(name: "link") @Default("") String link,
+    @JsonKey(name: "pdf") @Default("") String pdf,
   }) = _ComplainProgressModel;
 
   factory ComplainProgressModel.fromJson(Map<String, dynamic> json) => _$ComplainProgressModelFromJson(json);

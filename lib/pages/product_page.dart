@@ -697,7 +697,7 @@ class _ProductPageState extends State<ProductPage> {
             ),
             actions: [
               TextButton(
-                child: const Text("OK"),
+                child: const Text("Ok"),
                 onPressed: () {
                   Navigator.of(context).pop();
                 },

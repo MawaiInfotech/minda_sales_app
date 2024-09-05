@@ -129,7 +129,8 @@ class _CartPageState extends State<CartPage> {
         padding: EdgeInsets.all(1.dw),
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10.dw),
-            color: AppColors.blue),
+            color: AppColors.blue
+        ),
         child: Container(
           alignment: Alignment.centerLeft,
           padding: EdgeInsets.all(10.dw),
@@ -167,7 +168,8 @@ class _CartPageState extends State<CartPage> {
         builder: (context) {
           return AlertDialog(
             shape: const RoundedRectangleBorder(
-                borderRadius: BorderRadius.all(Radius.circular(10))),
+                borderRadius: BorderRadius.all(Radius.circular(10),),
+            ),
             titlePadding: EdgeInsets.symmetric(horizontal: 20.dw,vertical: 5.dh),
             contentPadding: EdgeInsets.symmetric(horizontal: 20.dw,vertical: 5.dh),
             title: Column(
@@ -446,7 +448,7 @@ class _CartPageState extends State<CartPage> {
                   ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("No Customer found!", style: TextStyle(color: AppColors.white),)));
                 }
               },
-              child: const Center(child: Text("Proceed",)))
+              child: const Center(child: Text("Proceed",),),)
         ],
       ),
     );

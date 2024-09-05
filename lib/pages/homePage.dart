@@ -17,6 +17,7 @@ import 'package:minda_sales/state/outstanding_state.dart';
 import 'package:minda_sales/utils/screen_size_config.dart';
 import 'package:minda_sales/themes/app_colors.dart';
 import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../routes/app_routes.dart';
 
 class HomePage extends StatefulWidget {
@@ -212,7 +213,8 @@ class _HomePageState extends State<HomePage> {
                 if(homeDataModel[index].file_id == "MAS0000000035"){
                   Navigator.pushNamed(context, AppRoutes.feedbackPage);
                 }
-                if(homeDataModel[index].file_id == "MAS0000000030"){
+                if(homeDataModel[index].file_id == "MAS0000000030")
+                {
                   _buildOutstandingDialog();
                 }
               },
@@ -307,8 +309,19 @@ class _HomePageState extends State<HomePage> {
         itemCount: banner.length,
         itemBuilder: (BuildContext context, int index, int realIndex) {
           return InkWell(
-            onTap: (){
-              Navigator.push(context, MaterialPageRoute(builder: (context) =>  VideoPlayPage(banner[index].video_path)),);
+            onTap: () async {
+              if(banner[index].video_path.isNotEmpty) {
+                Navigator.push(context, MaterialPageRoute(builder: (context) =>  VideoPlayPage(banner[index].video_path)),);
+              }
+              else{
+                final url = banner[index].link;
+                if (await canLaunchUrl(Uri.parse(url))) {
+              await launch(url);
+              } else
+              {
+              throw 'Could not launch : $url';
+              }
+              }
             },
             child: Card(
               elevation: 2.dw,

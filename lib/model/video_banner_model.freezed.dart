@@ -20,6 +20,8 @@ VideoBannerModel _$VideoBannerModelFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$VideoBannerModel {
+  @JsonKey(name: "link")
+  String get link => throw _privateConstructorUsedError;
   @JsonKey(name: "image_path")
   String get image_path => throw _privateConstructorUsedError;
   @JsonKey(name: "video_path")
@@ -38,7 +40,8 @@ abstract class $VideoBannerModelCopyWith<$Res> {
       _$VideoBannerModelCopyWithImpl<$Res, VideoBannerModel>;
   @useResult
   $Res call(
-      {@JsonKey(name: "image_path") String image_path,
+      {@JsonKey(name: "link") String link,
+      @JsonKey(name: "image_path") String image_path,
       @JsonKey(name: "video_path") String video_path});
 }
 
@@ -55,10 +58,15 @@ class _$VideoBannerModelCopyWithImpl<$Res, $Val extends VideoBannerModel>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
+    Object? link = null,
     Object? image_path = null,
     Object? video_path = null,
   }) {
     return _then(_value.copyWith(
+      link: null == link
+          ? _value.link
+          : link // ignore: cast_nullable_to_non_nullable
+              as String,
       image_path: null == image_path
           ? _value.image_path
           : image_path // ignore: cast_nullable_to_non_nullable
@@ -80,7 +88,8 @@ abstract class _$$VideoBannerModelImplCopyWith<$Res>
   @override
   @useResult
   $Res call(
-      {@JsonKey(name: "image_path") String image_path,
+      {@JsonKey(name: "link") String link,
+      @JsonKey(name: "image_path") String image_path,
       @JsonKey(name: "video_path") String video_path});
 }
 
@@ -95,10 +104,15 @@ class __$$VideoBannerModelImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
+    Object? link = null,
     Object? image_path = null,
     Object? video_path = null,
   }) {
     return _then(_$VideoBannerModelImpl(
+      link: null == link
+          ? _value.link
+          : link // ignore: cast_nullable_to_non_nullable
+              as String,
       image_path: null == image_path
           ? _value.image_path
           : image_path // ignore: cast_nullable_to_non_nullable
@@ -115,12 +129,16 @@ class __$$VideoBannerModelImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$VideoBannerModelImpl implements _VideoBannerModel {
   const _$VideoBannerModelImpl(
-      {@JsonKey(name: "image_path") this.image_path = "",
+      {@JsonKey(name: "link") this.link = "",
+      @JsonKey(name: "image_path") this.image_path = "",
       @JsonKey(name: "video_path") this.video_path = ""});
 
   factory _$VideoBannerModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$VideoBannerModelImplFromJson(json);
 
+  @override
+  @JsonKey(name: "link")
+  final String link;
   @override
   @JsonKey(name: "image_path")
   final String image_path;
@@ -130,7 +148,7 @@ class _$VideoBannerModelImpl implements _VideoBannerModel {
 
   @override
   String toString() {
-    return 'VideoBannerModel(image_path: $image_path, video_path: $video_path)';
+    return 'VideoBannerModel(link: $link, image_path: $image_path, video_path: $video_path)';
   }
 
   @override
@@ -138,6 +156,7 @@ class _$VideoBannerModelImpl implements _VideoBannerModel {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$VideoBannerModelImpl &&
+            (identical(other.link, link) || other.link == link) &&
             (identical(other.image_path, image_path) ||
                 other.image_path == image_path) &&
             (identical(other.video_path, video_path) ||
@@ -146,7 +165,7 @@ class _$VideoBannerModelImpl implements _VideoBannerModel {
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode => Object.hash(runtimeType, image_path, video_path);
+  int get hashCode => Object.hash(runtimeType, link, image_path, video_path);
 
   @JsonKey(ignore: true)
   @override
@@ -165,13 +184,17 @@ class _$VideoBannerModelImpl implements _VideoBannerModel {
 
 abstract class _VideoBannerModel implements VideoBannerModel {
   const factory _VideoBannerModel(
-          {@JsonKey(name: "image_path") final String image_path,
+          {@JsonKey(name: "link") final String link,
+          @JsonKey(name: "image_path") final String image_path,
           @JsonKey(name: "video_path") final String video_path}) =
       _$VideoBannerModelImpl;
 
   factory _VideoBannerModel.fromJson(Map<String, dynamic> json) =
       _$VideoBannerModelImpl.fromJson;
 
+  @override
+  @JsonKey(name: "link")
+  String get link;
   @override
   @JsonKey(name: "image_path")
   String get image_path;

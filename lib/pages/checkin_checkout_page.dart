@@ -36,7 +36,6 @@ class CheckInCheckOutPage extends StatefulWidget {
 }
 
 class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
-
   ValueNotifier<String> userType = ValueNotifier("Select User Type");
   ValueNotifier<String> userTypeCode = ValueNotifier("");
   ValueNotifier<String> user = ValueNotifier("Select User");
@@ -53,7 +52,6 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
   late LocationEmployeeListBloc locationEmployeeListBloc;
   late RemarkTypeBloc remarkTypeBloc;
   late FeedbackService feedbackService;
-
 
   bool isNewSite = false;
 
@@ -77,8 +75,7 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar:  const AppTopBar("Daily Report"),
-
+      appBar: const AppTopBar("Daily Report"),
       body: _buildBody(),
     );
   }
@@ -101,7 +98,7 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
     return const Center(child: CircularProgressIndicator());
   }
 
-  Widget _buildContent(CheckInOutModel model){
+  Widget _buildContent(CheckInOutModel model) {
     return SingleChildScrollView(
       child: Column(
         children: [
@@ -120,9 +117,9 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
 
   /// Build User Type List Dialog
 
-  _buildUserTypeDropdown(){
+  _buildUserTypeDropdown() {
     return InkWell(
-      onTap: (){
+      onTap: () {
         _buildUserTypeListDialog();
       },
       child: Container(
@@ -130,8 +127,7 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
         margin: EdgeInsets.all(10.dw),
         padding: EdgeInsets.all(1.dw),
         decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(10.dw),
-            color: AppColors.blue),
+            borderRadius: BorderRadius.circular(10.dw), color: AppColors.blue),
         child: Container(
           alignment: Alignment.centerLeft,
           padding: EdgeInsets.all(10.dw),
@@ -145,8 +141,9 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
             builder: (context, value, child) => Text(
               userType.value,
               style: TextStyle(
-                  color: (userType.value == "Select User Type") ? AppColors.grey : AppColors.black
-              ),
+                  color: (userType.value == "Select User Type")
+                      ? AppColors.grey
+                      : AppColors.black),
             ),
           ),
         ),
@@ -163,8 +160,7 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
                 borderRadius: BorderRadius.all(Radius.circular(10))),
             title: Text(
               "Select User Type",
-              style:
-              TextStyle(fontSize: 20.dw, fontWeight: FontWeight.w500),
+              style: TextStyle(fontSize: 20.dw, fontWeight: FontWeight.w500),
             ),
             content: _buildUserTypeDropdownBody(),
             actionsPadding: EdgeInsets.symmetric(vertical: 0.dw),
@@ -186,11 +182,11 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
         });
   }
 
-  _buildUserTypeDropdownBody(){
+  _buildUserTypeDropdownBody() {
     return BlocConsumer<FeedbackUserTypeBloc, FeedbackUserTypeState>(
       bloc: feedbackUserTypeBloc,
-      listener: (_, state){},
-      builder: (_, state){
+      listener: (_, state) {},
+      builder: (_, state) {
         return state.when(
             loading: _buildUserTypeLoading,
             content: _buildUserTypeContent,
@@ -200,15 +196,17 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
     );
   }
 
-  Widget _buildUserTypeLoading(List<FeedbackUserTypeModel> model){
-    return const Center(child: CircularProgressIndicator(),);
+  Widget _buildUserTypeLoading(List<FeedbackUserTypeModel> model) {
+    return const Center(
+      child: CircularProgressIndicator(),
+    );
   }
 
-  Widget  _buildUserTypeContent(List<FeedbackUserTypeModel> model){
+  Widget _buildUserTypeContent(List<FeedbackUserTypeModel> model) {
     return SizedBox(
         width: ScreenSizeConfig.getFullWidth,
         height: 160.dw,
-        child:ListView.builder(
+        child: ListView.builder(
             itemCount: model.length,
             shrinkWrap: true,
             itemBuilder: (context, index) {
@@ -237,7 +235,10 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
                     },
                     child: Padding(
                       padding: EdgeInsets.all(5.0.dw),
-                      child: Text(model[index].name,style: TextStyle(fontSize: 15.dw),),
+                      child: Text(
+                        model[index].name,
+                        style: TextStyle(fontSize: 15.dw),
+                      ),
                     ),
                   ),
                   Padding(
@@ -250,17 +251,16 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
                   )
                 ],
               );
-            })
-    );
+            }));
   }
 
   /// Build Employee List
 
-  _buildEmployeeListBody(){
+  _buildEmployeeListBody() {
     return BlocConsumer<LocationEmployeeListBloc, EmployeeListState>(
       bloc: locationEmployeeListBloc,
-      listener: (_, state){},
-      builder: (_, state){
+      listener: (_, state) {},
+      builder: (_, state) {
         return state.when(
             loading: _buildEmployeeLoading,
             content: _buildEmployeeContent,
@@ -270,13 +270,15 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
     );
   }
 
-  Widget _buildEmployeeLoading(List<EmployeeListModel> model){
-    return const Center(child: CircularProgressIndicator(),);
+  Widget _buildEmployeeLoading(List<EmployeeListModel> model) {
+    return const Center(
+      child: CircularProgressIndicator(),
+    );
   }
 
-  Widget  _buildEmployeeContent(List<EmployeeListModel> model){
+  Widget _buildEmployeeContent(List<EmployeeListModel> model) {
     return InkWell(
-      onTap: (){
+      onTap: () {
         _buildUserListDialog(model);
       },
       child: Container(
@@ -284,12 +286,12 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
         margin: EdgeInsets.all(10.dw),
         padding: EdgeInsets.all(1.dw),
         decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(10.dw),
-            color: AppColors.blue,
+          borderRadius: BorderRadius.circular(10.dw),
+          color: AppColors.blue,
         ),
         child: Container(
           alignment: Alignment.centerLeft,
-           height: 60.dh,
+          height: 60.dh,
           padding: EdgeInsets.all(10.dw),
           width: double.infinity,
           decoration: BoxDecoration(
@@ -301,8 +303,7 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
             builder: (context, value, child) => Text(
               user.value,
               style: TextStyle(
-                  color: (user.value ==
-                      "Select User")
+                  color: (user.value == "Select User")
                       ? AppColors.grey
                       : AppColors.black),
             ),
@@ -318,50 +319,54 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
         context: context,
         builder: (context) {
           return AlertDialog(
-            shape:  RoundedRectangleBorder(
+            shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.all(Radius.circular(10.dw))),
-            titlePadding: EdgeInsets.symmetric(horizontal: 20.dw,vertical: 5.dh),
-            contentPadding: EdgeInsets.symmetric(horizontal: 20.dw,vertical: 5.dh),
+            titlePadding:
+                EdgeInsets.symmetric(horizontal: 20.dw, vertical: 5.dh),
+            contentPadding:
+                EdgeInsets.symmetric(horizontal: 20.dw, vertical: 5.dh),
             title: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Center(
                   child: Text(
                     "Select or search User",
-                    style:
-                    TextStyle(fontSize: 18.dw, fontWeight: FontWeight.w500,color: AppColors.blue),
+                    style: TextStyle(
+                        fontSize: 18.dw,
+                        fontWeight: FontWeight.w500,
+                        color: AppColors.blue),
                   ),
                 ),
-                SizedBox(height:10.dw),
+                SizedBox(height: 10.dw),
                 TextFormField(
                   onChanged: listNotifier.filterBasedOn,
-                  decoration:  InputDecoration(
-                      hintText: "search here...",
-                      hintStyle: TextStyle(fontSize: 14.dw),
-                      contentPadding: EdgeInsets.all(5.dw),
-                      prefixIcon: Icon(
-                        Icons.search,
-                        color: AppColors.black,
-                        size: 22.dw,
-                      ),
+                  decoration: InputDecoration(
+                    hintText: "search here...",
+                    hintStyle: TextStyle(fontSize: 14.dw),
+                    contentPadding: EdgeInsets.all(5.dw),
+                    prefixIcon: Icon(
+                      Icons.search,
+                      color: AppColors.black,
+                      size: 22.dw,
+                    ),
                     enabledBorder: OutlineInputBorder(
-                        borderSide: BorderSide(color: AppColors.grey.shade300,),
-                        borderRadius: BorderRadius.circular(30.dw)
-                    ),
-                    focusedBorder:  OutlineInputBorder(
+                        borderSide: BorderSide(
+                          color: AppColors.grey.shade300,
+                        ),
+                        borderRadius: BorderRadius.circular(30.dw)),
+                    focusedBorder: OutlineInputBorder(
                         borderSide: BorderSide(color: AppColors.grey.shade300),
-                        borderRadius: BorderRadius.circular(30.dw)
-                    ),
+                        borderRadius: BorderRadius.circular(30.dw)),
                   ),
                 )
               ],
             ),
             content: SizedBox(
                 width: ScreenSizeConfig.getFullWidth,
-               // height: 200.dw,
-                child:ValueListenableBuilder<List<EmployeeListModel>>(
+                // height: 200.dw,
+                child: ValueListenableBuilder<List<EmployeeListModel>>(
                     valueListenable: listNotifier,
-                    builder: (context, list, widget){
+                    builder: (context, list, widget) {
                       return ListView.builder(
                           itemCount: list.length,
                           shrinkWrap: true,
@@ -373,12 +378,11 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
                                   onTap: () {
                                     user.value = list[index].name;
                                     custCode.value = list[index].custCode;
-                                    if(custCode.value == "NS"){
+                                    if (custCode.value == "NS") {
                                       setState(() {
                                         isNewSite = true;
                                       });
-                                    }
-                                    else{
+                                    } else {
                                       setState(() {
                                         isNewSite = false;
                                       });
@@ -389,7 +393,9 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
                                     width: double.infinity,
                                     padding: EdgeInsets.all(5.0.dw),
                                     child: Text(
-                                      "${list[index].name} - ${list[index].mobileNo}",style: TextStyle(fontSize: 15.dw),),
+                                      "${list[index].name} - ${list[index].mobileNo}",
+                                      style: TextStyle(fontSize: 15.dw),
+                                    ),
                                   ),
                                 ),
                                 Padding(
@@ -403,9 +409,7 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
                               ],
                             );
                           });
-                    }
-                )
-            ),
+                    })),
             actionsPadding: EdgeInsets.symmetric(vertical: 0.dw),
             actions: [
               Align(
@@ -425,11 +429,11 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
         });
   }
 
-  _buildRemarkTypeBody(){
+  _buildRemarkTypeBody() {
     return BlocConsumer<RemarkTypeBloc, RemarkTypeState>(
       bloc: remarkTypeBloc,
-      listener: (_, state){},
-      builder: (_, state){
+      listener: (_, state) {},
+      builder: (_, state) {
         return state.when(
             loading: _buildRemarkTypeLoading,
             content: _buildRemarkTypeContent,
@@ -439,13 +443,15 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
     );
   }
 
-  Widget _buildRemarkTypeLoading(List<RemarkTypeModel> model){
-    return const Center(child: CircularProgressIndicator(),);
+  Widget _buildRemarkTypeLoading(List<RemarkTypeModel> model) {
+    return const Center(
+      child: CircularProgressIndicator(),
+    );
   }
 
-  Widget  _buildRemarkTypeContent(List<RemarkTypeModel> model){
+  Widget _buildRemarkTypeContent(List<RemarkTypeModel> model) {
     return InkWell(
-      onTap: (){
+      onTap: () {
         _buildRemarkTypeDialog(model);
       },
       child: Container(
@@ -453,9 +459,7 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
         margin: EdgeInsets.all(10.dw),
         padding: EdgeInsets.all(1.dw),
         decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(10.dw),
-            color: AppColors.blue
-        ),
+            borderRadius: BorderRadius.circular(10.dw), color: AppColors.blue),
         child: Container(
           alignment: Alignment.centerLeft,
           height: 60.dh,
@@ -470,11 +474,9 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
             builder: (context, value, child) => Text(
               remarkType.value,
               style: TextStyle(
-                  color: (remarkType.value ==
-                      "Select Remark Type")
+                  color: (remarkType.value == "Select Remark Type")
                       ? AppColors.grey
-                      : AppColors.black
-              ),
+                      : AppColors.black),
             ),
           ),
         ),
@@ -489,16 +491,16 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
         builder: (context) {
           return AlertDialog(
             shape: const RoundedRectangleBorder(
-                borderRadius: BorderRadius.all(
-                  Radius.circular(10),
-                ),
+              borderRadius: BorderRadius.all(
+                Radius.circular(10),
+              ),
             ),
             content: SizedBox(
                 width: ScreenSizeConfig.getFullWidth,
-              //  height: 200.dw,
-                child:ValueListenableBuilder<List<RemarkTypeModel>>(
+                //  height: 200.dw,
+                child: ValueListenableBuilder<List<RemarkTypeModel>>(
                     valueListenable: listNotifier,
-                    builder: (context, list, widget){
+                    builder: (context, list, widget) {
                       return ListView.builder(
                           itemCount: list.length,
                           shrinkWrap: true,
@@ -514,7 +516,10 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
                                   child: Container(
                                     width: double.infinity,
                                     padding: EdgeInsets.all(5.0.dw),
-                                    child: Text(list[index].meaning,style: TextStyle(fontSize: 15.dw),),
+                                    child: Text(
+                                      list[index].meaning,
+                                      style: TextStyle(fontSize: 15.dw),
+                                    ),
                                   ),
                                 ),
                                 Padding(
@@ -528,9 +533,7 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
                               ],
                             );
                           });
-                    }
-                )
-            ),
+                    })),
             actionsPadding: EdgeInsets.symmetric(vertical: 0.dw),
             actions: [
               Align(
@@ -550,111 +553,93 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
         });
   }
 
-  _buildPurposeField(){
+  _buildPurposeField() {
     return Container(
       width: ScreenSizeConfig.getFullWidth,
       margin: EdgeInsets.all(10.dw),
       padding: EdgeInsets.all(1.dw),
-      decoration:BoxDecoration(
-          borderRadius: BorderRadius.circular(10.dw),
-          color: AppColors.blue,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(10.dw),
+        color: AppColors.blue,
       ),
       child: Container(
         height: 60.dw,
         decoration: BoxDecoration(
-            color: AppColors.white,
-            borderRadius: BorderRadius.circular(10.dw)
-        ),
-        child:TextField(
+            color: AppColors.white, borderRadius: BorderRadius.circular(10.dw)),
+        child: TextField(
           controller: purposeController,
           decoration: InputDecoration(
               hintText: "Purpose of visit",
-              hintStyle: TextStyle(
-                  fontSize: 15.dw
-              ),
+              hintStyle: TextStyle(fontSize: 15.dw),
               border: InputBorder.none,
-              contentPadding: EdgeInsets.symmetric(horizontal:10.dw)
-          ),
+              contentPadding: EdgeInsets.symmetric(horizontal: 10.dw)),
         ),
       ),
     );
   }
 
-  _buildNSField(){
+  _buildNSField() {
     return Container(
       width: ScreenSizeConfig.getFullWidth,
       margin: EdgeInsets.all(10.dw),
       padding: EdgeInsets.all(1.dw),
-      decoration:BoxDecoration(
-          borderRadius: BorderRadius.circular(10.dw),
-         color: AppColors.blue),
+      decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(10.dw), color: AppColors.blue),
       child: Container(
         height: 50.dw,
         decoration: BoxDecoration(
-            color: AppColors.white,
-            borderRadius: BorderRadius.circular(10.dw)
-        ),
+            color: AppColors.white, borderRadius: BorderRadius.circular(10.dw)),
         child: TextField(
           controller: siteNameController,
-          style: TextStyle(
-              fontSize: 18.dw
-          ),
+          style: TextStyle(fontSize: 18.dw),
           decoration: InputDecoration(
               hintText: "Site Name",
-              hintStyle: TextStyle(
-                  fontSize: 14.dw
-              ),
+              hintStyle: TextStyle(fontSize: 14.dw),
               border: InputBorder.none,
-              contentPadding: EdgeInsets.symmetric(horizontal:10.dw)
-          ),
+              contentPadding: EdgeInsets.symmetric(horizontal: 10.dw)),
         ),
       ),
     );
   }
 
-  _buildDetailsTextField(){
+  _buildDetailsTextField() {
     return Container(
       width: ScreenSizeConfig.getFullWidth,
       margin: EdgeInsets.all(10.dw),
       padding: EdgeInsets.all(1.dw),
-      decoration:BoxDecoration(
-          borderRadius: BorderRadius.circular(10.dw),
-        color: AppColors.blue),
+      decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(10.dw), color: AppColors.blue),
       child: Container(
         decoration: BoxDecoration(
-            color: AppColors.white,
-            borderRadius: BorderRadius.circular(10.dw)
-        ),
+            color: AppColors.white, borderRadius: BorderRadius.circular(10.dw)),
         child: TextField(
           controller: remarkController,
           maxLines: 2,
           decoration: InputDecoration(
               hintText: "Enter Remark",
-              hintStyle: TextStyle(
-                  fontSize: 14.dw
-              ),
+              hintStyle: TextStyle(fontSize: 14.dw),
               border: InputBorder.none,
-              contentPadding: EdgeInsets.all(10.dw)
-          ),
+              contentPadding: EdgeInsets.all(10.dw)),
         ),
       ),
     );
   }
 
-  _buildButtonRow(CheckInOutModel model){
+  _buildButtonRow(CheckInOutModel model) {
     return Padding(
-      padding:  EdgeInsets.symmetric(vertical: 8.0.dw,horizontal: 10.dw),
-      child: model.type == "I" ?  _buildCheckOutButton() : _buildCheckInButton()
-    );
+        padding: EdgeInsets.symmetric(vertical: 8.0.dw, horizontal: 10.dw),
+        child:
+            model.type == "I" ? _buildCheckOutButton() : _buildCheckInButton());
   }
 
-  _buildCheckInButton(){
+  _buildCheckInButton() {
     return BlocConsumer<FindLocationBloc, FindLocationState>(
         bloc: findLocationBloc,
         listener: (_, state) {
           state.maybeWhen(
               success: (_, message) {
-                ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message ?? "Something")));
+                ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text(message ?? "Something")));
                 checkInOutBloc.init(token, userCode);
                 user.value = "Select User";
                 custCode.value = "";
@@ -663,9 +648,10 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
                 purposeController.clear();
               },
               failed: (_, message) {
-                ScaffoldMessenger.of(context)
-                    .showSnackBar(SnackBar(content: Text(message),
-                ),
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(message),
+                  ),
                 );
               },
               orElse: () {});
@@ -676,28 +662,27 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
           }, orElse: () {
             return Center(
               child: ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.blue
-                    ),
-                    onPressed: () async {
-                      XFile? imagePicture = await launchCustomImagePicker(context);
-                      _applyCheckIn("I",imagePicture!.path);
-                    },
-                    child: const Center(child: Text("Check In"))
-                ),
+                  style:
+                      ElevatedButton.styleFrom(backgroundColor: AppColors.blue),
+                  onPressed: () async {
+                    XFile? imagePicture =
+                        await launchCustomImagePicker(context);
+                    _applyCheckIn("I", imagePicture!.path);
+                  },
+                  child: const Center(child: Text("Check In"))),
             );
           });
         });
-
   }
 
-  _buildCheckOutButton(){
+  _buildCheckOutButton() {
     return BlocConsumer<FindLocationBloc, FindLocationState>(
         bloc: findLocationBloc,
         listener: (_, state) {
           state.maybeWhen(
               success: (_, message) {
-                ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message ?? "Something")));
+                ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text(message ?? "Something")));
                 checkInOutBloc.init(token, userCode);
                 user.value = "Select User";
                 custCode.value = "";
@@ -713,48 +698,54 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
         },
         builder: (context, state) {
           return state.maybeWhen(loading: (_) {
-            return  const Center(child: CircularProgressIndicator());
+            return const Center(child: CircularProgressIndicator());
           }, orElse: () {
             return Center(
               child: ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.orange,
+                    backgroundColor: AppColors.orange,
                   ),
-                  onPressed: () async{
-                    XFile? imagePicture = await launchCustomImagePicker(context);
-                    _applyCheckIn("O",imagePicture!.path);
+                  onPressed: () async {
+                    XFile? imagePicture =
+                        await launchCustomImagePicker(context);
+                    _applyCheckIn("O", imagePicture!.path);
                   },
-                  child: const Center(child: Text("Check Out"))
-              ),
+                  child: const Center(child: Text("Check Out"))),
             );
           });
         });
-
   }
 
-  _applyCheckIn(String type,file) async{
-    await findLocationBloc.init(type,file,custCode.value,siteNameController.text, remarkController.text,remarkType.value,purposeController.text);
+  _applyCheckIn(String type, file) async {
+    await findLocationBloc.init(
+        type,
+        file,
+        custCode.value,
+        siteNameController.text,
+        remarkController.text,
+        remarkType.value,
+        purposeController.text);
   }
 
-  _buildAttendanceList(List<CheckInOutListModel> model){
+  _buildAttendanceList(List<CheckInOutListModel> model) {
     return ListView.builder(
       physics: const ScrollPhysics(),
       shrinkWrap: true,
       itemCount: model.length,
-
       itemBuilder: (BuildContext context, int index) {
         return Padding(
-            padding: EdgeInsets.all(10.dw),
-          child:  Card(
+          padding: EdgeInsets.all(10.dw),
+          child: Card(
             child: Row(
               children: [
                 Container(
-                  width: 3.dw,
-                  height: 100.dw,
-                  color: model[index].punchType == "I" ? AppColors.blue : AppColors.darkOrange
-                ),
+                    width: 3.dw,
+                    height: 100.dw,
+                    color: model[index].punchType == "I"
+                        ? AppColors.blue
+                        : AppColors.darkOrange),
                 Padding(
-                  padding:  EdgeInsets.all(8.0.dw),
+                  padding: EdgeInsets.all(8.0.dw),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -789,23 +780,29 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
     );
   }
 
-  _buildHeadingText(String text){
+  _buildHeadingText(String text) {
     return Padding(
       padding: EdgeInsets.all(4.0.dw),
-      child: Text(text,style: TextStyle(fontSize: 14.dw, fontWeight: FontWeight.bold),),
+      child: Text(
+        text,
+        style: TextStyle(fontSize: 14.dw, fontWeight: FontWeight.bold),
+      ),
     );
   }
 
-  _buildText(String text){
+  _buildText(String text) {
     return SizedBox(
-      width: ScreenSizeConfig.dWidth/2.2.dw,
-        child: Text(text,style: TextStyle(fontSize: 12.dw),
+        width: ScreenSizeConfig.dWidth / 2.2.dw,
+        child: Text(
+          text,
+          style: TextStyle(fontSize: 12.dw),
           maxLines: 2,
-          overflow: TextOverflow.ellipsis,));
+          overflow: TextOverflow.ellipsis,
+        ));
   }
 
-
-  static Future<XFile?> launchCustomImagePicker(BuildContext context, {CameraDevice camera = CameraDevice.front}) async {
+  static Future<XFile?> launchCustomImagePicker(BuildContext context,
+      {CameraDevice camera = CameraDevice.front}) async {
     PermissionStatus permission = await Permission.camera.status;
     if (permission.isGranted) {
       File? selectedFile = await Navigator.of(context).push(
@@ -837,15 +834,14 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
       }
       if (permission.isDenied ||
           permission.isPermanentlyDenied ||
-          permission.isRestricted) {
-      }
+          permission.isRestricted) {}
     }
     return null;
   }
-
 }
 
-class SearchableEmployeeListNotifier extends ValueNotifier<List<EmployeeListModel>> {
+class SearchableEmployeeListNotifier
+    extends ValueNotifier<List<EmployeeListModel>> {
   SearchableEmployeeListNotifier(super.value) {
     initialValue = value;
   }
@@ -856,16 +852,19 @@ class SearchableEmployeeListNotifier extends ValueNotifier<List<EmployeeListMode
     if (query.isEmpty) {
       value = initialValue;
     } else {
-      value = initialValue.where((e) => e.name.toLowerCase().startsWith(query)).toList();
+      value = initialValue
+          .where((e) => e.name.toLowerCase().startsWith(query))
+          .toList();
     }
     notifyListeners();
   }
 }
 
-class SearchableRemarkTypeNotifier extends ValueNotifier<List<RemarkTypeModel>> {
+class SearchableRemarkTypeNotifier
+    extends ValueNotifier<List<RemarkTypeModel>> {
   SearchableRemarkTypeNotifier(super.value) {
     initialValue = value;
-   // print("INITIAL VALUE WAS $value");
+    // print("INITIAL VALUE WAS $value");
   }
 
   late List<RemarkTypeModel> initialValue;
@@ -874,7 +873,9 @@ class SearchableRemarkTypeNotifier extends ValueNotifier<List<RemarkTypeModel>> 
     if (query.isEmpty) {
       value = initialValue;
     } else {
-      value = initialValue.where((e) => e.meaning.toLowerCase().startsWith(query)).toList();
+      value = initialValue
+          .where((e) => e.meaning.toLowerCase().startsWith(query))
+          .toList();
     }
     notifyListeners();
   }

@@ -9,6 +9,7 @@ part of 'video_banner_model.dart';
 _$VideoBannerModelImpl _$$VideoBannerModelImplFromJson(
         Map<String, dynamic> json) =>
     _$VideoBannerModelImpl(
+      link: json['link'] as String? ?? "",
       image_path: json['image_path'] as String? ?? "",
       video_path: json['video_path'] as String? ?? "",
     );
@@ -16,6 +17,7 @@ _$VideoBannerModelImpl _$$VideoBannerModelImplFromJson(
 Map<String, dynamic> _$$VideoBannerModelImplToJson(
         _$VideoBannerModelImpl instance) =>
     <String, dynamic>{
+      'link': instance.link,
       'image_path': instance.image_path,
       'video_path': instance.video_path,
     };

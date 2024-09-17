@@ -80,14 +80,16 @@ class _LoginPageState extends State<LoginPage> {
   }
 
   Widget _buildLoading(LoginForm form) {
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        _buildContent(form),
-        Container(
-            color: AppColors.white.withOpacity(.3),
-            child: const Center(child: CircularProgressIndicator())),
-      ],
+    return SingleChildScrollView(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          _buildContent(form),
+          Container(
+              color: AppColors.white.withOpacity(.3),
+              child: const Center(child: CircularProgressIndicator())),
+        ],
+      ),
     );
   }
 

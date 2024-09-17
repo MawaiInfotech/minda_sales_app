@@ -384,13 +384,17 @@ class _HomePageState extends State<HomePage> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text("   ALERT!",style: TextStyle(fontSize: 16.dw,color: AppColors.white),),
-            IconButton(onPressed:(){
-              Navigator.pop(context);
-            },
-            icon:  Icon(Icons.close,color: AppColors.white,size: 23.dw,),),
+            IconButton(
+              onPressed:()
+              {
+                  Navigator.pop(context);
+              },
+            icon:  Icon(Icons.close,color: AppColors.white,size: 23.dw,),
+            ),
           ],
         ),
       ),
+
       content:Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

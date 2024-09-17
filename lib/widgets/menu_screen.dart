@@ -215,7 +215,6 @@ class _MenuScreenState extends State<MenuScreen> {
   }
 
   _applyLogout() async {
-
     await logoutBloc.init();
     final state= logoutBloc.state;
     state.maybeWhen(
@@ -231,6 +230,9 @@ class _MenuScreenState extends State<MenuScreen> {
          await prefsBox.delete("user_code");
          await prefsBox.delete("token");
          await prefsBox.delete("user_type");
+         await prefsBox.delete("mobile");
+         await prefsBox.delete("user_name");
+         await prefsBox.delete("password");
         },
         failed: (model, message){
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));

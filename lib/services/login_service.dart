@@ -36,10 +36,10 @@ class LoginService{
         _loginModel = LoginModel.fromJson(responseBody["data"]);
         await prefsBox.put(kUserCode, userCode);
         await prefsBox.put(kpassword, password);
-        await prefsBox.put(kToken, _loginModel?.token);
-        await prefsBox.put(kUserName, _loginModel?.userName);
-        await prefsBox.put(kUserType, _loginModel?.userType);
-        await prefsBox.put(kMobile, _loginModel?.mobNo);
+        // await prefsBox.put(kToken, _loginModel?.token);
+        // await prefsBox.put(kUserName, _loginModel?.userName);
+        // await prefsBox.put(kUserType, _loginModel?.userType);
+        // await prefsBox.put(kMobile, _loginModel?.mobNo);
         if(shouldRemember)  await _box.put("user", _loginModel);
         return LoginModel.fromJson(responseBody["data"]);
       } else {
@@ -64,6 +64,7 @@ class LoginService{
         await prefsBox.put(kToken, _loginModel?.token);
         await prefsBox.put(kUserName, _loginModel?.userName);
         await prefsBox.put(kUserType, _loginModel?.userType);
+        await prefsBox.put(kMobile, _loginModel?.mobNo);
         return responseBody['message'];
       }else{
         throw ApiError.fromResponse(responseBody['message']);

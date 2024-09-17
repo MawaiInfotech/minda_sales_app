@@ -12,6 +12,7 @@ import '../model/login_form.dart';
 import '../services/login_service.dart';
 import '../state/login_state.dart';
 import '../widgets/app_textfield.dart';
+import 'login_otp_page.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({Key? key}) : super(key: key);
@@ -56,8 +57,8 @@ class _LoginPageState extends State<LoginPage> {
               content: Text("Login Successfully"),
               duration: Duration(milliseconds: 500),
             ));
-             Navigator.push(context, MaterialPageRoute(builder: (context) =>  const DrawerScreen(true)),
-            //   Navigator.push(context, MaterialPageRoute(builder: (context) =>  const LoginOtpPage()),
+            // Navigator.push(context, MaterialPageRoute(builder: (context) =>  const DrawerScreen(true)),
+               Navigator.push(context, MaterialPageRoute(builder: (context) =>   const LoginOtpPage()),
             );
           }
           final hasFailed = state.maybeWhen(failed: (_, __) => true, orElse: () => false);

@@ -18,6 +18,7 @@ class MyApp extends StatelessWidget{
       designSize: const Size(414, 866),
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
+
         theme:  AppTheme.theme,
         routes: AppRoutes.getRoutes(context),
         initialRoute:  AppRoutes.splashScreenPage,

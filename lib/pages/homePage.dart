@@ -243,14 +243,15 @@ class _HomePageState extends State<HomePage> {
         color: AppColors.white,
         elevation: 5.dw,
         shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(10.dw)),
+            borderRadius: BorderRadius.circular(10.dw),),
         child: Padding(
             padding: EdgeInsets.all(10.dw),
             child: homeDataModel[index].iconImage.isNotEmpty ? Image.network(
               homeDataModel[index].iconImage,
               fit: BoxFit.cover,
               scale: 16.dw,
-            ) : Image.asset("assets/images/catalogue.png",scale: 16,)),
+            ) : Image.asset("assets/images/catalogue.png",scale: 16,),
+        ),
       ),
     );
   }

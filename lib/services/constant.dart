@@ -1,6 +1,6 @@
  import '../prefbox.dart';
 
-// const root = 'http://192.168.1.6:118/api/';
+ const root = 'http://192.168.1.6:118/api/';
 // const root = 'http://192.168.1.243:8001/api/';
 
 // local
@@ -10,7 +10,7 @@
 //const root = 'http://100.100.100.25/api/';
 
  //live
- const root= 'http://103.25.128.20/api/';
+// const root= 'http://103.25.128.20/api/';
 
 
 const headers = <String, String>{

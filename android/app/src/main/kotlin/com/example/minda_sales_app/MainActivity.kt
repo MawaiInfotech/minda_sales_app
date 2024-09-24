@@ -1,4 +1,4 @@
-package com.example.minda_sales_app
+package com.minda_sales_app.mawai
 
 import io.flutter.embedding.android.FlutterActivity
 

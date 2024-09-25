@@ -43,7 +43,7 @@ class _NavigationPageState extends State<NavigationPage> {
   int pageIndex = 0;
   late PageController pageController;
 
-  final CarouselController carouselController = CarouselController();
+  final CarouselSliderController carouselController = CarouselSliderController();
 
   int currentIndex = 0;
 
@@ -164,7 +164,8 @@ class _NavigationPageState extends State<NavigationPage> {
               onTap: (){
                 Navigator.pushNamed(context, AppRoutes.checkInCheckoutPage);
               },
-                child: Image.asset("assets/images/location.png",scale: 20.dw,))
+                child: Image.asset("assets/images/location.png",scale: 20.dw,),
+            )
                 : const SizedBox()
           ],
         ),
@@ -462,5 +463,6 @@ class _NavigationPageState extends State<NavigationPage> {
   Widget _buildCartCountContent(CartCountModel model) {
     return Text(model.data.toString(),style: TextStyle(color: AppColors.white,fontSize: 12.dw),);
   }
+
 
 }

@@ -132,8 +132,7 @@ class _NewsletterPageState extends State<NewsletterPage> {
                 //  print(formattedDate); //formatted date output using intl package =>  2021-03-16
 
                 setState(() {
-                  startDateInput.text =
-                      formattedDate; //set output date to TextField value.
+                  startDateInput.text = formattedDate; //set output date to TextField value.
                 });
                 if(startDateInput.text.isNotEmpty && endDateInput.text.isNotEmpty){
                   newletterBloc.init(token, startDateInput.text, endDateInput.text);
@@ -176,8 +175,7 @@ class _NewsletterPageState extends State<NewsletterPage> {
               DateTime? pickedDate = await showDatePicker(
                 context: context, initialDate: DateTime.now(),
                 firstDate: DateTime(2000),
-                lastDate: DateTime
-                    .now(), //DateTime.now() - not to allow to choose after today.
+                lastDate: DateTime.now(), //DateTime.now() - not to allow to choose after today.
               );
               if (pickedDate != null) {
                 //  print(pickedDate);  pickedDate output format => 2021-03-10 00:00:00.000
@@ -271,10 +269,13 @@ class _NewsletterPageState extends State<NewsletterPage> {
           insetPadding: EdgeInsets.all(20.dw),
           title: Container(
             alignment: Alignment.topRight,
-            child: IconButton(onPressed:(){
-              Navigator.pop(context);
-            }, icon: const Icon(Icons.close)),),
-          content:SizedBox(
+            child: IconButton(
+                onPressed:()
+                  {
+                    Navigator.pop(context);
+                  },
+                icon: const Icon(Icons.close)),),
+              content:SizedBox(
               width: double.maxFinite,
               child: PhotoView(
                 tightMode: true,

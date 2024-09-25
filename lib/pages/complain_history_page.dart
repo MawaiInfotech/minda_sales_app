@@ -79,7 +79,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
     return BlocConsumer<ComplainHistoryBloc, ComplainHistoryState>(
       bloc: complainHistoryBloc,
       listener: (_, state) {
-        print('Current state: $state');
+       //  print('Current state: $state');
       },
       builder: (_, state) {
         return state.when(
@@ -244,10 +244,11 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
                                     Navigator.pop(context);
                                     complainHistoryBloc.init(
                                       type1.value == "ALL" ? "" : type1.value,
-                                        userType == "E" ? custCode.value : userCode,
+                                        userType ==  "E" ? custCode.value : userCode,
                                         statusValue,
                                         startDateInput.text,
-                                        endDateInput.text);
+                                        endDateInput.text
+                                    );
                                   },
                                   child: Container(
                                     width: double.infinity,
@@ -287,6 +288,8 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
           );
         });
   }
+
+
 
   _buildTypeDropdown(){
     return InkWell(
@@ -335,8 +338,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
                 borderRadius: BorderRadius.all(Radius.circular(10))),
             title: Text(
               "Select User Type",
-              style:
-              TextStyle(fontSize: 20.dw, fontWeight: FontWeight.w500),
+              style: TextStyle(fontSize: 20.dw, fontWeight: FontWeight.w500),
             ),
             content: SizedBox(
                 width: ScreenSizeConfig.getFullWidth,
@@ -357,7 +359,8 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
                                   userType == "E" ? custCode.value : userCode,
                                   statusValue,
                                   startDateInput.text,
-                                  endDateInput.text);
+                                  endDateInput.text
+                              );
                             },
                             child: Container(
                               padding: EdgeInsets.all(5.0.dw),
@@ -440,8 +443,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
               );
               if (pickedDate != null) {
                 //  print(pickedDate);  pickedDate output format => 2021-03-10 00:00:00.000
-                String formattedDate =
-                DateFormat('yyyy-MM-dd').format(pickedDate);
+                String formattedDate = DateFormat('yyyy-MM-dd').format(pickedDate);
                 //  print(formattedDate); //formatted date output using intl package =>  2021-03-16
                 setState(() {
                   startDateInput.text = formattedDate; //set output date to TextField value.
@@ -449,7 +451,6 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
 
                 if(startDateInput.text.isNotEmpty && endDateInput.text.isNotEmpty){
                   complainHistoryBloc.init( type1.value == "ALL" ? "" : type1.value, userType == "E" ? custCode.value : userCode, statusValue, startDateInput.text, endDateInput.text);
-
                 }
               } else {
               }
@@ -666,7 +667,11 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       crossAxisAlignment: CrossAxisAlignment.start,
-      children: [_buildHeading(heading), _buildColon(), _buildSideText(text)],
+      children: [
+        _buildHeading(heading),
+        _buildColon(),
+        _buildSideText(text)
+      ],
     );
   }
 
@@ -706,7 +711,8 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
               onTap: (){
                 _buildFullImage(model[index].image1);
               },
-                child:  Image.network(model[index].image1,
+                child:  Image.network(
+                    model[index].image1,
                     errorBuilder: (BuildContext context,
                         Object exception,
                         StackTrace? stackTrace) {
@@ -778,7 +784,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
                 onTap: (){
                   _buildFullImage(model[index].image3);
                 },
-                child:  Image.network(model[index].image4,
+                child: Image.network(model[index].image4,
                     errorBuilder: (BuildContext context,
                         Object exception,
                         StackTrace? stackTrace) {
@@ -807,7 +813,10 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
             alignment: Alignment.topRight,
             child: IconButton(onPressed:(){
               Navigator.pop(context);
-            }, icon: const Icon(Icons.close)),),
+            },
+              icon: const Icon(Icons.close),
+            ),
+          ),
           content:SizedBox(
               width: double.maxFinite,
               child: PhotoView(

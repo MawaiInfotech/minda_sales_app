@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:io' as Io;
 import 'package:flutter/cupertino.dart';
+import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:hive/hive.dart';
 import 'package:minda_sales/model/signup_address_model.dart';
@@ -10,6 +11,7 @@ import 'package:minda_sales/model/state_code_model.dart';
 import 'package:minda_sales/services/constant.dart';
 import '../error/api_error.dart';
 import '../model/login_model.dart';
+import '../pages/address.dart';
 import '../prefbox.dart';
 import 'package:http/http.dart' as http;
 
@@ -36,12 +38,12 @@ class LoginService{
         _loginModel = LoginModel.fromJson(responseBody["data"]);
         await prefsBox.put(kUserCode, userCode);
         await prefsBox.put(kpassword, password);
-        if(userCode == "E1721"){
-          await prefsBox.put(kToken, _loginModel?.token);
-          await prefsBox.put(kUserName, _loginModel?.userName);
-          await prefsBox.put(kUserType, _loginModel?.userType);
-          await prefsBox.put(kMobile, _loginModel?.mobNo);
-        }
+        // if(userCode == "E1721"){
+        //   await prefsBox.put(kToken, _loginModel?.token);
+        //   await prefsBox.put(kUserName, _loginModel?.userName);
+        //   await prefsBox.put(kUserType, _loginModel?.userType);
+        //   await prefsBox.put(kMobile, _loginModel?.mobNo);
+        // }
         if(shouldRemember)  await _box.put("user", _loginModel);
         return LoginModel.fromJson(responseBody["data"]);
       } else {
@@ -97,9 +99,8 @@ class LoginService{
 
   /// Customer Sign up api
 
-  Future<String?> getSignUp(String token, String userId, String name, String mobileNo, String email, String city, String state, String pinCode, String address, String busType,String shopName,String password,String remarks,String currentAdd, file,file1)async{
+  Future<String?> getSignUp(String token, String userId, String name, String mobileNo, String email, String city, String state, String pinCode, String address1, String busType,String shopName,String password,String remarks, file,file1)async{
     const url = "${root}signup";
-
     final bytes = Io.File(file).readAsBytesSync();
     String img64 = base64Encode(bytes);
 
@@ -124,6 +125,16 @@ class LoginService{
     String img65 = base64Encode(bytes1);
     String type1 = getBase64FileExtension(img65);
 
+    final location = await Geolocator.getCurrentPosition();
+    final results = await placemarkFromCoordinates(location.latitude, location.longitude);
+    var address = Address();
+    if (results.isNotEmpty) {
+      final placemark = results.first;
+      // print(placemark.toJson());
+      address = Address.fromJson(placemark.toJson());
+
+    }
+
     try{
       final body = {
         "token" : token,
@@ -134,16 +145,23 @@ class LoginService{
         "city" : city,
         "state" : state,
         "pin_code" : pinCode,
-        "adress" : address,
+        "adress" : address1,
         "busi_type" : busType,
         "shop" : shopName,
         "password" : password,
         "remark" : remarks,
-        "curr_location" : currentAdd,
+        "curr_location" :  address.street +
+            " " +
+            address.name +
+            " " +
+            address.subLocality +
+            ' ' +
+            address.locality +
+            " " +
+            address.postalCode,
         "image1" :"data:image/$type;base64,$img64",
         "image2" : "data:image/$type1;base64,$img65"
       };
-
       final response = await http.post(Uri.parse(url),body: json.encode(body), headers: headers);
       final responseBody = json.decode(response.body);
       if(responseBody["status"] == true)
@@ -176,11 +194,11 @@ class LoginService{
       }else{
         throw ApiError.fromResponse(responseBody["message"]);
       }
-    }catch(e){
+    }
+    catch(e){
       _handleError(e);
     }
     return null;
-
   }
 
   /// signup address details

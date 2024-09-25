@@ -1,6 +1,8 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:geocoding/geocoding.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:minda_sales/bloc/customer_category_bloc.dart';
 import 'package:minda_sales/bloc/signup_address_bloc.dart';
@@ -15,11 +17,10 @@ import 'package:minda_sales/widgets/app_top_bar.dart';
 import 'package:provider/provider.dart';
 
 import '../bloc/state_code_bloc.dart';
-import '../model/signup_address_model.dart';
 import '../services/login_service.dart';
-import '../state/signup_address_state.dart';
 import '../themes/app_colors.dart';
 import '../utils/screen_size_config.dart';
+import 'address.dart';
 
 class SignUpPage extends StatefulWidget {
   const SignUpPage({super.key});
@@ -62,6 +63,9 @@ class _SignUpPageState extends State<SignUpPage> {
 
   var cAddress;
 
+  var address = Address();
+  String address1 = "";
+
   @override
   void initState() {
     super.initState();
@@ -72,9 +76,25 @@ class _SignUpPageState extends State<SignUpPage> {
     stateCodeBloc = StateCodeBloc(loginService);
     stateCodeBloc.init();
     signupBloc = SignupBloc(loginService);
-    signupAddressBloc = SignupAddressBloc(loginService);
-    signupAddressBloc.init("");
+    // signupAddressBloc = SignupAddressBloc(loginService);FWil
+    // signupAddressBloc.init("");
+    getLocation();
 
+  }
+
+  void getLocation() async {
+    final location = await Geolocator.getCurrentPosition();
+    final results = await placemarkFromCoordinates(location.latitude, location.longitude);
+
+    if (results.isNotEmpty) {
+      final placemark = results.first;
+      // print(placemark.toJson());
+      address = Address.fromJson(placemark.toJson());
+      setState(() {
+        address1 = "${address.street} ${address.name} ${address.subLocality} ${address.locality} ${address.postalCode}";
+
+      });
+    }
 
   }
 
@@ -112,7 +132,8 @@ class _SignUpPageState extends State<SignUpPage> {
 
 
 
-    buildSignupSection() {
+     buildSignupSection()  {
+     //   print(address.subLocality);
       return SingleChildScrollView(
         child: Container(
           padding:  EdgeInsets.all(15.dw),
@@ -444,7 +465,6 @@ class _SignUpPageState extends State<SignUpPage> {
                           InkWell(
                             onTap: () {
                               businessType.value = model[index].cust_grp_desc;
-
                               Navigator.pop(context);
                             },
                             child: Padding(
@@ -483,26 +503,9 @@ class _SignUpPageState extends State<SignUpPage> {
         });
   }
 
-  _buildCurrentAddressBody(){
-    return BlocConsumer<SignupAddressBloc, SignupAddressState>(
-      bloc: signupAddressBloc,
-      listener: (_, state){},
-      builder: (_, state){
-        return state.when(
-            loading: _buildCurrentAddressLoading,
-            content: _buildCurrentAddressContent,
-            success: _buildCurrentAddressContent,
-            failed: (form, __) => _buildCurrentAddressContent(form));
-      },
-    );
-  }
 
-  Widget _buildCurrentAddressLoading(SignupAddressModel model){
-    return const Center(child: CircularProgressIndicator(),);
-  }
 
-  Widget  _buildCurrentAddressContent(SignupAddressModel model){
-    cAddress = model.address;
+  Widget  _buildCurrentAddressBody(){
     return Card(
       shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(10.dw)
@@ -520,7 +523,7 @@ class _SignUpPageState extends State<SignUpPage> {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Text("Current Address : ",style: TextStyle(fontSize: 14.dw,fontWeight: FontWeight.w500,color: AppColors.blue),),
-            Text(model.address,style: TextStyle(fontSize: 14.dw),)
+            Text(address1,style: TextStyle(fontSize: 14.dw),)
           ],
         ),
       ),
@@ -579,7 +582,8 @@ class _SignUpPageState extends State<SignUpPage> {
                   width: 60.dw,
                   decoration: BoxDecoration(
                       color: AppColors.white,
-                      borderRadius: BorderRadius.circular(60.dw)),
+                      borderRadius: BorderRadius.circular(60.dw),
+                  ),
                   child: Container(
                     decoration: BoxDecoration(
                       color: AppColors.red,
@@ -598,7 +602,8 @@ class _SignUpPageState extends State<SignUpPage> {
                           ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Please select images")));
                         }
                         else {
-                          await signupBloc.init("","",nameController.text, phoneController.text, emailController.text, cityController.text, stateCode.value, pinCodeController.text, addressController.text, businessType.value,shopController.text, passwordController.text,"",cAddress, pickedImage?.path ,pickedImage1?.path );
+                      // print("Your address is ${addressController.text}");
+                          await signupBloc.init("","",nameController.text, phoneController.text, emailController.text, cityController.text, stateCode.value, pinCodeController.text, addressController.text, businessType.value,shopController.text, passwordController.text,"", pickedImage?.path ,pickedImage1?.path );
                         }
                       },
                       icon:  Icon(

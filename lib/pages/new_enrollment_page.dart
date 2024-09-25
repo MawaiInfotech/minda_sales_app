@@ -60,7 +60,6 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
   XFile? pickedImage;
   XFile? pickedImage1;
 
-
   var cAddress;
 
   @override
@@ -177,7 +176,8 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
               focusedBorder: _focusedBorder(),
               contentPadding:  EdgeInsets.all(10.dw),
               hintText: "Type here......",
-              hintStyle:  TextStyle(fontSize: 16.dw, color: AppColors.grey),),
+              hintStyle:  TextStyle(fontSize: 16.dw, color: AppColors.grey),
+          ),
         ),
       ),
     );
@@ -413,7 +413,8 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
         builder: (context) {
           return AlertDialog(
             shape: const RoundedRectangleBorder(
-                borderRadius: BorderRadius.all(Radius.circular(10))),
+                borderRadius: BorderRadius.all(Radius.circular(10)),
+            ),
             content: SizedBox(
                 width: ScreenSizeConfig.getFullWidth,
              //   height: 150.dw,
@@ -580,9 +581,9 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
                               shopController.text,
                               "",
                               remarkController.text,
-                              cAddress,
-                              pickedImage?.path ,
-                              pickedImage1?.path );
+                              pickedImage?.path,
+                              pickedImage1?.path
+                          );
                         }
                       },
                       icon:  Icon(
@@ -614,7 +615,6 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
       }
     });
   }
-
   //Image Picker function to get image from camera
   Future getImageFromCamera(int number) async {
     final XFile? image =
@@ -654,6 +654,7 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
       ),
     );
   }
+
   Future showOptions1() async {
     showCupertinoModalPopup(
       context: context,

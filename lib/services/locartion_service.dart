@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io' as Io;
 import 'dart:io';
 import 'package:flutter/cupertino.dart';
+import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:http/http.dart' as http;
 import 'package:minda_sales/model/checkinout_model.dart';
@@ -12,6 +13,7 @@ import 'package:minda_sales/model/report_employee_list_model.dart';
 import 'package:minda_sales/model/report_history_model.dart';
 import '../error/api_error.dart';
 import '../model/employee_list_model.dart';
+import '../pages/address.dart';
 import 'constant.dart';
 
 class LocationService {
@@ -47,6 +49,14 @@ class LocationService {
     try{
 
       final location = await Geolocator.getCurrentPosition();
+      final results = await placemarkFromCoordinates(location.latitude, location.longitude);
+      var address = Address();
+      if (results.isNotEmpty) {
+        final placemark = results.first;
+        print(placemark.toJson());
+        address = Address.fromJson(placemark.toJson());
+
+      }
 
       final body = {
         "token" : token,
@@ -59,8 +69,18 @@ class LocationService {
         "cust_name_ns" : custName,
         "remark" : remark,
         "remark_type" : remarkType,
-        "purpose" : purpose
+        "purpose" : purpose,
+        "address" :  address.street +
+            " " +
+            address.name +
+            " " +
+            address.subLocality +
+            ' ' +
+            address.locality +
+            " " +
+            address.postalCode,
       };
+      print(body);
       final response = await http.post(Uri.parse(url),body: json.encode(body), headers: headers);
 
       final responseBody = json.decode(response.body);

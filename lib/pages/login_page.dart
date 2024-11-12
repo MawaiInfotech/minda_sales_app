@@ -43,6 +43,7 @@ class _LoginPageState extends State<LoginPage> {
     stateCodeBloc = StateCodeBloc(loginService);
     stateCodeBloc.init();
     Geolocator.requestPermission();
+    // We want your location so you can keep the track of the plant and site you visited and the work you have done there.
   }
 
   @override

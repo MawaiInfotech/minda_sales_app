@@ -5,8 +5,8 @@ import 'package:minda_sales/bloc/state_code_bloc.dart';
 import 'package:minda_sales/routes/app_routes.dart';
 import 'package:minda_sales/themes/app_colors.dart';
 import 'package:minda_sales/utils/screen_size_config.dart';
-import 'package:minda_sales/widgets/drawer_screen.dart';
 import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import '../bloc/login_bloc.dart';
 import '../model/login_form.dart';
 import '../services/login_service.dart';
@@ -42,8 +42,79 @@ class _LoginPageState extends State<LoginPage> {
     bloc.init();
     stateCodeBloc = StateCodeBloc(loginService);
     stateCodeBloc.init();
-    Geolocator.requestPermission();
-    // We want your location so you can keep the track of the plant and site you visited and the work you have done there.
+   //  Geolocator.requestPermission();
+    getData();
+  }
+
+  bool permissionPopupLogin = false;
+
+  getData() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    setState(() {
+      permissionPopupLogin = prefs.getBool("permissionPopupLogin") ?? false;
+      if (!permissionPopupLogin) {
+        _showDialog();
+      }
+    });
+    print(permissionPopupLogin);
+  }
+
+  _showDialog() async {
+    await Future.delayed(const Duration(milliseconds: 50));
+    showDialog(
+        context: context,
+        builder: (BuildContext context) {
+          return AlertDialog(
+            title: const Text(
+                "Permission Policy\n We will be needing in this app ?"),
+            content: SingleChildScrollView(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                  Text(
+                    "Location Permission",
+                    style:
+                    TextStyle(fontWeight: FontWeight.w600, fontSize: 16.dw),
+                  ),
+                  const Text(
+                    "We want your location so you can keep the track of the plant and site you visited and the work you have done there."
+                  ),
+
+                ],
+              ),
+            ),
+            actions: [
+              Center(
+                child: ElevatedButton(
+                    onPressed: () async {
+                      SharedPreferences prefs =
+                      await SharedPreferences.getInstance();
+                      prefs.setBool("permissionPopupLogin", true);
+                      Navigator.pop(context);
+                      await _requestLocationPermission();
+                    },
+                    style: ElevatedButton.styleFrom(
+                        backgroundColor: AppColors.green,
+                        minimumSize: Size(150.dw, 50.dw)),
+                    child: Text(
+                      "Confirm",
+                      style: TextStyle(fontSize: 18.dw),
+                    )),
+              ),
+            ],
+          );
+        });
+  }
+
+  Future<void> _requestLocationPermission() async {
+    LocationPermission permission = await Geolocator.checkPermission();
+    if (permission == LocationPermission.denied || permission == LocationPermission.deniedForever) {
+      permission = await Geolocator.requestPermission();
+      if (permission == LocationPermission.denied || permission == LocationPermission.deniedForever) {
+        // Handle the case where permission is permanently denied or denied
+        _showSnackBar("Location permission is required to use this feature.");
+      }
+    }
   }
 
   @override

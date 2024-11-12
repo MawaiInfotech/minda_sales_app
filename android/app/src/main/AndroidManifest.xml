@@ -45,6 +45,12 @@
         <meta-data
             android:name="flutterEmbedding"
             android:value="2" />
+        <meta-data
+            android:name="android.permission.ACCESS_FINE_LOCATION"
+            android:value="We want your location so that you can keep the track of the plant and the site you visited and the work you have done there."/>
+        <meta-data
+            android:name="android.permission.ACCESS_COARSE_LOCATION"
+            android:value="We want your location so that you can keep the track of the plant and the site you visited and the work you have done there."/>
     </application>
     <queries>
         <!-- If your app opens https URLs -->

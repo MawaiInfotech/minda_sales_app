@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "464694023160",
+    "project_id": "minda-silca-e-mitra",
+    "storage_bucket": "minda-silca-e-mitra.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:464694023160:android:5e446db8210e4d2d303c0d",
+        "android_client_info": {
+          "package_name": "com.minda_sales_app.mawai"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAO1cagcG3jc8ACUjJBdDcGTX16SxxNyfk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

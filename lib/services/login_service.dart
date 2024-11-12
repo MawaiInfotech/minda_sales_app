@@ -15,6 +15,8 @@ import '../pages/address.dart';
 import '../prefbox.dart';
 import 'package:http/http.dart' as http;
 
+import 'firebasenotification_service.dart';
+
 class LoginService{
 
   final _box = Hive.box('login_box');
@@ -45,6 +47,8 @@ class LoginService{
         //   await prefsBox.put(kMobile, _loginModel?.mobNo);
         // }
         if(shouldRemember)  await _box.put("user", _loginModel);
+        await FirebaseNotificationsService.init(userCode);
+
         return LoginModel.fromJson(responseBody["data"]);
       } else {
         throw ApiError.fromResponse(responseBody['message']);

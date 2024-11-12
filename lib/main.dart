@@ -1,3 +1,6 @@
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:hive/hive.dart';
 import 'package:minda_sales/prefbox.dart';
@@ -15,9 +18,58 @@ import 'app.dart';
 import 'package:path_provider/path_provider.dart' as path_provider;
 import 'model/login_model.dart';
 
+
+final FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
+
+Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
+  final notification = message.notification;
+  // Handle the received notification
+  var count =notification?.title?.split(":");
+  var countNotificationCount  = count?[0].trim();
+
+  int badgeCount = int.tryParse(countNotificationCount ?? '') ?? 0;
+
+  // Set the app badge count using the flutter_app_badger package
+  // FlutterAppBadger.updateBadgeCount(badgeCount);
+  print('Handling a background message: ${message.messageId}');
+}
+
+void firebaseCloudMessagingBackgroundHandler() {
+
+  FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
+}
+
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp();
+  // Pass all uncaught errors from the framework to Crashlytics.
+  FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
   final directory = await path_provider.getApplicationDocumentsDirectory();
+  FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
+
+  // Set up Firebase Messaging
+  FirebaseMessaging.onMessage.listen((RemoteMessage message) {
+
+    final notification = message.notification;
+    // Handle the received notification
+    var count =notification?.title?.split(":");
+    var countNotificationCount  = count?[0].trim();
+
+    int badgeCount = int.tryParse(countNotificationCount ?? '') ?? 0;
+
+    // Set the app badge count using the flutter_app_badger package
+    // FlutterAppBadger.updateBadgeCount(badgeCount);
+  });
+
+  // Request permission to display notifications (if not already granted)
+  _firebaseMessaging.requestPermission();
+
+  // Configure Firebase Messaging for background handling
+  FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
+
 
   Hive
     ..init(directory.path)

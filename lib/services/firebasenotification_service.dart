@@ -10,7 +10,7 @@ class FirebaseNotificationsService {
 
   static final plugin = FlutterLocalNotificationsPlugin();
 
-  static Future<void> init(String user) async {
+  static Future<void> init(String user, String userToken) async {
     // -- setting up
     plugin.initialize(settings);
     // asking for permission
@@ -23,7 +23,7 @@ class FirebaseNotificationsService {
       FirebaseMessaging.instance.onTokenRefresh.listen(_updateToken);
       // -- updating the token
      // print( "User $user");
-      await _updateToken(user);
+      await _updateToken(user,);
 
     } else {}
   }
@@ -63,7 +63,7 @@ class FirebaseNotificationsService {
 
     final url = Uri.parse("${root}dashboard/pshnotificationfbtoken");
 
-    final data = {"token": _token, "user_id": customerCode};
+    final data = {"token": "", "user_id": customerCode, "frb_token" : _token};
 
     final encoded = jsonEncode(data);
 

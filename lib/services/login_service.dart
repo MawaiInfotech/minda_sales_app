@@ -47,7 +47,7 @@ class LoginService{
         //   await prefsBox.put(kMobile, _loginModel?.mobNo);
         // }
         if(shouldRemember)  await _box.put("user", _loginModel);
-        await FirebaseNotificationsService.init(userCode);
+
 
         return LoginModel.fromJson(responseBody["data"]);
       } else {
@@ -73,6 +73,7 @@ class LoginService{
         await prefsBox.put(kUserName, _loginModel?.userName);
         await prefsBox.put(kUserType, _loginModel?.userType);
         await prefsBox.put(kMobile, _loginModel?.mobNo);
+        await FirebaseNotificationsService.init(userCode,token);
         return responseBody['message'];
       }else{
         throw ApiError.fromResponse(responseBody['message']);

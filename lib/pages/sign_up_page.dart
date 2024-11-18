@@ -230,7 +230,8 @@ class _SignUpPageState extends State<SignUpPage> {
             focusedBorder: _focusBorder(),
             contentPadding:  EdgeInsets.symmetric(horizontal:10.dw),
             hintText: hintText,
-            hintStyle:  TextStyle(fontSize: 16.dw, color: AppColors.grey)),
+            hintStyle:  TextStyle(fontSize: 16.dw, color: AppColors.grey),
+        ),
       ),
     );
   }

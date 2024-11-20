@@ -11,7 +11,7 @@ _$LocationDetailsModelImpl _$$LocationDetailsModelImplFromJson(
     _$LocationDetailsModelImpl(
       empCode: json['empcode'] as String? ?? "",
       empName: json['empname'] as String? ?? "",
-      appId: json['rawdata_app_id'] as int? ?? 0,
+      appId: (json['rawdata_app_id'] as num?)?.toInt() ?? 0,
       officePunch: json['officepunch'] as String? ?? "",
       address: json['address'] as String? ?? "",
       punchType: json['p_type'] as String? ?? "",

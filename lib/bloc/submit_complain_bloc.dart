@@ -10,12 +10,12 @@ class SubmitComplainBloc extends Cubit<SubmitComplainState>{
   SubmitComplainBloc(this.feedbackService,): super(SubmitComplainState.initial());
 
   FeedbackService feedbackService;
-  Future<void> init( String custType, String custCode, String feedback,String type, String machineName, String serialNo,file,file1,file2,file3)async{
+  Future<void> init( String custType, String custCode, String feedback,String type, String machineName, String serialNo,file,file1,file2,file3, String invNo, String subType)async{
     try{
     //  final token = loginService.getCurrentUser?.token;
     //  final userId = loginService.getCurrentUser?.userId;
       emit(SubmitComplainState.loading(state.submitComplainModel));
-      final message = await feedbackService.submitComplain(token, userCode, custType, custCode, feedback,type,serialNo,machineName, file, file1, file2, file3);
+      final message = await feedbackService.submitComplain(token, userCode, custType, custCode, feedback,type,serialNo,machineName, file, file1, file2, file3,invNo, subType);
       emit(SubmitComplainState.success(state.submitComplainModel, message));
     }on ApiError catch(error){
       emit(SubmitComplainState.failed(state.submitComplainModel,  error.message));

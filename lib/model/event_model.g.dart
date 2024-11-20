@@ -8,7 +8,7 @@ part of 'event_model.dart';
 
 _$EventModelImpl _$$EventModelImplFromJson(Map<String, dynamic> json) =>
     _$EventModelImpl(
-      id: json['id'] as int? ?? 0,
+      id: (json['id'] as num?)?.toInt() ?? 0,
       time: json['time'] as String? ?? "",
       date: json['date'] as String? ?? "",
       title: json['title'] as String? ?? "",

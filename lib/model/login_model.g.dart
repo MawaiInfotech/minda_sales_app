@@ -122,7 +122,7 @@ LoginModel _$LoginModelFromJson(Map<String, dynamic> json) => LoginModel(
       reportingEmployeeId: json['reportmane_empid'] as String?,
       joiningDate: json['joining_date'] as String?,
       status: json['status'] as String?,
-      id: json['id'] as int?,
+      id: (json['id'] as num?)?.toInt(),
       genrateOn: json['gen_on'] as String?,
       token: json['token'] as String?,
       mobNo: json['mob_no'] as String?,

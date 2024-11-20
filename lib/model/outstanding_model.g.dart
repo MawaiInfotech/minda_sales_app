@@ -11,7 +11,7 @@ _$OutstandingModelImpl _$$OutstandingModelImplFromJson(
     _$OutstandingModelImpl(
       status: json['status'] as bool? ?? false,
       message: json['message'] as String? ?? "",
-      data: json['data'] as int? ?? 0,
+      data: (json['data'] as num?)?.toInt() ?? 0,
       firm: json['firm'] as String? ?? "",
       outstanding: json['outstanding'] as String? ?? "",
       invoice: json['invoice'] as String? ?? "",

@@ -9,6 +9,7 @@ import 'package:http/http.dart' as http;
 import 'package:minda_sales/model/complain_employee_list_model.dart';
 import 'package:minda_sales/model/complain_history_model.dart';
 import 'package:minda_sales/model/complain_progress_model.dart';
+import 'package:minda_sales/model/complain_subtype_model.dart';
 import 'package:minda_sales/model/complain_terms_model.dart';
 import 'package:minda_sales/model/feedback_user_type_model.dart';
 
@@ -125,7 +126,7 @@ class FeedbackService{
 
   /// submit complaint api
 
-  Future<String?> submitComplain(String token, String userId, String custType, String custCode, String feedback, String typeUser, String machineName, String serialNo,file,file1,file2,file3)async{
+  Future<String?> submitComplain(String token, String userId, String custType, String custCode, String feedback, String typeUser, String machineName, String serialNo,file,file1,file2,file3, String invNo, String subType,)async{
     const url = "${root}order/complaindetail";
 
     final bytes = Io.File(file).readAsBytesSync();
@@ -174,7 +175,9 @@ class FeedbackService{
       "image1" : "data:image/$type;base64,$img64",
       "image2" : "data:image/$type1;base64,$img65",
       "image3" : "data:image/$type2;base64,$img66",
-      "image4" : "data:image/$type3;base64,$img67"
+      "image4" : "data:image/$type3;base64,$img67",
+      "inv_no" :invNo,
+      "sub_type" : subType
     };
     final response = await http.post(Uri.parse(url),body: json.encode(body), headers: headers);
     try{
@@ -312,6 +315,22 @@ class FeedbackService{
     }
     return const ComplainTermsModel();
 
+  }
+
+  Future<List<ComplainSubtypeModel>> getComplainSubtypeListData(String type) async {
+     var url = '${root}order/complainsutype/$type';
+
+    try {
+      final response = await http.get(Uri.parse(url), headers: headers,);
+      final responseBody = json.decode(response.body);
+      if (responseBody['status'] == true) {
+        final itemList = responseBody['data'] as List;
+        return itemList.map((e) => ComplainSubtypeModel.fromJson(e)).toList();
+      }
+    } catch (e) {
+      _handleError(e);
+    }
+    return [];
   }
 
   _handleError(var e) {

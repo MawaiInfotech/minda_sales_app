@@ -5,14 +5,17 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:minda_sales/bloc/complain_subtype_bloc.dart';
 import 'package:minda_sales/bloc/complain_terms_bloc.dart';
 import 'package:minda_sales/bloc/feedback_user_type_bloc.dart';
 import 'package:minda_sales/bloc/submit_complain_bloc.dart';
+import 'package:minda_sales/model/complain_subtype_model.dart';
 import 'package:minda_sales/model/complain_terms_model.dart';
 import 'package:minda_sales/model/feedback_user_type_model.dart';
 import 'package:minda_sales/services/feedback_service.dart';
 import 'package:minda_sales/services/locartion_service.dart';
 import 'package:minda_sales/services/login_service.dart';
+import 'package:minda_sales/state/complain_subtype_state.dart';
 import 'package:minda_sales/state/complain_terms_state.dart';
 import 'package:minda_sales/state/feedback_user_type_state.dart';
 import 'package:minda_sales/state/submit_complain_state.dart';
@@ -44,10 +47,12 @@ class _ComplainPageState extends State<ComplainPage> {
   ValueNotifier<String> subUser = ValueNotifier("Select Customer");
   ValueNotifier<String> subCustCode = ValueNotifier("");
   ValueNotifier<String> type1 = ValueNotifier("GENERAL");
+  ValueNotifier<String> subType = ValueNotifier("Select specific reason");
   TextEditingController nameController = TextEditingController();
   TextEditingController feedbackController = TextEditingController();
   TextEditingController machineNameController = TextEditingController();
   TextEditingController machineSerialNoController = TextEditingController();
+  TextEditingController invoiceNoController = TextEditingController();
 
   final ImagePicker _picker = ImagePicker();
 
@@ -63,7 +68,7 @@ class _ComplainPageState extends State<ComplainPage> {
   late LocationService locationService;
   late FeedbackUserTypeBloc feedbackUserTypeBloc;
   late FeedbackUserListBloc feedbackUserListBloc;
-
+  late ComplainSubtypeBloc complainSubtypeBloc;
   late SubmitComplainBloc submitComplainBloc;
 
   late ComplainTermsBloc complainTermsBloc;
@@ -78,6 +83,7 @@ class _ComplainPageState extends State<ComplainPage> {
     locationService = Provider.of<LocationService>(context, listen: false);
     feedbackUserTypeBloc = FeedbackUserTypeBloc(feedbackService);
     feedbackUserTypeBloc.init();
+    complainSubtypeBloc = ComplainSubtypeBloc(feedbackService);
     feedbackUserListBloc = FeedbackUserListBloc(feedbackService,);
     submitComplainBloc = SubmitComplainBloc(feedbackService,);
     complainTermsBloc = ComplainTermsBloc(feedbackService);
@@ -245,8 +251,10 @@ class _ComplainPageState extends State<ComplainPage> {
           userType == "E"?_buildUserTypeDropdown(): const SizedBox(),
           userType == "E" ? (isOther ? _buildTextField("Customer name", nameController) : _buildEmployeeListBody()) : const SizedBox(),
          _buildTypeDropdown(),
+          (type1.value == "COMMERCIALS" || type1.value == "LOGISTICS") ? _buildComplainSubtypeDropdown() : const SizedBox(),
           isTechnical ? _buildTextField("Machine Name-Model", machineNameController) : const SizedBox(),
           isTechnical ? _buildTextField("Machine Serial No.", machineSerialNoController) : const SizedBox(),
+          _buildTextField("Enter Invoice No", invoiceNoController),
           _buildDetailsTextField(),
           _buildUploadImageContainer(),
           _buildCameraText(),
@@ -597,6 +605,20 @@ class _ComplainPageState extends State<ComplainPage> {
                                   isTechnical = true;
                                 });
                               }
+                              else if(type1.value == "COMMERCIALS"){
+                                setState(() {
+                                  complainSubtypeBloc.init("C");
+                                  isTechnical = false;
+                                });
+
+                              }
+                              else if(type1.value == "LOGISTICS"){
+                                setState(() {
+                                  complainSubtypeBloc.init("L");
+                                  isTechnical = false;
+                                });
+
+                              }
                               else{
                                 setState(() {
                                   isTechnical = false;
@@ -623,6 +645,141 @@ class _ComplainPageState extends State<ComplainPage> {
             ),
           );
         });
+  }
+
+  /// build complaint sub type
+
+  _buildComplainSubtypeDropdown(){
+    return InkWell(
+      onTap: (){
+        _buildComplainSubtypeTypeListDialog();
+      },
+      child: Container(
+        width: ScreenSizeConfig.getFullWidth,
+        margin: EdgeInsets.all(10.dw),
+        padding: EdgeInsets.all(1.dw),
+        decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(10.dw),
+            color: AppColors.blue),
+        child: Container(
+          alignment: Alignment.centerLeft,
+          padding: EdgeInsets.all(10.dw),
+          width: double.infinity,
+          decoration: BoxDecoration(
+            color: AppColors.white,
+            borderRadius: BorderRadius.circular(8.0),
+          ),
+          child: ValueListenableBuilder<String>(
+            valueListenable: subType,
+            builder: (context, value, child) => Text(
+              subType.value,
+              style: TextStyle(
+                  color: (subType.value == "Select specific reason") ? AppColors.grey : AppColors.black
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  _buildComplainSubtypeTypeListDialog() {
+    return showDialog(
+        context: context,
+        builder: (context) {
+          return AlertDialog(
+            shape: const RoundedRectangleBorder(
+                borderRadius: BorderRadius.all(Radius.circular(10))),
+            title: Text(
+              "Select Specific Reason",
+              style:
+              TextStyle(fontSize: 20.dw, fontWeight: FontWeight.w500),
+            ),
+            content: _buildComplainSubTypeDropdownBody(),
+            actionsPadding: EdgeInsets.symmetric(vertical: 0.dw),
+            actions: [
+              Align(
+                alignment: Alignment.centerRight,
+                child: TextButton(
+                  onPressed: () {
+                    Navigator.pop(context);
+                  },
+                  child: Text(
+                    "close",
+                    style: TextStyle(color: AppColors.black, fontSize: 18.dw),
+                  ),
+                ),
+              )
+            ],
+          );
+        });
+  }
+
+  _buildComplainSubTypeDropdownBody(){
+    return BlocConsumer<ComplainSubtypeBloc, ComplainSubtypeState>(
+      bloc: complainSubtypeBloc,
+      listener: (_, state){},
+      builder: (_, state){
+        return state.when(
+            loading: _buildComplainSubtypeLoading,
+            content: _buildComplainSubtypeContent,
+            success: _buildComplainSubtypeContent,
+            failed: (form, __) => _buildComplainSubtypeContent(form));
+      },
+    );
+  }
+
+  Widget _buildComplainSubtypeLoading(List<ComplainSubtypeModel> model){
+    return const Center(child: CircularProgressIndicator(),);
+  }
+
+  Widget  _buildComplainSubtypeContent(List<ComplainSubtypeModel> model){
+    return SizedBox(
+        width: ScreenSizeConfig.getFullWidth,
+        height: 160.dw,
+        child:ListView.builder(
+            itemCount: model.length,
+            shrinkWrap: true,
+            itemBuilder: (context, index) {
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  InkWell(
+                    onTap: () {
+                      subType.value = model[index].meaning;
+                    //  custCode.value = model[index].code;
+                    //   feedbackUserListBloc.init(custCode.value);
+                    //   subUser.value ="Select Customer";
+                    //   subCustCode.value = "";
+                    //   if(custCode.value == "OT"){
+                    //     setState(() {
+                    //       isOther = true;
+                    //     });
+                    //   }
+                    //   else{
+                    //     setState(() {
+                    //       isOther = false;
+                    //     });
+                    //   }
+                      Navigator.pop(context);
+                    },
+                    child: Padding(
+                      padding: EdgeInsets.all(5.0.dw),
+                      child: Text(model[index].meaning,style: TextStyle(fontSize: 15.dw),),
+                    ),
+                  ),
+                  Padding(
+                    padding: EdgeInsets.all(5.0.dw),
+                    child: Divider(
+                      height: 0.8.dh,
+                      thickness: 1.dw,
+                      color: AppColors.grey,
+                    ),
+                  )
+                ],
+              );
+            })
+    );
   }
 
   _buildTextField(String hintText, TextEditingController controller){
@@ -836,7 +993,9 @@ class _ComplainPageState extends State<ComplainPage> {
                           pickedImage?.path,
                           pickedImage1?.path,
                           pickedImage2?.path,
-                          pickedImage3?.path
+                          pickedImage3?.path,
+                        invoiceNoController.text,
+                          type1.value == "COMMERCIALS" || type1.value == "LOGISTICS" ? subType.value != "Select specific reason" ? subType.value : "" : ""
                       );
                     }
                   }

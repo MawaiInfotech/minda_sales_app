@@ -9,7 +9,7 @@ part of 'wishlist_view_model.dart';
 _$WishlistViewModelImpl _$$WishlistViewModelImplFromJson(
         Map<String, dynamic> json) =>
     _$WishlistViewModelImpl(
-      id: json['id'] as int? ?? 0,
+      id: (json['id'] as num?)?.toInt() ?? 0,
       part: json['part'] as String? ?? "",
       schemflag: json['schemflag'] as String? ?? "",
       schemeid: json['schemeid'] as String? ?? "",

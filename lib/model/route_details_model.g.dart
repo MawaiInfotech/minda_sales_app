@@ -9,7 +9,7 @@ part of 'route_details_model.dart';
 _$RouteDetailsModelImpl _$$RouteDetailsModelImplFromJson(
         Map<String, dynamic> json) =>
     _$RouteDetailsModelImpl(
-      id: json['id'] as int? ?? 0,
+      id: (json['id'] as num?)?.toInt() ?? 0,
       empId: json['emp_id'] as String? ?? "",
       fromDate: json['fr_date'] as String? ?? "",
       route: json['route'] as String? ?? "",

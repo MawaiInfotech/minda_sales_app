@@ -8,7 +8,7 @@ part of 'cart_list_model.dart';
 
 _$CartListModelImpl _$$CartListModelImplFromJson(Map<String, dynamic> json) =>
     _$CartListModelImpl(
-      cartNo: json['cart_no'] as int? ?? 0,
+      cartNo: (json['cart_no'] as num?)?.toInt() ?? 0,
       productCode: json['product_code'] as String? ?? "",
       description: json['description'] as String? ?? "",
       quantity: json['quantity'] as String? ?? "",

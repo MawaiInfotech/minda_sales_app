@@ -10,7 +10,7 @@ _$CartCountModelImpl _$$CartCountModelImplFromJson(Map<String, dynamic> json) =>
     _$CartCountModelImpl(
       status: json['status'] as bool? ?? false,
       message: json['message'] as String? ?? "",
-      data: json['data'] as int? ?? 0,
+      data: (json['data'] as num?)?.toInt() ?? 0,
     );
 
 Map<String, dynamic> _$$CartCountModelImplToJson(

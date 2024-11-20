@@ -8,7 +8,7 @@ part of 'newletter_model.dart';
 
 _$NewletterModelImpl _$$NewletterModelImplFromJson(Map<String, dynamic> json) =>
     _$NewletterModelImpl(
-      id: json['id'] as int? ?? 0,
+      id: (json['id'] as num?)?.toInt() ?? 0,
       date: json['date'] as String? ?? "",
       name: json['name'] as String? ?? "",
       image: json['image'] as String? ?? "",

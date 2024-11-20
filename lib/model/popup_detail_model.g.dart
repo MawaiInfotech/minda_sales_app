@@ -12,7 +12,7 @@ _$PopUpDetailModelImpl _$$PopUpDetailModelImplFromJson(
       status: json['status'] as bool? ?? false,
       message: json['message'] as String? ?? "",
       partNo: json['part_no'] as String? ?? "",
-      partId: json['part_id'] as int? ?? 0,
+      partId: (json['part_id'] as num?)?.toInt() ?? 0,
       productType: json['prod_type'] as String? ?? "",
       description: json['description'] as String? ?? "",
       mainPrice: json['main_price'] as String? ?? "",

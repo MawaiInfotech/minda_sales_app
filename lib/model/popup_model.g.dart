@@ -8,7 +8,7 @@ part of 'popup_model.dart';
 
 _$PopUpModelImpl _$$PopUpModelImplFromJson(Map<String, dynamic> json) =>
     _$PopUpModelImpl(
-      id: json['id'] as int? ?? 0,
+      id: (json['id'] as num?)?.toInt() ?? 0,
       image: json['image'] as String? ?? '',
       partNo: json['part_no'] as String? ?? '',
       type: json['type'] as String? ?? '',

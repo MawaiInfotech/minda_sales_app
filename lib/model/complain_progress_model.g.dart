@@ -9,7 +9,7 @@ part of 'complain_progress_model.dart';
 _$ComplainProgressModelImpl _$$ComplainProgressModelImplFromJson(
         Map<String, dynamic> json) =>
     _$ComplainProgressModelImpl(
-      id: json['id'] as int? ?? 0,
+      id: (json['id'] as num?)?.toInt() ?? 0,
       tokenId: json['token_id'] as String? ?? "",
       remark: json['remark'] as String? ?? "",
       status: json['status'] as String? ?? "",

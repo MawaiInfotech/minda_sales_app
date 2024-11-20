@@ -9,7 +9,7 @@ part of 'popup_media_model.dart';
 _$PopupMediaModelImpl _$$PopupMediaModelImplFromJson(
         Map<String, dynamic> json) =>
     _$PopupMediaModelImpl(
-      id: json['id'] as int? ?? 0,
+      id: (json['id'] as num?)?.toInt() ?? 0,
       prod_id: json['prod_id'] as String? ?? "",
       name: json['name'] as String? ?? "",
       type: json['type'] as String? ?? "",

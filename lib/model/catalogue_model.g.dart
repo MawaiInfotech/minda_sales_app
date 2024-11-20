@@ -8,7 +8,7 @@ part of 'catalogue_model.dart';
 
 _$CatalogueModelImpl _$$CatalogueModelImplFromJson(Map<String, dynamic> json) =>
     _$CatalogueModelImpl(
-      id: json['id'] as int? ?? 0,
+      id: (json['id'] as num?)?.toInt() ?? 0,
       name: json['name'] as String? ?? "",
       image: json['image'] as String? ?? "",
       pdf: json['pdf'] as String? ?? "",

@@ -15,7 +15,7 @@ class FirebaseNotificationsService {
     plugin.initialize(settings);
     // asking for permission
     final result = await FirebaseMessaging.instance.requestPermission();
-    print( "Heloo this is token firebase result ${result.authorizationStatus}");
+    print( "Hello this is token firebase result ${result.authorizationStatus}");
     if (result.authorizationStatus != AuthorizationStatus.denied) {
       // when a notification is sent while the app is on the foreground.
       FirebaseMessaging.onMessage.listen(_showMessage);
@@ -23,7 +23,7 @@ class FirebaseNotificationsService {
       FirebaseMessaging.instance.onTokenRefresh.listen(_updateToken);
       // -- updating the token
      // print( "User $user");
-      await _updateToken(user,);
+      await _updateToken(user,userToken);
 
     } else {}
   }
@@ -48,22 +48,20 @@ class FirebaseNotificationsService {
       await plugin.show(id, notification.title, notification.body, notificationDetails, payload: notification.title);
 
       print(notificationBadge);
+
     }
   }
 
   static Future<void> _updateToken( String? customerCode,[String? token]) async {
     late final String? _token;
-    if (token != null) {
-      _token = token;
-    } else {
+
       _token = await FirebaseMessaging.instance.getToken();
-      print( "Token Firebase $_token");
-    }
+    //  print( "Token Firebase $_token");
     if (_token == null) throw "Token is null";
 
     final url = Uri.parse("${root}dashboard/pshnotificationfbtoken");
 
-    final data = {"token": "", "user_id": customerCode, "frb_token" : _token};
+    final data = {"token": token, "user_id": customerCode, "frb_token" : _token};
 
     final encoded = jsonEncode(data);
 
@@ -73,7 +71,6 @@ class FirebaseNotificationsService {
       throw ApiError;
     }
   }
-
 }
 
 const settings = InitializationSettings(

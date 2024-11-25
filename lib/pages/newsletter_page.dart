@@ -153,7 +153,8 @@ class _NewsletterPageState extends State<NewsletterPage> {
         padding: EdgeInsets.all(1.dw),
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10.dw),
-           color: AppColors.blue),
+           color: AppColors.blue
+        ),
         child: Container(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10.dw),
@@ -220,8 +221,8 @@ class _NewsletterPageState extends State<NewsletterPage> {
                   child: Image.network(
                   model[index].imagePath,
                   width: 70.dw,
-                  height: 40.dw,
-                  fit: BoxFit.fill,
+                  height: 50.dw,
+                  fit: BoxFit.contain,
                   errorBuilder: (BuildContext context, Object exception,
                       StackTrace? stackTrace) {
                     return  Image.asset("assets/images/silcaman.jpg",width: 40.dw, height: 40.dw,scale: 2,fit: BoxFit.cover,);

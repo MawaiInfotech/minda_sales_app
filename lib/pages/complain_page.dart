@@ -821,7 +821,8 @@ class _ComplainPageState extends State<ComplainPage> {
       padding: EdgeInsets.all(1.dw),
       decoration:BoxDecoration(
           borderRadius: BorderRadius.circular(10.dw),
-         color: AppColors.blue),
+         color: AppColors.blue
+      ),
       child: Container(
         decoration: BoxDecoration(
             color: AppColors.white,
@@ -960,7 +961,7 @@ class _ComplainPageState extends State<ComplainPage> {
               success: (_, message) {
                 ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message ?? "Something")));
                 clear();
-                 Navigator.pop(context);
+                Navigator.pop(context);
               },
               failed: (_, message) {
                 ScaffoldMessenger.of(context)
@@ -994,7 +995,7 @@ class _ComplainPageState extends State<ComplainPage> {
                           pickedImage1?.path,
                           pickedImage2?.path,
                           pickedImage3?.path,
-                        invoiceNoController.text,
+                          invoiceNoController.text,
                           type1.value == "COMMERCIALS" || type1.value == "LOGISTICS" ? subType.value != "Select specific reason" ? subType.value : "" : ""
                       );
                     }

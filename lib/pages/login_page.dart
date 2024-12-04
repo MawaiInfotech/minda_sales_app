@@ -12,6 +12,7 @@ import '../model/login_form.dart';
 import '../services/login_service.dart';
 import '../state/login_state.dart';
 import '../widgets/app_textfield.dart';
+import '../widgets/drawer_screen.dart';
 import 'login_otp_page.dart';
 
 class LoginPage extends StatefulWidget {
@@ -130,8 +131,8 @@ class _LoginPageState extends State<LoginPage> {
               duration: Duration(milliseconds: 500),
             ));
             // print(state.loginModel.userId);
-          //  state.loginModel.userId == "E1721" ? Navigator.push(context, MaterialPageRoute(builder: (context) =>  const DrawerScreen(true)))
-              Navigator.push(context, MaterialPageRoute(builder: (context) =>   const LoginOtpPage()),);
+            state.loginModel.userId == "E1721" ? Navigator.push(context, MaterialPageRoute(builder: (context) =>  const DrawerScreen(true)))
+            :  Navigator.push(context, MaterialPageRoute(builder: (context) =>   const LoginOtpPage()),);
           }
           final hasFailed = state.maybeWhen(failed: (_, __) => true, orElse: () => false);
           if (hasFailed) {

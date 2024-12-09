@@ -18,7 +18,6 @@ import 'app.dart';
 import 'package:path_provider/path_provider.dart' as path_provider;
 import 'model/login_model.dart';
 
-
 final FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
 
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {

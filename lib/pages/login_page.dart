@@ -98,7 +98,7 @@ class _LoginPageState extends State<LoginPage> {
                         backgroundColor: AppColors.green,
                         minimumSize: Size(150.dw, 50.dw)),
                     child: Text(
-                      "Confirm",
+                      "Continue",
                       style: TextStyle(fontSize: 18.dw),
                     )),
               ),

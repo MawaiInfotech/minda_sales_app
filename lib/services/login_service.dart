@@ -40,7 +40,7 @@ class LoginService{
         _loginModel = LoginModel.fromJson(responseBody["data"]);
         await prefsBox.put(kUserCode, userCode);
         await prefsBox.put(kpassword, password);
-        if(userCode == "E1721"){
+        if(userCode == "MAWAI01"){
           await prefsBox.put(kToken, _loginModel?.token);
           await prefsBox.put(kUserName, _loginModel?.userName);
           await prefsBox.put(kUserType, _loginModel?.userType);

@@ -131,7 +131,7 @@ class _LoginPageState extends State<LoginPage> {
               duration: Duration(milliseconds: 500),
             ));
             // print(state.loginModel.userId);
-            state.loginModel.userId == "E1721" ? Navigator.push(context, MaterialPageRoute(builder: (context) =>  const DrawerScreen(true)))
+            state.loginModel.userId == "MAWAI01" ? Navigator.push(context, MaterialPageRoute(builder: (context) =>  const DrawerScreen(true)))
             :  Navigator.push(context, MaterialPageRoute(builder: (context) =>   const LoginOtpPage()),);
           }
           final hasFailed = state.maybeWhen(failed: (_, __) => true, orElse: () => false);

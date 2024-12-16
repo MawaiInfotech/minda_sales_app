@@ -45,6 +45,7 @@ class LoginService{
           await prefsBox.put(kUserName, _loginModel?.userName);
           await prefsBox.put(kUserType, _loginModel?.userType);
           await prefsBox.put(kMobile, _loginModel?.mobNo);
+          await FirebaseNotificationsService.init(userCode,token);
         }
         if(shouldRemember)  await _box.put("user", _loginModel);
 

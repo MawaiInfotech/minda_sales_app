@@ -15,7 +15,8 @@ class FirebaseNotificationsService {
     plugin.initialize(settings);
     // asking for permission
     final result = await FirebaseMessaging.instance.requestPermission();
-    print( "Hello this is token firebase result ${result.authorizationStatus}");
+    // print(result);
+    // print( "Hello this is token firebase result ${result.authorizationStatus}");
     if (result.authorizationStatus != AuthorizationStatus.denied) {
       // when a notification is sent while the app is on the foreground.
       FirebaseMessaging.onMessage.listen(_showMessage);
@@ -31,7 +32,7 @@ class FirebaseNotificationsService {
   static void _showMessage(RemoteMessage message) async {
 
     final notification = message.notification;
-    print( "Hello this is token firebase title $notification");
+    //print( "Hello this is token firebase title $notification");
     if (notification != null) {
 
       final id = DateTime.now().microsecond;
@@ -47,7 +48,7 @@ class FirebaseNotificationsService {
      // print(countNotificationCount);
       await plugin.show(id, notification.title, notification.body, notificationDetails, payload: notification.title);
 
-      print(notificationBadge);
+     // print(notificationBadge);
 
     }
   }
@@ -56,7 +57,7 @@ class FirebaseNotificationsService {
     late final String? _token;
 
       _token = await FirebaseMessaging.instance.getToken();
-    //  print( "Token Firebase $_token");
+    // print( "Token Firebase $_token");
     if (_token == null) throw "Token is null";
 
     final url = Uri.parse("${root}dashboard/pshnotificationfbtoken");

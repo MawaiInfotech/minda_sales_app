@@ -103,7 +103,7 @@ class _ComplainPageState extends State<ComplainPage> {
 
   //Image Picker function to get image from gallery
   Future getImageFromGallery(int number) async {
-    final XFile? image = await _picker.pickImage(source: ImageSource.gallery);
+    final XFile? image = await _picker.pickImage(source: ImageSource.gallery, imageQuality: 10);
 
     setState(() {
       if(number == 1){
@@ -124,7 +124,7 @@ class _ComplainPageState extends State<ComplainPage> {
   //Image Picker function to get image from camera
   Future getImageFromCamera(int number) async {
     final XFile? image =
-    await _picker.pickImage(source: ImageSource.camera);
+    await _picker.pickImage(source: ImageSource.camera, imageQuality: 10);
     setState(() {
       if(number == 1){
         pickedImage = image;
@@ -965,7 +965,7 @@ class _ComplainPageState extends State<ComplainPage> {
               },
               failed: (_, message) {
                 ScaffoldMessenger.of(context)
-                    .showSnackBar(SnackBar(content: Text(message)));
+                    .showSnackBar(SnackBar(content: Text(message, style: TextStyle(color: AppColors.white),)));
               },
               orElse: () {});
         },

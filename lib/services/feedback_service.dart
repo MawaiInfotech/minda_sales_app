@@ -162,7 +162,7 @@ class FeedbackService{
     final bytes3 = Io.File(file3).readAsBytesSync();
     String img67 = base64Encode(bytes3);
     String type3 = getBase64FileExtension(img67);
-
+    print("data:image/$type;base64,$img64");
 
     final body = {
       "token" : token,

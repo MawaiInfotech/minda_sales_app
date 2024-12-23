@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart' ;
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:minda_sales/bloc/aging_bloc.dart';
 import 'package:minda_sales/bloc/homepage_bloc.dart';
 import 'package:minda_sales/bloc/outstanding_bloc.dart';
+import 'package:minda_sales/model/aging_model.dart';
 import 'package:minda_sales/model/banner_model.dart';
 import 'package:minda_sales/model/dashboard_model.dart';
 import 'package:minda_sales/model/home_data_model.dart';
@@ -12,6 +14,7 @@ import 'package:minda_sales/pages/popup_details_page.dart';
 import 'package:minda_sales/pages/product_page.dart';
 import 'package:minda_sales/pages/video_play_page.dart';
 import 'package:minda_sales/services/homepage_service.dart';
+import 'package:minda_sales/state/aging_state.dart';
 import 'package:minda_sales/state/homepage_state.dart';
 import 'package:minda_sales/state/outstanding_state.dart';
 import 'package:minda_sales/utils/screen_size_config.dart';
@@ -34,6 +37,7 @@ class _HomePageState extends State<HomePage> {
   int currentIndex = 0;
 
   late HomePageBloc homePageBloc;
+  late AgingBloc agingBloc;
   late HomePageService homePageService;
 
   late OutstandingBloc outstandingBloc;
@@ -48,6 +52,8 @@ class _HomePageState extends State<HomePage> {
     homePageBloc.init();
     outstandingBloc = OutstandingBloc(homePageService,);
     outstandingBloc.init();
+    agingBloc =AgingBloc(homePageService);
+    agingBloc.init();
   }
 
 
@@ -216,6 +222,10 @@ class _HomePageState extends State<HomePage> {
                 if(homeDataModel[index].file_id == "MAS0000000030")
                 {
                   _buildOutstandingDialog();
+                }
+                if(homeDataModel[index].file_id == "MAS0000000031")
+                {
+                  _buildAgingDialog();
                 }
               },
               child: Column(
@@ -427,6 +437,96 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
+  /// Aging Popup
+
+  _buildAgingDialog() async{
+    await Future.delayed(const Duration(milliseconds: 50));
+    return showDialog(
+      context: context,
+      builder: (ctx) => _buildAgingDialogBody(),
+    );
+  }
+
+  _buildAgingDialogBody(){
+    return BlocConsumer<AgingBloc, AgingState>(
+      bloc: agingBloc,
+      listener: (_, state) {},
+      builder: (_, state) {
+        return state.when(
+            loading: _buildAgingDialogLoading,
+            content: _buildAgingDialogContent,
+            success: _buildAgingDialogContent,
+            failed: (form, __) => _buildAgingDialogContent(form));
+      },
+    );
+  }
+
+  Widget _buildAgingDialogLoading(AgingModel model) {
+    return const Center(child: CircularProgressIndicator());
+  }
+
+  Widget _buildAgingDialogContent(AgingModel model) {
+    return AlertDialog(
+      titlePadding:  EdgeInsets.all(0.dw),
+      contentPadding: EdgeInsets.all(0.dw),
+      insetPadding: EdgeInsets.all(20.dw),
+      title: Container(
+        color: (int.parse(model.total) >= 0) ? AppColors.green.shade700 : AppColors.red,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text("   ALERT!",style: TextStyle(fontSize: 16.dw,color: AppColors.white),),
+            IconButton(
+              onPressed:()
+              {
+                Navigator.pop(context);
+              },
+              icon:  Icon(Icons.close,color: AppColors.white,size: 23.dw,),
+            ),
+          ],
+        ),
+      ),
+
+      content:Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            flex: 1,
+            child: Image.asset("assets/images/silcaman.png"),
+          ),
+          Expanded(
+            flex: 3,
+            child: Padding(
+              padding:  EdgeInsets.symmetric(vertical: 10.dw,horizontal: 5.dw),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text("Dear Business Partner,",style: TextStyle(fontSize: 16.dw,fontWeight: FontWeight.w500),),
+                  _buildRow("As on Date", model.date),
+                  _buildRow("Range(0-60)", model.range_0_60),
+                  _buildRow("Range(61-90)", model.range_61_90),
+                  _buildRow("Range(91-120)", model.range_91_120),
+                  _buildRow("Range(121-150)", model.range_121_150),
+                  _buildRow("Range(151-180)", model.range_151_180),
+                  _buildRow("Range(181-210)", model.range_181_210),
+                  _buildRow("Range(211-240)", model.range_211_240),
+                  _buildRow("Range(241-300)", model.range_241_300),
+                  _buildRow("Range(301-360)", model.range_301_360),
+                  _buildRow("Range(361-720)", model.range_361_720),
+                  _buildRow("Total", model.total),
+
+                  _buildAgingDialogButton(model)
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   _buildRow(String text, String value){
     return Padding(
       padding:  EdgeInsets.symmetric(vertical:5.dh),
@@ -448,6 +548,20 @@ class _HomePageState extends State<HomePage> {
           borderRadius: BorderRadius.circular(30.dw)
         )
       ),
+        onPressed: (){
+          Navigator.pop(context);
+        }, child: const Center(child: Text("OK"),)
+    );
+  }
+
+  _buildAgingDialogButton(AgingModel model){
+    return ElevatedButton(
+        style: ElevatedButton.styleFrom(
+            backgroundColor: (int.parse(model.total) >= 0) ? AppColors.green.shade700 : AppColors.red,
+            shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(30.dw)
+            )
+        ),
         onPressed: (){
           Navigator.pop(context);
         }, child: const Center(child: Text("OK"),)

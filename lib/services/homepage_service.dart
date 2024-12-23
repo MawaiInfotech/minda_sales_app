@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'package:minda_sales/model/aging_model.dart';
 import 'package:minda_sales/model/catalogue_model.dart';
 import 'package:minda_sales/model/city_list_model.dart';
 import 'package:minda_sales/model/dashboard_model.dart';
@@ -202,6 +203,28 @@ class HomePageService {
     }
     // return [];
     return const OutstandingModel();
+  }
+
+  /// Aging Data Details
+
+  Future<AgingModel?> getAgingData(String token,String userId,) async {
+    const url = '${root}dashboard/custaggingdetails';
+    final body = {
+      "token" : token,
+      "user_id" : userId
+    };
+    final response = await http.post(Uri.parse(url), headers: headers, body: json.encode(body));
+    final responseBody = json.decode(response.body);
+    try {
+
+      if (responseBody['status'] == true) {
+        return AgingModel.fromJson(responseBody);
+      }
+    } catch (e) {
+      _handleError(e);
+    }
+    // return [];
+    return const AgingModel();
   }
 
   /// State List Inside Minda Network Screen

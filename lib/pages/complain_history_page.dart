@@ -695,6 +695,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
   }
 
   _buildImage(List<ComplainHistoryModel> model,int index){
+  //  print(model[index].image1);
     return Expanded(
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceAround,

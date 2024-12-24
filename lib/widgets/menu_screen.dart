@@ -56,7 +56,6 @@ class _MenuScreenState extends State<MenuScreen> {
           _buildDisclaimerListTile("Disclaimer", "assets/images/disclaimer.png"),
           _buildPrivacyListTile("Privacy Policy", "assets/images/privacy_policy.png"),
           _buildContactListTile("Contact Us", "assets/images/contact.png"),
-          _buildCouponTile("Coupon Details", "assets/images/coupon.png"),
           _buildDeleteAccountTile("Delete Account", "assets/images/deleteAccount.png"),
           _buildLogoutTile("Logout", "assets/images/logout.png"),
         ],
@@ -191,17 +190,6 @@ class _MenuScreenState extends State<MenuScreen> {
     );
   }
 
-  _buildCouponTile(String text, String image){
-    return ListTile(
-      visualDensity: const VisualDensity(horizontal: 0, vertical: -4),
-      horizontalTitleGap: 0,
-      leading:Image.asset(image,scale: 18.dw,),
-      title:  Text(text,style:  TextStyle(fontSize: 16.dw,fontWeight: FontWeight.w500),),
-      onTap: () {
-        Navigator.pushNamed(context, AppRoutes.couponDetailsPage);
-      },
-    );
-  }
 
   _buildDeleteAccountTile(String text, String image){
     return ListTile(

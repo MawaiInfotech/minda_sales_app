@@ -23,7 +23,9 @@ class _CouponDetailsPageState extends State<CouponDetailsPage> {
 
   late final CouponDetailsBloc couponDetailsBloc;
 
-  bool _showQRCode = false;
+  bool _showEntryQRCode = false;
+  bool _showLunchQRCode = false;
+  bool _showGiftQRCode = false;
 
   @override
   void initState() {
@@ -68,30 +70,58 @@ class _CouponDetailsPageState extends State<CouponDetailsPage> {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             _buildHeading("Entry"),
-            // ElevatedButton(
-            //   onPressed: () {
-            //     setState(() {
-            //       _showQRCode = true;
-            //     });
-            //   },
-            //   child: Text("Generate QR Code"),
-            // ),
-            // SizedBox(height: 20),
-            // if (_showQRCode)
-            //   QrImageView(
-            //     data: model[0].cupon_id,
-            //     size: 200,
-            //     version: QrVersions.auto,
-            //     backgroundColor: Colors.white,
-            //   ),
-            // ElevatedButton(onPressed: (){
-            //  _showQRCode = true;
-            // }, child: Text("Entry")),
-            _buildEntryCoupon(model[0].cupon_id),
+            Center(
+              child: ElevatedButton(
+                onPressed: () {
+                  setState(() {
+                    _showEntryQRCode = true;
+                  });
+                },
+                child: Text("Generate QR Code"),
+              ),
+            ),
+            const SizedBox(height: 20),
+            if (_showEntryQRCode)
+              QrImageView(
+                data: model[0].cupon_id,
+                size: 200,
+                version: QrVersions.auto,
+                backgroundColor: Colors.white,
+              ),
             _buildHeading("Lunch"),
-            _buildLunchCoupon(model[1].cupon_id),
+            ElevatedButton(
+              onPressed: () {
+                setState(() {
+                  _showLunchQRCode = true;
+                });
+              },
+              child: Text("Generate QR Code"),
+            ),
+            const SizedBox(height: 20),
+            if (_showLunchQRCode)
+              QrImageView(
+                data: model[1].cupon_id,
+                size: 200,
+                version: QrVersions.auto,
+                backgroundColor: Colors.white,
+              ),
             _buildHeading("Gift"),
-            _buildGiftCoupon(model[2].cupon_id),
+            ElevatedButton(
+              onPressed: () {
+                setState(() {
+                  _showGiftQRCode = true;
+                });
+              },
+              child: Text("Generate QR Code"),
+            ),
+            const SizedBox(height: 20),
+            if (_showGiftQRCode)
+              QrImageView(
+                data: model[2].cupon_id,
+                size: 200,
+                version: QrVersions.auto,
+                backgroundColor: Colors.white,
+              ),
           ],
         ),
       ),

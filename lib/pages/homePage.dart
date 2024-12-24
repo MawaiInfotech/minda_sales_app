@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart' ;
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:minda_sales/bloc/aging_bloc.dart';
 import 'package:minda_sales/bloc/homepage_bloc.dart';
 import 'package:minda_sales/bloc/outstanding_bloc.dart';
-import 'package:minda_sales/model/aging_model.dart';
 import 'package:minda_sales/model/banner_model.dart';
 import 'package:minda_sales/model/dashboard_model.dart';
 import 'package:minda_sales/model/home_data_model.dart';
@@ -14,14 +12,16 @@ import 'package:minda_sales/pages/popup_details_page.dart';
 import 'package:minda_sales/pages/product_page.dart';
 import 'package:minda_sales/pages/video_play_page.dart';
 import 'package:minda_sales/services/homepage_service.dart';
-import 'package:minda_sales/state/aging_state.dart';
 import 'package:minda_sales/state/homepage_state.dart';
 import 'package:minda_sales/state/outstanding_state.dart';
 import 'package:minda_sales/utils/screen_size_config.dart';
 import 'package:minda_sales/themes/app_colors.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../bloc/aging_bloc.dart';
+import '../model/aging_model.dart';
 import '../routes/app_routes.dart';
+import '../state/aging_state.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -37,10 +37,12 @@ class _HomePageState extends State<HomePage> {
   int currentIndex = 0;
 
   late HomePageBloc homePageBloc;
-  late AgingBloc agingBloc;
+
   late HomePageService homePageService;
 
   late OutstandingBloc outstandingBloc;
+
+  late AgingBloc agingBloc;
 
 
 
@@ -54,8 +56,8 @@ class _HomePageState extends State<HomePage> {
     outstandingBloc.init();
     agingBloc =AgingBloc(homePageService);
     agingBloc.init();
+    _buildAutoExpoDialogue();
   }
-
 
   @override
   Widget build(BuildContext context) {
@@ -437,6 +439,94 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
+  _buildRow(String text, String value){
+    return Padding(
+      padding:  EdgeInsets.symmetric(vertical:5.dh),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(flex: 4, child: Text(text,style: TextStyle(fontSize: 13.dw,fontWeight:FontWeight.w500),),),
+          Expanded(flex: 3, child: Text(":  $value",style: TextStyle(fontSize: 13.dw),),),
+        ],
+      ),
+    );
+  }
+
+  _buildDialogButton(OutstandingModel model){
+    return ElevatedButton(
+      style: ElevatedButton.styleFrom(
+        backgroundColor: model.status_t == "G" ? AppColors.green.shade700 : AppColors.red,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(30.dw)
+        )
+      ),
+        onPressed: (){
+          Navigator.pop(context);
+        }, child: const Center(child: Text("OK"),)
+    );
+  }
+
+  _buildAutoExpoDialogue() async {
+    await Future.delayed(const Duration(milliseconds: 50));
+    return showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        titlePadding:  EdgeInsets.all(0.dw),
+        contentPadding: EdgeInsets.all(0.dw),
+        insetPadding: EdgeInsets.all(20.dw),
+        title: Container(
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Padding(
+                padding: EdgeInsets.only(left: 20.dw),
+                child: Text("ALERT!",style: TextStyle(fontSize: 16.dw,color: AppColors.black, fontWeight: FontWeight.bold),),
+              ),
+              IconButton(
+                onPressed:()
+                {
+                  Navigator.pop(context);
+                },
+                icon:  Icon(Icons.close,color: AppColors.black,size: 23.dw,),
+              ),
+            ],
+          ),
+        ),
+
+        content:Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              flex: 1,
+              child: Image.asset("assets/images/silcaman.png"),
+            ),
+            Expanded(
+              flex: 3,
+              child: Padding(
+                padding:  EdgeInsets.symmetric(vertical: 10.dw,horizontal: 5.dw),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Padding(
+                      padding: EdgeInsets.all(8.0.dw),
+                      child: Text("Auto Expo 2025 Registration",style: TextStyle(fontSize: 16.dw,fontWeight: FontWeight.bold),),
+                    ),
+                    ElevatedButton(onPressed: (){},
+                      style: ElevatedButton.styleFrom(backgroundColor: AppColors.green),
+                      child: const Text("Register Here"))
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      )
+    );
+  }
+
   /// Aging Popup
 
   _buildAgingDialog() async{
@@ -527,32 +617,6 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
-  _buildRow(String text, String value){
-    return Padding(
-      padding:  EdgeInsets.symmetric(vertical:5.dh),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Expanded(flex: 4, child: Text(text,style: TextStyle(fontSize: 13.dw,fontWeight:FontWeight.w500),),),
-          Expanded(flex: 3, child: Text(":  $value",style: TextStyle(fontSize: 13.dw),),),
-        ],
-      ),
-    );
-  }
-
-  _buildDialogButton(OutstandingModel model){
-    return ElevatedButton(
-      style: ElevatedButton.styleFrom(
-        backgroundColor: model.status_t == "G" ? AppColors.green.shade700 : AppColors.red,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(30.dw)
-        )
-      ),
-        onPressed: (){
-          Navigator.pop(context);
-        }, child: const Center(child: Text("OK"),)
-    );
-  }
 
   _buildAgingDialogButton(AgingModel model){
     return ElevatedButton(

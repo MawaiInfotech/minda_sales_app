@@ -23,6 +23,8 @@ class _CouponDetailsPageState extends State<CouponDetailsPage> {
 
   late final CouponDetailsBloc couponDetailsBloc;
 
+  bool _showQRCode = false;
+
   @override
   void initState() {
     super.initState();
@@ -66,18 +68,69 @@ class _CouponDetailsPageState extends State<CouponDetailsPage> {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             _buildHeading("Entry"),
-            _buildCoupon(model[0].cupon_id),
+            // ElevatedButton(
+            //   onPressed: () {
+            //     setState(() {
+            //       _showQRCode = true;
+            //     });
+            //   },
+            //   child: Text("Generate QR Code"),
+            // ),
+            // SizedBox(height: 20),
+            // if (_showQRCode)
+            //   QrImageView(
+            //     data: model[0].cupon_id,
+            //     size: 200,
+            //     version: QrVersions.auto,
+            //     backgroundColor: Colors.white,
+            //   ),
+            // ElevatedButton(onPressed: (){
+            //  _showQRCode = true;
+            // }, child: Text("Entry")),
+            _buildEntryCoupon(model[0].cupon_id),
             _buildHeading("Lunch"),
-            _buildCoupon(model[1].cupon_id),
+            _buildLunchCoupon(model[1].cupon_id),
             _buildHeading("Gift"),
-            _buildCoupon(model[2].cupon_id),
+            _buildGiftCoupon(model[2].cupon_id),
           ],
         ),
       ),
     );
   }
 
-  Widget _buildCoupon(String title){
+  Widget _buildEntryCoupon(String title){
+    return Center(
+      child: Padding(
+        padding: EdgeInsets.all(8.0.dw),
+        child: QrImageView(data:title,
+              version: QrVersions.auto,
+              size: 200.dw,
+              gapless: false,
+              //embeddedImage: const AssetImage('assets/images/logo.png'),
+              embeddedImageStyle: QrEmbeddedImageStyle(
+                size: Size(80.dw, 80.dh),
+              ),),
+      ),
+    );
+  }
+
+  Widget _buildLunchCoupon(String title){
+    return Center(
+      child: Padding(
+        padding: EdgeInsets.all(8.0.dw),
+        child: QrImageView(data:title,
+              version: QrVersions.auto,
+              size: 200.dw,
+              gapless: false,
+              //embeddedImage: const AssetImage('assets/images/logo.png'),
+              embeddedImageStyle: QrEmbeddedImageStyle(
+                size: Size(80.dw, 80.dh),
+              ),),
+      ),
+    );
+  }
+
+  Widget _buildGiftCoupon(String title){
     return Center(
       child: Padding(
         padding: EdgeInsets.all(8.0.dw),

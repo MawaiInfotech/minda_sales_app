@@ -228,6 +228,13 @@ class _HomePageState extends State<HomePage> {
                 if(homeDataModel[index].file_id == "MAS0000000031")
                 {
                   _buildAgingDialog();
+                }if(homeDataModel[index].file_id == "MAS0000000041")
+                {
+                  Navigator.pushNamed(context, AppRoutes.couponDetailsPage);
+                }
+                if(homeDataModel[index].file_id == "MAS0000000040")
+                {
+                  Navigator.pushNamed(context, AppRoutes.couponDetailsPage);
                 }
               },
               child: Column(

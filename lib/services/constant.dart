@@ -1,13 +1,15 @@
  import '../prefbox.dart';
 
 // const root = 'http://192.168.1.6:118/api/';
-// const root = 'http://192.168.1.119:8001/api/';
+// const root = 'http://192.168.1.157:8000/api/';
 
 // local
 //const root = 'http://45.64.8.46:118/api/';
 
 // minda root
 //const root = 'http://100.100.100.25/api/';
+
+ //const root = 'http://192.168.1.157:8000/api/';
 
  //live
  const root= 'http://103.25.128.20/api/';

@@ -4,6 +4,7 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:hive/hive.dart';
 import 'package:minda_sales/prefbox.dart';
+import 'package:minda_sales/services/coupon_service.dart';
 import 'package:minda_sales/services/feedback_service.dart';
 import 'package:minda_sales/services/forget_password_service.dart';
 import 'package:minda_sales/services/homepage_service.dart';
@@ -90,6 +91,7 @@ Future<void> main() async {
     Provider<ForgetPasswordService>(create:(_) => ForgetPasswordService()),
     Provider<FeedbackService>(create:(_) => FeedbackService()),
     Provider<ProfileService>(create:(_) => ProfileService()),
+      Provider<CouponService>(create: (_) => CouponService())
   ],
     child:  const MyApp(),
   );

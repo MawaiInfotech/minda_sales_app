@@ -6,6 +6,7 @@ import 'package:minda_sales/pages/checkin_checkout_page.dart';
 import 'package:minda_sales/pages/complain_history_page.dart';
 import 'package:minda_sales/pages/complain_page.dart';
 import 'package:minda_sales/pages/contactus_page.dart';
+import 'package:minda_sales/pages/coupon_details_page.dart';
 import 'package:minda_sales/pages/delete_account.dart';
 import 'package:minda_sales/pages/disclaimer_page.dart';
 import 'package:minda_sales/pages/emp_route_details_page.dart';
@@ -59,6 +60,7 @@ class AppRoutes {
   static const routeDetailsPage = '/routeDetailsPage';
   static const empRouteDetailsPage = '/empRouteDetailsPage';
   static const deleteAccount = '/deleteAccount';
+  static const couponDetailsPage = '/couponDetailsPage';
 
   static Map<String, Widget Function(BuildContext)> getRoutes(BuildContext _) {
     return <String, Widget Function(BuildContext)>{
@@ -89,7 +91,8 @@ class AppRoutes {
       eventPage: (_) => const EventPage(),
       routeDetailsPage: (_) => const RouteDetailsPage(),
       empRouteDetailsPage: (_) => const EmpRouteDetailsPage(),
-      deleteAccount: (_) => DeleteAccountPage()
+      deleteAccount: (_) => DeleteAccountPage(),
+      couponDetailsPage: (_) => CouponDetailsPage()
     };
   }
 }

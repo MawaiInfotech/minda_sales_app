@@ -15,7 +15,7 @@ class ScanCouponBloc extends Cubit<ScanCouponState>{
   Future<void> init(String couponCode)async{
     try{
       emit(ScanCouponState.loading(state.scanCouponModel));
-      final message = await couponService.scanCoupon(token, userCode, couponCode);
+      final message = await couponService.scanCoupon(token, couponCode);
       emit(ScanCouponState.success(state.scanCouponModel, message));
     }on ApiError catch(error){
       emit(ScanCouponState.failed(state.scanCouponModel,  error.message));

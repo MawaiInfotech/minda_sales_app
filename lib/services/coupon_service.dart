@@ -29,13 +29,13 @@ class CouponService{
 
   /// Scan Coupon
 
-  Future<String?> scanCoupon(String token, String empCode, String couponCode, )async{
+  Future<String?> scanCoupon(String token, String couponCode, )async{
     const url = "${root}dashboard/scanCoupon";
     final body = {
       "token" : token,
       "cupon_id" : couponCode,
-      "user_id" : empCode
     };
+    print(body);
     final response = await http.post(Uri.parse(url),body: json.encode(body), headers: headers);
     try{
       final responseBody = json.decode(response.body);

@@ -11,6 +11,7 @@ import 'package:minda_sales/model/video_banner_model.dart';
 import 'package:minda_sales/pages/popup_details_page.dart';
 import 'package:minda_sales/pages/product_page.dart';
 import 'package:minda_sales/pages/video_play_page.dart';
+import 'package:minda_sales/prefbox.dart';
 import 'package:minda_sales/services/homepage_service.dart';
 import 'package:minda_sales/state/homepage_state.dart';
 import 'package:minda_sales/state/outstanding_state.dart';
@@ -56,7 +57,7 @@ class _HomePageState extends State<HomePage> {
     outstandingBloc.init();
     agingBloc =AgingBloc(homePageService);
     agingBloc.init();
-    _buildAutoExpoDialogue();
+    (checkExpo == "Y" && userType == "LS")  ?_buildAutoExpoDialogue() : Container();
   }
 
   @override

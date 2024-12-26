@@ -21,6 +21,7 @@ class LoginService{
 
   final _box = Hive.box('login_box');
   LoginModel? _loginModel;
+  var checkEX;
 
   LoginService(){
     _loginModel = _box.get('user') as LoginModel?;
@@ -40,11 +41,14 @@ class LoginService{
         _loginModel = LoginModel.fromJson(responseBody["data"]);
         await prefsBox.put(kUserCode, userCode);
         await prefsBox.put(kpassword, password);
+        checkEX = responseBody["checkexpo"];
         if(userCode == "MAWAI01"){
           await prefsBox.put(kToken, _loginModel?.token);
           await prefsBox.put(kUserName, _loginModel?.userName);
           await prefsBox.put(kUserType, _loginModel?.userType);
           await prefsBox.put(kMobile, _loginModel?.mobNo);
+          await prefsBox.put(kCheckExpo, checkEX);
+
           await FirebaseNotificationsService.init(userCode,token);
         }
         if(shouldRemember)  await _box.put("user", _loginModel);
@@ -74,6 +78,7 @@ class LoginService{
         await prefsBox.put(kUserName, _loginModel?.userName);
         await prefsBox.put(kUserType, _loginModel?.userType);
         await prefsBox.put(kMobile, _loginModel?.mobNo);
+        await prefsBox.put(kCheckExpo, checkEX);
         await FirebaseNotificationsService.init(userCode,token);
         return responseBody['message'];
       }else{

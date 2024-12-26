@@ -52,6 +52,30 @@ class CouponService{
 
   }
 
+  ///Register Existing user
+
+  Future<String?> expoRegister(String token, String userId, String phoneNumber)async{
+    const url = "${root}dashboard/existinguserreg";
+    final body = {
+      "token" : token,
+      "user_id" : userId,
+      "phn_no" : phoneNumber,
+    };
+    final response = await http.post(Uri.parse(url),body: json.encode(body), headers: headers);
+    try{
+      final responseBody = json.decode(response.body);
+      if(responseBody["status"] == true){
+
+        return responseBody["message"];
+      }else{
+        throw ApiError.fromResponse(responseBody["message"]);
+      }
+    }catch(e){
+      _handleError(e);
+    }
+    return null;
+  }
+
   _handleError(var e) {
     if (e is String) throw e;
     if (e is SocketException) throw ApiError.internet();

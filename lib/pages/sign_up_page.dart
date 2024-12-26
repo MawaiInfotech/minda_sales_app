@@ -15,7 +15,6 @@ import 'package:minda_sales/state/signup_state.dart';
 import 'package:minda_sales/state/state_code_state.dart';
 import 'package:minda_sales/widgets/app_top_bar.dart';
 import 'package:provider/provider.dart';
-
 import '../bloc/state_code_bloc.dart';
 import '../services/login_service.dart';
 import '../themes/app_colors.dart';

@@ -11,6 +11,7 @@ import 'package:minda_sales/pages/delete_account.dart';
 import 'package:minda_sales/pages/disclaimer_page.dart';
 import 'package:minda_sales/pages/emp_route_details_page.dart';
 import 'package:minda_sales/pages/event_page.dart';
+import 'package:minda_sales/pages/expo_register_page.dart';
 import 'package:minda_sales/pages/feedback_page.dart';
 import 'package:minda_sales/pages/forget_password_page.dart';
 import 'package:minda_sales/pages/holidays_page.dart';
@@ -63,6 +64,7 @@ class AppRoutes {
   static const deleteAccount = '/deleteAccount';
   static const couponDetailsPage = '/couponDetailsPage';
   static const scanCouponPage = '/scanCouponPage';
+  static const autoRegistrationPage = '/autoRegistrationPage';
 
   static Map<String, Widget Function(BuildContext)> getRoutes(BuildContext _) {
     return <String, Widget Function(BuildContext)>{
@@ -96,6 +98,7 @@ class AppRoutes {
       deleteAccount: (_) => const DeleteAccountPage(),
       couponDetailsPage: (_) => const CouponDetailsPage(),
       scanCouponPage: (_) => const ScanCouponPage(),
+      autoRegistrationPage: (_) => const ExpoRegisterPage()
     };
   }
 }

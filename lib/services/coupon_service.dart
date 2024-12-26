@@ -27,6 +27,31 @@ class CouponService{
     return [];
   }
 
+  /// Scan Coupon
+
+  Future<String?> scanCoupon(String token, String empCode, String couponCode, )async{
+    const url = "${root}dashboard/scanCoupon";
+    final body = {
+      "token" : token,
+      "cupon_id" : couponCode,
+      "user_id" : empCode
+    };
+    final response = await http.post(Uri.parse(url),body: json.encode(body), headers: headers);
+    try{
+      final responseBody = json.decode(response.body);
+      if(responseBody["status"] == true){
+
+        return responseBody["message"];
+      }else{
+        throw ApiError.fromResponse(responseBody["message"]);
+      }
+    }catch(e){
+      _handleError(e);
+    }
+    return null;
+
+  }
+
   _handleError(var e) {
     if (e is String) throw e;
     if (e is SocketException) throw ApiError.internet();

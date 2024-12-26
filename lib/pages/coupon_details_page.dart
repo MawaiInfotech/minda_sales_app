@@ -139,7 +139,8 @@ class _CouponDetailsPageState extends State<CouponDetailsPage> {
               //embeddedImage: const AssetImage('assets/images/logo.png'),
               embeddedImageStyle: QrEmbeddedImageStyle(
                 size: Size(80.dw, 80.dh),
-              ),),
+              ),
+        ),
       ),
     );
   }

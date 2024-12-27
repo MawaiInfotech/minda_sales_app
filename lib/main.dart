@@ -31,7 +31,7 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 
   // Set the app badge count using the flutter_app_badger package
   // FlutterAppBadger.updateBadgeCount(badgeCount);
-  print('Handling a background message: ${message.messageId}');
+  //print('Handling a background message: ${message.messageId}');
 }
 
 void firebaseCloudMessagingBackgroundHandler() {

@@ -3,9 +3,12 @@ import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:hive/hive.dart';
+import 'package:minda_sales/pages/complain_progress_page.dart';
 import 'package:minda_sales/prefbox.dart';
+import 'package:minda_sales/routes/app_routes.dart';
 import 'package:minda_sales/services/coupon_service.dart';
 import 'package:minda_sales/services/feedback_service.dart';
+import 'package:minda_sales/services/firebasenotification_service.dart';
 import 'package:minda_sales/services/forget_password_service.dart';
 import 'package:minda_sales/services/homepage_service.dart';
 import 'package:minda_sales/services/locartion_service.dart';
@@ -21,26 +24,16 @@ import 'model/login_model.dart';
 
 final FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
 
+
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
-  final notification = message.notification;
-  // Handle the received notification
-  var count =notification?.title?.split(":");
-  var countNotificationCount  = count?[0].trim();
-
-  int badgeCount = int.tryParse(countNotificationCount ?? '') ?? 0;
-
-  // Set the app badge count using the flutter_app_badger package
-  // FlutterAppBadger.updateBadgeCount(badgeCount);
-  //print('Handling a background message: ${message.messageId}');
-}
-
-void firebaseCloudMessagingBackgroundHandler() {
-
-  FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
+  if (message.data['url'] == 'complain') {
+  navigatorKey.currentState?.pushNamed('/complainHistoryPage');
+  }
 }
 
 
 Future<void> main() async {
+
   WidgetsFlutterBinding.ensureInitialized();
 
   WidgetsFlutterBinding.ensureInitialized();
@@ -71,6 +64,12 @@ Future<void> main() async {
   FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
 
 
+  FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
+    if (message.data['url'] == 'complain') {
+      navigatorKey.currentState?.push(MaterialPageRoute(builder: (_) => ComplainProgressPage(message.data['complain_id'])));
+    }
+  });
+
   Hive
     ..init(directory.path)
     ..registerAdapter(LoginModelAdapter());
@@ -93,7 +92,7 @@ Future<void> main() async {
     Provider<ProfileService>(create:(_) => ProfileService()),
       Provider<CouponService>(create: (_) => CouponService())
   ],
-    child:  const MyApp(),
+    child: MyApp(),
   );
   runApp(myApp);
 }

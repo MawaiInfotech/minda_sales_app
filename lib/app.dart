@@ -4,21 +4,25 @@ import 'package:lottie/lottie.dart';
 import 'package:minda_sales/pages/login_page.dart';
 import 'package:minda_sales/prefbox.dart';
 import 'package:minda_sales/routes/app_routes.dart';
+import 'package:minda_sales/services/firebasenotification_service.dart';
 import 'package:minda_sales/themes/app_theme.dart';
 import 'package:minda_sales/utils/screen_size_config.dart';
 import 'package:minda_sales/widgets/drawer_screen.dart';
 import 'package:minda_sales/widgets/screen_size_init.dart';
 
+final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
+
+
 class MyApp extends StatelessWidget{
-  const MyApp({Key? key}) : super(key:key);
+  MyApp({Key? key}) : super(key:key);
 
   @override
   Widget build(BuildContext context){
     return ScreenSizeInit(
       designSize: const Size(414, 866),
       child: MaterialApp(
+        navigatorKey: navigatorKey,
         debugShowCheckedModeBanner: false,
-
         theme:  AppTheme.theme,
         routes: AppRoutes.getRoutes(context),
         initialRoute:  AppRoutes.splashScreenPage,

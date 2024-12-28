@@ -7,7 +7,6 @@ import '../error/api_error.dart';
 import 'constant.dart';
 
 class FirebaseNotificationsService {
-
   static final plugin = FlutterLocalNotificationsPlugin();
 
   static Future<void> init(String user, String userToken) async {
@@ -15,49 +14,33 @@ class FirebaseNotificationsService {
     plugin.initialize(settings);
     // asking for permission
     final result = await FirebaseMessaging.instance.requestPermission();
-    // print(result);
-    // print( "Hello this is token firebase result ${result.authorizationStatus}");
     if (result.authorizationStatus != AuthorizationStatus.denied) {
       // when a notification is sent while the app is on the foreground.
       FirebaseMessaging.onMessage.listen(_showMessage);
       // when token is refreshed
       FirebaseMessaging.instance.onTokenRefresh.listen(_updateToken);
-      // -- updating the token
-     // print( "User $user");
-      await _updateToken(user,userToken);
 
+      // -- updating the token
+      await _updateToken(user,userToken);
     } else {}
   }
 
   static void _showMessage(RemoteMessage message) async {
-
     final notification = message.notification;
-    //print( "Hello this is token firebase title $notification");
     if (notification != null) {
-
       final id = DateTime.now().microsecond;
 
-      print( "Hello this is token firebase title ${notification.title}");
+      print(notification.title);
 
-     const notificationBadge = true;
-
-     // FlutterAppBadger.updateBadgeCount(3);
-     //  var count =notification.title?.split(":");
-     //  var countNotificationCount  = count?[0].trim();
-     //  FlutterAppBadger.updateBadgeCount(int.parse(countNotificationCount!));
-     // print(countNotificationCount);
-      await plugin.show(id, notification.title, notification.body, notificationDetails, payload: notification.title);
-
-     // print(notificationBadge);
-
+      await plugin.show(id, notification.title, notification.body, notificationDetails);
     }
   }
 
   static Future<void> _updateToken( String? customerCode,[String? token]) async {
     late final String? _token;
 
-      _token = await FirebaseMessaging.instance.getToken();
-    // print( "Token Firebase $_token");
+    _token = await FirebaseMessaging.instance.getToken();
+    print( "Token Firebase $_token");
     if (_token == null) throw "Token is null";
 
     final url = Uri.parse("${root}dashboard/pshnotificationfbtoken");
@@ -76,21 +59,11 @@ class FirebaseNotificationsService {
 
 const settings = InitializationSettings(
   android: AndroidInitializationSettings("@mipmap/ic_launcher"),
-  iOS: DarwinInitializationSettings(
-    requestCriticalPermission: true,
-    requestBadgePermission:  true,
-    defaultPresentBadge: true,
-  ),
+  iOS: DarwinInitializationSettings(requestCriticalPermission: true),
 );
 
 const notificationDetails = NotificationDetails(
-    android: AndroidNotificationDetails(
-        "com.mindaSalesMawai.mindaSales", "Minda Silca",
-    priority: Priority.high,
-      playSound: true,
-      importance: Importance.high,
-
-    ),
+    android: AndroidNotificationDetails( "com.mindaSalesMawai.mindaSales", "Minda Slica"),
     iOS: DarwinNotificationDetails(
       sound: 'default',
       presentAlert: true,

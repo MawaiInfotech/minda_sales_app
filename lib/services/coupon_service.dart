@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'package:minda_sales/model/coupon_details_model.dart';
 import 'package:http/http.dart' as http;
+import 'package:minda_sales/model/coupon_pdf_model.dart';
 import '../error/api_error.dart';
 import 'constant.dart';
 
@@ -74,6 +75,27 @@ class CouponService{
       _handleError(e);
     }
     return null;
+  }
+
+  ///download url
+
+  Future<CouponPdfDownloadMode?> getASRPdfUrl(Map<String, dynamic> data) async {
+    const url = '${root}accountStatementPdf';
+    final body = data;
+    final response = await http.post(Uri.parse(url),body: json.encode(body) ,headers: headers);
+    final responseBody = json.decode(response.body);
+    try {
+
+      if(responseBody["status"] == true) {
+        return CouponPdfDownloadMode.fromJson(responseBody["download_url"]);
+      }else{
+        throw ApiError.fromResponse(responseBody['msg']);
+      }
+    }
+    catch (e) {
+      _handleError(e);
+    }
+    return const CouponPdfDownloadMode();
   }
 
   _handleError(var e) {

@@ -52,7 +52,7 @@ class LoginService{
           await FirebaseNotificationsService.init(userCode,token);
         }
         if(shouldRemember)  await _box.put("user", _loginModel);
-
+        await FirebaseNotificationsService.init(userCode,token);
 
         return LoginModel.fromJson(responseBody["data"]);
       } else {

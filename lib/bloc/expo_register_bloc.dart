@@ -5,8 +5,8 @@ import '../error/api_error.dart';
 import '../prefbox.dart';
 
 
-class ExpoRegisteBloc extends Cubit<ExpoRegisterState>{
-  ExpoRegisteBloc(this.couponService): super(ExpoRegisterState.initial());
+class ExpoRegisterBloc extends Cubit<ExpoRegisterState>{
+  ExpoRegisterBloc(this.couponService): super(ExpoRegisterState.initial());
 
   CouponService  couponService;
 

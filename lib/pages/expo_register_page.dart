@@ -23,14 +23,14 @@ class _ExpoRegisterPageState extends State<ExpoRegisterPage> {
   TextEditingController phoneNumberController = TextEditingController();
   TextEditingController emailController = TextEditingController();
 
-  late ExpoRegisteBloc expoRegisteBloc;
+  late ExpoRegisterBloc expoRegisterBloc;
 
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
     final couponService = Provider.of<CouponService>(context, listen: false);
-    expoRegisteBloc = ExpoRegisteBloc(couponService);
+    expoRegisterBloc = ExpoRegisterBloc(couponService);
   }
 
   @override
@@ -98,8 +98,8 @@ class _ExpoRegisterPageState extends State<ExpoRegisterPage> {
   }
 
   Widget buildSubmitContainer() {
-    return BlocConsumer<ExpoRegisteBloc, ExpoRegisterState>(
-        bloc: expoRegisteBloc,
+    return BlocConsumer<ExpoRegisterBloc, ExpoRegisterState>(
+        bloc: expoRegisterBloc,
         listener: (_, state) {
           state.maybeWhen(
               success: (_, message) {
@@ -107,13 +107,13 @@ class _ExpoRegisterPageState extends State<ExpoRegisterPage> {
                phoneNumberController.clear();
                nameController.clear();
                emailController.clear();
-                Navigator.pop(context);
+               Navigator.pop(context);
               },
               failed: (_, message) {
-                ScaffoldMessenger.of(context)
-                    .showSnackBar(SnackBar(content: Text(message)));
+                ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
               },
-              orElse: () {});
+              orElse: () {}
+          );
         },
         builder: (context, state) {
           return state.maybeWhen(loading: (_) {
@@ -141,7 +141,7 @@ class _ExpoRegisterPageState extends State<ExpoRegisterPage> {
                     ),
                     child: Center(child: ElevatedButton(
                         onPressed: (){
-                          expoRegisteBloc.init(phoneNumberController.text);
+                          expoRegisterBloc.init(phoneNumberController.text);
                         },
                         style: ElevatedButton.styleFrom(backgroundColor: AppColors.green,),
                         child: const Text("Submit")))

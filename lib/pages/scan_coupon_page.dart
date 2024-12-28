@@ -1,4 +1,3 @@
-import 'dart:developer';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -83,8 +82,6 @@ class _ScanCouponPageState extends State<ScanCouponPage> {
   }
 
   void _handleQRCode(String qrCode) async {
-
-
     await scanCouponBloc.init(qrCode);
     final state = scanCouponBloc.state;
 

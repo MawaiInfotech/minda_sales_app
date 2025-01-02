@@ -8,6 +8,7 @@ import 'package:minda_sales/utils/screen_size_config.dart';
 import 'package:minda_sales/widgets/app_top_bar.dart';
 import 'package:provider/provider.dart';
 
+import '../prefbox.dart';
 import '../themes/app_colors.dart';
 
 class ExpoRegisterPage extends StatefulWidget {
@@ -102,12 +103,14 @@ class _ExpoRegisterPageState extends State<ExpoRegisterPage> {
         bloc: expoRegisterBloc,
         listener: (_, state) {
           state.maybeWhen(
-              success: (_, message) {
+              success: (_, message) async {
                 ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message ?? "Something")));
                phoneNumberController.clear();
                nameController.clear();
                emailController.clear();
-               Navigator.pop(context);
+                await prefsBox.put(kCheckExpo, "N");
+
+                Navigator.pop(context);
               },
               failed: (_, message) {
                 ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
@@ -120,33 +123,12 @@ class _ExpoRegisterPageState extends State<ExpoRegisterPage> {
             return  const Center(child: CircularProgressIndicator());
           }, orElse: () {
             return Center(
-              child: Container(
-                  height: 60.dw,
-                  width: 60.dw,
-                  decoration: BoxDecoration(
-                    color: AppColors.white,
-                    borderRadius: BorderRadius.circular(60.dw),
-                  ),
-                  child: Container(
-                    decoration: BoxDecoration(
-                        color: AppColors.red,
-                        borderRadius: BorderRadius.circular(60.dw),
-                        boxShadow: [
-                          BoxShadow(
-                            color: AppColors.black.withOpacity(.3),
-                            spreadRadius: 1.5.dw,
-                            blurRadius: 10.dw,
-                          ),
-                        ]
-                    ),
-                    child: Center(child: ElevatedButton(
-                        onPressed: (){
-                          expoRegisterBloc.init(phoneNumberController.text);
-                        },
-                        style: ElevatedButton.styleFrom(backgroundColor: AppColors.green,),
-                        child: const Text("Submit")))
-                  )
-              ),
+              child: Center(child: ElevatedButton(
+                  onPressed: (){
+                    expoRegisterBloc.init(phoneNumberController.text);
+                  },
+                  style: ElevatedButton.styleFrom(backgroundColor: AppColors.green,),
+                  child: const Text("Submit"))),
             );
           });
         });

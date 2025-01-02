@@ -26,6 +26,7 @@ class _CouponDetailsPageState extends State<CouponDetailsPage> {
   bool _showEntryQRCode = false;
   bool _showLunchQRCode = false;
   bool _showGiftQRCode = false;
+  bool _showLuckeyDrawQRCode = false;
 
   @override
   void initState() {
@@ -63,7 +64,7 @@ class _CouponDetailsPageState extends State<CouponDetailsPage> {
   }
 
   Widget _buildContent(List<CouponDetailsModel> model){
-    return  SafeArea(
+    return  model.isEmpty ? const Center(child: Text("No Coupon Found !"),) : SafeArea(
       child: SingleChildScrollView(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -77,7 +78,7 @@ class _CouponDetailsPageState extends State<CouponDetailsPage> {
                     _showEntryQRCode = true;
                   });
                 },
-                child: Text("Generate QR Code"),
+                child: const Text("Generate QR Code"),
               ),
             ),
             const SizedBox(height: 20),
@@ -95,7 +96,7 @@ class _CouponDetailsPageState extends State<CouponDetailsPage> {
                   _showLunchQRCode = true;
                 });
               },
-              child: Text("Generate QR Code"),
+              child: const Text("Generate QR Code"),
             ),
             const SizedBox(height: 20),
             if (_showLunchQRCode)
@@ -112,7 +113,7 @@ class _CouponDetailsPageState extends State<CouponDetailsPage> {
                   _showGiftQRCode = true;
                 });
               },
-              child: Text("Generate QR Code"),
+              child: const Text("Generate QR Code"),
             ),
             const SizedBox(height: 20),
             if (_showGiftQRCode)
@@ -122,6 +123,25 @@ class _CouponDetailsPageState extends State<CouponDetailsPage> {
                 version: QrVersions.auto,
                 backgroundColor: Colors.white,
               ),
+
+            _buildHeading("Lucky Draw"),
+            ElevatedButton(
+              onPressed: () {
+                setState(() {
+                  _showLuckeyDrawQRCode = true;
+                });
+              },
+              child: const Text("Generate QR Code"),
+            ),
+            const SizedBox(height: 20),
+            if (_showLuckeyDrawQRCode)
+              QrImageView(
+                data: model[3].cupon_id,
+                size: 200,
+                version: QrVersions.auto,
+                backgroundColor: Colors.white,
+              ),
+
           ],
         ),
       ),

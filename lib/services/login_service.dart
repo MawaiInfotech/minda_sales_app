@@ -42,13 +42,13 @@ class LoginService{
         await prefsBox.put(kUserCode, userCode);
         await prefsBox.put(kpassword, password);
         checkEX = responseBody["checkexpo"];
+        await prefsBox.put(kMobile, _loginModel?.mobNo);
         if(userCode == "MAWAI01"){
           await prefsBox.put(kToken, _loginModel?.token);
           await prefsBox.put(kUserName, _loginModel?.userName);
           await prefsBox.put(kUserType, _loginModel?.userType);
           await prefsBox.put(kMobile, _loginModel?.mobNo);
           await prefsBox.put(kCheckExpo, checkEX);
-
           await FirebaseNotificationsService.init(userCode,token);
         }
         if(shouldRemember)  await _box.put("user", _loginModel);

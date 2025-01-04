@@ -14,37 +14,37 @@ T _$identity<T>(T value) => value;
 final _privateConstructorUsedError = UnsupportedError(
     'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
 
-CouponPdfDownloadMode _$CouponPdfDownloadModeFromJson(
+CouponPdfDownloadModel _$CouponPdfDownloadModelFromJson(
     Map<String, dynamic> json) {
-  return _CouponPdfDownloadMode.fromJson(json);
+  return _CouponPdfDownloadModel.fromJson(json);
 }
 
 /// @nodoc
-mixin _$CouponPdfDownloadMode {
-  String get status => throw _privateConstructorUsedError;
+mixin _$CouponPdfDownloadModel {
+  bool get status => throw _privateConstructorUsedError;
   String get message => throw _privateConstructorUsedError;
   String get download_url => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
-  $CouponPdfDownloadModeCopyWith<CouponPdfDownloadMode> get copyWith =>
+  $CouponPdfDownloadModelCopyWith<CouponPdfDownloadModel> get copyWith =>
       throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class $CouponPdfDownloadModeCopyWith<$Res> {
-  factory $CouponPdfDownloadModeCopyWith(CouponPdfDownloadMode value,
-          $Res Function(CouponPdfDownloadMode) then) =
-      _$CouponPdfDownloadModeCopyWithImpl<$Res, CouponPdfDownloadMode>;
+abstract class $CouponPdfDownloadModelCopyWith<$Res> {
+  factory $CouponPdfDownloadModelCopyWith(CouponPdfDownloadModel value,
+          $Res Function(CouponPdfDownloadModel) then) =
+      _$CouponPdfDownloadModelCopyWithImpl<$Res, CouponPdfDownloadModel>;
   @useResult
-  $Res call({String status, String message, String download_url});
+  $Res call({bool status, String message, String download_url});
 }
 
 /// @nodoc
-class _$CouponPdfDownloadModeCopyWithImpl<$Res,
-        $Val extends CouponPdfDownloadMode>
-    implements $CouponPdfDownloadModeCopyWith<$Res> {
-  _$CouponPdfDownloadModeCopyWithImpl(this._value, this._then);
+class _$CouponPdfDownloadModelCopyWithImpl<$Res,
+        $Val extends CouponPdfDownloadModel>
+    implements $CouponPdfDownloadModelCopyWith<$Res> {
+  _$CouponPdfDownloadModelCopyWithImpl(this._value, this._then);
 
   // ignore: unused_field
   final $Val _value;
@@ -62,7 +62,7 @@ class _$CouponPdfDownloadModeCopyWithImpl<$Res,
       status: null == status
           ? _value.status
           : status // ignore: cast_nullable_to_non_nullable
-              as String,
+              as bool,
       message: null == message
           ? _value.message
           : message // ignore: cast_nullable_to_non_nullable
@@ -76,24 +76,25 @@ class _$CouponPdfDownloadModeCopyWithImpl<$Res,
 }
 
 /// @nodoc
-abstract class _$$CouponPdfDownloadModeImplCopyWith<$Res>
-    implements $CouponPdfDownloadModeCopyWith<$Res> {
-  factory _$$CouponPdfDownloadModeImplCopyWith(
-          _$CouponPdfDownloadModeImpl value,
-          $Res Function(_$CouponPdfDownloadModeImpl) then) =
-      __$$CouponPdfDownloadModeImplCopyWithImpl<$Res>;
+abstract class _$$CouponPdfDownloadModelImplCopyWith<$Res>
+    implements $CouponPdfDownloadModelCopyWith<$Res> {
+  factory _$$CouponPdfDownloadModelImplCopyWith(
+          _$CouponPdfDownloadModelImpl value,
+          $Res Function(_$CouponPdfDownloadModelImpl) then) =
+      __$$CouponPdfDownloadModelImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({String status, String message, String download_url});
+  $Res call({bool status, String message, String download_url});
 }
 
 /// @nodoc
-class __$$CouponPdfDownloadModeImplCopyWithImpl<$Res>
-    extends _$CouponPdfDownloadModeCopyWithImpl<$Res,
-        _$CouponPdfDownloadModeImpl>
-    implements _$$CouponPdfDownloadModeImplCopyWith<$Res> {
-  __$$CouponPdfDownloadModeImplCopyWithImpl(_$CouponPdfDownloadModeImpl _value,
-      $Res Function(_$CouponPdfDownloadModeImpl) _then)
+class __$$CouponPdfDownloadModelImplCopyWithImpl<$Res>
+    extends _$CouponPdfDownloadModelCopyWithImpl<$Res,
+        _$CouponPdfDownloadModelImpl>
+    implements _$$CouponPdfDownloadModelImplCopyWith<$Res> {
+  __$$CouponPdfDownloadModelImplCopyWithImpl(
+      _$CouponPdfDownloadModelImpl _value,
+      $Res Function(_$CouponPdfDownloadModelImpl) _then)
       : super(_value, _then);
 
   @pragma('vm:prefer-inline')
@@ -103,11 +104,11 @@ class __$$CouponPdfDownloadModeImplCopyWithImpl<$Res>
     Object? message = null,
     Object? download_url = null,
   }) {
-    return _then(_$CouponPdfDownloadModeImpl(
+    return _then(_$CouponPdfDownloadModelImpl(
       status: null == status
           ? _value.status
           : status // ignore: cast_nullable_to_non_nullable
-              as String,
+              as bool,
       message: null == message
           ? _value.message
           : message // ignore: cast_nullable_to_non_nullable
@@ -122,16 +123,16 @@ class __$$CouponPdfDownloadModeImplCopyWithImpl<$Res>
 
 /// @nodoc
 @JsonSerializable()
-class _$CouponPdfDownloadModeImpl implements _CouponPdfDownloadMode {
-  const _$CouponPdfDownloadModeImpl(
-      {this.status = "", this.message = "", this.download_url = ""});
+class _$CouponPdfDownloadModelImpl implements _CouponPdfDownloadModel {
+  const _$CouponPdfDownloadModelImpl(
+      {this.status = false, this.message = "", this.download_url = ""});
 
-  factory _$CouponPdfDownloadModeImpl.fromJson(Map<String, dynamic> json) =>
-      _$$CouponPdfDownloadModeImplFromJson(json);
+  factory _$CouponPdfDownloadModelImpl.fromJson(Map<String, dynamic> json) =>
+      _$$CouponPdfDownloadModelImplFromJson(json);
 
   @override
   @JsonKey()
-  final String status;
+  final bool status;
   @override
   @JsonKey()
   final String message;
@@ -141,14 +142,14 @@ class _$CouponPdfDownloadModeImpl implements _CouponPdfDownloadMode {
 
   @override
   String toString() {
-    return 'CouponPdfDownloadMode(status: $status, message: $message, download_url: $download_url)';
+    return 'CouponPdfDownloadModel(status: $status, message: $message, download_url: $download_url)';
   }
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$CouponPdfDownloadModeImpl &&
+            other is _$CouponPdfDownloadModelImpl &&
             (identical(other.status, status) || other.status == status) &&
             (identical(other.message, message) || other.message == message) &&
             (identical(other.download_url, download_url) ||
@@ -162,35 +163,35 @@ class _$CouponPdfDownloadModeImpl implements _CouponPdfDownloadMode {
   @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
-  _$$CouponPdfDownloadModeImplCopyWith<_$CouponPdfDownloadModeImpl>
-      get copyWith => __$$CouponPdfDownloadModeImplCopyWithImpl<
-          _$CouponPdfDownloadModeImpl>(this, _$identity);
+  _$$CouponPdfDownloadModelImplCopyWith<_$CouponPdfDownloadModelImpl>
+      get copyWith => __$$CouponPdfDownloadModelImplCopyWithImpl<
+          _$CouponPdfDownloadModelImpl>(this, _$identity);
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$CouponPdfDownloadModeImplToJson(
+    return _$$CouponPdfDownloadModelImplToJson(
       this,
     );
   }
 }
 
-abstract class _CouponPdfDownloadMode implements CouponPdfDownloadMode {
-  const factory _CouponPdfDownloadMode(
-      {final String status,
+abstract class _CouponPdfDownloadModel implements CouponPdfDownloadModel {
+  const factory _CouponPdfDownloadModel(
+      {final bool status,
       final String message,
-      final String download_url}) = _$CouponPdfDownloadModeImpl;
+      final String download_url}) = _$CouponPdfDownloadModelImpl;
 
-  factory _CouponPdfDownloadMode.fromJson(Map<String, dynamic> json) =
-      _$CouponPdfDownloadModeImpl.fromJson;
+  factory _CouponPdfDownloadModel.fromJson(Map<String, dynamic> json) =
+      _$CouponPdfDownloadModelImpl.fromJson;
 
   @override
-  String get status;
+  bool get status;
   @override
   String get message;
   @override
   String get download_url;
   @override
   @JsonKey(ignore: true)
-  _$$CouponPdfDownloadModeImplCopyWith<_$CouponPdfDownloadModeImpl>
+  _$$CouponPdfDownloadModelImplCopyWith<_$CouponPdfDownloadModelImpl>
       get copyWith => throw _privateConstructorUsedError;
 }

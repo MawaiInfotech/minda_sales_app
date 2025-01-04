@@ -36,7 +36,7 @@ class CouponService{
       "token" : token,
       "cupon_id" : couponCode,
     };
-    print(body);
+    // print(body);
     final response = await http.post(Uri.parse(url),body: json.encode(body), headers: headers);
     try{
       final responseBody = json.decode(response.body);
@@ -50,7 +50,6 @@ class CouponService{
       _handleError(e);
     }
     return null;
-
   }
 
   ///Register Existing user
@@ -79,15 +78,20 @@ class CouponService{
 
   ///download url
 
-  Future<CouponPdfDownloadMode?> getASRPdfUrl(Map<String, dynamic> data) async {
-    const url = '${root}accountStatementPdf';
-    final body = data;
+  Future<CouponPdfDownloadModel?> downloadCouponPdf(String token, String userId) async {
+    const url = '${root}dashboard/generatepdf';
+    final body = {
+      "token" : token,
+      "user_id" : userId,
+    };
+   //  print(body);
     final response = await http.post(Uri.parse(url),body: json.encode(body) ,headers: headers);
     final responseBody = json.decode(response.body);
+ //    print(responseBody);
     try {
 
       if(responseBody["status"] == true) {
-        return CouponPdfDownloadMode.fromJson(responseBody["download_url"]);
+        return CouponPdfDownloadModel.fromJson(responseBody);
       }else{
         throw ApiError.fromResponse(responseBody['msg']);
       }
@@ -95,7 +99,7 @@ class CouponService{
     catch (e) {
       _handleError(e);
     }
-    return const CouponPdfDownloadMode();
+    return const CouponPdfDownloadModel();
   }
 
   _handleError(var e) {

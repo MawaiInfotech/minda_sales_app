@@ -22,7 +22,9 @@ class FirebaseNotificationsService {
 
       // -- updating the token
       await _updateToken(user,userToken);
-    } else {}
+    } else {
+
+    }
   }
 
   static void _showMessage(RemoteMessage message) async {
@@ -30,7 +32,7 @@ class FirebaseNotificationsService {
     if (notification != null) {
       final id = DateTime.now().microsecond;
 
-      print(notification.title);
+      // print(notification.title);
 
       await plugin.show(id, notification.title, notification.body, notificationDetails);
     }
@@ -40,7 +42,7 @@ class FirebaseNotificationsService {
     late final String? _token;
 
     _token = await FirebaseMessaging.instance.getToken();
-    print( "Token Firebase $_token");
+    // print( "Token Firebase $_token");
     if (_token == null) throw "Token is null";
 
     final url = Uri.parse("${root}dashboard/pshnotificationfbtoken");

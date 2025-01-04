@@ -23,6 +23,8 @@ mixin _$CouponDetailsModel {
   String get id => throw _privateConstructorUsedError;
   String get cupon_id => throw _privateConstructorUsedError;
   String get scan_ststus => throw _privateConstructorUsedError;
+  String get view_no => throw _privateConstructorUsedError;
+  String get cou_type => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -36,7 +38,12 @@ abstract class $CouponDetailsModelCopyWith<$Res> {
           CouponDetailsModel value, $Res Function(CouponDetailsModel) then) =
       _$CouponDetailsModelCopyWithImpl<$Res, CouponDetailsModel>;
   @useResult
-  $Res call({String id, String cupon_id, String scan_ststus});
+  $Res call(
+      {String id,
+      String cupon_id,
+      String scan_ststus,
+      String view_no,
+      String cou_type});
 }
 
 /// @nodoc
@@ -55,6 +62,8 @@ class _$CouponDetailsModelCopyWithImpl<$Res, $Val extends CouponDetailsModel>
     Object? id = null,
     Object? cupon_id = null,
     Object? scan_ststus = null,
+    Object? view_no = null,
+    Object? cou_type = null,
   }) {
     return _then(_value.copyWith(
       id: null == id
@@ -69,6 +78,14 @@ class _$CouponDetailsModelCopyWithImpl<$Res, $Val extends CouponDetailsModel>
           ? _value.scan_ststus
           : scan_ststus // ignore: cast_nullable_to_non_nullable
               as String,
+      view_no: null == view_no
+          ? _value.view_no
+          : view_no // ignore: cast_nullable_to_non_nullable
+              as String,
+      cou_type: null == cou_type
+          ? _value.cou_type
+          : cou_type // ignore: cast_nullable_to_non_nullable
+              as String,
     ) as $Val);
   }
 }
@@ -81,7 +98,12 @@ abstract class _$$CouponDetailsModelImplCopyWith<$Res>
       __$$CouponDetailsModelImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({String id, String cupon_id, String scan_ststus});
+  $Res call(
+      {String id,
+      String cupon_id,
+      String scan_ststus,
+      String view_no,
+      String cou_type});
 }
 
 /// @nodoc
@@ -98,6 +120,8 @@ class __$$CouponDetailsModelImplCopyWithImpl<$Res>
     Object? id = null,
     Object? cupon_id = null,
     Object? scan_ststus = null,
+    Object? view_no = null,
+    Object? cou_type = null,
   }) {
     return _then(_$CouponDetailsModelImpl(
       id: null == id
@@ -112,6 +136,14 @@ class __$$CouponDetailsModelImplCopyWithImpl<$Res>
           ? _value.scan_ststus
           : scan_ststus // ignore: cast_nullable_to_non_nullable
               as String,
+      view_no: null == view_no
+          ? _value.view_no
+          : view_no // ignore: cast_nullable_to_non_nullable
+              as String,
+      cou_type: null == cou_type
+          ? _value.cou_type
+          : cou_type // ignore: cast_nullable_to_non_nullable
+              as String,
     ));
   }
 }
@@ -120,7 +152,11 @@ class __$$CouponDetailsModelImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$CouponDetailsModelImpl implements _CouponDetailsModel {
   const _$CouponDetailsModelImpl(
-      {this.id = "", this.cupon_id = "", this.scan_ststus = ""});
+      {this.id = "",
+      this.cupon_id = "",
+      this.scan_ststus = "",
+      this.view_no = "",
+      this.cou_type = ""});
 
   factory _$CouponDetailsModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$CouponDetailsModelImplFromJson(json);
@@ -134,10 +170,16 @@ class _$CouponDetailsModelImpl implements _CouponDetailsModel {
   @override
   @JsonKey()
   final String scan_ststus;
+  @override
+  @JsonKey()
+  final String view_no;
+  @override
+  @JsonKey()
+  final String cou_type;
 
   @override
   String toString() {
-    return 'CouponDetailsModel(id: $id, cupon_id: $cupon_id, scan_ststus: $scan_ststus)';
+    return 'CouponDetailsModel(id: $id, cupon_id: $cupon_id, scan_ststus: $scan_ststus, view_no: $view_no, cou_type: $cou_type)';
   }
 
   @override
@@ -149,12 +191,16 @@ class _$CouponDetailsModelImpl implements _CouponDetailsModel {
             (identical(other.cupon_id, cupon_id) ||
                 other.cupon_id == cupon_id) &&
             (identical(other.scan_ststus, scan_ststus) ||
-                other.scan_ststus == scan_ststus));
+                other.scan_ststus == scan_ststus) &&
+            (identical(other.view_no, view_no) || other.view_no == view_no) &&
+            (identical(other.cou_type, cou_type) ||
+                other.cou_type == cou_type));
   }
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode => Object.hash(runtimeType, id, cupon_id, scan_ststus);
+  int get hashCode =>
+      Object.hash(runtimeType, id, cupon_id, scan_ststus, view_no, cou_type);
 
   @JsonKey(ignore: true)
   @override
@@ -175,7 +221,9 @@ abstract class _CouponDetailsModel implements CouponDetailsModel {
   const factory _CouponDetailsModel(
       {final String id,
       final String cupon_id,
-      final String scan_ststus}) = _$CouponDetailsModelImpl;
+      final String scan_ststus,
+      final String view_no,
+      final String cou_type}) = _$CouponDetailsModelImpl;
 
   factory _CouponDetailsModel.fromJson(Map<String, dynamic> json) =
       _$CouponDetailsModelImpl.fromJson;
@@ -186,6 +234,10 @@ abstract class _CouponDetailsModel implements CouponDetailsModel {
   String get cupon_id;
   @override
   String get scan_ststus;
+  @override
+  String get view_no;
+  @override
+  String get cou_type;
   @override
   @JsonKey(ignore: true)
   _$$CouponDetailsModelImplCopyWith<_$CouponDetailsModelImpl> get copyWith =>

@@ -186,7 +186,8 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
   _border(){
     return OutlineInputBorder(
         borderSide:  BorderSide(color: AppColors.blue.shade100, width: 1.dw),
-        borderRadius: BorderRadius.circular(10.dw));
+        borderRadius: BorderRadius.circular(10.dw)
+    );
   }
 
   _focusedBorder(){

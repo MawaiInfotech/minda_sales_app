@@ -229,7 +229,8 @@ class _HomePageState extends State<HomePage> {
                 if(homeDataModel[index].file_id == "MAS0000000031")
                 {
                   _buildAgingDialog();
-                }if(homeDataModel[index].file_id == "MAS0000000041")
+                }
+                if(homeDataModel[index].file_id == "MAS0000000041")
                 {
                   Navigator.pushNamed(context, AppRoutes.couponDetailsPage);
                 }
@@ -281,7 +282,7 @@ class _HomePageState extends State<HomePage> {
       padding: EdgeInsets.all(10.0.dw),
       width: 77.dw,
       child: Text(
-        homeDataModel[index].fileName,
+        (homeDataModel[index].file_id == "MAS0000000041" || homeDataModel[index].file_id == "MAS0000000040") ? "${homeDataModel[index].fileName}\n" :homeDataModel[index].fileName,
         maxLines: 2,
         textAlign: TextAlign.center,
         style: TextStyle(
@@ -482,24 +483,22 @@ class _HomePageState extends State<HomePage> {
         titlePadding:  EdgeInsets.all(0.dw),
         contentPadding: EdgeInsets.all(0.dw),
         insetPadding: EdgeInsets.all(20.dw),
-        title: Container(
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Padding(
-                padding: EdgeInsets.only(left: 20.dw),
-                child: Text("ALERT!",style: TextStyle(fontSize: 16.dw,color: AppColors.black, fontWeight: FontWeight.bold),),
-              ),
-              IconButton(
-                onPressed:()
-                {
-                  Navigator.pop(context);
-                },
-                icon:  Icon(Icons.close,color: AppColors.black,size: 23.dw,),
-              ),
-            ],
-          ),
+        title: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Padding(
+              padding: EdgeInsets.only(left: 20.dw),
+              child: Text("ALERT!",style: TextStyle(fontSize: 16.dw,color: AppColors.black, fontWeight: FontWeight.bold),),
+            ),
+            IconButton(
+              onPressed:()
+              {
+                Navigator.pop(context);
+              },
+              icon:  Icon(Icons.close,color: AppColors.black,size: 23.dw,),
+            ),
+          ],
         ),
 
         content:Row(
@@ -604,10 +603,10 @@ class _HomePageState extends State<HomePage> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text("Dear Business Partner,",style: TextStyle(fontSize: 16.dw,fontWeight: FontWeight.w500),),
-                  _buildRow("As on Date", model.date),
-                  _buildRow("Range(0-60)", model.range_0_60),
-                  _buildRow("Range(61-90)", model.range_61_90),
-                  _buildRow("Range(91-120)", model.range_91_120),
+                  _buildRow("As on Date",     model.date),
+                  _buildRow("Range(0-60)",    model.range_0_60),
+                  _buildRow("Range(61-90)",   model.range_61_90),
+                  _buildRow("Range(91-120)",  model.range_91_120),
                   _buildRow("Range(121-150)", model.range_121_150),
                   _buildRow("Range(151-180)", model.range_151_180),
                   _buildRow("Range(181-210)", model.range_181_210),

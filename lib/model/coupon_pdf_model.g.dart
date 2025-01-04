@@ -6,16 +6,16 @@ part of 'coupon_pdf_model.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$CouponPdfDownloadModeImpl _$$CouponPdfDownloadModeImplFromJson(
+_$CouponPdfDownloadModelImpl _$$CouponPdfDownloadModelImplFromJson(
         Map<String, dynamic> json) =>
-    _$CouponPdfDownloadModeImpl(
-      status: json['status'] as String? ?? "",
+    _$CouponPdfDownloadModelImpl(
+      status: json['status'] as bool? ?? false,
       message: json['message'] as String? ?? "",
       download_url: json['download_url'] as String? ?? "",
     );
 
-Map<String, dynamic> _$$CouponPdfDownloadModeImplToJson(
-        _$CouponPdfDownloadModeImpl instance) =>
+Map<String, dynamic> _$$CouponPdfDownloadModelImplToJson(
+        _$CouponPdfDownloadModelImpl instance) =>
     <String, dynamic>{
       'status': instance.status,
       'message': instance.message,

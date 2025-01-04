@@ -4,13 +4,13 @@ part 'coupon_pdf_model.g.dart';
 part 'coupon_pdf_model.freezed.dart';
 
 @freezed
-class CouponPdfDownloadMode with _$CouponPdfDownloadMode{
-  const factory CouponPdfDownloadMode({
-    @Default("") String status,
+class CouponPdfDownloadModel with _$CouponPdfDownloadModel{
+  const factory CouponPdfDownloadModel({
+    @Default(false) bool status,
     @Default("") String message,
     @Default("") String download_url,
 
-  }) = _CouponPdfDownloadMode;
+  }) = _CouponPdfDownloadModel;
 
-  factory CouponPdfDownloadMode.fromJson(Map<String, dynamic> json) => _$CouponPdfDownloadModeFromJson(json);
+  factory CouponPdfDownloadModel.fromJson(Map<String, dynamic> json) => _$CouponPdfDownloadModelFromJson(json);
 }

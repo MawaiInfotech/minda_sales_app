@@ -36,7 +36,7 @@ class CouponService{
       "token" : token,
       "cupon_id" : couponCode,
     };
-    print(body);
+    // print(body);
     final response = await http.post(Uri.parse(url),body: json.encode(body), headers: headers);
     try{
       final responseBody = json.decode(response.body);
@@ -50,7 +50,6 @@ class CouponService{
       _handleError(e);
     }
     return null;
-
   }
 
   ///Register Existing user

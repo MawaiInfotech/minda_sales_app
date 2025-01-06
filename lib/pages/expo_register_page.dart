@@ -2,10 +2,13 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:minda_sales/bloc/expo_register_bloc.dart';
+import 'package:minda_sales/pages/homePage.dart';
+import 'package:minda_sales/routes/app_routes.dart';
 import 'package:minda_sales/services/coupon_service.dart';
 import 'package:minda_sales/state/expo_register_state.dart';
 import 'package:minda_sales/utils/screen_size_config.dart';
 import 'package:minda_sales/widgets/app_top_bar.dart';
+import 'package:minda_sales/widgets/drawer_screen.dart';
 import 'package:provider/provider.dart';
 
 import '../prefbox.dart';
@@ -108,9 +111,12 @@ class _ExpoRegisterPageState extends State<ExpoRegisterPage> {
                phoneNumberController.clear();
                nameController.clear();
                emailController.clear();
-                await prefsBox.put(kCheckExpo, "N");
+               setState(() {
+                 prefsBox.delete(kCheckExpo);
+                 prefsBox.put(kCheckExpo, "N");
+               });
 
-                Navigator.pop(context);
+                Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => DrawerScreen(true)));
               },
               failed: (_, message) {
                 ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));

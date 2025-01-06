@@ -7,6 +7,7 @@ import 'package:minda_sales/pages/complain_progress_page.dart';
 import 'package:minda_sales/pages/event_page.dart';
 import 'package:minda_sales/pages/order_history_page.dart';
 import 'package:minda_sales/pages/product_category_page.dart';
+import 'package:minda_sales/pages/scheme_page.dart';
 import 'package:minda_sales/prefbox.dart';
 import 'package:minda_sales/routes/app_routes.dart';
 import 'package:minda_sales/services/coupon_service.dart';
@@ -24,6 +25,7 @@ import 'package:provider/provider.dart';
 import 'app.dart';
 import 'package:path_provider/path_provider.dart' as path_provider;
 import 'model/login_model.dart';
+import 'package:flutter_app_badger/flutter_app_badger.dart';
 
 final FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
 
@@ -44,21 +46,7 @@ Future<void> main() async {
   // Pass all uncaught errors from the framework to Crashlytics.
   FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
   final directory = await path_provider.getApplicationDocumentsDirectory();
-  FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
 
-  // Set up Firebase Messaging
-  FirebaseMessaging.onMessage.listen((RemoteMessage message) {
-
-    final notification = message.notification;
-    // Handle the received notification
-    var count =notification?.title?.split(":");
-    var countNotificationCount  = count?[0].trim();
-
-    int badgeCount = int.tryParse(countNotificationCount ?? '') ?? 0;
-
-    // Set the app badge count using the flutter_app_badger package
-    // FlutterAppBadger.updateBadgeCount(badgeCount);
-  });
 
   // Request permission to display notifications (if not already granted)
   _firebaseMessaging.requestPermission();
@@ -68,8 +56,12 @@ Future<void> main() async {
 
 
   FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
+    FlutterAppBadger.removeBadge();
     if (message.data['url'] == 'complain' ) {
       navigatorKey.currentState?.push(MaterialPageRoute(builder: (_) => ComplainProgressPage(message.data['complain_id'])));
+    }
+    if (message.data['url'] == 'scheme' ) {
+      navigatorKey.currentState?.push(MaterialPageRoute(builder: (_) => SchemePage()));
     }
     if(message.data['url'] == 'product'){
       navigatorKey.currentState?.push(MaterialPageRoute(builder: (_) => ProductCategoryPage()));

@@ -32,9 +32,10 @@ class FirebaseNotificationsService {
     if (notification != null) {
       final id = DateTime.now().microsecond;
 
+      const notificationBadge = true;
       // print(notification.title);
 
-      await plugin.show(id, notification.title, notification.body, notificationDetails);
+      await plugin.show(id, notification.title, notification.body, notificationDetails, payload: notification.apple?.badge);
     }
   }
 
@@ -61,7 +62,10 @@ class FirebaseNotificationsService {
 
 const settings = InitializationSettings(
   android: AndroidInitializationSettings("@mipmap/ic_launcher"),
-  iOS: DarwinInitializationSettings(requestCriticalPermission: true),
+  iOS: DarwinInitializationSettings(
+    requestCriticalPermission: true,
+    requestBadgePermission:  true,
+    defaultPresentBadge: true,),
 );
 
 const notificationDetails = NotificationDetails(

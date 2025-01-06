@@ -131,7 +131,12 @@ class _ExpoRegisterPageState extends State<ExpoRegisterPage> {
             return Center(
               child: Center(child: ElevatedButton(
                   onPressed: (){
-                    expoRegisterBloc.init(phoneNumberController.text);
+                    if(nameController.text.isNotEmpty) {
+                      expoRegisterBloc.init(phoneNumberController.text);
+                    }
+                    else{
+                      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Please enter your name")));
+                    }
                   },
                   style: ElevatedButton.styleFrom(backgroundColor: AppColors.green,),
                   child: const Text("Submit"))),

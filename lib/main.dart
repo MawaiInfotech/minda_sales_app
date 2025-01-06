@@ -2,6 +2,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_app_badge_control/flutter_app_badge_control.dart';
 import 'package:hive/hive.dart';
 import 'package:minda_sales/pages/complain_progress_page.dart';
 import 'package:minda_sales/pages/event_page.dart';
@@ -9,10 +10,8 @@ import 'package:minda_sales/pages/order_history_page.dart';
 import 'package:minda_sales/pages/product_category_page.dart';
 import 'package:minda_sales/pages/scheme_page.dart';
 import 'package:minda_sales/prefbox.dart';
-import 'package:minda_sales/routes/app_routes.dart';
 import 'package:minda_sales/services/coupon_service.dart';
 import 'package:minda_sales/services/feedback_service.dart';
-import 'package:minda_sales/services/firebasenotification_service.dart';
 import 'package:minda_sales/services/forget_password_service.dart';
 import 'package:minda_sales/services/homepage_service.dart';
 import 'package:minda_sales/services/locartion_service.dart';
@@ -25,16 +24,8 @@ import 'package:provider/provider.dart';
 import 'app.dart';
 import 'package:path_provider/path_provider.dart' as path_provider;
 import 'model/login_model.dart';
-import 'package:flutter_app_badger/flutter_app_badger.dart';
 
 final FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
-
-
-Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
-  if (message.data['url'] == 'complain') {
-  navigatorKey.currentState?.pushNamed('/complainHistoryPage');
-  }
-}
 
 
 Future<void> main() async {
@@ -51,12 +42,11 @@ Future<void> main() async {
   // Request permission to display notifications (if not already granted)
   _firebaseMessaging.requestPermission();
 
-  // Configure Firebase Messaging for background handling
-  FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
+ 
 
 
   FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
-    FlutterAppBadger.removeBadge();
+    FlutterAppBadgeControl.removeBadge();
     if (message.data['url'] == 'complain' ) {
       navigatorKey.currentState?.push(MaterialPageRoute(builder: (_) => ComplainProgressPage(message.data['complain_id'])));
     }

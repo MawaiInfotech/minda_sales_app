@@ -92,10 +92,10 @@ class _SchemePageState extends State<SchemePage> {
       children: [
         CircleAvatar(
           radius: 24,
-          backgroundColor: Colors.blueAccent.withOpacity(0.1),
+          backgroundColor: Colors.red.withOpacity(0.1),
           child: Text(
             model.schemeName.substring(0, 1),
-            style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: Colors.blueAccent),
+            style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: Colors.red),
           ),
         ),
         const SizedBox(width: 16),

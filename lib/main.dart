@@ -4,6 +4,9 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:hive/hive.dart';
 import 'package:minda_sales/pages/complain_progress_page.dart';
+import 'package:minda_sales/pages/event_page.dart';
+import 'package:minda_sales/pages/order_history_page.dart';
+import 'package:minda_sales/pages/product_category_page.dart';
 import 'package:minda_sales/prefbox.dart';
 import 'package:minda_sales/routes/app_routes.dart';
 import 'package:minda_sales/services/coupon_service.dart';
@@ -65,8 +68,17 @@ Future<void> main() async {
 
 
   FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
-    if (message.data['url'] == 'complain') {
+    if (message.data['url'] == 'complain' ) {
       navigatorKey.currentState?.push(MaterialPageRoute(builder: (_) => ComplainProgressPage(message.data['complain_id'])));
+    }
+    if(message.data['url'] == 'product'){
+      navigatorKey.currentState?.push(MaterialPageRoute(builder: (_) => ProductCategoryPage()));
+
+    }if(message.data['url'] == 'webinar'){
+      navigatorKey.currentState?.push(MaterialPageRoute(builder: (_) => EventPage()));
+
+    }if(message.data['url'] == 'order'){
+      navigatorKey.currentState?.push(MaterialPageRoute(builder: (_) => OrderHistoryPage()));
     }
   });
 

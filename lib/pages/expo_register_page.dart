@@ -116,7 +116,7 @@ class _ExpoRegisterPageState extends State<ExpoRegisterPage> {
                  prefsBox.put(kCheckExpo, "N");
                });
 
-                Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => DrawerScreen(true)));
+                Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => const DrawerScreen(true)));
               },
               failed: (_, message) {
                 ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));

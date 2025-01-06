@@ -7,6 +7,7 @@ import 'package:minda_sales/model/category_model.dart';
 import 'package:minda_sales/model/employee_list_model.dart';
 import 'package:minda_sales/model/product_list_model.dart';
 import 'package:minda_sales/model/scheme_list_model.dart';
+import 'package:minda_sales/model/scheme_model.dart';
 import 'package:minda_sales/model/sub_category_model.dart';
 import '../error/api_error.dart';
 import '../model/cart_employee_list_model.dart';
@@ -259,6 +260,24 @@ class ProductService {
     return [];
   }
 
+  /// Schemes
+
+  Future<List<SchemeModel>> getSchemes() async {
+    const url = '${root}dashboard/schemedetails';
+
+
+    try {
+      final response = await http.get(Uri.parse(url), headers: headers,);
+      final responseBody = json.decode(response.body);
+      if (responseBody['status'] == true) {
+        final itemList = responseBody['data'] as List;
+        return itemList.map((e) => SchemeModel.fromJson(e)).toList();
+      }
+    } catch (e) {
+      _handleError(e);
+    }
+    return [];
+  }
 
   _handleError(var e) {
     if (e is String) throw e;

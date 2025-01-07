@@ -289,6 +289,28 @@ class HomePageService {
     return [];
   }
 
+  Future<String?> decreaseBadgeCount(String token, String frbToken )async{
+    const url = "${root}dashboard/decreasebadgecount";
+    final body = {
+      "token" : token,
+      "frb_token" : frbToken,
+
+    };
+    final response = await http.post(Uri.parse(url),body: json.encode(body), headers: headers);
+    try{
+      final responseBody = json.decode(response.body);
+      if(responseBody["status"] == true){
+
+        return responseBody["message"];
+      }else{
+        throw ApiError.fromResponse(responseBody["message"]);
+      }
+    }catch(e){
+      _handleError(e);
+    }
+    return null;
+
+  }
 
 
   _handleError(var e) {

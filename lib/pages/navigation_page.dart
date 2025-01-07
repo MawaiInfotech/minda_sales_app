@@ -3,6 +3,7 @@ import 'package:curved_navigation_bar/curved_navigation_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_zoom_drawer/flutter_zoom_drawer.dart';
+import 'package:minda_sales/bloc/decrease_badge_count_bloc.dart';
 import 'package:minda_sales/bloc/homepage_bloc.dart';
 import 'package:minda_sales/bloc/logout_bloc.dart';
 import 'package:minda_sales/bloc/pending_qty_count_bloc.dart';
@@ -68,6 +69,8 @@ class _NavigationPageState extends State<NavigationPage> {
 
   late PendingQtyCountBloc pendingQtyCountBloc;
 
+  late DecreaseBadgeCountBloc decreaseBadgeCountBloc;
+
 
   void _setAppBarContent() {
     switch(pageIndex) {
@@ -111,6 +114,8 @@ class _NavigationPageState extends State<NavigationPage> {
     pendingQtyCountBloc.init();
     widget.isLogin ? _showDialog() : null;
     _setAppBarContent();
+    decreaseBadgeCountBloc = DecreaseBadgeCountBloc(homePageService);
+    decreaseBadgeCountBloc.init();
   }
 
   @override

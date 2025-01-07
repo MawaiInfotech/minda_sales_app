@@ -4,6 +4,7 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import "package:http/http.dart" as http;
 import '../error/api_error.dart';
+import '../prefbox.dart';
 import 'constant.dart';
 
 class FirebaseNotificationsService {
@@ -54,6 +55,7 @@ class FirebaseNotificationsService {
 
     try {
       await http.post(url, headers: headers, body: encoded);
+      await prefsBox.put(kMobile, _token);
     } catch (error) {
       throw ApiError;
     }

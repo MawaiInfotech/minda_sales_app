@@ -4,7 +4,7 @@ description: Minda group sales app for dealer and employees
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 
-version: 1.4.0+5
+version: 1.5.0+6
 
 
 environment:
@@ -40,7 +40,7 @@ dependencies:
   camera: ^0.10.4
   permission_handler: ^11.0.0
   photo_view: ^0.14.0
-  video_player: ^2.9.2
+  video_player: ^2.8.7
   badges: ^3.1.2
   marquee: ^2.2.3
   file_picker: ^8.1.6

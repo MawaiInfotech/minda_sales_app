@@ -84,7 +84,8 @@ class _BrochurePageState extends State<BrochurePage> {
                     errorBuilder: (BuildContext context, Object exception,
                         StackTrace? stackTrace) {
                       return  Image.asset("assets/images/silcaman.jpg",width: 40.dw, height: 40.dw,scale: 2,fit: BoxFit.cover,);
-                    },),
+                    },
+                  ),
                   Expanded(
                     child: Padding(
                       padding: EdgeInsets.only(left: 8.0.dw),
@@ -96,7 +97,8 @@ class _BrochurePageState extends State<BrochurePage> {
                         padding: EdgeInsets.zero,
                         minimumSize: Size.zero,
                         backgroundColor: AppColors.red,
-                        fixedSize: Size(40.dw, 40.dh)),
+                        fixedSize: Size(40.dw, 40.dh),
+                    ),
                     onPressed: () async  {
                       final url = model[index].image_path;
                       if (await canLaunchUrl(Uri.parse(url))) {

@@ -403,7 +403,7 @@ class _NavigationPageState extends State<NavigationPage> {
         options: CarouselOptions(
             autoPlay: false,
             scrollPhysics: const BouncingScrollPhysics(),
-            aspectRatio: 9/10,
+            aspectRatio: 5/8,
             viewportFraction: 1,
             onPageChanged: (index, reason) {
               setState(() {

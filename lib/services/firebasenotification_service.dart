@@ -55,7 +55,7 @@ class FirebaseNotificationsService {
 
     try {
       await http.post(url, headers: headers, body: encoded);
-      await prefsBox.put(kMobile, _token);
+      await prefsBox.put(kFrbToken, _token);
     } catch (error) {
       throw ApiError;
     }

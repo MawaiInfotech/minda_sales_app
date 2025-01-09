@@ -45,7 +45,7 @@ class _PendingOrderPageState extends State<PendingOrderPage> {
     productService = Provider.of<ProductService>(context, listen: false);
     orderService = Provider.of<OrderService>(context, listen: false);
     employeeListBloc = EmployeeListBloc(productService);
-    employeeListBloc.init(token, userCode);
+    employeeListBloc.init("");
     pendingQtyBloc = PendingQtyBloc(
       orderService,
     );

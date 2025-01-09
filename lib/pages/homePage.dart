@@ -115,10 +115,11 @@ class _HomePageState extends State<HomePage> {
           Navigator.push(
             context,
             MaterialPageRoute(
-              builder: (context) => const ProductPage(
+              builder: (context) =>  ProductPage(
                   "ALL",
                   "ALL",
-                  "Home" // set dummy text
+                  "Home", // set dummy text
+                userType
               ),
             ),
           );
@@ -279,7 +280,7 @@ class _HomePageState extends State<HomePage> {
 
   _buildTileName(List<HomeDataModel> homeDataModel, int index){
     return Container(
-      padding: EdgeInsets.all(10.0.dw),
+      padding: EdgeInsets.symmetric(vertical: 10.0.dw,horizontal: 5.dw),
       width: 77.dw,
       child: Text(
         (homeDataModel[index].file_id == "MAS0000000041" || homeDataModel[index].file_id == "MAS0000000040") ? "${homeDataModel[index].fileName}\n" :homeDataModel[index].fileName,

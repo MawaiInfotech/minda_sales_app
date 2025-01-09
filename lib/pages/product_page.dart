@@ -22,12 +22,12 @@ import '../prefbox.dart';
 import '../themes/app_colors.dart';
 
 class ProductPage extends StatefulWidget {
-  const ProductPage(this.category, this.subCategory, this.custCode,
-      {super.key});
+  const ProductPage(this.category, this.subCategory, this.custCode, this.custType, {super.key});
 
   final String category;
   final String subCategory;
   final String custCode;
+  final String custType;
 
 
   @override
@@ -137,7 +137,7 @@ class _ProductPageState extends State<ProductPage> {
             style: TextStyle(color: AppColors.white, fontSize: 18.dw),
           ),
           actions: [
-            InkWell(
+            userType == "LS" ? Container() :InkWell(
               onTap: () {
                 Navigator.push(
                   context,
@@ -413,7 +413,7 @@ class _ProductPageState extends State<ProductPage> {
         SizedBox(
           width: 10.dw,
         ),
-        _buildAddToCartButton(model, index)
+       widget.custType == "LS" ? Container() : _buildAddToCartButton(model, index)
       ],
     );
   }

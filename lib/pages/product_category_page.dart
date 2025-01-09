@@ -11,9 +11,13 @@ import 'package:minda_sales/state/sub_category_state.dart';
 import 'package:provider/provider.dart';
 
 import '../bloc/employee_list_bloc.dart';
+import '../bloc/feedback_user_type_bloc.dart';
 import '../model/employee_list_model.dart';
+import '../model/feedback_user_type_model.dart';
 import '../prefbox.dart';
+import '../services/feedback_service.dart';
 import '../state/employee_list_state.dart';
+import '../state/feedback_user_type_state.dart';
 import '../themes/app_colors.dart';
 import '../utils/screen_size_config.dart';
 
@@ -25,10 +29,15 @@ class ProductCategoryPage extends StatefulWidget {
 }
 
 class _ProductCategoryPageState extends State<ProductCategoryPage> {
+  ValueNotifier<String> userTypeName = ValueNotifier("Select User Type");
+  ValueNotifier<String> userTypeCode = ValueNotifier("");
   ValueNotifier<String> user = ValueNotifier("Select User");
   ValueNotifier<String> custCode = ValueNotifier("");
 
   late CategoryBloc categoryBloc;
+  late FeedbackService feedbackService;
+  late FeedbackUserTypeBloc feedbackUserTypeBloc;
+
 
   late SubCategoryBloc subCategoryBloc;
 
@@ -43,11 +52,13 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
   void initState() {
     super.initState();
     final productService = Provider.of<ProductService>(context, listen: false);
+    feedbackService = Provider.of<FeedbackService>(context, listen: false);
     subCategoryBloc = SubCategoryBloc(productService);
     categoryBloc = CategoryBloc(productService);
     categoryBloc.init();
+    feedbackUserTypeBloc = FeedbackUserTypeBloc(feedbackService);
+    feedbackUserTypeBloc.init();
     employeeListBloc = EmployeeListBloc(productService);
-    employeeListBloc.init(token, userCode);
   }
 
   @override
@@ -82,6 +93,7 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          userType == "E" ? _buildUserTypeDropdown() : const SizedBox(),
           userType == "E" ? _buildEmployeeListBody() : const SizedBox(),
           _buildSearchField(categoryModel, listNotifier),
           _buildGrid(categoryModel, listNotifier)
@@ -89,6 +101,138 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
       ),
     );
   }
+
+  /// Build User Type List Dialog
+
+  _buildUserTypeDropdown() {
+    return InkWell(
+      onTap: () {
+        _buildUserTypeListDialog();
+      },
+      child: Container(
+        width: ScreenSizeConfig.getFullWidth,
+        margin: EdgeInsets.all(10.dw),
+        padding: EdgeInsets.all(1.dw),
+        decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(10.dw), color: AppColors.blue),
+        child: Container(
+          alignment: Alignment.centerLeft,
+          padding: EdgeInsets.all(10.dw),
+          width: double.infinity,
+          decoration: BoxDecoration(
+            color: AppColors.white,
+            borderRadius: BorderRadius.circular(8.0),
+          ),
+          child: ValueListenableBuilder<String>(
+            valueListenable: userTypeName,
+            builder: (context, value, child) => Text(
+              userTypeName.value,
+              style: TextStyle(
+                  color: (userTypeName.value == "Select User Type")
+                      ? AppColors.grey
+                      : AppColors.black),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  _buildUserTypeListDialog() {
+    return showDialog(
+        context: context,
+        builder: (context) {
+          return AlertDialog(
+            shape: const RoundedRectangleBorder(
+                borderRadius: BorderRadius.all(Radius.circular(10))),
+            title: Text(
+              "Select User Type",
+              style: TextStyle(fontSize: 20.dw, fontWeight: FontWeight.w500),
+            ),
+            content: _buildUserTypeDropdownBody(),
+            actionsPadding: EdgeInsets.symmetric(vertical: 0.dw),
+            actions: [
+              Align(
+                alignment: Alignment.centerRight,
+                child: TextButton(
+                  onPressed: () {
+                    Navigator.pop(context);
+                  },
+                  child: Text(
+                    "close",
+                    style: TextStyle(color: AppColors.black, fontSize: 18.dw),
+                  ),
+                ),
+              )
+            ],
+          );
+        });
+  }
+
+  _buildUserTypeDropdownBody() {
+    return BlocConsumer<FeedbackUserTypeBloc, FeedbackUserTypeState>(
+      bloc: feedbackUserTypeBloc,
+      listener: (_, state) {},
+      builder: (_, state) {
+        return state.when(
+            loading: _buildUserTypeLoading,
+            content: _buildUserTypeContent,
+            success: _buildUserTypeContent,
+            failed: (form, __) => _buildUserTypeContent(form));
+      },
+    );
+  }
+
+  Widget _buildUserTypeLoading(List<FeedbackUserTypeModel> model) {
+    return const Center(
+      child: CircularProgressIndicator(),
+    );
+  }
+
+  Widget _buildUserTypeContent(List<FeedbackUserTypeModel> model) {
+    return SizedBox(
+      width: ScreenSizeConfig.getFullWidth,
+      // height: 160.dw,
+      child: ListView.builder(
+        itemCount: model.length - 1, // Exclude the first item
+        shrinkWrap: true,
+        itemBuilder: (context, index) {
+          int actualIndex = index + 1; // Adjust index to skip the first item
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              InkWell(
+                onTap: () {
+                  userTypeName.value = model[actualIndex].name;
+                  userTypeCode.value = model[actualIndex].code;
+                  user.value = "Select User";
+                  custCode.value = "";
+                  employeeListBloc.init(userTypeCode.value);
+                  Navigator.pop(context);
+                },
+                child: Padding(
+                  padding: EdgeInsets.all(5.0.dw),
+                  child: Text(
+                    model[actualIndex].name,
+                    style: TextStyle(fontSize: 15.dw),
+                  ),
+                ),
+              ),
+              Padding(
+                padding: EdgeInsets.all(5.0.dw),
+                child: Divider(
+                  height: 0.8.dh,
+                  thickness: 1.dw,
+                  color: AppColors.grey,
+                ),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+
 
 
   _buildEmployeeListBody() {
@@ -318,7 +462,9 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
                                 builder: (context) => ProductPage(
                                     list[index].meaning,
                                     "ALL",
-                                    userType == "E" ? custCode.value : userCode),
+                                    userType == "E" ? custCode.value : userCode,
+                                    userType == "E" ?userTypeCode.value : userType
+                                ),
                               ),
                             );
                           } else {
@@ -440,7 +586,7 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
                           mainContext,
                           MaterialPageRoute(
                             builder: (oldContext) => ProductPage(
-                                category, model[index].meaning, custCode.value),
+                                category, model[index].meaning, custCode.value,userTypeCode.value),
                           ),
                         );
                       },

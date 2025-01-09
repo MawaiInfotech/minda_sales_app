@@ -148,11 +148,12 @@ class ProductService {
 
   /// customers list
 
-  Future<List<EmployeeListModel>> getEmployeeListData(String token, String userId) async {
+  Future<List<EmployeeListModel>> getEmployeeListData(String token, String userId, String type) async {
     const url = '${root}product/custmap';
     final body = {
       "token" : token,
       "user_id" : userId,
+      "type" : type
     };
     try {
       final response = await http.post(Uri.parse(url), headers: headers, body: json.encode(body));

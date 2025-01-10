@@ -7,6 +7,7 @@ import 'package:minda_sales/themes/app_colors.dart';
 import 'package:minda_sales/utils/screen_size_config.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:upgrader/upgrader.dart';
 import '../bloc/login_bloc.dart';
 import '../model/login_form.dart';
 import '../services/login_service.dart';
@@ -120,35 +121,40 @@ class _LoginPageState extends State<LoginPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: BlocConsumer<LoginPageBloc, LoginState>(
-        bloc: bloc,
-        listener: (_, state) {
-          final isSuccess = state.maybeWhen(success: (_) => true, orElse: () => false);
-          if (isSuccess) {
-            ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-              content: Text("Login Successfully"),
-              duration: Duration(milliseconds: 500),
-            ));
-            // print(state.loginModel.userId);
-            state.loginModel.userId == "MAWAI01" ? Navigator.push(context, MaterialPageRoute(builder: (context) =>  const DrawerScreen(true)))
-            :  Navigator.push(context, MaterialPageRoute(builder: (context) =>   const LoginOtpPage()),);
-          }
-          final hasFailed = state.maybeWhen(failed: (_, __) => true, orElse: () => false);
-          if (hasFailed) {
-            final message = state.maybeWhen(failed: (_, msg) => msg, orElse: () => null);
-            _showSnackBar(message!);
-          }
-        },
-        builder: (_, state) {
-          return state.when(
-              loading: _buildLoading,
-              content: _buildContent,
-              success: _buildContent,
-              failed: (form, _) => _buildContent(form));
-        },
+    return UpgradeAlert(
+      dialogStyle: UpgradeDialogStyle.cupertino,
+      showIgnore: false,
+      showLater: false,
+      child: Scaffold(
+        body: BlocConsumer<LoginPageBloc, LoginState>(
+          bloc: bloc,
+          listener: (_, state) {
+            final isSuccess = state.maybeWhen(success: (_) => true, orElse: () => false);
+            if (isSuccess) {
+              ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+                content: Text("Login Successfully"),
+                duration: Duration(milliseconds: 500),
+              ));
+              // print(state.loginModel.userId);
+              state.loginModel.userId == "MAWAI01" ? Navigator.push(context, MaterialPageRoute(builder: (context) =>  const DrawerScreen(true)))
+              :  Navigator.push(context, MaterialPageRoute(builder: (context) =>   const LoginOtpPage()),);
+            }
+            final hasFailed = state.maybeWhen(failed: (_, __) => true, orElse: () => false);
+            if (hasFailed) {
+              final message = state.maybeWhen(failed: (_, msg) => msg, orElse: () => null);
+              _showSnackBar(message!);
+            }
+          },
+          builder: (_, state) {
+            return state.when(
+                loading: _buildLoading,
+                content: _buildContent,
+                success: _buildContent,
+                failed: (form, _) => _buildContent(form));
+          },
+        ),
+      
       ),
-
     );
   }
 
@@ -188,13 +194,15 @@ class _LoginPageState extends State<LoginPage> {
       children: [
         _buildLogoImage(),
         SizedBox(height: 10.dh,),
-        // Text("E-MITRA",style: TextStyle(
-        //   color: Colors.white,
-        //   fontWeight: FontWeight.bold,
-        //   fontSize: 30,
-        //
-        // ),),
-        SizedBox(height: 50.dh,),
+        Padding(
+          padding: EdgeInsets.all(8.0.dw),
+          child: Text("E-MITRA",style: TextStyle(
+            color: Colors.white,
+            fontWeight: FontWeight.bold,
+            fontSize: 50.dw,
+          ),),
+        ),
+        //SizedBox(height: 50.dh,),
         _buildFormContainer(form)
       ],
     );

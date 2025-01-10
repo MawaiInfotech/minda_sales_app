@@ -137,7 +137,7 @@ class _ProductPageState extends State<ProductPage> {
             style: TextStyle(color: AppColors.white, fontSize: 18.dw),
           ),
           actions: [
-            userType == "LS" ? Container() :InkWell(
+            (userType == "LS"  || widget.custType == "LS") ? Container() :InkWell(
               onTap: () {
                 Navigator.push(
                   context,
@@ -784,13 +784,18 @@ class SearchableListNotifier extends ValueNotifier<List<ProductListModel>> {
   late List<ProductListModel> initialValue;
 
   void filterBasedOn(String query) {
+    final lowerCaseQuery = query.toLowerCase(); // Normalize query to lowercase
     if (query.isEmpty) {
       value = initialValue;
     } else {
-      value = initialValue
-          .where((e) =>
-      e.partNo.toLowerCase().startsWith(query) || e.description.toLowerCase().startsWith(query)).toList();
+      value = initialValue.where((e) {
+        final partNoLower = e.partNo.toLowerCase();
+        final descriptionLower = e.description.toLowerCase();
+        return partNoLower.startsWith(lowerCaseQuery) ||
+            descriptionLower.startsWith(lowerCaseQuery);
+      }).toList();
     }
     notifyListeners();
   }
 }
+

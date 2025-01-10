@@ -226,7 +226,7 @@ class _PendingOrderPageState extends State<PendingOrderPage> {
                                     width: double.infinity,
                                     padding: EdgeInsets.all(5.0.dw),
                                     child: Text(
-                                      list[index].name,
+                                      "${list[index].name} - ${list[index].mobileNo}",
                                       style: TextStyle(fontSize: 15.dw),
                                     ),
                                   ),

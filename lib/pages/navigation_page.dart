@@ -270,7 +270,7 @@ class _NavigationPageState extends State<NavigationPage> {
                       padding: EdgeInsets.symmetric(horizontal: 40.dw),
                       backgroundColor: AppColors.red,
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(30.dw),
+                        borderRadius: BorderRadius.circular(5.dw),
                       )
                     ),
                       onPressed: () {
@@ -281,9 +281,9 @@ class _NavigationPageState extends State<NavigationPage> {
                   ElevatedButton(
                       style: ElevatedButton.styleFrom(
                           padding: EdgeInsets.symmetric(horizontal: 40.dw),
-                          backgroundColor: AppColors.blue,
+                          backgroundColor: AppColors.green,
                           shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(30.dw)
+                              borderRadius: BorderRadius.circular(5.dw)
                           ),
                       ),
                       onPressed: () {

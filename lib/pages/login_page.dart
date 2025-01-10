@@ -187,6 +187,13 @@ class _LoginPageState extends State<LoginPage> {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         _buildLogoImage(),
+        SizedBox(height: 10.dh,),
+        // Text("E-MITRA",style: TextStyle(
+        //   color: Colors.white,
+        //   fontWeight: FontWeight.bold,
+        //   fontSize: 30,
+        //
+        // ),),
         SizedBox(height: 50.dh,),
         _buildFormContainer(form)
       ],

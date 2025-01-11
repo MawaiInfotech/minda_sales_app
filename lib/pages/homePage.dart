@@ -57,7 +57,7 @@ class _HomePageState extends State<HomePage> {
     outstandingBloc.init();
     agingBloc =AgingBloc(homePageService);
     agingBloc.init();
-    (checkExpo == "Y" && userType == "LS")  ?_buildAutoExpoDialogue() : Container();
+    (checkExpo == "Y" && userType != "E")  ?_buildAutoExpoDialogue() : Container();
   }
 
   @override

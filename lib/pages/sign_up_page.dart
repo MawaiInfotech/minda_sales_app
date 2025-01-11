@@ -38,7 +38,6 @@ class _SignUpPageState extends State<SignUpPage> {
   TextEditingController addressController = TextEditingController();
   TextEditingController phoneController = TextEditingController();
   TextEditingController shopController = TextEditingController();
-
   ValueNotifier<String> stateName = ValueNotifier("Select State");
   ValueNotifier<String> stateCode = ValueNotifier("");
   ValueNotifier<String> businessType = ValueNotifier("Select Business Type");
@@ -130,8 +129,7 @@ class _SignUpPageState extends State<SignUpPage> {
   }
 
 
-
-     buildSignupSection()  {
+  buildSignupSection()  {
      //   print(address.subLocality);
       return SingleChildScrollView(
         child: Container(
@@ -177,7 +175,28 @@ class _SignUpPageState extends State<SignUpPage> {
               _buildTextField(Icons.pin_drop_outlined, "Enter Pin Code", false, pinCodeController),
               SizedBox(height: 7.dh,),
               _buildTitleText("Business Type*"),
-              _buildBusinessTypeBody(),
+              Container(
+                alignment: Alignment.centerLeft,
+                height: 60.dh,
+                padding: EdgeInsets.all(10.dw),
+                width: double.infinity,
+                decoration: BoxDecoration(
+                    color: AppColors.white,
+                    borderRadius: BorderRadius.circular(8.0),
+                    border: Border.all(width: 1.dw,color: AppColors.blue.shade100)
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      "Lock Smith",
+                      style: TextStyle(
+                          color: AppColors.black,fontSize: 15.dw),
+                    ),
+                   // const Icon(Icons.arrow_drop_down)
+                  ],
+                ),
+              ),
               SizedBox(height: 7.dh,),
               _buildTitleText("Password*"),
               _buildTextField(Icons.key, "Enter password", true, passwordController),
@@ -602,8 +621,13 @@ class _SignUpPageState extends State<SignUpPage> {
                           ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Please select images")));
                         }
                         else {
-                      // print("Your address is ${addressController.text}");
-                          await signupBloc.init("","",nameController.text, phoneController.text, emailController.text, cityController.text, stateCode.value, pinCodeController.text, addressController.text, businessType.value,shopController.text, passwordController.text,"", pickedImage?.path ,pickedImage1?.path );
+                          await signupBloc.init("","",
+                              nameController.text, phoneController.text,
+                              emailController.text, cityController.text,
+                              stateCode.value, pinCodeController.text,
+                              addressController.text, "Lock Smith",
+                              shopController.text, passwordController.text,"",
+                              pickedImage?.path ,pickedImage1?.path );
                         }
                       },
                       icon:  Icon(
@@ -617,8 +641,6 @@ class _SignUpPageState extends State<SignUpPage> {
             );
           });
         });
-
-
   }
 
 

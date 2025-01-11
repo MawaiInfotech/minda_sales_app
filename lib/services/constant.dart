@@ -9,7 +9,7 @@
 // minda root
 //const root = 'http://100.100.100.25/api/';
 
-// const root = 'http://192.168.1.157:8000/api/';
+ //const root = 'http://192.168.1.157:8000/api/';
 
  //live
   const root= 'http://103.25.128.20/api/';

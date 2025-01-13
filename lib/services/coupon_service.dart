@@ -54,12 +54,15 @@ class CouponService{
 
   ///Register Existing user
 
-  Future<String?> expoRegister(String token, String userId, String phoneNumber)async{
+  Future<String?> expoRegister(String token, String userId, String phoneNumber, String city, String stateName, String email)async{
     const url = "${root}dashboard/existinguserreg";
     final body = {
       "token" : token,
       "user_id" : userId,
       "phn_no" : phoneNumber,
+      "city": city,
+      "state": stateName,
+      "email": email
     };
     final response = await http.post(Uri.parse(url),body: json.encode(body), headers: headers);
     try{

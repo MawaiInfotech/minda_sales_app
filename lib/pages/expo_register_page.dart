@@ -147,7 +147,7 @@ class _ExpoRegisterPageState extends State<ExpoRegisterPage> {
             child: GestureDetector(
               onTap: () {
                 if (_validateInputs()) {
-                  expoRegisterBloc.init(phoneNumberController.text);
+                  expoRegisterBloc.init(phoneNumberController.text,cityController.text, stateController.text, emailController.text );
                 }
               },
               child: Container(

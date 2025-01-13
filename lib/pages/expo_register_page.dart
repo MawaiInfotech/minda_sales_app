@@ -37,7 +37,7 @@ class _ExpoRegisterPageState extends State<ExpoRegisterPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppTopBar("SILCA PRODUCT LAUNCH"),
+      appBar: AppTopBar("SILCA SPECTRUM 2025"),
       body: Container(
         decoration:  BoxDecoration(
           gradient: LinearGradient(
@@ -51,15 +51,15 @@ class _ExpoRegisterPageState extends State<ExpoRegisterPage> {
             child: Padding(
               padding: EdgeInsets.symmetric(horizontal: 20.0.dw, vertical: 20.0.dw),
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  _buildTitleText("Register for the new Product Launch 🚀"),
+                  _buildTitleText("Register for Silca Spectrum 2025🚀"),
                   SizedBox(height: 20.dw),
                   _buildInputCard(Icons.person, "Full Name", nameController),
                   _buildInputCard(Icons.phone, "Phone Number", phoneNumberController),
-                  _buildInputCard(Icons.email, "Email", emailController),
                   _buildInputCard(Icons.location_city, "City", cityController),
                   _buildInputCard(Icons.map, "State", stateController),
+                  _buildInputCard(Icons.email, "Email", emailController),
                   SizedBox(height: 30.dw),
                   buildSubmitButton(),
                 ],

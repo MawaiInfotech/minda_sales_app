@@ -43,7 +43,7 @@ class _ProfilePageState extends State<ProfilePage> {
   }
 
   Future getImageFromGallery() async {
-    final XFile? image = await _picker.pickImage(source: ImageSource.gallery);
+    final XFile? image = await _picker.pickImage(source: ImageSource.gallery, imageQuality: 20);
 
     setState(() {
       pickedImage = image;
@@ -52,7 +52,7 @@ class _ProfilePageState extends State<ProfilePage> {
   }
 
   Future getImageFromCamera() async {
-    final XFile? image = await _picker.pickImage(source: ImageSource.camera);
+    final XFile? image = await _picker.pickImage(source: ImageSource.camera, imageQuality: 20);
     setState(() {
       pickedImage = image;
     });

@@ -646,7 +646,7 @@ class _SignUpPageState extends State<SignUpPage> {
 
   Future getImageFromGallery(int number) async {
     final XFile? image =
-    await _picker.pickImage(source: ImageSource.gallery);
+    await _picker.pickImage(source: ImageSource.gallery, imageQuality: 20);
 
     setState(() {
       if(number == 1){
@@ -661,7 +661,7 @@ class _SignUpPageState extends State<SignUpPage> {
   //Image Picker function to get image from camera
   Future getImageFromCamera(int number) async {
     final XFile? image =
-    await _picker.pickImage(source: ImageSource.camera);
+    await _picker.pickImage(source: ImageSource.camera, imageQuality: 20);
     setState(() {
       if(number == 1){
         pickedImage = image;
@@ -719,8 +719,7 @@ class _SignUpPageState extends State<SignUpPage> {
       ),
     );
   }
-
-
+  
 }
 
 class SearchableStateListNotifier extends ValueNotifier<List<StateCodeModel>> {

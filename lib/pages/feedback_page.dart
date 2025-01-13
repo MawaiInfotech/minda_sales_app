@@ -79,7 +79,7 @@ class _FeedbackPageState extends State<FeedbackPage> {
 
   //Image Picker function to get image from gallery
   Future getImageFromGallery(int number) async {
-    final XFile? image = await _picker.pickImage(source: ImageSource.gallery);
+    final XFile? image = await _picker.pickImage(source: ImageSource.gallery, imageQuality: 20);
 
       setState(() {
         if(number == 1){
@@ -101,7 +101,7 @@ class _FeedbackPageState extends State<FeedbackPage> {
 
   Future getImageFromCamera(int number) async {
     final XFile? image =
-    await _picker.pickImage(source: ImageSource.camera);
+    await _picker.pickImage(source: ImageSource.camera, imageQuality: 20);
       setState(() {
         if(number == 1){
           pickedImage = image;

@@ -11,6 +11,7 @@ class CouponDetailsModel with _$CouponDetailsModel{
     @Default("") String scan_ststus,
     @Default("") String view_no,
     @Default("") String cou_type,
+    @Default("") String title,
   }) = _CouponDetailsModel;
 
   factory CouponDetailsModel.fromJson(Map<String, dynamic> json) => _$CouponDetailsModelFromJson(json);

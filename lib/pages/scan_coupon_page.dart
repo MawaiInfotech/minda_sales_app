@@ -1,5 +1,6 @@
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
+import 'package:minda_sales/widgets/app_top_bar.dart';
 import 'package:provider/provider.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
@@ -31,7 +32,7 @@ class _ScanCouponPageState extends State<ScanCouponPage> {
     final scanAreaSize = MediaQuery.of(context).size.width * 0.8;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Scan QR Code')),
+      appBar: const AppTopBar('Scan QR Code'),
       body: Stack(
         children: [
           // QR Code Scanner

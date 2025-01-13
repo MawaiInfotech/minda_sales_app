@@ -14,6 +14,7 @@ _$CouponDetailsModelImpl _$$CouponDetailsModelImplFromJson(
       scan_ststus: json['scan_ststus'] as String? ?? "",
       view_no: json['view_no'] as String? ?? "",
       cou_type: json['cou_type'] as String? ?? "",
+      title: json['title'] as String? ?? "",
     );
 
 Map<String, dynamic> _$$CouponDetailsModelImplToJson(
@@ -24,4 +25,5 @@ Map<String, dynamic> _$$CouponDetailsModelImplToJson(
       'scan_ststus': instance.scan_ststus,
       'view_no': instance.view_no,
       'cou_type': instance.cou_type,
+      'title': instance.title,
     };

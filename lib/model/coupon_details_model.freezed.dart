@@ -25,6 +25,7 @@ mixin _$CouponDetailsModel {
   String get scan_ststus => throw _privateConstructorUsedError;
   String get view_no => throw _privateConstructorUsedError;
   String get cou_type => throw _privateConstructorUsedError;
+  String get title => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -43,7 +44,8 @@ abstract class $CouponDetailsModelCopyWith<$Res> {
       String cupon_id,
       String scan_ststus,
       String view_no,
-      String cou_type});
+      String cou_type,
+      String title});
 }
 
 /// @nodoc
@@ -64,6 +66,7 @@ class _$CouponDetailsModelCopyWithImpl<$Res, $Val extends CouponDetailsModel>
     Object? scan_ststus = null,
     Object? view_no = null,
     Object? cou_type = null,
+    Object? title = null,
   }) {
     return _then(_value.copyWith(
       id: null == id
@@ -86,6 +89,10 @@ class _$CouponDetailsModelCopyWithImpl<$Res, $Val extends CouponDetailsModel>
           ? _value.cou_type
           : cou_type // ignore: cast_nullable_to_non_nullable
               as String,
+      title: null == title
+          ? _value.title
+          : title // ignore: cast_nullable_to_non_nullable
+              as String,
     ) as $Val);
   }
 }
@@ -103,7 +110,8 @@ abstract class _$$CouponDetailsModelImplCopyWith<$Res>
       String cupon_id,
       String scan_ststus,
       String view_no,
-      String cou_type});
+      String cou_type,
+      String title});
 }
 
 /// @nodoc
@@ -122,6 +130,7 @@ class __$$CouponDetailsModelImplCopyWithImpl<$Res>
     Object? scan_ststus = null,
     Object? view_no = null,
     Object? cou_type = null,
+    Object? title = null,
   }) {
     return _then(_$CouponDetailsModelImpl(
       id: null == id
@@ -144,6 +153,10 @@ class __$$CouponDetailsModelImplCopyWithImpl<$Res>
           ? _value.cou_type
           : cou_type // ignore: cast_nullable_to_non_nullable
               as String,
+      title: null == title
+          ? _value.title
+          : title // ignore: cast_nullable_to_non_nullable
+              as String,
     ));
   }
 }
@@ -156,7 +169,8 @@ class _$CouponDetailsModelImpl implements _CouponDetailsModel {
       this.cupon_id = "",
       this.scan_ststus = "",
       this.view_no = "",
-      this.cou_type = ""});
+      this.cou_type = "",
+      this.title = ""});
 
   factory _$CouponDetailsModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$CouponDetailsModelImplFromJson(json);
@@ -176,10 +190,13 @@ class _$CouponDetailsModelImpl implements _CouponDetailsModel {
   @override
   @JsonKey()
   final String cou_type;
+  @override
+  @JsonKey()
+  final String title;
 
   @override
   String toString() {
-    return 'CouponDetailsModel(id: $id, cupon_id: $cupon_id, scan_ststus: $scan_ststus, view_no: $view_no, cou_type: $cou_type)';
+    return 'CouponDetailsModel(id: $id, cupon_id: $cupon_id, scan_ststus: $scan_ststus, view_no: $view_no, cou_type: $cou_type, title: $title)';
   }
 
   @override
@@ -194,13 +211,14 @@ class _$CouponDetailsModelImpl implements _CouponDetailsModel {
                 other.scan_ststus == scan_ststus) &&
             (identical(other.view_no, view_no) || other.view_no == view_no) &&
             (identical(other.cou_type, cou_type) ||
-                other.cou_type == cou_type));
+                other.cou_type == cou_type) &&
+            (identical(other.title, title) || other.title == title));
   }
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, id, cupon_id, scan_ststus, view_no, cou_type);
+  int get hashCode => Object.hash(
+      runtimeType, id, cupon_id, scan_ststus, view_no, cou_type, title);
 
   @JsonKey(ignore: true)
   @override
@@ -223,7 +241,8 @@ abstract class _CouponDetailsModel implements CouponDetailsModel {
       final String cupon_id,
       final String scan_ststus,
       final String view_no,
-      final String cou_type}) = _$CouponDetailsModelImpl;
+      final String cou_type,
+      final String title}) = _$CouponDetailsModelImpl;
 
   factory _CouponDetailsModel.fromJson(Map<String, dynamic> json) =
       _$CouponDetailsModelImpl.fromJson;
@@ -238,6 +257,8 @@ abstract class _CouponDetailsModel implements CouponDetailsModel {
   String get view_no;
   @override
   String get cou_type;
+  @override
+  String get title;
   @override
   @JsonKey(ignore: true)
   _$$CouponDetailsModelImplCopyWith<_$CouponDetailsModelImpl> get copyWith =>

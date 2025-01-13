@@ -4,7 +4,7 @@ description: Minda group sales app for dealer and employees
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 
-version: 1.5.1+7
+version: 1.6.0+8
 
 
 environment:
@@ -55,8 +55,6 @@ dependencies:
   audioplayers: ^6.1.0
   flutter_app_badge_control: ^0.0.2
   upgrader: ^11.3.1
-
-
 
 dev_dependencies:
   flutter_test:

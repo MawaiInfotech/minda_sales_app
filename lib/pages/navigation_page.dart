@@ -417,13 +417,16 @@ class _NavigationPageState extends State<NavigationPage> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Padding(
-                padding: EdgeInsets.all(5.0.dw),
+                padding: EdgeInsets.all(2.0.dw),
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(10),
-                  child: Image.network(
-                    model[index].imagePath,
-                    fit: BoxFit.cover,
-                    width: double.infinity,
+                  child: SizedBox(
+                    height: 490.dh,
+                    child: Image.network(
+                      model[index].imagePath,
+                      fit: BoxFit.fill,
+                      width: double.infinity,
+                    ),
                   ),
                 ),
               ),

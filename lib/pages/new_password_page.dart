@@ -23,7 +23,6 @@ class _NewPasswordPageState extends State<NewPasswordPage> {
   TextEditingController confPasswordController = TextEditingController();
 
   late ForgetPasswordService forgetPasswordService;
-
   late NewPasswordBloc newPasswordBloc;
 
   @override
@@ -45,26 +44,32 @@ class _NewPasswordPageState extends State<NewPasswordPage> {
     return SingleChildScrollView(
       child: Container(
         width: ScreenSizeConfig.getFullWidth,
-        height: MediaQuery.of(context).size.height * 1,
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              AppColors.orangeShade100,
-              AppColors.lightBlue,
-            ],
+        height: MediaQuery.of(context).size.height,
+        decoration: const BoxDecoration(
+          image: DecorationImage(
+            image: AssetImage("assets/images/Red_Ground_2.jpg"),
+            fit: BoxFit.cover,
           ),
         ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            _buildLogoImage(),
-            SizedBox(
-              height: 50.dh,
+        child: Container(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              colors: [
+                Colors.black.withOpacity(0.7),
+                Colors.black.withOpacity(0.3),
+              ],
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
             ),
-            _buildFormContainer()
-          ],
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              _buildLogoImage(),
+              SizedBox(height: 50.dh),
+              _buildFormContainer(),
+            ],
+          ),
         ),
       ),
     );
@@ -74,26 +79,29 @@ class _NewPasswordPageState extends State<NewPasswordPage> {
     return Image.asset(
       "assets/images/mindaIcon.png",
       alignment: Alignment.topCenter,
-      scale: 4,
+      scale: 3.5,
     );
   }
 
   _buildFormContainer() {
     return Padding(
-      padding: EdgeInsets.all(20.0.dw),
+      padding: EdgeInsets.symmetric(horizontal: 20.0.dw),
       child: Card(
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20.dw),
         ),
+        elevation: 8,
         child: Padding(
-          padding: EdgeInsets.all(15.0.dw),
+          padding: EdgeInsets.all(25.0.dw),
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               _buildHeadingText(),
-              _buildTextField(Icons.person, "password", false, passwordController),
-              SizedBox(height: 15.dh,),
-              _buildTextField(Icons.key, "confirm password", true, confPasswordController),
-              _buildSubmitContainer()
+              _buildTextField(Icons.lock_outline, "New Password", true, passwordController),
+              SizedBox(height: 20.dh),
+              _buildTextField(Icons.lock_reset_outlined, "Confirm New Password", true, confPasswordController),
+              SizedBox(height: 30.dh),
+              _buildSubmitContainer(),
             ],
           ),
         ),
@@ -105,97 +113,84 @@ class _NewPasswordPageState extends State<NewPasswordPage> {
     return Padding(
       padding: EdgeInsets.only(bottom: 20.0.dh),
       child: Text(
-        "Enter New Password ",
-        style: TextStyle(fontSize: 22.dw, fontWeight: FontWeight.bold),
+        "Reset Your Password",
+        style: TextStyle(
+          fontSize: 24.dw,
+          fontWeight: FontWeight.bold,
+          color: AppColors.black,
+        ),
       ),
     );
   }
 
-  _buildTextField(IconData icon, String hintText, bool isPassword,
-      TextEditingController controller) {
-    return Padding(
-      padding: EdgeInsets.only(bottom: 8.0.dh),
-      child: TextField(
-        controller: controller,
-        obscureText: isPassword,
-        decoration: InputDecoration(
-            prefixIcon: Icon(
-              icon,
-              color: AppColors.black,
-            ),
-            enabledBorder: _border(),
-            focusedBorder: _border(),
-            contentPadding: EdgeInsets.all(10.dw),
-            hintText: hintText,
-            hintStyle: TextStyle(fontSize: 16.dw, color: AppColors.grey)),
+  _buildTextField(IconData icon, String hintText, bool isPassword, TextEditingController controller) {
+    return TextField(
+      controller: controller,
+      obscureText: isPassword,
+      decoration: InputDecoration(
+        prefixIcon: Icon(icon, color: AppColors.red),
+        filled: true,
+        fillColor: AppColors.white,
+        enabledBorder: _border(),
+        focusedBorder: _border(),
+        contentPadding: EdgeInsets.symmetric(vertical: 15.dh, horizontal: 15.dw),
+        hintText: hintText,
+        hintStyle: TextStyle(fontSize: 16.dw, color: AppColors.grey),
       ),
     );
   }
 
   _buildSubmitContainer() {
     return BlocConsumer<NewPasswordBloc, NewPasswordState>(
-        bloc: newPasswordBloc,
-        listener: (_, state) {
-          state.maybeWhen(
-              success: (_, message) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text(message ?? "Something")));
-                Navigator.pushAndRemoveUntil(
-                    context,
-                    MaterialPageRoute(
-                        builder: (BuildContext context) => const LoginPage()),
-                    (route) => false);
-              },
-              failed: (_, message) {
-                ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
-              },
-              orElse: () {});
-        },
-        builder: (context, state) {
-          return state.maybeWhen(loading: (_) {
-            return const CircularProgressIndicator();
-          }, orElse: () {
-            return Container(
-              height: 60.dh,
-              margin: EdgeInsets.only(top: 10.dh),
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [
-                    AppColors.orangeShade200,
-                    Colors.red.shade400,
-                  ],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
-                borderRadius: BorderRadius.circular(10.dw),
-                boxShadow: [
-                  BoxShadow(
-                    color: AppColors.black.withOpacity(.3),
-                    spreadRadius: 1.dw,
-                    blurRadius: 5.dw,
-                  )
-                ],
-              ),
+      bloc: newPasswordBloc,
+      listener: (_, state) {
+        state.maybeWhen(
+          success: (_, message) {
+            ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(content: Text(message ?? "Password updated successfully!")));
+            Navigator.pushAndRemoveUntil(
+              context,
+              MaterialPageRoute(builder: (context) => const LoginPage()),
+                  (route) => false,
+            );
+          },
+          failed: (_, message) {
+            ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
+          },
+          orElse: () {},
+        );
+      },
+      builder: (context, state) {
+        return state.maybeWhen(
+          loading: (_) => const Center(child: CircularProgressIndicator()),
+          orElse: () {
+            return Align(
+              alignment: Alignment.center,
               child: ElevatedButton(
-                onPressed: () {
-                  _changePassword();
-                },
+                onPressed: _changePassword,
                 style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.transparent, elevation: 0),
-                child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 20.0.dw),
-                  child: Text(
-                    "Verify OTP",
-                    style: TextStyle(
-                        color: AppColors.black,
-                        fontSize: 18.dw,
-                        fontWeight: FontWeight.bold),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(30.dw),
+                  ),
+                  padding: EdgeInsets.symmetric(horizontal: 25.dw, vertical: 15.dh),
+                  backgroundColor: AppColors.red,
+                  shadowColor: AppColors.red.withOpacity(0.5),
+                  elevation: 6,
+                ),
+                child: Text(
+                  "Update Password",
+                  style: TextStyle(
+                    fontSize: 18.dw,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.white,
                   ),
                 ),
               ),
             );
-          });
-        });
+          },
+        );
+      },
+    );
   }
 
   _changePassword() async {
@@ -205,7 +200,8 @@ class _NewPasswordPageState extends State<NewPasswordPage> {
 
   _border() {
     return OutlineInputBorder(
-        borderSide: BorderSide(color: AppColors.grey, width: 2.dw),
-        borderRadius: BorderRadius.circular(35.dw));
+      borderSide: BorderSide(color: AppColors.grey.withOpacity(0.5), width: 2),
+      borderRadius: BorderRadius.circular(15.dw),
+    );
   }
 }

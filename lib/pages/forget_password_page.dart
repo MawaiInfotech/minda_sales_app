@@ -19,16 +19,12 @@ class ForgetPasswordPage extends StatefulWidget {
 }
 
 class _ForgetPasswordPageState extends State<ForgetPasswordPage> {
-
   TextEditingController userCodeController = TextEditingController();
   TextEditingController otpController = TextEditingController();
 
   late ForgetPasswordService forgetPasswordService;
-
   late ForgetPasswordBloc forgetPasswordBloc;
-
   late OtpVerifyBloc otpVerifyBloc;
-
 
   @override
   void initState() {
@@ -45,53 +41,110 @@ class _ForgetPasswordPageState extends State<ForgetPasswordPage> {
     );
   }
 
-  _buildBody(){
-    return SingleChildScrollView(
-      child: Container(
-        width: ScreenSizeConfig.getFullWidth,
-        height: MediaQuery.of(context).size.height*1,
-        decoration: const BoxDecoration(
-            image: DecorationImage(
+  _buildBody() {
+    return Stack(
+      children: [
+        SingleChildScrollView(
+          child: Container(
+            width: ScreenSizeConfig.getFullWidth,
+            height: MediaQuery.of(context).size.height,
+            decoration: const BoxDecoration(
+              image: DecorationImage(
                 image: AssetImage("assets/images/Red_Ground_2.jpg"),
-                fit: BoxFit.cover
-            )
+                fit: BoxFit.cover,
+              ),
+            ),
+            child: Container(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [
+                    Colors.black.withOpacity(0.7),
+                    Colors.black.withOpacity(0.3),
+                  ],
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                ),
+              ),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  _buildLogoImage(),
+                  SizedBox(height: 50.dh),
+                  _buildFormContainer(),
+                ],
+              ),
+            ),
+          ),
         ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            _buildLogoImage(),
-            SizedBox(height: 50.dh,),
-            _buildFormContainer()
-          ],
+        _buildBackButton(), // Add the back button here
+      ],
+    );
+  }
+
+  Widget _buildBackButton() {
+    return Positioned(
+      top: MediaQuery.of(context).padding.top + 10,
+      left: 10.dw,
+      child: GestureDetector(
+        onTap: () {
+          Navigator.pop(context);
+        },
+        child: Container(
+          width: 50.dw,
+          height: 50.dw,
+          decoration: BoxDecoration(
+           color: Colors.black.withOpacity(0.3),
+
+            shape: BoxShape.circle,
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.2),
+                blurRadius: 10,
+                offset: const Offset(0, 4),
+              ),
+            ],
+          ),
+          child: Center(
+            child: Icon(
+              Icons.arrow_back,
+              color: AppColors.white,
+              size: 24.dw,
+            ),
+          ),
         ),
       ),
     );
   }
 
-  _buildLogoImage(){
-    return  Image.asset(
+
+
+  _buildLogoImage() {
+    return Image.asset(
       "assets/images/mindaIcon.png",
       alignment: Alignment.topCenter,
-      scale: 4,
+      scale: 3.5,
     );
   }
 
-  _buildFormContainer(){
+  _buildFormContainer() {
     return Padding(
-      padding:  EdgeInsets.all(20.0.dw),
+      padding: EdgeInsets.all(20.0.dw),
       child: Card(
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20.dw),
         ),
+        elevation: 8,
+        shadowColor: Colors.black26,
         child: Padding(
-          padding:  EdgeInsets.all(15.0.dw),
+          padding: EdgeInsets.all(25.0.dw),
           child: Column(
             children: [
               _buildHeadingText(),
-              _buildTextField(Icons.person, "User Code or mobile no", false, userCodeController),
-              SizedBox(height: 15.dh,),
-              _buildTextField(Icons.key, "Enter OTP", true, otpController),
-              buildSubmitContainer()
+              _buildTextField(Icons.person, "User Code or Mobile No.", false, userCodeController),
+              SizedBox(height: 20.dh),
+              _buildTextField(Icons.lock_outline, "Enter OTP", true, otpController),
+              SizedBox(height: 30.dh),
+              _buildSubmitContainer(),
             ],
           ),
         ),
@@ -99,112 +152,133 @@ class _ForgetPasswordPageState extends State<ForgetPasswordPage> {
     );
   }
 
-  _buildHeadingText(){
+  _buildHeadingText() {
     return Padding(
       padding: EdgeInsets.only(bottom: 20.0.dh),
-      child: Text("Forgot Password ",style: TextStyle(fontSize: 22.dw,fontWeight: FontWeight.bold),),
-    );
-  }
-
-  _buildTextField(IconData icon, String hintText, bool isPassword,TextEditingController controller) {
-    return Padding(
-      padding:  EdgeInsets.only(bottom: 8.0.dh),
-      child: TextField(
-        controller: controller,
-        obscureText: isPassword,
-        decoration: InputDecoration(
-            prefixIcon: Icon(
-              icon,
-              color: AppColors.black,
-            ),
-            suffixIcon: isPassword ? null : _buildSendOtpButton(),
-            enabledBorder: _border(),
-            focusedBorder: _border(),
-            contentPadding:  EdgeInsets.all(10.dw),
-            hintText: hintText,
-            hintStyle:  TextStyle(fontSize: 16.dw, color: AppColors.grey)),
+      child: Text(
+        "Forgot Password?",
+        style: TextStyle(
+          fontSize: 24.dw,
+          fontWeight: FontWeight.bold,
+          color: AppColors.black,
+        ),
       ),
     );
   }
 
-  _buildSendOtpButton(){
+  _buildTextField(IconData icon, String hintText, bool isPassword, TextEditingController controller) {
+    return TextField(
+      controller: controller,
+      obscureText: isPassword,
+      decoration: InputDecoration(
+        prefixIcon: Icon(icon, color: AppColors.red),
+        suffixIcon: isPassword ? null : _buildSendOtpButton(),
+        filled: true,
+        fillColor: Colors.white,
+        enabledBorder: _border(),
+        focusedBorder: _border(),
+        contentPadding: EdgeInsets.symmetric(vertical: 15.dh, horizontal: 15.dw),
+        hintText: hintText,
+        hintStyle: TextStyle(fontSize: 16.dw, color: AppColors.grey),
+      ),
+    );
+  }
+
+  _buildSendOtpButton() {
     return BlocConsumer<ForgetPasswordBloc, ForgetPasswordState>(
-        bloc: forgetPasswordBloc,
-        listener: (_, state) {
-          state.maybeWhen(
-              success: (_, message) {
-                ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message ?? "Something")));
-              },
-              failed: (_, message) {
-                ScaffoldMessenger.of(context)
-                    .showSnackBar(SnackBar(content: Text(message)));
-              },
-              orElse: () {});
-        },
-        builder: (context, state) {
-          return state.maybeWhen(
-              loading: (_) {
-            return const CircularProgressIndicator();
-          }, orElse: () {
-            return TextButton(onPressed: () {
-              _sendOTP();
-            },
-              child:  Text("send OTP",style: TextStyle(fontSize: 14.dw,color: AppColors.blue),),);
-          });
-        });
+      bloc: forgetPasswordBloc,
+      listener: (_, state) {
+        state.maybeWhen(
+          success: (_, message) {
+            ScaffoldMessenger.of(context)
+                .showSnackBar(SnackBar(content: Text(message ?? "OTP Sent Successfully!")));
+          },
+          failed: (_, message) {
+            ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
+          },
+          orElse: () {},
+        );
+      },
+      builder: (context, state) {
+        return state.maybeWhen(
+          loading: (_) => const CircularProgressIndicator(),
+          orElse: () {
+            return TextButton(
+              onPressed: _sendOTP,
+              child: Text(
+                "Send OTP",
+                style: TextStyle(fontSize: 14.dw, color: AppColors.blue),
+              ),
+            );
+          },
+        );
+      },
+    );
   }
 
   _sendOTP() async {
     await forgetPasswordBloc.init(userCodeController.text);
   }
 
-  buildSubmitContainer(){
+  _buildSubmitContainer() {
     return BlocConsumer<OtpVerifyBloc, OtpVerifyState>(
-        bloc: otpVerifyBloc,
-        listener: (_, state) {
-          state.maybeWhen(
-              success: (_, message) {
-                ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message ?? "Something")));
-                Navigator.push(context, MaterialPageRoute(builder: (context) =>  NewPasswordPage(userId: userCodeController.text)),
-                );
-              },
-              failed: (_, message) {
-                ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
-              },
-              orElse: () {}
-          );
-        },
-        builder: (context, state) {
-          return state.maybeWhen(loading: (_) {
-            return const CircularProgressIndicator();
-          }, orElse: () {
-            return  ElevatedButton(
-              onPressed: () {
-               _verifyOTP();
-              },
-              style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.red,
-                  elevation: 0
+      bloc: otpVerifyBloc,
+      listener: (_, state) {
+        state.maybeWhen(
+          success: (_, message) {
+            ScaffoldMessenger.of(context)
+                .showSnackBar(SnackBar(content: Text(message ?? "OTP Verified Successfully!")));
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => NewPasswordPage(userId: userCodeController.text),
               ),
-              child: Padding(
-                padding:  EdgeInsets.symmetric(horizontal: 20.0.dw),
-                child: Text("Verify OTP",style: TextStyle(
-                    color: AppColors.white,fontSize: 18.dw,
-                    fontWeight: FontWeight.bold
-                ),),
-              ),);
-          });
-        });
+            );
+          },
+          failed: (_, message) {
+            ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
+          },
+          orElse: () {},
+        );
+      },
+      builder: (context, state) {
+        return state.maybeWhen(
+          loading: (_) => const CircularProgressIndicator(),
+          orElse: () {
+            return ElevatedButton(
+              onPressed: _verifyOTP,
+              style: ElevatedButton.styleFrom(
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(30.dw),
+                ),
+                padding: EdgeInsets.symmetric(horizontal: 25.dw, vertical: 15.dh),
+                backgroundColor: AppColors.red,
+                shadowColor: Colors.redAccent,
+                elevation: 6,
+              ),
+              child: Text(
+                "Verify OTP",
+                style: TextStyle(
+                  fontSize: 18.dw,
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.white,
+                ),
+              ),
+            );
+          },
+        );
+      },
+    );
   }
 
   _verifyOTP() async {
-    await otpVerifyBloc.init(userCodeController.text,otpController.text);
+    await otpVerifyBloc.init(userCodeController.text, otpController.text);
   }
 
-
-  _border(){
+  _border() {
     return OutlineInputBorder(
-        borderSide:  BorderSide(color: AppColors.grey, width: 2.dw),
-        borderRadius: BorderRadius.circular(35.dw));
+      borderSide: BorderSide(color: AppColors.grey.withOpacity(0.5), width: 2),
+      borderRadius: BorderRadius.circular(15.dw),
+    );
   }
 }

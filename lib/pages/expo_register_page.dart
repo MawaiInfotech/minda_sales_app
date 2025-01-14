@@ -53,7 +53,7 @@ class _ExpoRegisterPageState extends State<ExpoRegisterPage> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  _buildTitleText("Register for Silca Spectrum 2025🚀"),
+                  _buildTitleText("Register for Silca Spectrum 2025 🚀"),
                   SizedBox(height: 20.dw),
                   _buildInputCard(Icons.person, "Full Name", nameController),
                   _buildInputCard(Icons.phone, "Phone Number", phoneNumberController),
@@ -129,7 +129,6 @@ class _ExpoRegisterPageState extends State<ExpoRegisterPage> {
               prefsBox.delete(kCheckExpo);
               prefsBox.put(kCheckExpo, "N");
             });
-
             Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => const DrawerScreen(true)));
           },
           failed: (_, message) {

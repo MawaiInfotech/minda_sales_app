@@ -37,7 +37,7 @@ class _ExpoRegisterPageState extends State<ExpoRegisterPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppTopBar("SILCA SPECTRUM 2025"),
+      appBar: const AppTopBar("SILCA SPECTRUM 2025"),
       body: Container(
         decoration:  BoxDecoration(
           gradient: LinearGradient(
@@ -94,7 +94,7 @@ class _ExpoRegisterPageState extends State<ExpoRegisterPage> {
           BoxShadow(
             color: Colors.grey.shade200,
             blurRadius: 6,
-            offset: Offset(0, 3),
+            offset: const Offset(0, 3),
           ),
         ],
       ),
@@ -162,7 +162,7 @@ class _ExpoRegisterPageState extends State<ExpoRegisterPage> {
                     BoxShadow(
                       color: Colors.redAccent.withOpacity(0.4),
                       blurRadius: 8,
-                      offset: Offset(0, 4),
+                      offset: const Offset(0, 4),
                     ),
                   ],
                 ),

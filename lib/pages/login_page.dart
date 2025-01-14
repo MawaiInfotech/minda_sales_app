@@ -305,7 +305,7 @@ class _LoginPageState extends State<LoginPage> {
           AppTextField(
             text: form.userId,
             onSearchChanged: bloc.updateEmployeeCode,
-            hintText: 'User Code',
+            hintText: 'User Code or Mobile No',
             icon: Icons.person,
           ),
           AppTextField(

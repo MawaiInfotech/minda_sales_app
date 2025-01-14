@@ -76,9 +76,7 @@ class _CouponDetailsPageState extends State<CouponDetailsPage> {
       _showQRCode.addAll(List.generate(model.length, (_) => false));
     }
 
-    return model.isEmpty
-        ? const Center(child: Text("No Coupon Found!"))
-        : SafeArea(
+    return model.isEmpty ? const Center(child: Text("No Coupon Found...!")) : SafeArea(
       child: ListView.builder(
         padding: const EdgeInsets.all(8.0),
         itemCount: model.length,

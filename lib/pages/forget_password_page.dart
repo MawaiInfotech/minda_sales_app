@@ -88,7 +88,7 @@ class _ForgetPasswordPageState extends State<ForgetPasswordPage> {
           child: Column(
             children: [
               _buildHeadingText(),
-              _buildTextField(Icons.person, "Enter User Code", false, userCodeController),
+              _buildTextField(Icons.person, "User Code or mobile no", false, userCodeController),
               SizedBox(height: 15.dh,),
               _buildTextField(Icons.key, "Enter OTP", true, otpController),
               buildSubmitContainer()

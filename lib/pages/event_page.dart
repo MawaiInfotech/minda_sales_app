@@ -114,18 +114,13 @@ class _EventPageState extends State<EventPage> {
   }
 
   _buildImage(List<EventModel> model, int index){
-    return Container(
-      height: 140.dh,
-      width: double.infinity,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.only(
-          topLeft: Radius.circular(20.dw),
-          topRight: Radius.circular(16.dw),
-        ),
-        image: DecorationImage(
-            image: NetworkImage
-              (model[index].imagePath,),
-            fit: BoxFit.fill
+    return Padding(
+      padding: EdgeInsets.all(8.0.dw),
+      child: SizedBox(
+        width: 500.dw,
+        height: 300.dh,
+        child: Container(
+          child: Image.network(model[index].imagePath, scale: 2.dw ,fit: BoxFit.scaleDown,)
         ),
       ),
     );

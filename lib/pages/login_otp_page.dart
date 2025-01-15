@@ -182,17 +182,11 @@ class _LoginOtpPageState extends State<LoginOtpPage> {
               length: 6,
               controller: pinController,
               focusNode: focusNode,
-              // androidSmsAutofillMethod: AndroidSmsAutofillMethod.smsUserConsentApi,
-              // listenForMultipleSmsOnAndroid: true,
               defaultPinTheme: defaultPinTheme,
               separatorBuilder: (index) => SizedBox(width: 15.dw),
               hapticFeedbackType: HapticFeedbackType.lightImpact,
-              onCompleted: (pin) {
-                //  print('onCompleted: $pin');
-              },
-              onChanged: (value) {
-                //  print('onChanged: $value');
-              },
+              onCompleted: (pin) {},
+              onChanged: (value) {},
               cursor: Column(
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [

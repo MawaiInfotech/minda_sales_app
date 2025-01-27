@@ -47,6 +47,7 @@ class _MenuScreenState extends State<MenuScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.orange.shade50,
+      bottomNavigationBar: const BottomAppBar(color: Colors.transparent,shadowColor: Colors.transparent,child: Text("Version : 1.9.0", textAlign: TextAlign.center,)),
       body: Column(
         children: [
           _buildHeaderBody(),

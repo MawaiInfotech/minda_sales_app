@@ -119,9 +119,7 @@ class _EventPageState extends State<EventPage> {
       child: SizedBox(
         width: 500.dw,
         height: 300.dh,
-        child: Container(
-          child: Image.network(model[index].imagePath, scale: 2.dw ,fit: BoxFit.scaleDown,)
-        ),
+        child: Image.network(model[index].imagePath, scale: 2.dw ,fit: BoxFit.scaleDown,),
       ),
     );
   }

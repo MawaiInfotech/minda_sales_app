@@ -759,7 +759,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
             ),
             child: InkWell(
                 onTap: (){
-                  _buildFullImage(model[index].image2);
+                  _buildFullImage(model[index].image3);
                 },
                 child:  Image.network(model[index].image3,
                     errorBuilder: (BuildContext context,
@@ -783,7 +783,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
             ),
             child: InkWell(
                 onTap: (){
-                  _buildFullImage(model[index].image3);
+                  _buildFullImage(model[index].image4);
                 },
                 child: Image.network(model[index].image4,
                     errorBuilder: (BuildContext context,

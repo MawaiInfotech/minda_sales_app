@@ -206,29 +206,7 @@ class _MenuScreenState extends State<MenuScreen> {
     );
   }
 
-  _buildEventTile(String text, String image){
-    return ListTile(
-      visualDensity: const VisualDensity(horizontal: 0, vertical: -4),
-      horizontalTitleGap: 0,
-      leading:Image.asset(image,scale: 25.dw,),
-      title:  Text(text,style:  TextStyle(fontSize: 16.dw,fontWeight: FontWeight.w500),),
-      onTap: () {
-        Navigator.pushNamed(context, AppRoutes.eventPage);
-      },
-    );
-  }
 
-  _buildScheme(String text, String image){
-    return ListTile(
-      visualDensity: const VisualDensity(horizontal: 0, vertical: -4),
-      horizontalTitleGap: 0,
-      leading:Image.asset(image,scale: 25.dw,),
-      title:  Text(text,style:  TextStyle(fontSize: 16.dw,fontWeight: FontWeight.w500),),
-      onTap: () {
-        Navigator.pushNamed(context, AppRoutes.schemePage);
-      },
-    );
-  }
 
   _buildFeedback(String text, String image){
     return ListTile(

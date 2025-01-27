@@ -117,7 +117,7 @@ class _EventPageState extends State<EventPage> {
     return Padding(
       padding: EdgeInsets.all(8.0.dw),
       child: SizedBox(
-        width: 500.dw,
+        width: 500,
         height: 300.dh,
         child: Image.network(model[index].imagePath, scale: 2.dw ,fit: BoxFit.scaleDown,),
       ),
@@ -133,7 +133,7 @@ class _EventPageState extends State<EventPage> {
           Text(model[index].title,style: TextStyle(fontSize: 18.dw,fontWeight: FontWeight.w600),),
           SizedBox(height: 5.dh,),
           Text("${model[index].time} - ${model[index].endTime}",style: TextStyle(fontSize: 14.dw,color: AppColors.grey.shade700),),
-          TextButton(
+          model[index].link.isEmpty? Container():TextButton(
             style: TextButton.styleFrom(
                 padding: EdgeInsets.zero,
                 tapTargetSize: MaterialTapTargetSize.shrinkWrap

@@ -52,8 +52,10 @@ class _MenuScreenState extends State<MenuScreen> {
           _buildHeaderBody(),
           const Divider(),
           _buildProfileTile("Profile", "assets/images/user-profile.png"),
-          _buildEventTile("Events", "assets/images/events.png"),
-          _buildScheme("Schemes", "assets/images/scheme.png"),
+          // _buildEventTile("Events", "assets/images/events.png"),
+          // _buildScheme("Schemes", "assets/images/scheme.png"),
+          _buildHolidays("Holidays", "assets/images/holiday.png"),
+          _buildFeedback("Feedback", "assets/images/feedback.png"),
           _buildDisclaimerListTile("Disclaimer", "assets/images/disclaimer.png"),
           _buildPrivacyListTile("Privacy Policy", "assets/images/privacy_policy.png"),
           _buildContactListTile("Contact Us", "assets/images/contact.png"),
@@ -224,6 +226,30 @@ class _MenuScreenState extends State<MenuScreen> {
       title:  Text(text,style:  TextStyle(fontSize: 16.dw,fontWeight: FontWeight.w500),),
       onTap: () {
         Navigator.pushNamed(context, AppRoutes.schemePage);
+      },
+    );
+  }
+
+  _buildFeedback(String text, String image){
+    return ListTile(
+      visualDensity: const VisualDensity(horizontal: 0, vertical: -4),
+      horizontalTitleGap: 0,
+      leading:Image.asset(image,scale: 25.dw,),
+      title:  Text(text,style:  TextStyle(fontSize: 16.dw,fontWeight: FontWeight.w500),),
+      onTap: () {
+        Navigator.pushNamed(context, AppRoutes.feedbackPage);
+      },
+    );
+  }
+
+  _buildHolidays(String text, String image){
+    return ListTile(
+      visualDensity: const VisualDensity(horizontal: 0, vertical: -4),
+      horizontalTitleGap: 0,
+      leading:Image.asset(image,scale: 25.dw,),
+      title:  Text(text,style:  TextStyle(fontSize: 16.dw,fontWeight: FontWeight.w500),),
+      onTap: () {
+        Navigator.pushNamed(context, AppRoutes.holidayPage);
       },
     );
   }

@@ -11,8 +11,8 @@ class ScreenSizeConfig {
 
   //s for screen
   //d for design
-  static final sWidth = _screenSize.width;
-  static final dWidth = _designSize.width;
+  static final sWidth =  _screenSize.width;
+  static final dWidth =  _designSize.width;
   static final sHeight = _screenSize.height;
   static final dHeight = _designSize.height;
 

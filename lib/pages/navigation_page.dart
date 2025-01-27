@@ -162,7 +162,8 @@ class _NavigationPageState extends State<NavigationPage> {
                   ZoomDrawer.of(context)!.open();
                 }
               },
-              icon: const Icon(Icons.menu),),
+              icon: const Icon(Icons.menu),
+          ),
           actions: [
             userType == "E" ?
             InkWell(

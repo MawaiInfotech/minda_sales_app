@@ -366,7 +366,7 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
                               children: [
                                 InkWell(
                                   onTap: () {
-                                    user.value = list[index].name;
+                                    user.value = userTypeCode.value == "LS" ? list[index].name : list[index].firmName;;
                                     custCode.value = list[index].custCode;
                                     Navigator.pop(context);
                                     reportHistoryBloc.init(
@@ -379,7 +379,7 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
                                   child: Container(
                                     width: double.infinity,
                                     padding: EdgeInsets.all(5.0.dw),
-                                    child: Text("${list[index].name} - ${list[index].mobileNo}",style: TextStyle(fontSize: 15.dw),),
+                                    child: Text("${userTypeCode.value == 'LS' ?list[index].name : list[index].firmName} - ${list[index].mobileNo}",style: TextStyle(fontSize: 15.dw),),
                                   ),
                                 ),
                                 Padding(

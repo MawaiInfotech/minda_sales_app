@@ -39,14 +39,15 @@ class LoginService{
       final responseBody = json.decode(response.body);
       if (responseBody["status"] == true) {
         _loginModel = LoginModel.fromJson(responseBody["data"]);
-        await prefsBox.put(kUserCode, userCode);
+       //  await prefsBox.put(kUserCode, userCode);
         await prefsBox.put(kpassword, password);
         checkEX = responseBody["checkexpo"];
-        await prefsBox.put(kMobile, _loginModel?.mobNo);
+         // await prefsBox.put(kMobile, _loginModel?.mobNo);
         if(userCode == "MAWAI01"){
           await prefsBox.put(kToken, _loginModel?.token);
           await prefsBox.put(kUserName, _loginModel?.userName);
           await prefsBox.put(kUserType, _loginModel?.userType);
+          await prefsBox.put(kUserCode, _loginModel?.userId);
           await prefsBox.put(kMobile, _loginModel?.mobNo);
           await prefsBox.put(kCheckExpo, checkEX);
           await FirebaseNotificationsService.init(userCode,token);
@@ -78,6 +79,7 @@ class LoginService{
         await prefsBox.put(kUserName, _loginModel?.userName);
         await prefsBox.put(kUserType, _loginModel?.userType);
         await prefsBox.put(kMobile, _loginModel?.mobNo);
+        await prefsBox.put(kUserCode, _loginModel?.userId);
         await prefsBox.put(kCheckExpo, checkEX);
         await FirebaseNotificationsService.init(userCode,token);
         return responseBody['message'];

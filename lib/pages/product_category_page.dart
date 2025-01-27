@@ -359,7 +359,7 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
                               children: [
                                 InkWell(
                                   onTap: () {
-                                    user.value = list[index].name;
+                                    user.value = userTypeCode.value == "LS" ? list[index].name : list[index].firmName;
                                     custCode.value = list[index].custCode;
                                     Navigator.pop(context);
                                   },
@@ -367,7 +367,7 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
                                     width: double.infinity,
                                     padding: EdgeInsets.all(5.0.dw),
                                     child: Text(
-                                      "${list[index].name} - ${list[index].mobileNo}",
+                                      "${userTypeCode.value == 'LS' ?list[index].name : list[index].firmName} - ${list[index].mobileNo}",
                                       style: TextStyle(fontSize: 15.dw),
                                     ),
                                   ),
@@ -645,7 +645,9 @@ class SearchableEmployeeListNotifier
     } else {
       value = initialValue
           .where((e) => e.name.toLowerCase().startsWith(query)
-          || e.mobileNo.toLowerCase().startsWith(query))
+          || e.mobileNo.toLowerCase().startsWith(query)
+          || e.firmName.toLowerCase().startsWith(query),
+      )
           .toList();
     }
     notifyListeners();

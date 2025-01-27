@@ -94,7 +94,6 @@ class _ForgetPasswordPageState extends State<ForgetPasswordPage> {
           height: 50.dw,
           decoration: BoxDecoration(
            color: Colors.black.withOpacity(0.3),
-
             shape: BoxShape.circle,
             boxShadow: [
               BoxShadow(
@@ -190,13 +189,14 @@ class _ForgetPasswordPageState extends State<ForgetPasswordPage> {
       listener: (_, state) {
         state.maybeWhen(
           success: (_, message) {
-            ScaffoldMessenger.of(context)
-                .showSnackBar(SnackBar(content: Text(message ?? "OTP Sent Successfully!")));
+            ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message ?? "OTP Sent Successfully!")));
           },
           failed: (_, message) {
             ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
           },
-          orElse: () {},
+          orElse: () {
+
+          },
         );
       },
       builder: (context, state) {

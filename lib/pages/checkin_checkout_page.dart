@@ -376,7 +376,7 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
                               children: [
                                 InkWell(
                                   onTap: () {
-                                    user.value = list[index].name;
+                                    user.value = userTypeCode.value == "LS" ? list[index].name : list[index].firmName;
                                     custCode.value = list[index].custCode;
                                     if (custCode.value == "NS") {
                                       setState(() {
@@ -393,7 +393,7 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
                                     width: double.infinity,
                                     padding: EdgeInsets.all(5.0.dw),
                                     child: Text(
-                                      "${list[index].name} - ${list[index].mobileNo}",
+                                      "${userTypeCode.value == 'LS' ?list[index].name : list[index].firmName} - ${list[index].mobileNo}",
                                       style: TextStyle(fontSize: 15.dw),
                                     ),
                                   ),
@@ -853,7 +853,12 @@ class SearchableEmployeeListNotifier
       value = initialValue;
     } else {
       value = initialValue
-          .where((e) => e.name.toLowerCase().startsWith(query))
+          .where((e) => e.name.toLowerCase().startsWith(query)
+          || e.mobileNo.toLowerCase().startsWith(query)
+
+          || e.firmName.toLowerCase().startsWith(query),
+
+      )
           .toList();
     }
     notifyListeners();
@@ -874,7 +879,8 @@ class SearchableRemarkTypeNotifier
       value = initialValue;
     } else {
       value = initialValue
-          .where((e) => e.meaning.toLowerCase().startsWith(query))
+          .where((e) => e.meaning.toLowerCase().startsWith(query)
+      )
           .toList();
     }
     notifyListeners();

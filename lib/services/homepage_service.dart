@@ -25,6 +25,7 @@ class HomePageService {
 
   Future<DashboardModel?> getHomePageData() async {
     final url = '${root}dashboard/home/$userCode';
+    print("$userCode");
     try {
       final response = await http.get(Uri.parse(url), headers: headers);
       final responseBody = json.decode(response.body);

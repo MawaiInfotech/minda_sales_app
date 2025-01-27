@@ -211,8 +211,8 @@ class _HomePageState extends State<HomePage> {
                 if(homeDataModel[index].file_id == "MAS0000000026"){
                   Navigator.pushNamed(context, AppRoutes.wishlistPage);
                 }
-                if(homeDataModel[index].file_id == "MAS0000000034"){
-                  Navigator.pushNamed(context, AppRoutes.holidayPage);
+                if(homeDataModel[index].file_id == "MAS0000000018"){
+                  Navigator.pushNamed(context, AppRoutes.schemePage);
                 }
                 if(homeDataModel[index].file_id == "MAS0000000022"){
                   Navigator.pushNamed(context, AppRoutes.profilePage);
@@ -220,8 +220,8 @@ class _HomePageState extends State<HomePage> {
                 if(homeDataModel[index].file_id == "MAS0000000033"){
                   Navigator.pushNamed(context, AppRoutes.complainHistoryPage);
                 }
-                if(homeDataModel[index].file_id == "MAS0000000035"){
-                  Navigator.pushNamed(context, AppRoutes.feedbackPage);
+                if(homeDataModel[index].file_id == "MAS0000000038"){
+                  Navigator.pushNamed(context, AppRoutes.eventPage);
                 }
                 if(homeDataModel[index].file_id == "MAS0000000030")
                 {

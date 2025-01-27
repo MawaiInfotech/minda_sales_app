@@ -475,14 +475,15 @@ class _FeedbackPageState extends State<FeedbackPage> {
                               children: [
                                 InkWell(
                                   onTap: () {
-                                    subUser.value = list[index].name;
+                                    subUser.value = custCode.value == "LS" ? list[index].name : list[index].firmName;
                                     subCustCode.value = list[index].custCode;
 
                                     Navigator.pop(context);
                                   },
-                                  child: Padding(
+                                  child: Container(
+                                    width: double.infinity,
                                     padding: EdgeInsets.all(5.0.dw),
-                                    child: Text(list[index].name,style: TextStyle(fontSize: 15.dw),),
+                                    child: Text("${custCode.value == 'LS' ?list[index].name : list[index].firmName} - ${list[index].mobileNo}",style: TextStyle(fontSize: 15.dw),),
                                   ),
                                 ),
                                 Padding(

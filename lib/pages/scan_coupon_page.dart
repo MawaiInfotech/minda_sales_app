@@ -85,7 +85,6 @@ class _ScanCouponPageState extends State<ScanCouponPage> {
   void _handleQRCode(String qrCode) async {
     await scanCouponBloc.init(qrCode);
     final state = scanCouponBloc.state;
-
     state.maybeWhen(
       success: (model, message) async {
         ScaffoldMessenger.of(context).showSnackBar(

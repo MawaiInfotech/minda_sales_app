@@ -143,7 +143,15 @@ class _NavigationPageState extends State<NavigationPage> {
   Widget build(BuildContext context) {
     return WillPopScope(
       onWillPop: () async {
-        return showExitPopup();
+        if(pageIndex == 0){
+          return showExitPopup();
+        }else{
+          setState(() {
+            pageIndex = 0;
+          });
+          pageController.jumpTo(0);
+          return false;
+        }
       },
       child: Scaffold(
         backgroundColor: AppColors.grey.shade200,

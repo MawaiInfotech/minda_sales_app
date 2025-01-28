@@ -610,7 +610,8 @@ class _ProductPageState extends State<ProductPage> {
             child: Text(
               "See our scheme in this product >>",
               style: TextStyle(color: AppColors.green, fontSize: 13.dw),
-            )),
+            ),
+        ),
       ],
     );
   }
@@ -650,12 +651,9 @@ class _ProductPageState extends State<ProductPage> {
               "Scheme",
               style: TextStyle(color: AppColors.blue),
             ),
-            titlePadding:
-            EdgeInsets.symmetric(vertical: 10.dw, horizontal: 20.dw),
-            actionsPadding:
-            EdgeInsets.symmetric(vertical: 10.dw, horizontal: 10.dw),
-            contentPadding:
-            EdgeInsets.symmetric(vertical: 0.dw, horizontal: 20.dw),
+            titlePadding: EdgeInsets.symmetric(vertical: 10.dw, horizontal: 20.dw),
+            actionsPadding: EdgeInsets.symmetric(vertical: 10.dw, horizontal: 10.dw),
+            contentPadding: EdgeInsets.symmetric(vertical: 0.dw, horizontal: 20.dw),
             content:  SizedBox(
                 width: double.infinity,
                 //height: 300,

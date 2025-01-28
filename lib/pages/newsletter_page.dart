@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:intl/intl.dart';
 import 'package:minda_sales/bloc/newletter_bloc.dart';
+import 'package:minda_sales/bloc/newsletter_year_bloc.dart';
 import 'package:minda_sales/model/newletter_model.dart';
+import 'package:minda_sales/model/newsletter_year_model.dart';
 import 'package:minda_sales/state/newletter_state.dart';
+import 'package:minda_sales/state/newsletter_year_state.dart';
 import 'package:photo_view/photo_view.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -22,18 +24,22 @@ class NewsletterPage extends StatefulWidget {
 
 class _NewsletterPageState extends State<NewsletterPage> {
 
-  TextEditingController startDateInput = TextEditingController();
-  TextEditingController endDateInput = TextEditingController();
+
 
   late NewletterBloc newletterBloc;
+  late NewsletterYearBloc newsletterYearBloc;
 
+//   int currentYear = DateTime.now().year;
+   ValueNotifier<String> year = ValueNotifier("Filter by year");
 
   @override
   void initState() {
     super.initState();
     final homePageService = Provider.of<HomePageService>(context, listen: false);
     newletterBloc = NewletterBloc(homePageService);
-    newletterBloc.init(token, "", "");
+    newletterBloc.init(token, "");
+    newsletterYearBloc = NewsletterYearBloc(homePageService);
+    newsletterYearBloc.init();
   }
 
 
@@ -70,134 +76,138 @@ class _NewsletterPageState extends State<NewsletterPage> {
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildDateInputRow(),
+          _buildYear(),
           _buildNewsletterList(model)
         ],
       ),
     );
   }
 
-
-
-
-  _buildDateInputRow(){
-    return Padding(
-      padding:  EdgeInsets.all(10.dw),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-        children: [
-          _buildStartDateContainer("From Date", startDateInput),
-          SizedBox(width: 20.dw,),
-          _buildEndDateContainer("To Date", endDateInput),
-        ],
-      ),
-    );
-  }
-
-  _buildStartDateContainer(String hintText, TextEditingController controller){
-    return  Flexible(
+  _buildYear(){
+    return InkWell(
+      onTap: (){
+        _buildYearListDialog();
+      },
       child: Container(
         width: ScreenSizeConfig.getFullWidth,
+        margin: EdgeInsets.all(10.dw),
         padding: EdgeInsets.all(1.dw),
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10.dw),
-           color: AppColors.blue),
+            color: AppColors.blue),
         child: Container(
+          alignment: Alignment.centerLeft,
+          padding: EdgeInsets.all(10.dw),
+          width: double.infinity,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(10.dw),
-            color: AppColors.white
+            color: AppColors.white,
+            borderRadius: BorderRadius.circular(8.0),
           ),
-          child: TextFormField(
-            cursorColor: AppColors.black,
-            controller: controller,
-            decoration: InputDecoration(
-                hintText: hintText,
-                border: InputBorder.none,
-                filled: true,
-                suffixIcon: const Icon(
-                  Icons.calendar_month,
-                ),
-               ),
-            readOnly: true,
-            onTap: () async {
-              DateTime? pickedDate = await showDatePicker(
-                context: context, initialDate: DateTime.now(),
-                firstDate: DateTime(2000),
-                lastDate: DateTime.now(), //DateTime.now() - not to allow to choose after today.
-              );
-              if (pickedDate != null) {
-                //  print(pickedDate);  pickedDate output format => 2021-03-10 00:00:00.000
-                String formattedDate = DateFormat('yyyy-MM-dd').format(pickedDate);
-                //  print(formattedDate); //formatted date output using intl package =>  2021-03-16
-
-                setState(() {
-                  startDateInput.text = formattedDate; //set output date to TextField value.
-                });
-                if(startDateInput.text.isNotEmpty && endDateInput.text.isNotEmpty){
-                  newletterBloc.init(token, startDateInput.text, endDateInput.text);
-                }
-              } else {
-              }
-            },
+          child: ValueListenableBuilder<String>(
+            valueListenable: year,
+            builder: (context, value, child) => Text(
+              year.value,
+              style: TextStyle(
+                  color: (year.value == "Filter by year") ? AppColors.grey : AppColors.black
+              ),
+            ),
           ),
         ),
       ),
     );
   }
 
-  _buildEndDateContainer(String hintText, TextEditingController controller){
-    return  Flexible(
-      child: Container(
+  _buildYearListDialog() {
+    return showDialog(
+        context: context,
+        builder: (context) {
+          return AlertDialog(
+            shape: const RoundedRectangleBorder(
+                borderRadius: BorderRadius.all(Radius.circular(10))),
+            title: Text(
+              "Select Year",
+              style:
+              TextStyle(fontSize: 20.dw, fontWeight: FontWeight.w500),
+            ),
+            content: _buildYearDropdownBody(),
+            actionsPadding: EdgeInsets.symmetric(vertical: 0.dw),
+            actions: [
+              Align(
+                alignment: Alignment.centerRight,
+                child: TextButton(
+                  onPressed: () {
+                    Navigator.pop(context);
+                  },
+                  child: Text(
+                    "close",
+                    style: TextStyle(color: AppColors.black, fontSize: 18.dw),
+                  ),
+                ),
+              )
+            ],
+          );
+        });
+  }
+
+  _buildYearDropdownBody(){
+    return BlocConsumer<NewsletterYearBloc, NewsletterYearState>(
+      bloc: newsletterYearBloc,
+      listener: (_, state){},
+      builder: (_, state){
+        return state.when(
+            loading: _buildYearLoading,
+            content: _buildYearContent,
+            success: _buildYearContent,
+            failed: (form, __) => _buildYearContent(form));
+      },
+    );
+  }
+
+  Widget _buildYearLoading(NewsletterYearModel model){
+    return const Center(child: CircularProgressIndicator(),);
+  }
+
+  Widget  _buildYearContent(NewsletterYearModel model){
+    return SizedBox(
         width: ScreenSizeConfig.getFullWidth,
-        padding: EdgeInsets.all(1.dw),
-        decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(10.dw),
-           color: AppColors.blue
-        ),
-        child: Container(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(10.dw),
-            color: AppColors.white
-          ),
-          child: TextFormField(
-            cursorColor: AppColors.black,
-            controller: controller,
-            decoration: InputDecoration(
-                hintText: hintText,
-                suffixIcon: const Icon(
-                  Icons.calendar_month,
-                ),
-                filled: true,
-              border: InputBorder.none
-               ),
-            readOnly: true,
-            onTap: () async {
-              DateTime? pickedDate = await showDatePicker(
-                context: context, initialDate: DateTime.now(),
-                firstDate: DateTime(2000),
-                lastDate: DateTime.now(), //DateTime.now() - not to allow to choose after today.
+       // height: 160.dw,
+        child:ListView.builder(
+            itemCount: model.data.length,
+            shrinkWrap: true,
+            itemBuilder: (context, index) {
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  InkWell(
+                    onTap: () {
+                      year.value = model.data[index].toString();
+                      newletterBloc.init(token, year.value);
+                      Navigator.pop(context);
+                    },
+                    child: Container(
+                      padding: EdgeInsets.all(5.0.dw),
+                      width: double.infinity,
+                      child: Text(model.data[index].toString(),style: TextStyle(fontSize: 15.dw),),
+                    ),
+                  ),
+                  Padding(
+                    padding: EdgeInsets.all(5.0.dw),
+                    child: Divider(
+                      height: 0.8.dh,
+                      thickness: 1.dw,
+                      color: AppColors.grey,
+                    ),
+                  )
+                ],
               );
-              if (pickedDate != null) {
-                //  print(pickedDate);  pickedDate output format => 2021-03-10 00:00:00.000
-                String formattedDate = DateFormat('yyyy-MM-dd').format(pickedDate);
-                //  print(formattedDate); //formatted date output using intl package =>  2021-03-16
-
-                setState(() {
-                  endDateInput.text = formattedDate; //set output date to TextField value.
-                });
-                if(startDateInput.text.isNotEmpty && endDateInput.text.isNotEmpty){
-                  newletterBloc.init(token, startDateInput.text, endDateInput.text);
-                }
-              } else {
-                // print("Date is not selected");
-              }
-            },
-          ),
-        ),
-      ),
+            })
     );
   }
+
+
+
+
+
 
   _buildNewsletterList(List<NewletterModel> model){
     return ListView.builder(

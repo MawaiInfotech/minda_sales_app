@@ -9,6 +9,7 @@ import 'package:minda_sales/model/event_model.dart';
 import 'package:minda_sales/model/holiday_model.dart';
 import 'package:minda_sales/model/network_details_model.dart';
 import 'package:minda_sales/model/newletter_model.dart';
+import 'package:minda_sales/model/newsletter_year_model.dart';
 import 'package:minda_sales/model/outstanding_model.dart';
 import 'package:minda_sales/model/popup_detail_model.dart';
 import 'package:minda_sales/model/popup_media_model.dart';
@@ -54,14 +55,35 @@ class HomePageService {
     return [];
   }
 
+  /// Newsletter year list
+
+  Future<NewsletterYearModel?> getNewsletterYearList() async {
+    const url = '${root}years';
+    final response = await http.get(Uri.parse(url),headers: headers);
+    final responseBody = json.decode(response.body);
+  //   print(responseBody);
+    try {
+
+      if(responseBody["status"] == true) {
+        return NewsletterYearModel.fromJson(responseBody);
+      }else{
+        throw ApiError.fromResponse(responseBody['message']);
+      }
+    }
+    catch (e) {
+      //     print(e);
+      _handleError(e);
+    }
+    return const NewsletterYearModel();
+  }
+
   /// Newsletter List Data
 
-  Future<List<NewletterModel>> getNewletterData(String token, String fromDate, String toDate) async {
+  Future<List<NewletterModel>> getNewletterData(String token, String year) async {
     const url = '${root}dashboard/newletter';
     final body = {
       "token" : token,
-      "from_date" : fromDate,
-      "to_date" : toDate
+      "year" : year
     };
     try {
       final response = await http.post(Uri.parse(url), headers: headers,body: json.encode(body));

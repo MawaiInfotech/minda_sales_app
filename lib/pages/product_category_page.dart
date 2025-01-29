@@ -210,7 +210,8 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
                   employeeListBloc.init(userTypeCode.value);
                   Navigator.pop(context);
                 },
-                child: Padding(
+                child: Container(
+                  width: double.infinity,
                   padding: EdgeInsets.all(5.0.dw),
                   child: Text(
                     model[actualIndex].name,
@@ -367,7 +368,7 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
                                     width: double.infinity,
                                     padding: EdgeInsets.all(5.0.dw),
                                     child: Text(
-                                      "${userTypeCode.value == 'LS' ?list[index].name : list[index].firmName} - ${list[index].mobileNo}",
+                                      "${userTypeCode.value == 'LS' ? list[index].name : list[index].firmName} - ${list[index].mobileNo}",
                                       style: TextStyle(fontSize: 15.dw),
                                     ),
                                   ),
@@ -490,7 +491,8 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
                           color: AppColors.white,
                           elevation: 10.dw,
                           shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(10.dw)),
+                              borderRadius: BorderRadius.circular(10.dw)
+                          ),
                           child: Column(
                             children: [
                               Expanded(

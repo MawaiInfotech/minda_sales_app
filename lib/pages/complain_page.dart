@@ -379,7 +379,8 @@ class _ComplainPageState extends State<ComplainPage> {
                       }
                       Navigator.pop(context);
                     },
-                    child: Padding(
+                    child: Container(
+                      width: double.infinity,
                       padding: EdgeInsets.all(5.0.dw),
                       child: Text(model[index].name,style: TextStyle(fontSize: 15.dw),),
                     ),

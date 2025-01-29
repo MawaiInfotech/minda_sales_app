@@ -118,7 +118,7 @@ class _EventPageState extends State<EventPage> {
       padding: EdgeInsets.all(8.0.dw),
       child: SizedBox(
         width: double.infinity,
-        height: 300.dh,
+        height: 200.dh,
         child: Image.network(model[index].imagePath, scale: 2.dw ,fit: BoxFit.fill,),
       ),
     );

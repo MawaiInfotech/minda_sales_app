@@ -456,12 +456,12 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
                     return InkWell(
                       onTap: () {
                         if (custCode.value.isNotEmpty || userType != "E") {
-                          if (list[index].meaning == "ALL") {
+                          if (list[index].controlCode == "CD05") {
                             Navigator.push(
                               context,
                               MaterialPageRoute(
                                 builder: (context) => ProductPage(
-                                    list[index].meaning,
+                                    "ALL",
                                     "ALL",
                                     userType == "E" ? custCode.value : userCode,
                                     userType == "E" ?userTypeCode.value : userType
@@ -482,23 +482,33 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
                         }
                       },
                       child: Container(
-                        decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(10.dw),
+                        decoration: const BoxDecoration(
+                           borderRadius: BorderRadius.only(
+
+                             bottomLeft: Radius.circular(5),
+                             bottomRight: Radius.circular(5),
+                           ),
                           color: AppColors.blue
                           ),
                         child: Card(
                           margin: EdgeInsets.all(1.dw),
                           color: AppColors.white,
                           elevation: 10.dw,
-                          shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(10.dw)
+                          shape: const RoundedRectangleBorder(
+                              borderRadius: BorderRadius.only(
+
+                                bottomLeft: Radius.circular(5),
+                                bottomRight: Radius.circular(5),
+                              )
                           ),
                           child: Column(
                             children: [
                               Expanded(
                                 child: Center(
                                   child: Image.network(list[index].image,
-                                      fit: BoxFit.cover, scale: 8.dw,
+                                      fit: BoxFit.fill,
+                                      width: double.infinity,
+                                      height: double.infinity,
                                       errorBuilder: (BuildContext context,
                                           Object exception,
                                           StackTrace? stackTrace) {

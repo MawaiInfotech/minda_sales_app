@@ -422,20 +422,41 @@ class _PendingOrderPageState extends State<PendingOrderPage> {
   }
 
   Widget _buildFloatingButtonContent(PendingOrderPdfModel model) {
-    return FloatingActionButton(
-      onPressed: () async {
-        final url = model.pdf_path;
-        if (await canLaunchUrl(Uri.parse(url))) {
-          await launch(url);
-        } else {
-          throw 'Could not launch : $url';
-        }
-      },
-      backgroundColor: Colors.red.shade200,
-      child: Image.asset(
-        "assets/images/download_pdf.png",
-        scale: 18.dw,
-      ),
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.end,
+      children: [
+        FloatingActionButton(
+          onPressed: () async {
+            final url = model.excel_path;
+            if (await canLaunchUrl(Uri.parse(url))) {
+              await launch(url);
+            } else {
+              throw 'Could not launch : $url';
+            }
+          },
+          backgroundColor: Colors.green.shade300,
+          child: Image.asset(
+            "assets/images/download_xls.png",
+            scale: 18.dw,
+          ),
+        ),
+        const SizedBox(width: 10,),
+        FloatingActionButton(
+          onPressed: () async {
+            final url = model.pdf_path;
+            if (await canLaunchUrl(Uri.parse(url))) {
+              await launch(url);
+            } else {
+              throw 'Could not launch : $url';
+            }
+          },
+          backgroundColor: Colors.red.shade200,
+          child: Image.asset(
+            "assets/images/download_pdf.png",
+            scale: 18.dw,
+          ),
+        ),
+      ],
     );
   }
 }

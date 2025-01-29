@@ -23,6 +23,7 @@ mixin _$PendingOrderPdfModel {
   bool get status => throw _privateConstructorUsedError;
   String get message => throw _privateConstructorUsedError;
   String get pdf_path => throw _privateConstructorUsedError;
+  String get excel_path => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -36,7 +37,7 @@ abstract class $PendingOrderPdfModelCopyWith<$Res> {
           $Res Function(PendingOrderPdfModel) then) =
       _$PendingOrderPdfModelCopyWithImpl<$Res, PendingOrderPdfModel>;
   @useResult
-  $Res call({bool status, String message, String pdf_path});
+  $Res call({bool status, String message, String pdf_path, String excel_path});
 }
 
 /// @nodoc
@@ -56,6 +57,7 @@ class _$PendingOrderPdfModelCopyWithImpl<$Res,
     Object? status = null,
     Object? message = null,
     Object? pdf_path = null,
+    Object? excel_path = null,
   }) {
     return _then(_value.copyWith(
       status: null == status
@@ -70,6 +72,10 @@ class _$PendingOrderPdfModelCopyWithImpl<$Res,
           ? _value.pdf_path
           : pdf_path // ignore: cast_nullable_to_non_nullable
               as String,
+      excel_path: null == excel_path
+          ? _value.excel_path
+          : excel_path // ignore: cast_nullable_to_non_nullable
+              as String,
     ) as $Val);
   }
 }
@@ -82,7 +88,7 @@ abstract class _$$PendingOrderPdfModelImplCopyWith<$Res>
       __$$PendingOrderPdfModelImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({bool status, String message, String pdf_path});
+  $Res call({bool status, String message, String pdf_path, String excel_path});
 }
 
 /// @nodoc
@@ -99,6 +105,7 @@ class __$$PendingOrderPdfModelImplCopyWithImpl<$Res>
     Object? status = null,
     Object? message = null,
     Object? pdf_path = null,
+    Object? excel_path = null,
   }) {
     return _then(_$PendingOrderPdfModelImpl(
       status: null == status
@@ -113,6 +120,10 @@ class __$$PendingOrderPdfModelImplCopyWithImpl<$Res>
           ? _value.pdf_path
           : pdf_path // ignore: cast_nullable_to_non_nullable
               as String,
+      excel_path: null == excel_path
+          ? _value.excel_path
+          : excel_path // ignore: cast_nullable_to_non_nullable
+              as String,
     ));
   }
 }
@@ -121,7 +132,10 @@ class __$$PendingOrderPdfModelImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$PendingOrderPdfModelImpl implements _PendingOrderPdfModel {
   const _$PendingOrderPdfModelImpl(
-      {this.status = false, this.message = "", this.pdf_path = ""});
+      {this.status = false,
+      this.message = "",
+      this.pdf_path = "",
+      this.excel_path = ""});
 
   factory _$PendingOrderPdfModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$PendingOrderPdfModelImplFromJson(json);
@@ -135,10 +149,13 @@ class _$PendingOrderPdfModelImpl implements _PendingOrderPdfModel {
   @override
   @JsonKey()
   final String pdf_path;
+  @override
+  @JsonKey()
+  final String excel_path;
 
   @override
   String toString() {
-    return 'PendingOrderPdfModel(status: $status, message: $message, pdf_path: $pdf_path)';
+    return 'PendingOrderPdfModel(status: $status, message: $message, pdf_path: $pdf_path, excel_path: $excel_path)';
   }
 
   @override
@@ -149,12 +166,15 @@ class _$PendingOrderPdfModelImpl implements _PendingOrderPdfModel {
             (identical(other.status, status) || other.status == status) &&
             (identical(other.message, message) || other.message == message) &&
             (identical(other.pdf_path, pdf_path) ||
-                other.pdf_path == pdf_path));
+                other.pdf_path == pdf_path) &&
+            (identical(other.excel_path, excel_path) ||
+                other.excel_path == excel_path));
   }
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode => Object.hash(runtimeType, status, message, pdf_path);
+  int get hashCode =>
+      Object.hash(runtimeType, status, message, pdf_path, excel_path);
 
   @JsonKey(ignore: true)
   @override
@@ -176,7 +196,8 @@ abstract class _PendingOrderPdfModel implements PendingOrderPdfModel {
   const factory _PendingOrderPdfModel(
       {final bool status,
       final String message,
-      final String pdf_path}) = _$PendingOrderPdfModelImpl;
+      final String pdf_path,
+      final String excel_path}) = _$PendingOrderPdfModelImpl;
 
   factory _PendingOrderPdfModel.fromJson(Map<String, dynamic> json) =
       _$PendingOrderPdfModelImpl.fromJson;
@@ -187,6 +208,8 @@ abstract class _PendingOrderPdfModel implements PendingOrderPdfModel {
   String get message;
   @override
   String get pdf_path;
+  @override
+  String get excel_path;
   @override
   @JsonKey(ignore: true)
   _$$PendingOrderPdfModelImplCopyWith<_$PendingOrderPdfModelImpl>

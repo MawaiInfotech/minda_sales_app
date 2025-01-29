@@ -91,27 +91,25 @@ class _NewsletterPageState extends State<NewsletterPage> {
       child: Container(
         width: ScreenSizeConfig.getFullWidth,
         margin: EdgeInsets.all(10.dw),
-        padding: EdgeInsets.all(1.dw),
+        padding: EdgeInsets.all(10.dw),
         decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(10.dw),
-            color: AppColors.blue),
-        child: Container(
-          alignment: Alignment.centerLeft,
-          padding: EdgeInsets.all(10.dw),
-          width: double.infinity,
-          decoration: BoxDecoration(
-            color: AppColors.white,
-            borderRadius: BorderRadius.circular(8.0),
-          ),
-          child: ValueListenableBuilder<String>(
-            valueListenable: year,
-            builder: (context, value, child) => Text(
-              year.value,
-              style: TextStyle(
-                  color: (year.value == "Filter by year") ? AppColors.grey : AppColors.black
+            borderRadius: BorderRadius.circular(5.dw),
+            color: AppColors.white
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            ValueListenableBuilder<String>(
+              valueListenable: year,
+              builder: (context, value, child) => Text(
+                year.value,
+                style: TextStyle(
+                    color: (year.value == "Filter by year") ? AppColors.grey : AppColors.black
+                ),
               ),
             ),
-          ),
+            const Icon(Icons.arrow_drop_down)
+          ],
         ),
       ),
     );
@@ -126,8 +124,9 @@ class _NewsletterPageState extends State<NewsletterPage> {
                 borderRadius: BorderRadius.all(Radius.circular(10))),
             title: Text(
               "Select Year",
+              textAlign: TextAlign.center,
               style:
-              TextStyle(fontSize: 20.dw, fontWeight: FontWeight.w500),
+              TextStyle(fontSize: 20.dw, fontWeight: FontWeight.bold),
             ),
             content: _buildYearDropdownBody(),
             actionsPadding: EdgeInsets.symmetric(vertical: 0.dw),
@@ -176,7 +175,7 @@ class _NewsletterPageState extends State<NewsletterPage> {
             shrinkWrap: true,
             itemBuilder: (context, index) {
               return Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   InkWell(
                     onTap: () {
@@ -186,7 +185,9 @@ class _NewsletterPageState extends State<NewsletterPage> {
                     },
                     child: Container(
                       padding: EdgeInsets.all(5.0.dw),
+                      alignment: Alignment.center,
                       width: double.infinity,
+
                       child: Text(model.data[index].toString(),style: TextStyle(fontSize: 15.dw),),
                     ),
                   ),
@@ -259,7 +260,7 @@ class _NewsletterPageState extends State<NewsletterPage> {
                       throw 'Could not launch : $url';
                     }
                   },
-                  child: const Icon(Icons.arrow_downward_outlined),
+                  child: const Icon(Icons.file_download_outlined),
                 ),
               ],
             ),

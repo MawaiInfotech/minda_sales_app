@@ -24,7 +24,6 @@ class LoginPage extends StatefulWidget {
 }
 
 class _LoginPageState extends State<LoginPage> {
-
   TextEditingController userCodeController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
   TextEditingController userNameController = TextEditingController();
@@ -44,7 +43,7 @@ class _LoginPageState extends State<LoginPage> {
     bloc.init();
     stateCodeBloc = StateCodeBloc(loginService);
     stateCodeBloc.init();
-   //  Geolocator.requestPermission();
+    //  Geolocator.requestPermission();
     getData();
   }
 
@@ -76,12 +75,10 @@ class _LoginPageState extends State<LoginPage> {
                   Text(
                     "Location Permission",
                     style:
-                    TextStyle(fontWeight: FontWeight.w600, fontSize: 16.dw),
+                        TextStyle(fontWeight: FontWeight.w600, fontSize: 16.dw),
                   ),
                   const Text(
-                    "We want your location so you can keep the track of the plant and site you visited and the work you have done there."
-                  ),
-
+                      "We want your location so you can keep the track of the plant and site you visited and the work you have done there."),
                 ],
               ),
             ),
@@ -90,7 +87,7 @@ class _LoginPageState extends State<LoginPage> {
                 child: ElevatedButton(
                     onPressed: () async {
                       SharedPreferences prefs =
-                      await SharedPreferences.getInstance();
+                          await SharedPreferences.getInstance();
                       prefs.setBool("permissionPopupLogin", true);
                       Navigator.pop(context);
                       await _requestLocationPermission();
@@ -110,9 +107,11 @@ class _LoginPageState extends State<LoginPage> {
 
   Future<void> _requestLocationPermission() async {
     LocationPermission permission = await Geolocator.checkPermission();
-    if (permission == LocationPermission.denied || permission == LocationPermission.deniedForever) {
+    if (permission == LocationPermission.denied ||
+        permission == LocationPermission.deniedForever) {
       permission = await Geolocator.requestPermission();
-      if (permission == LocationPermission.denied || permission == LocationPermission.deniedForever) {
+      if (permission == LocationPermission.denied ||
+          permission == LocationPermission.deniedForever) {
         // Handle the case where permission is permanently denied or denied
         _showSnackBar("Location permission is required to use this feature.");
       }
@@ -129,19 +128,30 @@ class _LoginPageState extends State<LoginPage> {
         body: BlocConsumer<LoginPageBloc, LoginState>(
           bloc: bloc,
           listener: (_, state) {
-            final isSuccess = state.maybeWhen(success: (_) => true, orElse: () => false);
+            final isSuccess =
+                state.maybeWhen(success: (_) => true, orElse: () => false);
             if (isSuccess) {
               ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
                 content: Text("Login Successfully"),
                 duration: Duration(milliseconds: 500),
               ));
               // print(state.loginModel.userId);
-              state.loginModel.userId == "MAWAI01" ? Navigator.push(context, MaterialPageRoute(builder: (context) =>  const DrawerScreen(true)))
-              :  Navigator.push(context, MaterialPageRoute(builder: (context) =>   const LoginOtpPage()),);
+              state.loginModel.userId == "MAWAI01"
+                  ? Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                          builder: (context) => const DrawerScreen(true)))
+                  : Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                          builder: (context) => const LoginOtpPage()),
+                    );
             }
-            final hasFailed = state.maybeWhen(failed: (_, __) => true, orElse: () => false);
+            final hasFailed =
+                state.maybeWhen(failed: (_, __) => true, orElse: () => false);
             if (hasFailed) {
-              final message = state.maybeWhen(failed: (_, msg) => msg, orElse: () => null);
+              final message =
+                  state.maybeWhen(failed: (_, msg) => msg, orElse: () => null);
               _showSnackBar(message!);
             }
           },
@@ -153,7 +163,6 @@ class _LoginPageState extends State<LoginPage> {
                 failed: (form, _) => _buildContent(form));
           },
         ),
-      
       ),
     );
   }
@@ -172,47 +181,43 @@ class _LoginPageState extends State<LoginPage> {
     );
   }
 
-  Widget _buildContent(LoginForm form){
+  Widget _buildContent(LoginForm form) {
     return SingleChildScrollView(
       child: Container(
         width: ScreenSizeConfig.getFullWidth,
-        height: MediaQuery.of(context).size.height*1,
+        height: MediaQuery.of(context).size.height * 1,
         decoration: const BoxDecoration(
-          image: DecorationImage(
-            image: AssetImage("assets/images/Red_Ground_2.jpg"),
-            fit: BoxFit.cover
-          )
-        ),
+            image: DecorationImage(
+                image: AssetImage("assets/images/Red_Ground_2.jpg"),
+                fit: BoxFit.cover)),
         child: _buildContainer(form),
       ),
     );
   }
 
-  _buildContainer(LoginForm form){
+  _buildContainer(LoginForm form) {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         _buildLogoImage(),
-        SizedBox(height: 10.dh,),
-        Padding(
-          padding: EdgeInsets.all(8.0.dw),
-          child: Text("E-MITRA",style: TextStyle(
-            color: Colors.white,
-            fontWeight: FontWeight.bold,
-            fontSize: 50.dw,
-          ),),
+        SizedBox(
+          height: 10.dh,
         ),
-        //SizedBox(height: 50.dh,),
+        Image.asset(
+          "assets/images/E MITRA LOGO white cc.png",
+          alignment: Alignment.topCenter,
+          scale: 12.dw,
+        ),
         _buildFormContainer(form)
       ],
     );
   }
 
-  _buildFormContainer(LoginForm form){
-    return  AnimatedContainer(
+  _buildFormContainer(LoginForm form) {
+    return AnimatedContainer(
       duration: const Duration(milliseconds: 500),
       curve: Curves.easeInOut,
-      padding:  EdgeInsets.symmetric(horizontal:20.dw,vertical: 10),
+      padding: EdgeInsets.symmetric(horizontal: 20.dw, vertical: 10),
       margin: const EdgeInsets.symmetric(horizontal: 20),
       decoration: BoxDecoration(
           color: AppColors.white,
@@ -221,8 +226,7 @@ class _LoginPageState extends State<LoginPage> {
             BoxShadow(
                 color: AppColors.black.withOpacity(0.3),
                 blurRadius: 15.dw,
-                spreadRadius: 5.dw
-            ),
+                spreadRadius: 5.dw),
           ]),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -234,19 +238,17 @@ class _LoginPageState extends State<LoginPage> {
               });
             },
             child: Padding(
-              padding:  EdgeInsets.symmetric(horizontal: 15.0.dw),
+              padding: EdgeInsets.symmetric(horizontal: 15.0.dw),
               child: Text(
                 'LOGIN',
                 style: TextStyle(
                     fontSize: 20.dw,
                     fontWeight: FontWeight.bold,
-                    color: !isSignupScreen
-                        ? AppColors.blue
-                        : AppColors.grey),
+                    color: !isSignupScreen ? AppColors.blue : AppColors.grey),
               ),
             ),
           ),
-          if (!isSignupScreen)    buildLogInScreen(form),
+          if (!isSignupScreen) buildLogInScreen(form),
         ],
       ),
     );
@@ -255,51 +257,43 @@ class _LoginPageState extends State<LoginPage> {
   Widget buildSubmitContainer() {
     return Center(
       child: Container(
-        height: 70.dw,
-        width: 70.dw,
+          height: 70.dw,
+          width: 70.dw,
           margin: EdgeInsets.only(top: 20.dw),
-        decoration: BoxDecoration(
-            color: AppColors.white,
-            borderRadius: BorderRadius.circular(60.dw)),
-        child: Container(
-                decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                        colors: [
-                          AppColors.orangeShade200,
-                          AppColors.red
-                        ],
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight
-                    ),
-                    borderRadius: BorderRadius.circular(60.dw),
-                    boxShadow: [
-                      BoxShadow(
-                            color: AppColors.black.withOpacity(.3),
-                            spreadRadius: 1.5.dw,
-                            blurRadius: 10.dw,
-                      ),
-                    ]
-                ),
-                child: IconButton(
-                  onPressed: () {
-                  //  Navigator.pushNamed(context, AppRoutes.loginOtpPage);
-                  },
-                  icon:  Icon(
-                    Icons.arrow_forward,
-                    color: AppColors.white,
-                    size: 35.dw,
+          decoration: BoxDecoration(
+              color: AppColors.white,
+              borderRadius: BorderRadius.circular(60.dw)),
+          child: Container(
+            decoration: BoxDecoration(
+                gradient: LinearGradient(
+                    colors: [AppColors.orangeShade200, AppColors.red],
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight),
+                borderRadius: BorderRadius.circular(60.dw),
+                boxShadow: [
+                  BoxShadow(
+                    color: AppColors.black.withOpacity(.3),
+                    spreadRadius: 1.5.dw,
+                    blurRadius: 10.dw,
                   ),
-                ),
-              )
-      ),
+                ]),
+            child: IconButton(
+              onPressed: () {
+                //  Navigator.pushNamed(context, AppRoutes.loginOtpPage);
+              },
+              icon: Icon(
+                Icons.arrow_forward,
+                color: AppColors.white,
+                size: 35.dw,
+              ),
+            ),
+          )),
     );
   }
 
-
-
   buildLogInScreen(LoginForm form) {
     return Container(
-      margin:   EdgeInsets.only(top: 10.dh),
+      margin: EdgeInsets.only(top: 10.dh),
       child: Column(
         children: [
           AppTextField(
@@ -323,15 +317,16 @@ class _LoginPageState extends State<LoginPage> {
     );
   }
 
-  _buildSignupTextRow(){
+  _buildSignupTextRow() {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         const Text("New User? "),
-        TextButton(onPressed: ()
-        {
-          Navigator.pushNamed(context, AppRoutes.signUpPage);
-        }, child: const Text("Sign Up"))
+        TextButton(
+            onPressed: () {
+              Navigator.pushNamed(context, AppRoutes.signUpPage);
+            },
+            child: const Text("Sign Up"))
       ],
     );
   }
@@ -342,8 +337,8 @@ class _LoginPageState extends State<LoginPage> {
           height: 60.dw,
           width: 60.dw,
           decoration: BoxDecoration(
-              color: AppColors.white,
-              borderRadius: BorderRadius.circular(60.dw),
+            color: AppColors.white,
+            borderRadius: BorderRadius.circular(60.dw),
           ),
           child: Container(
             decoration: BoxDecoration(
@@ -351,62 +346,59 @@ class _LoginPageState extends State<LoginPage> {
                 borderRadius: BorderRadius.circular(60.dw),
                 boxShadow: [
                   BoxShadow(
-                  color: AppColors.black.withOpacity(.3),
-                  spreadRadius: 1.5.dw,
-                  blurRadius: 10.dw,
-                ),
-                ]
-            ),
+                    color: AppColors.black.withOpacity(.3),
+                    spreadRadius: 1.5.dw,
+                    blurRadius: 10.dw,
+                  ),
+                ]),
             child: IconButton(
               onPressed: () {
                 bloc.logIn();
               },
-              icon:  Icon(
+              icon: Icon(
                 Icons.arrow_forward,
                 color: AppColors.white,
                 size: 35.dw,
               ),
             ),
-          )
-      ),
+          )),
     );
   }
 
-  _buildLogoImage(){
-    return  Image.asset(
+  _buildLogoImage() {
+    return Image.asset(
       "assets/images/mindaIcon.png",
       alignment: Alignment.topCenter,
       scale: 4,
     );
   }
 
-   buildTextField(IconData icon, String hintText, bool isPassword,TextEditingController controller) {
+  buildTextField(IconData icon, String hintText, bool isPassword,
+      TextEditingController controller) {
     return Container(
-      padding:  EdgeInsets.only(bottom: 8.0.dh),
+      padding: EdgeInsets.only(bottom: 8.0.dh),
       child: TextField(
-        style: TextStyle(
-          fontSize: 15.dw
-        ),
+        style: TextStyle(fontSize: 15.dw),
         controller: controller,
         obscureText: isPassword,
         decoration: InputDecoration(
-            enabledBorder: _border(),
-            focusedBorder: _border(),
-            contentPadding:  EdgeInsets.all(10.dw),
-            hintText: hintText,
-            hintStyle:  TextStyle(fontSize: 16.dw, color: AppColors.grey),
+          enabledBorder: _border(),
+          focusedBorder: _border(),
+          contentPadding: EdgeInsets.all(10.dw),
+          hintText: hintText,
+          hintStyle: TextStyle(fontSize: 16.dw, color: AppColors.grey),
         ),
       ),
     );
   }
 
-  _border(){
+  _border() {
     return OutlineInputBorder(
-        borderSide:  BorderSide(color: AppColors.grey, width: 2.dw),
+        borderSide: BorderSide(color: AppColors.grey, width: 2.dw),
         borderRadius: BorderRadius.circular(35.dw));
   }
 
-  _buildRememberRow(LoginForm form){
+  _buildRememberRow(LoginForm form) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -414,9 +406,8 @@ class _LoginPageState extends State<LoginPage> {
           children: [
             Checkbox(
                 value: form.shouldRemember,
-                onChanged: bloc.updateShouldRemeber
-                ),
-             Text(
+                onChanged: bloc.updateShouldRemeber),
+            Text(
               'Remember me',
               style: TextStyle(fontSize: 14.dw, color: AppColors.black),
             )
@@ -426,7 +417,7 @@ class _LoginPageState extends State<LoginPage> {
             onPressed: () {
               Navigator.pushNamed(context, AppRoutes.forgetPasswordPage);
             },
-            child:  Text(
+            child: Text(
               "Forgot Password?",
               style: TextStyle(fontSize: 14.dw, color: AppColors.blue),
             ))
@@ -437,10 +428,7 @@ class _LoginPageState extends State<LoginPage> {
   _showSnackBar(String message) {
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         backgroundColor: AppColors.black,
-        content: Text(message, style: const TextStyle(color: AppColors.white))));
+        content:
+            Text(message, style: const TextStyle(color: AppColors.white))));
   }
 }
-
-
-
-

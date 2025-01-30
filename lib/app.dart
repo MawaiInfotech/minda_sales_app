@@ -26,7 +26,7 @@ class MyApp extends StatelessWidget{
         theme:  AppTheme.theme,
         routes: AppRoutes.getRoutes(context),
         initialRoute:  AppRoutes.splashScreenPage,
-        //home: SplashScreen(),
+      //  home: SplashScreen(),
       ),
     );
   }

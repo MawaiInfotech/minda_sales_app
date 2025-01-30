@@ -422,7 +422,7 @@ class _PendingOrderPageState extends State<PendingOrderPage> {
   }
 
   Widget _buildFloatingButtonContent(PendingOrderPdfModel model) {
-    return Row(
+    return Column(
       mainAxisAlignment: MainAxisAlignment.end,
       children: [
         FloatingActionButton(
@@ -440,7 +440,7 @@ class _PendingOrderPageState extends State<PendingOrderPage> {
             scale: 18.dw,
           ),
         ),
-        const SizedBox(width: 10,),
+        const SizedBox(height: 10,),
         FloatingActionButton(
           onPressed: () async {
             final url = model.pdf_path;

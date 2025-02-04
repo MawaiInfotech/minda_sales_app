@@ -59,7 +59,7 @@ class _SplashScreenState extends State<SplashScreen> {
       children: [
         Image.asset("assets/images/Minda_App_cover_page.jpg",fit: BoxFit.fill,),
         Positioned(
-          height: 550.dh,
+          height: 600.dh,
           left: 100.dw,
           right: 80.dw,
           child: Align(

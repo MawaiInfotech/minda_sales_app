@@ -26,7 +26,7 @@ class MyApp extends StatelessWidget{
         theme:  AppTheme.theme,
         routes: AppRoutes.getRoutes(context),
         initialRoute:  AppRoutes.splashScreenPage,
-      //  home: SplashScreen(),
+        //home: SplashScreen(),
       ),
     );
   }
@@ -58,6 +58,19 @@ class _SplashScreenState extends State<SplashScreen> {
       fit: StackFit.expand,
       children: [
         Image.asset("assets/images/Minda_App_cover_page.jpg",fit: BoxFit.fill,),
+        Positioned(
+          height: 550.dh,
+          left: 100.dw,
+          right: 80.dw,
+          child: Align(
+            alignment: Alignment.bottomCenter,
+            child: Image.asset(
+              "assets/images/E MITRA LOGO.png",
+              alignment: Alignment.topCenter,
+              scale: 14.dw,
+            ),
+          ),
+        ),
         Positioned(
           height: 900.dh,
           left: 80.dw,

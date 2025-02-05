@@ -66,6 +66,7 @@ class ProductService {
       "subcategory": subCategory,
       "segment": segment
     };
+    // print(body);
     try {
       final response = await http.post(Uri.parse(url), headers: headers, body: json.encode(body));
       final responseBody = json.decode(response.body);

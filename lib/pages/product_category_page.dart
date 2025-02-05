@@ -404,8 +404,7 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
         });
   }
 
-  _buildSearchField(
-      List<CategoryModel> model, SearchableListNotifier listNotifier) {
+  _buildSearchField(List<CategoryModel> model, SearchableListNotifier listNotifier) {
     return Container(
       width: ScreenSizeConfig.getFullWidth,
       margin: EdgeInsets.symmetric(horizontal: 10.dw, vertical: 5.dh),
@@ -435,8 +434,7 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
     );
   }
 
-  _buildGrid(
-      List<CategoryModel> categoryModel, SearchableListNotifier listNotifier) {
+  _buildGrid(List<CategoryModel> categoryModel, SearchableListNotifier listNotifier) {
     return Expanded(
       child: Padding(
         padding: EdgeInsets.all(10.0.dw),
@@ -656,9 +654,9 @@ class SearchableEmployeeListNotifier
       value = initialValue;
     } else {
       value = initialValue
-          .where((e) => e.name.toLowerCase().startsWith(query)
-          || e.mobileNo.toLowerCase().startsWith(query)
-          || e.firmName.toLowerCase().startsWith(query),
+          .where((e) => e.name.toLowerCase().contains(query)
+          || e.mobileNo.toLowerCase().contains(query)
+          || e.firmName.toLowerCase().contains(query),
       )
           .toList();
     }

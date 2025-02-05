@@ -789,8 +789,8 @@ class SearchableListNotifier extends ValueNotifier<List<ProductListModel>> {
       value = initialValue.where((e) {
         final partNoLower = e.partNo.toLowerCase();
         final descriptionLower = e.description.toLowerCase();
-        return partNoLower.startsWith(lowerCaseQuery) ||
-            descriptionLower.startsWith(lowerCaseQuery);
+        return partNoLower.contains(lowerCaseQuery) ||
+            descriptionLower.contains(lowerCaseQuery);
       }).toList();
     }
     notifyListeners();

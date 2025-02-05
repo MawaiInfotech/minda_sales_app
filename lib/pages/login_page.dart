@@ -200,9 +200,9 @@ class _LoginPageState extends State<LoginPage> {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         _buildLogoImage(),
-        SizedBox(
-          height: 10.dh,
-        ),
+        // SizedBox(
+        //   height: 10.dh,
+        // ),
         Image.asset(
           "assets/images/E MITRA LOGO white cc.png",
           alignment: Alignment.topCenter,

@@ -12,7 +12,8 @@
 // const root = 'http://192.168.1.105:8000/api/';
 
  //live
- const root= 'http://103.25.128.20/api/';
+//  const root= 'http://103.25.128.20/api/';
+ const root= 'https://emitra.mindasilca.in/api/';
 
 const headers = <String, String>{
   'Accept': 'Application/json',

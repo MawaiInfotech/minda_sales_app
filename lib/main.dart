@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
@@ -29,10 +31,12 @@ final FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
 
 
 Future<void> main() async {
+  HttpOverrides.global = MyHttpOverrides();
 
   WidgetsFlutterBinding.ensureInitialized();
 
-  WidgetsFlutterBinding.ensureInitialized();
+ //  WidgetsFlutterBinding.ensureInitialized();
+
   await Firebase.initializeApp();
   // Pass all uncaught errors from the framework to Crashlytics.
   FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
@@ -51,16 +55,16 @@ Future<void> main() async {
       navigatorKey.currentState?.push(MaterialPageRoute(builder: (_) => ComplainProgressPage(message.data['complain_id'])));
     }
     if (message.data['url'] == 'scheme' ) {
-      navigatorKey.currentState?.push(MaterialPageRoute(builder: (_) => SchemePage()));
+      navigatorKey.currentState?.push(MaterialPageRoute(builder: (_) => const SchemePage()));
     }
     if(message.data['url'] == 'product'){
-      navigatorKey.currentState?.push(MaterialPageRoute(builder: (_) => ProductCategoryPage()));
+      navigatorKey.currentState?.push(MaterialPageRoute(builder: (_) => const ProductCategoryPage()));
 
     }if(message.data['url'] == 'webinar'){
-      navigatorKey.currentState?.push(MaterialPageRoute(builder: (_) => EventPage()));
+      navigatorKey.currentState?.push(MaterialPageRoute(builder: (_) => const EventPage()));
 
     }if(message.data['url'] == 'order'){
-      navigatorKey.currentState?.push(MaterialPageRoute(builder: (_) => OrderHistoryPage()));
+      navigatorKey.currentState?.push(MaterialPageRoute(builder: (_) => const OrderHistoryPage()));
     }
   });
 
@@ -91,3 +95,10 @@ Future<void> main() async {
   runApp(myApp);
 }
 
+class MyHttpOverrides extends HttpOverrides {
+  @override
+  HttpClient createHttpClient(SecurityContext? context) {
+    return super.createHttpClient(context)
+      ..badCertificateCallback = (X509Certificate cert, String host, int port) => true;
+  }
+}

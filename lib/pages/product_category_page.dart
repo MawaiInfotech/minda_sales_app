@@ -479,58 +479,48 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
                                       Text("Please select customer first")));
                         }
                       },
-                      child: Container(
-                        decoration: const BoxDecoration(
-                           borderRadius: BorderRadius.only(
+                      child: Card(
+                        margin: EdgeInsets.all(1.dw),
+                        color: AppColors.white,
+                        elevation: 10.dw,
+                        shape: const RoundedRectangleBorder(
+                            borderRadius: BorderRadius.only(
 
-                             bottomLeft: Radius.circular(5),
-                             bottomRight: Radius.circular(5),
-                           ),
-                          color: AppColors.blue
-                          ),
-                        child: Card(
-                          margin: EdgeInsets.all(1.dw),
-                          color: AppColors.white,
-                          elevation: 10.dw,
-                          shape: const RoundedRectangleBorder(
-                              borderRadius: BorderRadius.only(
-
-                                bottomLeft: Radius.circular(5),
-                                bottomRight: Radius.circular(5),
-                              )
-                          ),
-                          child: Column(
-                            children: [
-                              Expanded(
-                                child: Center(
-                                  child: Image.network(list[index].image,
-                                      fit: BoxFit.fill,
-                                      width: double.infinity,
-                                      height: double.infinity,
-                                      errorBuilder: (BuildContext context,
-                                          Object exception,
-                                          StackTrace? stackTrace) {
-                                    return Image.asset(
-                                      "assets/images/silcaman.jpg",
-                                      fit: BoxFit.fill,
-                                    );
-                                  }),
-                                ),
+                              bottomLeft: Radius.circular(5),
+                              bottomRight: Radius.circular(5),
+                            )
+                        ),
+                        child: Column(
+                          children: [
+                            Expanded(
+                              child: Center(
+                                child: Image.network(list[index].image,
+                                    fit: BoxFit.fill,
+                                    width: double.infinity,
+                                    height: double.infinity,
+                                    errorBuilder: (BuildContext context,
+                                        Object exception,
+                                        StackTrace? stackTrace) {
+                                  return Image.asset(
+                                    "assets/images/silcaman.jpg",
+                                    fit: BoxFit.fill,
+                                  );
+                                }),
                               ),
-                              Padding(
-                                padding: EdgeInsets.all(10.0.dw),
-                                child: Text(
-                                  list[index].meaning,
-                                  maxLines: 2,
-                                  textAlign: TextAlign.center,
-                                  style: TextStyle(
-                                      fontWeight: FontWeight.bold,
-                                      color: AppColors.blue,
-                                      fontSize: 15.dw),
-                                ),
+                            ),
+                            Padding(
+                              padding: EdgeInsets.all(10.0.dw),
+                              child: Text(
+                                list[index].meaning,
+                                maxLines: 2,
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    color: AppColors.blue,
+                                    fontSize: 15.dw),
                               ),
-                            ],
-                          ),
+                            ),
+                          ],
                         ),
                       ),
                     );

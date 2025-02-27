@@ -46,7 +46,7 @@ mixin _$ProductListModel {
   String get imagePath => throw _privateConstructorUsedError;
   @JsonKey(name: "schemflag")
   String get schemflag => throw _privateConstructorUsedError;
-  @JsonKey(name: "schemeid")
+  @JsonKey(name: "scheme_id")
   String get schemeid => throw _privateConstructorUsedError;
   @JsonKey(name: "schemremark")
   String get schemremark => throw _privateConstructorUsedError;
@@ -81,7 +81,7 @@ abstract class $ProductListModelCopyWith<$Res> {
       @JsonKey(name: "image") String image,
       @JsonKey(name: "image_path") String imagePath,
       @JsonKey(name: "schemflag") String schemflag,
-      @JsonKey(name: "schemeid") String schemeid,
+      @JsonKey(name: "scheme_id") String schemeid,
       @JsonKey(name: "schemremark") String schemremark,
       @JsonKey(name: "main_price") String mainPrice,
       @JsonKey(name: "wishliststatus") bool wishlistStatus});
@@ -213,7 +213,7 @@ abstract class _$$ProductListModelImplCopyWith<$Res>
       @JsonKey(name: "image") String image,
       @JsonKey(name: "image_path") String imagePath,
       @JsonKey(name: "schemflag") String schemflag,
-      @JsonKey(name: "schemeid") String schemeid,
+      @JsonKey(name: "scheme_id") String schemeid,
       @JsonKey(name: "schemremark") String schemremark,
       @JsonKey(name: "main_price") String mainPrice,
       @JsonKey(name: "wishliststatus") bool wishlistStatus});
@@ -338,7 +338,7 @@ class _$ProductListModelImpl implements _ProductListModel {
       @JsonKey(name: "image") this.image = "",
       @JsonKey(name: "image_path") this.imagePath = "",
       @JsonKey(name: "schemflag") this.schemflag = "",
-      @JsonKey(name: "schemeid") this.schemeid = "",
+      @JsonKey(name: "scheme_id") this.schemeid = "",
       @JsonKey(name: "schemremark") this.schemremark = "",
       @JsonKey(name: "main_price") this.mainPrice = "",
       @JsonKey(name: "wishliststatus") this.wishlistStatus = false});
@@ -386,7 +386,7 @@ class _$ProductListModelImpl implements _ProductListModel {
   @JsonKey(name: "schemflag")
   final String schemflag;
   @override
-  @JsonKey(name: "schemeid")
+  @JsonKey(name: "scheme_id")
   final String schemeid;
   @override
   @JsonKey(name: "schemremark")
@@ -489,7 +489,7 @@ abstract class _ProductListModel implements ProductListModel {
           @JsonKey(name: "image") final String image,
           @JsonKey(name: "image_path") final String imagePath,
           @JsonKey(name: "schemflag") final String schemflag,
-          @JsonKey(name: "schemeid") final String schemeid,
+          @JsonKey(name: "scheme_id") final String schemeid,
           @JsonKey(name: "schemremark") final String schemremark,
           @JsonKey(name: "main_price") final String mainPrice,
           @JsonKey(name: "wishliststatus") final bool wishlistStatus}) =
@@ -538,7 +538,7 @@ abstract class _ProductListModel implements ProductListModel {
   @JsonKey(name: "schemflag")
   String get schemflag;
   @override
-  @JsonKey(name: "schemeid")
+  @JsonKey(name: "scheme_id")
   String get schemeid;
   @override
   @JsonKey(name: "schemremark")

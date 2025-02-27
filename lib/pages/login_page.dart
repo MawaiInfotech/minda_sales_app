@@ -206,7 +206,7 @@ class _LoginPageState extends State<LoginPage> {
         Image.asset(
           "assets/images/E MITRA LOGO white cc.png",
           alignment: Alignment.topCenter,
-          scale: 12.dw,
+          scale: 12,
         ),
         _buildFormContainer(form)
       ],

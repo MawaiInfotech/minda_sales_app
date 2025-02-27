@@ -9,7 +9,7 @@ class WishlistViewModel with _$WishlistViewModel{
     @JsonKey(name: "id") @Default(0) int id,
     @JsonKey(name: "part") @Default("") String part,
     @JsonKey(name: "schemflag") @Default("") String schemflag,
-    @JsonKey(name: "schemeid") @Default("") String schemeid,
+    @JsonKey(name: "scheme_id") @Default("") String schemeid,
     @JsonKey(name: "schemremark") @Default("") String schemremark,
     @JsonKey(name: "part_no") @Default("") String partNo,
     @JsonKey(name: "description") @Default("") String description,

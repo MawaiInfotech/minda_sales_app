@@ -26,7 +26,7 @@ mixin _$WishlistViewModel {
   String get part => throw _privateConstructorUsedError;
   @JsonKey(name: "schemflag")
   String get schemflag => throw _privateConstructorUsedError;
-  @JsonKey(name: "schemeid")
+  @JsonKey(name: "scheme_id")
   String get schemeid => throw _privateConstructorUsedError;
   @JsonKey(name: "schemremark")
   String get schemremark => throw _privateConstructorUsedError;
@@ -69,7 +69,7 @@ abstract class $WishlistViewModelCopyWith<$Res> {
       {@JsonKey(name: "id") int id,
       @JsonKey(name: "part") String part,
       @JsonKey(name: "schemflag") String schemflag,
-      @JsonKey(name: "schemeid") String schemeid,
+      @JsonKey(name: "scheme_id") String schemeid,
       @JsonKey(name: "schemremark") String schemremark,
       @JsonKey(name: "part_no") String partNo,
       @JsonKey(name: "description") String description,
@@ -195,7 +195,7 @@ abstract class _$$WishlistViewModelImplCopyWith<$Res>
       {@JsonKey(name: "id") int id,
       @JsonKey(name: "part") String part,
       @JsonKey(name: "schemflag") String schemflag,
-      @JsonKey(name: "schemeid") String schemeid,
+      @JsonKey(name: "scheme_id") String schemeid,
       @JsonKey(name: "schemremark") String schemremark,
       @JsonKey(name: "part_no") String partNo,
       @JsonKey(name: "description") String description,
@@ -314,7 +314,7 @@ class _$WishlistViewModelImpl implements _WishlistViewModel {
       {@JsonKey(name: "id") this.id = 0,
       @JsonKey(name: "part") this.part = "",
       @JsonKey(name: "schemflag") this.schemflag = "",
-      @JsonKey(name: "schemeid") this.schemeid = "",
+      @JsonKey(name: "scheme_id") this.schemeid = "",
       @JsonKey(name: "schemremark") this.schemremark = "",
       @JsonKey(name: "part_no") this.partNo = "",
       @JsonKey(name: "description") this.description = "",
@@ -341,7 +341,7 @@ class _$WishlistViewModelImpl implements _WishlistViewModel {
   @JsonKey(name: "schemflag")
   final String schemflag;
   @override
-  @JsonKey(name: "schemeid")
+  @JsonKey(name: "scheme_id")
   final String schemeid;
   @override
   @JsonKey(name: "schemremark")
@@ -456,7 +456,7 @@ abstract class _WishlistViewModel implements WishlistViewModel {
           {@JsonKey(name: "id") final int id,
           @JsonKey(name: "part") final String part,
           @JsonKey(name: "schemflag") final String schemflag,
-          @JsonKey(name: "schemeid") final String schemeid,
+          @JsonKey(name: "scheme_id") final String schemeid,
           @JsonKey(name: "schemremark") final String schemremark,
           @JsonKey(name: "part_no") final String partNo,
           @JsonKey(name: "description") final String description,
@@ -484,7 +484,7 @@ abstract class _WishlistViewModel implements WishlistViewModel {
   @JsonKey(name: "schemflag")
   String get schemflag;
   @override
-  @JsonKey(name: "schemeid")
+  @JsonKey(name: "scheme_id")
   String get schemeid;
   @override
   @JsonKey(name: "schemremark")

@@ -565,7 +565,7 @@ class _WishlistPageState extends State<WishlistPage> {
       children: [
         TextButton(
             onPressed: (){
-              schemeListBloc.init(token, model[index].partNo);
+              schemeListBloc.init(token, model[index].schemeid);
               _buildSchemeDialog(model, index);
             },
             style: TextButton.styleFrom(

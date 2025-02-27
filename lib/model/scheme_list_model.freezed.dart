@@ -20,9 +20,9 @@ SchemeListModel _$SchemeListModelFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$SchemeListModel {
-  @JsonKey(name: "remark")
+  @JsonKey(name: "scheme_name")
   String get remark => throw _privateConstructorUsedError;
-  @JsonKey(name: "schemeid")
+  @JsonKey(name: "scheme_id")
   String get schemeid => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -38,8 +38,8 @@ abstract class $SchemeListModelCopyWith<$Res> {
       _$SchemeListModelCopyWithImpl<$Res, SchemeListModel>;
   @useResult
   $Res call(
-      {@JsonKey(name: "remark") String remark,
-      @JsonKey(name: "schemeid") String schemeid});
+      {@JsonKey(name: "scheme_name") String remark,
+      @JsonKey(name: "scheme_id") String schemeid});
 }
 
 /// @nodoc
@@ -80,8 +80,8 @@ abstract class _$$SchemeListModelImplCopyWith<$Res>
   @override
   @useResult
   $Res call(
-      {@JsonKey(name: "remark") String remark,
-      @JsonKey(name: "schemeid") String schemeid});
+      {@JsonKey(name: "scheme_name") String remark,
+      @JsonKey(name: "scheme_id") String schemeid});
 }
 
 /// @nodoc
@@ -115,17 +115,17 @@ class __$$SchemeListModelImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$SchemeListModelImpl implements _SchemeListModel {
   const _$SchemeListModelImpl(
-      {@JsonKey(name: "remark") this.remark = "",
-      @JsonKey(name: "schemeid") this.schemeid = ""});
+      {@JsonKey(name: "scheme_name") this.remark = "",
+      @JsonKey(name: "scheme_id") this.schemeid = ""});
 
   factory _$SchemeListModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$SchemeListModelImplFromJson(json);
 
   @override
-  @JsonKey(name: "remark")
+  @JsonKey(name: "scheme_name")
   final String remark;
   @override
-  @JsonKey(name: "schemeid")
+  @JsonKey(name: "scheme_id")
   final String schemeid;
 
   @override
@@ -164,18 +164,18 @@ class _$SchemeListModelImpl implements _SchemeListModel {
 
 abstract class _SchemeListModel implements SchemeListModel {
   const factory _SchemeListModel(
-          {@JsonKey(name: "remark") final String remark,
-          @JsonKey(name: "schemeid") final String schemeid}) =
+          {@JsonKey(name: "scheme_name") final String remark,
+          @JsonKey(name: "scheme_id") final String schemeid}) =
       _$SchemeListModelImpl;
 
   factory _SchemeListModel.fromJson(Map<String, dynamic> json) =
       _$SchemeListModelImpl.fromJson;
 
   @override
-  @JsonKey(name: "remark")
+  @JsonKey(name: "scheme_name")
   String get remark;
   @override
-  @JsonKey(name: "schemeid")
+  @JsonKey(name: "scheme_id")
   String get schemeid;
   @override
   @JsonKey(ignore: true)

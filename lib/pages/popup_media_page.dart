@@ -6,6 +6,7 @@ import 'package:minda_sales/pages/video_play_page.dart';
 import 'package:minda_sales/state/popup_media_state.dart';
 import 'package:minda_sales/utils/screen_size_config.dart';
 import 'package:minda_sales/widgets/app_top_bar.dart';
+import 'package:photo_view/photo_view.dart';
 import 'package:provider/provider.dart';
 
 import '../services/homepage_service.dart';
@@ -115,17 +116,49 @@ class _PopupMediaPageState extends State<PopupMediaPage> {
   }
 
   Widget _buildImageListContent(List<PopupMediaModel> model) {
-    return Expanded(
+    return Expanded( // Expanded should wrap the ListView
       child: ListView.builder(
         itemCount: model.length,
         shrinkWrap: true,
         itemBuilder: (BuildContext context, int index) {
           return Container(
             height: 400,
-            padding: EdgeInsets.all(20.dw),
-              child: Expanded(child: Image.network(model[index].image_path,fit: BoxFit.scaleDown,)),
+            padding: EdgeInsets.all(20), // Use normal padding
+            child: InkWell(
+              onTap: (){
+                _buildFullImage(model, index);
+              },
+              child: Image.network(
+                model[index].image_path,
+                fit: BoxFit.scaleDown,
+              ),
+            ),
           );
-        },),
+        },
+      ),
+    );
+  }
+
+  _buildFullImage(List<PopupMediaModel> model, int index){
+    return  showDialog(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          titlePadding:  EdgeInsets.all(0.dw),
+          contentPadding: EdgeInsets.all(20.dw),
+          insetPadding: EdgeInsets.all(20.dw),
+          title: Container(
+            alignment: Alignment.topRight,
+            child: IconButton(onPressed:(){
+              Navigator.pop(context);
+            }, icon: const Icon(Icons.close)),),
+          content:SizedBox(
+              width: double.maxFinite,
+              child: PhotoView(
+                tightMode: true,
+                imageProvider:  NetworkImage(model[index].image_path,),
+              )
+          ),
+        )
     );
   }
 

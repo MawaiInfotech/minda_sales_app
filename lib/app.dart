@@ -59,7 +59,7 @@ class _SplashScreenState extends State<SplashScreen> {
       children: [
         Image.asset("assets/images/Minda_App_cover_page.jpg",fit: BoxFit.fill,),
         Positioned(
-          height: 600.dh,
+          height: 560.dh,
           left: 100.dw,
           right: 80.dw,
           child: Align(
@@ -67,7 +67,7 @@ class _SplashScreenState extends State<SplashScreen> {
             child: Image.asset(
               "assets/images/E MITRA LOGO.png",
               alignment: Alignment.topCenter,
-              scale: 14.dw,
+              scale: 13,
             ),
           ),
         ),

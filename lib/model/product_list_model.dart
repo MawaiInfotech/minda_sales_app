@@ -19,7 +19,7 @@ class ProductListModel with _$ProductListModel{
     @JsonKey(name: "image") @Default("") String image,
     @JsonKey(name: "image_path") @Default("") String imagePath,
     @JsonKey(name: "schemflag") @Default("") String schemflag,
-    @JsonKey(name: "schemeid") @Default("") String schemeid,
+    @JsonKey(name: "scheme_id") @Default("") String schemeid,
     @JsonKey(name: "schemremark") @Default("") String schemremark,
     @JsonKey(name: "main_price") @Default("") String mainPrice,
     @JsonKey(name: "wishliststatus") @Default(false) bool wishlistStatus,

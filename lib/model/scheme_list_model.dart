@@ -6,8 +6,8 @@ part 'scheme_list_model.freezed.dart';
 @freezed
 class SchemeListModel with _$SchemeListModel{
   const factory SchemeListModel({
-    @JsonKey(name: "remark") @Default("") String remark,
-    @JsonKey(name: "schemeid") @Default("") String schemeid,
+    @JsonKey(name: "scheme_name") @Default("") String remark,
+    @JsonKey(name: "scheme_id") @Default("") String schemeid,
   }) = _SchemeListModel;
 
   factory SchemeListModel.fromJson(Map<String, dynamic> json) => _$SchemeListModelFromJson(json);

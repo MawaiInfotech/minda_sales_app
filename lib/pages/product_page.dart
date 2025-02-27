@@ -599,7 +599,7 @@ class _ProductPageState extends State<ProductPage> {
       children: [
         TextButton(
             onPressed: () {
-              schemeListBloc.init(token, model[index].partNo);
+              schemeListBloc.init(token, model[index].schemeid);
               _buildSchemeDialog(model, index);
             },
             style: TextButton.styleFrom(
@@ -655,41 +655,43 @@ class _ProductPageState extends State<ProductPage> {
             actionsPadding: EdgeInsets.symmetric(vertical: 10.dw, horizontal: 10.dw),
             contentPadding: EdgeInsets.symmetric(vertical: 0.dw, horizontal: 20.dw),
             content:  SizedBox(
-                width: double.infinity,
-                //height: 300,
+                width: 300,
+               // height: 400,
                 child:ListView.builder(
                     itemCount: model.length,
                     shrinkWrap: true,
                     itemBuilder: (context, index) {
-                      return Column(
-                        mainAxisSize: MainAxisSize.min,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            children: [
-                              Radio(
-                                groupValue: _groupValue,
-                                onChanged: (value) => setState(() {
-                                  _groupValue = value!;
-                                  schemePartNo ="$value ${productListModel.partNo}";
-                                }
+                      return SingleChildScrollView(
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                Radio(
+                                  groupValue: _groupValue,
+                                  onChanged: (value) => setState(() {
+                                    _groupValue = value!;
+                                    schemePartNo ="$value ${productListModel.partNo}";
+                                  }
+                                  ),
+                                  value: model[index].schemeid,
                                 ),
-                                value: model[index].schemeid,
-                              ),
-                              Expanded(child: Text(model[index].remark,style: TextStyle(
-                                  fontSize: 14.dw
-                              ),),)
-                            ],
-                          ),
-                          Padding(
-                            padding: EdgeInsets.all(5.0.dw),
-                            child: Divider(
-                              height: 0.8.dw,
-                              thickness: 1.dw,
-                              color: AppColors.grey,
+                                Expanded(child: Text(model[index].remark,style: TextStyle(
+                                    fontSize: 14.dw
+                                ),),)
+                              ],
                             ),
-                          )
-                        ],
+                            Padding(
+                              padding: EdgeInsets.all(5.0.dw),
+                              child: Divider(
+                                height: 0.8.dw,
+                                thickness: 1.dw,
+                                color: AppColors.grey,
+                              ),
+                            )
+                          ],
+                        ),
                       );
                     })
             ),
@@ -732,6 +734,8 @@ class _ProductPageState extends State<ProductPage> {
   _buildText(String text) {
     return Text(
       text,
+      maxLines: 2,
+      overflow: TextOverflow.ellipsis,
       style: TextStyle(
           fontSize: 14.dw, color: AppColors.black, fontWeight: FontWeight.w500),
     );
@@ -789,8 +793,10 @@ class SearchableListNotifier extends ValueNotifier<List<ProductListModel>> {
       value = initialValue.where((e) {
         final partNoLower = e.partNo.toLowerCase();
         final descriptionLower = e.description.toLowerCase();
+        final modelNo = e.model.toLowerCase();
         return partNoLower.contains(lowerCaseQuery) ||
-            descriptionLower.contains(lowerCaseQuery);
+            descriptionLower.contains(lowerCaseQuery) ||
+            modelNo.contains(lowerCaseQuery);
       }).toList();
     }
     notifyListeners();

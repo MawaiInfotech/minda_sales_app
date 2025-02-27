@@ -16,6 +16,7 @@ import 'package:minda_sales/pages/feedback_page.dart';
 import 'package:minda_sales/pages/forget_password_page.dart';
 import 'package:minda_sales/pages/holidays_page.dart';
 import 'package:minda_sales/pages/homePage.dart';
+import 'package:minda_sales/pages/ledger_page.dart';
 import 'package:minda_sales/pages/location_detail_page.dart';
 import 'package:minda_sales/pages/login_otp_page.dart';
 import 'package:minda_sales/pages/minda_network_page.dart';
@@ -67,6 +68,7 @@ class AppRoutes {
   static const scanCouponPage = '/scanCouponPage';
   static const autoRegistrationPage = '/autoRegistrationPage';
   static const schemePage = '/schemePage';
+  static const ledgerPage = '/ledgerPage';
 
   static Map<String, Widget Function(BuildContext)> getRoutes(BuildContext _) {
     return <String, Widget Function(BuildContext)>{
@@ -102,6 +104,7 @@ class AppRoutes {
       scanCouponPage: (_) => const ScanCouponPage(),
       autoRegistrationPage: (_) => const ExpoRegisterPage(),
       schemePage: (_) => const SchemePage(),
+      ledgerPage: (_) => const LedgerPage(),
     };
   }
 }

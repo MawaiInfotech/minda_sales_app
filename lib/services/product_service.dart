@@ -243,15 +243,17 @@ class ProductService {
     return const CartCountModel();
   }
 
-  Future<List<SchemeListModel>> getSchemeList(String token, String partNo) async {
+  Future<List<SchemeListModel>> getSchemeList(String token, String schemeId) async {
     const url = '${root}product/schemedetails';
     final body = {
       "token" : token,
-      "part_no" : partNo,
+      "scheme_id" : schemeId,
     };
+    print(body);
     try {
       final response = await http.post(Uri.parse(url), headers: headers, body: json.encode(body));
       final responseBody = json.decode(response.body);
+      print(responseBody);
       if (responseBody['status'] == true) {
         final itemList = responseBody['data'] as List;
         return itemList.map((e) => SchemeListModel.fromJson(e)).toList();
@@ -266,8 +268,6 @@ class ProductService {
 
   Future<List<SchemeModel>> getSchemes() async {
     const url = '${root}dashboard/schemedetails';
-
-
     try {
       final response = await http.get(Uri.parse(url), headers: headers,);
       final responseBody = json.decode(response.body);

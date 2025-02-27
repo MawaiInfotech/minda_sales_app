@@ -226,7 +226,8 @@ class _LoginPageState extends State<LoginPage> {
             BoxShadow(
                 color: AppColors.black.withOpacity(0.3),
                 blurRadius: 15.dw,
-                spreadRadius: 5.dw),
+                spreadRadius: 5.dw
+            ),
           ]),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -266,9 +267,13 @@ class _LoginPageState extends State<LoginPage> {
           child: Container(
             decoration: BoxDecoration(
                 gradient: LinearGradient(
-                    colors: [AppColors.orangeShade200, AppColors.red],
+                    colors: [
+                      AppColors.orangeShade200,
+                      AppColors.red
+                    ],
                     begin: Alignment.topLeft,
-                    end: Alignment.bottomRight),
+                    end: Alignment.bottomRight
+                ),
                 borderRadius: BorderRadius.circular(60.dw),
                 boxShadow: [
                   BoxShadow(
@@ -276,7 +281,8 @@ class _LoginPageState extends State<LoginPage> {
                     spreadRadius: 1.5.dw,
                     blurRadius: 10.dw,
                   ),
-                ]),
+                ]
+            ),
             child: IconButton(
               onPressed: () {
                 //  Navigator.pushNamed(context, AppRoutes.loginOtpPage);

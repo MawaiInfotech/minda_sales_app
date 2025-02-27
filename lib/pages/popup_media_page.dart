@@ -115,15 +115,18 @@ class _PopupMediaPageState extends State<PopupMediaPage> {
   }
 
   Widget _buildImageListContent(List<PopupMediaModel> model) {
-    return ListView.builder(
-      itemCount: model.length,
-      shrinkWrap: true,
-      itemBuilder: (BuildContext context, int index) {
-        return Container(
-          padding: EdgeInsets.all(20.dw),
-            child: Expanded(child: Image.network(model[index].image_path,fit: BoxFit.fill,)),
-        );
-      },);
+    return Expanded(
+      child: ListView.builder(
+        itemCount: model.length,
+        shrinkWrap: true,
+        itemBuilder: (BuildContext context, int index) {
+          return Container(
+            height: 400,
+            padding: EdgeInsets.all(20.dw),
+              child: Expanded(child: Image.network(model[index].image_path,fit: BoxFit.scaleDown,)),
+          );
+        },),
+    );
   }
 
   _buildVideoListBody() {

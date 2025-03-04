@@ -342,7 +342,8 @@ class HomePageService {
     const url = '${root}order/ledgerdetails';
     final body = {
       "token" : token,
-      "user_id" : userId
+      "user_id" : userId,
+      "type" : userType
     };
     try {
       final response = await http.post(Uri.parse(url), headers: headers,body: json.encode(body));

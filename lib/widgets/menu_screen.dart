@@ -55,7 +55,7 @@ class _MenuScreenState extends State<MenuScreen> {
           _buildProfileTile("Profile", "assets/images/user-profile.png"),
           // _buildEventTile("Events", "assets/images/events.png"),
           // _buildScheme("Schemes", "assets/images/scheme.png"),
-          userType == "E" ? _buildLedger("Ledger", "assets/images/ledger.png") : Container(),
+          _buildLedger("Ledger", "assets/images/ledger.png") ,
           _buildHolidays("Holidays", "assets/images/holiday.png"),
           _buildFeedback("Feedback", "assets/images/feedback.png"),
           _buildDisclaimerListTile("Disclaimer", "assets/images/disclaimer.png"),

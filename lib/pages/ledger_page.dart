@@ -127,7 +127,7 @@ class _LedgerPageState extends State<LedgerPage> {
                       borderRadius: BorderRadius.circular(8),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.blueAccent.withOpacity(0.4),
+                          color: AppColors.red.withOpacity(0.4),
                           blurRadius: 6,
                           spreadRadius: 1,
                           offset: const Offset(0, 3),

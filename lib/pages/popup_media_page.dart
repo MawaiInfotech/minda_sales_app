@@ -123,7 +123,7 @@ class _PopupMediaPageState extends State<PopupMediaPage> {
         itemBuilder: (BuildContext context, int index) {
           return Container(
             height: 400,
-            padding: EdgeInsets.all(20), // Use normal padding
+            padding: const EdgeInsets.all(20), // Use normal padding
             child: InkWell(
               onTap: (){
                 _buildFullImage(model, index);

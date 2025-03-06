@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:minda_sales/bloc/pending_order_pdf_bloc.dart';
 import 'package:minda_sales/bloc/pending_qty_bloc.dart';
+import 'package:minda_sales/bloc/po_employee_list_bloc.dart';
 import 'package:minda_sales/model/pending_order_pdf_model.dart';
 import 'package:minda_sales/model/pending_qty_model.dart';
 import 'package:minda_sales/services/order_service.dart';
@@ -33,7 +34,7 @@ class _PendingOrderPageState extends State<PendingOrderPage> {
 
   late OrderService orderService;
 
-  late EmployeeListBloc employeeListBloc;
+  late PoEmployeeListBloc poEmployeeListBloc;
 
   late PendingQtyBloc pendingQtyBloc;
 
@@ -44,8 +45,8 @@ class _PendingOrderPageState extends State<PendingOrderPage> {
     super.initState();
     productService = Provider.of<ProductService>(context, listen: false);
     orderService = Provider.of<OrderService>(context, listen: false);
-    employeeListBloc = EmployeeListBloc(productService);
-    employeeListBloc.init("");
+    poEmployeeListBloc = PoEmployeeListBloc(orderService);
+    poEmployeeListBloc.init();
     pendingQtyBloc = PendingQtyBloc(
       orderService,
     );
@@ -92,8 +93,8 @@ class _PendingOrderPageState extends State<PendingOrderPage> {
   }
 
   _buildEmployeeListBody() {
-    return BlocConsumer<EmployeeListBloc, EmployeeListState>(
-      bloc: employeeListBloc,
+    return BlocConsumer<PoEmployeeListBloc, EmployeeListState>(
+      bloc: poEmployeeListBloc,
       listener: (_, state) {},
       builder: (_, state) {
         return state.when(
@@ -216,7 +217,7 @@ class _PendingOrderPageState extends State<PendingOrderPage> {
                               children: [
                                 InkWell(
                                   onTap: () {
-                                    user.value = list[index].name;
+                                    user.value = list[index].custName;
                                     custCode.value = list[index].custCode;
                                     Navigator.pop(context);
                                     pendingQtyBloc.init(custCode.value);
@@ -226,7 +227,7 @@ class _PendingOrderPageState extends State<PendingOrderPage> {
                                     width: double.infinity,
                                     padding: EdgeInsets.all(5.0.dw),
                                     child: Text(
-                                      "${list[index].name} - ${list[index].mobileNo}",
+                                      "${list[index].custName} - ${list[index].mobileNo}",
                                       style: TextStyle(fontSize: 15.dw),
                                     ),
                                   ),
@@ -369,14 +370,14 @@ class _PendingOrderPageState extends State<PendingOrderPage> {
                         model[index].orderQty,
                         style: TextStyle(fontSize: 10.dw),
                       ),
-                    )),
+                    )
+                ),
                 Expanded(
                     flex: 2,
                     child: Container(
                       padding: EdgeInsets.all(2.dw),
                       decoration: BoxDecoration(
-                          border: Border.all(
-                              color: AppColors.grey.shade200, width: 0.5)),
+                          border: Border.all(color: AppColors.grey.shade200, width: 0.5)),
                       child: Text(
                         model[index].invoiceQty,
                         style: TextStyle(fontSize: 10.dw),
@@ -388,13 +389,13 @@ class _PendingOrderPageState extends State<PendingOrderPage> {
                     child: Container(
                       padding: EdgeInsets.all(2.dw),
                       decoration: BoxDecoration(
-                          border: Border.all(
-                              color: AppColors.grey.shade200, width: 0.5)),
+                          border: Border.all(color: AppColors.grey.shade200, width: 0.5)),
                       child: Text(
                         model[index].balanceQty,
                         style: TextStyle(fontSize: 10.dw),
                       ),
-                    )),
+                    )
+                ),
               ],
             );
           },

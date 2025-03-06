@@ -88,7 +88,7 @@ class _LedgerPageState extends State<LedgerPage> {
                     borderRadius: BorderRadius.circular(6),
                   ),
                   child: Text(
-                    ledger.empCode,
+                    ledger.userId,
                     style: const TextStyle(
                       color: AppColors.white,
                       fontWeight: FontWeight.bold,
@@ -101,7 +101,7 @@ class _LedgerPageState extends State<LedgerPage> {
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 12),
                     child: Text(
-                      ledger.empName,
+                      ledger.userName,
                       style: const TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w600,

@@ -599,7 +599,7 @@ class _ProductPageState extends State<ProductPage> {
       children: [
         TextButton(
             onPressed: () {
-              schemeListBloc.init(token, model[index].schemeid);
+              schemeListBloc.init(token, model[index].schemeid,model[index].partNo);
               _buildSchemeDialog(model, index);
             },
             style: TextButton.styleFrom(

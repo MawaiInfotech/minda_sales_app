@@ -11,6 +11,7 @@ import 'package:minda_sales/model/pending_order_pdf_model.dart';
 import 'package:minda_sales/model/pending_qty_model.dart';
 import '../error/api_error.dart';
 import '../model/cart_count_model.dart';
+import '../model/employee_list_model.dart';
 import 'constant.dart';
 
 
@@ -125,6 +126,28 @@ class OrderService{
       _handleError(e);
     }
     return const CartCountModel();
+  }
+
+  /// Pending order employee list
+
+  Future<List<EmployeeListModel>> getPendingOrderEmployeeList(String token, String userId, String userType) async {
+    const url = '${root}order/pendingorderLovetails';
+    final body = {
+      "token" : token,
+      "type" : userType,
+      "user_id" : userId
+    };
+    try {
+      final response = await http.post(Uri.parse(url), headers: headers, body: json.encode(body));
+      final responseBody = json.decode(response.body);
+      if (responseBody['status'] == true) {
+        final itemList = responseBody['data'] as List;
+        return itemList.map((e) => EmployeeListModel.fromJson(e)).toList();
+      }
+    } catch (e) {
+      _handleError(e);
+    }
+    return [];
   }
 
   /// pending order list data

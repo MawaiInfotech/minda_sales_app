@@ -26,6 +26,10 @@ mixin _$LedgerModel {
   String get empName => throw _privateConstructorUsedError;
   @JsonKey(name: "file")
   String get file => throw _privateConstructorUsedError;
+  @JsonKey(name: "user_id")
+  String get userId => throw _privateConstructorUsedError;
+  @JsonKey(name: "user_name")
+  String get userName => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -42,7 +46,9 @@ abstract class $LedgerModelCopyWith<$Res> {
   $Res call(
       {@JsonKey(name: "emp_code") String empCode,
       @JsonKey(name: "emp_name") String empName,
-      @JsonKey(name: "file") String file});
+      @JsonKey(name: "file") String file,
+      @JsonKey(name: "user_id") String userId,
+      @JsonKey(name: "user_name") String userName});
 }
 
 /// @nodoc
@@ -61,6 +67,8 @@ class _$LedgerModelCopyWithImpl<$Res, $Val extends LedgerModel>
     Object? empCode = null,
     Object? empName = null,
     Object? file = null,
+    Object? userId = null,
+    Object? userName = null,
   }) {
     return _then(_value.copyWith(
       empCode: null == empCode
@@ -74,6 +82,14 @@ class _$LedgerModelCopyWithImpl<$Res, $Val extends LedgerModel>
       file: null == file
           ? _value.file
           : file // ignore: cast_nullable_to_non_nullable
+              as String,
+      userId: null == userId
+          ? _value.userId
+          : userId // ignore: cast_nullable_to_non_nullable
+              as String,
+      userName: null == userName
+          ? _value.userName
+          : userName // ignore: cast_nullable_to_non_nullable
               as String,
     ) as $Val);
   }
@@ -90,7 +106,9 @@ abstract class _$$LedgerModelImplCopyWith<$Res>
   $Res call(
       {@JsonKey(name: "emp_code") String empCode,
       @JsonKey(name: "emp_name") String empName,
-      @JsonKey(name: "file") String file});
+      @JsonKey(name: "file") String file,
+      @JsonKey(name: "user_id") String userId,
+      @JsonKey(name: "user_name") String userName});
 }
 
 /// @nodoc
@@ -107,6 +125,8 @@ class __$$LedgerModelImplCopyWithImpl<$Res>
     Object? empCode = null,
     Object? empName = null,
     Object? file = null,
+    Object? userId = null,
+    Object? userName = null,
   }) {
     return _then(_$LedgerModelImpl(
       empCode: null == empCode
@@ -121,6 +141,14 @@ class __$$LedgerModelImplCopyWithImpl<$Res>
           ? _value.file
           : file // ignore: cast_nullable_to_non_nullable
               as String,
+      userId: null == userId
+          ? _value.userId
+          : userId // ignore: cast_nullable_to_non_nullable
+              as String,
+      userName: null == userName
+          ? _value.userName
+          : userName // ignore: cast_nullable_to_non_nullable
+              as String,
     ));
   }
 }
@@ -131,7 +159,9 @@ class _$LedgerModelImpl implements _LedgerModel {
   const _$LedgerModelImpl(
       {@JsonKey(name: "emp_code") this.empCode = "",
       @JsonKey(name: "emp_name") this.empName = "",
-      @JsonKey(name: "file") this.file = ""});
+      @JsonKey(name: "file") this.file = "",
+      @JsonKey(name: "user_id") this.userId = "",
+      @JsonKey(name: "user_name") this.userName = ""});
 
   factory _$LedgerModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$LedgerModelImplFromJson(json);
@@ -145,10 +175,16 @@ class _$LedgerModelImpl implements _LedgerModel {
   @override
   @JsonKey(name: "file")
   final String file;
+  @override
+  @JsonKey(name: "user_id")
+  final String userId;
+  @override
+  @JsonKey(name: "user_name")
+  final String userName;
 
   @override
   String toString() {
-    return 'LedgerModel(empCode: $empCode, empName: $empName, file: $file)';
+    return 'LedgerModel(empCode: $empCode, empName: $empName, file: $file, userId: $userId, userName: $userName)';
   }
 
   @override
@@ -158,12 +194,16 @@ class _$LedgerModelImpl implements _LedgerModel {
             other is _$LedgerModelImpl &&
             (identical(other.empCode, empCode) || other.empCode == empCode) &&
             (identical(other.empName, empName) || other.empName == empName) &&
-            (identical(other.file, file) || other.file == file));
+            (identical(other.file, file) || other.file == file) &&
+            (identical(other.userId, userId) || other.userId == userId) &&
+            (identical(other.userName, userName) ||
+                other.userName == userName));
   }
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode => Object.hash(runtimeType, empCode, empName, file);
+  int get hashCode =>
+      Object.hash(runtimeType, empCode, empName, file, userId, userName);
 
   @JsonKey(ignore: true)
   @override
@@ -183,7 +223,9 @@ abstract class _LedgerModel implements LedgerModel {
   const factory _LedgerModel(
       {@JsonKey(name: "emp_code") final String empCode,
       @JsonKey(name: "emp_name") final String empName,
-      @JsonKey(name: "file") final String file}) = _$LedgerModelImpl;
+      @JsonKey(name: "file") final String file,
+      @JsonKey(name: "user_id") final String userId,
+      @JsonKey(name: "user_name") final String userName}) = _$LedgerModelImpl;
 
   factory _LedgerModel.fromJson(Map<String, dynamic> json) =
       _$LedgerModelImpl.fromJson;
@@ -197,6 +239,12 @@ abstract class _LedgerModel implements LedgerModel {
   @override
   @JsonKey(name: "file")
   String get file;
+  @override
+  @JsonKey(name: "user_id")
+  String get userId;
+  @override
+  @JsonKey(name: "user_name")
+  String get userName;
   @override
   @JsonKey(ignore: true)
   _$$LedgerModelImplCopyWith<_$LedgerModelImpl> get copyWith =>

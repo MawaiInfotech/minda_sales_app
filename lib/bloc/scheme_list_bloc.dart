@@ -8,10 +8,10 @@ class SchemeListBloc extends Cubit<SchemeListState>{
 
   final ProductService productService;
 
-  Future<void> init(String token, String schemeId)async{
+  Future<void> init(String token, String schemeId, String partNo)async{
     emit(SchemeListState.loading(state.schemeListModel));
     try{
-      final schemeList = await productService.getSchemeList(token, schemeId);
+      final schemeList = await productService.getSchemeList(token, schemeId,partNo);
       emit(SchemeListState.content(schemeList));
     }on ApiError catch(error){
       emit(SchemeListState.failed(state.schemeListModel,  error.message));

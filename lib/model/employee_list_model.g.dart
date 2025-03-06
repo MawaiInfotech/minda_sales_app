@@ -13,6 +13,7 @@ _$EmployeeListModelImpl _$$EmployeeListModelImplFromJson(
       name: json['name'] as String? ?? "",
       mobileNo: json['mob_no'] as String? ?? "",
       firmName: json['firm'] as String? ?? "",
+      custName: json['customer_name'] as String? ?? "",
     );
 
 Map<String, dynamic> _$$EmployeeListModelImplToJson(
@@ -22,4 +23,5 @@ Map<String, dynamic> _$$EmployeeListModelImplToJson(
       'name': instance.name,
       'mob_no': instance.mobileNo,
       'firm': instance.firmName,
+      'customer_name': instance.custName,
     };

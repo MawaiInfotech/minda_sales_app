@@ -10,6 +10,7 @@ class EmployeeListModel with _$EmployeeListModel{
     @JsonKey(name: "name") @Default("") String name,
     @JsonKey(name: "mob_no") @Default("") String mobileNo,
     @JsonKey(name: "firm") @Default("") String firmName,
+    @JsonKey(name: "customer_name") @Default("") String custName,
   }) = _EmployeeListModel;
 
   factory EmployeeListModel.fromJson(Map<String, dynamic> json) => _$EmployeeListModelFromJson(json);

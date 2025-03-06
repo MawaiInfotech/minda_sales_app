@@ -243,11 +243,12 @@ class ProductService {
     return const CartCountModel();
   }
 
-  Future<List<SchemeListModel>> getSchemeList(String token, String schemeId) async {
+  Future<List<SchemeListModel>> getSchemeList(String token, String schemeId,String partNo) async {
     const url = '${root}product/schemedetails';
     final body = {
       "token" : token,
       "scheme_id" : schemeId,
+      "part_no" : partNo
     };
     print(body);
     try {

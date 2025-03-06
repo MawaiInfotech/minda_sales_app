@@ -10,6 +10,8 @@ class LedgerModel with _$LedgerModel{
     @JsonKey(name: "emp_code") @Default("") String empCode,
     @JsonKey(name: "emp_name") @Default("") String empName,
     @JsonKey(name: "file") @Default("") String file,
+    @JsonKey(name: "user_id") @Default("") String userId,
+    @JsonKey(name: "user_name") @Default("") String userName,
 
   }) = _LedgerModel;
 

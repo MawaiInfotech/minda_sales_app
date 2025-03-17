@@ -142,15 +142,15 @@ class _AddMarketPageState extends State<AddMarketPage> {
             readOnly: true,
             onTap: () async {
               DateTime? pickedDate = await showDatePicker(
-                context: context, initialDate: DateTime.now(),
+                context: context,
+                initialDate: DateTime.now(),
                 firstDate: DateTime(2000),
                 lastDate: DateTime.now(), //DateTime.now() - not to allow to choose after today.
               );
               if (pickedDate != null) {
                 String formattedDate = DateFormat('yyyy-MM-dd').format(pickedDate);
                 setState(() {
-                  endDateInput.text =
-                      formattedDate; //set output date to TextField value.
+                  endDateInput.text = formattedDate; //set output date to TextField value.
                 });
 
               } else {
@@ -214,6 +214,7 @@ class _AddMarketPageState extends State<AddMarketPage> {
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message!, style: const TextStyle(color: AppColors.white),)));
           Navigator.pop(context);
         },
+
         failed: (model, message){
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
         },

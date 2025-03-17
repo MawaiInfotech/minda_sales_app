@@ -14,6 +14,7 @@ _$PopupMediaModelImpl _$$PopupMediaModelImplFromJson(
       name: json['name'] as String? ?? "",
       type: json['type'] as String? ?? "",
       media: json['media'] as String? ?? "",
+      vidType: json['vid_type'] as String? ?? "",
       image_path: json['image_path'] as String? ?? "",
     );
 
@@ -25,5 +26,6 @@ Map<String, dynamic> _$$PopupMediaModelImplToJson(
       'name': instance.name,
       'type': instance.type,
       'media': instance.media,
+      'vid_type': instance.vidType,
       'image_path': instance.image_path,
     };

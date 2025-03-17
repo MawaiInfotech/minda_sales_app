@@ -8,6 +8,7 @@ import 'package:minda_sales/utils/screen_size_config.dart';
 import 'package:minda_sales/widgets/app_top_bar.dart';
 import 'package:photo_view/photo_view.dart';
 import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../services/homepage_service.dart';
 import '../themes/app_colors.dart';
@@ -116,14 +117,14 @@ class _PopupMediaPageState extends State<PopupMediaPage> {
   }
 
   Widget _buildImageListContent(List<PopupMediaModel> model) {
-    return Expanded( // Expanded should wrap the ListView
+    return Expanded(
       child: ListView.builder(
         itemCount: model.length,
         shrinkWrap: true,
         itemBuilder: (BuildContext context, int index) {
           return Container(
             height: 400,
-            padding: const EdgeInsets.all(20), // Use normal padding
+            padding:  EdgeInsets.all(20.dw),
             child: InkWell(
               onTap: (){
                 _buildFullImage(model, index);
@@ -219,11 +220,22 @@ class _PopupMediaPageState extends State<PopupMediaPage> {
                         minimumSize: Size.zero,
                         backgroundColor: AppColors.red,
                         fixedSize: Size(40.dw, 40.dh)),
-                    onPressed: ()  {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(builder: (context) =>   VideoPlayPage(model[index].image_path)),
-                      );
+                    onPressed: () async {
+                      if (model[index].vidType == "F") {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (context) =>   VideoPlayPage(model[index].image_path)),
+                        );
+                      }
+                      else{
+                        final url = model[index].image_path;
+                        if (await canLaunchUrl(Uri.parse(url))) {
+                      await launch(url);
+                      } else
+                      {
+                      throw 'Could not launch : $url';
+                      }
+                    }
                     },
                     child: const Icon(Icons.play_circle),
                   ),

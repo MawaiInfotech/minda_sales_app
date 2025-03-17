@@ -339,7 +339,7 @@ class _HomePageState extends State<HomePage> {
               else{
                 final url = banner[index].link;
                 if (await canLaunchUrl(Uri.parse(url))) {
-              await launch(url);
+                    await launch(url);
               } else
               {
               throw 'Could not launch : $url';
@@ -523,7 +523,6 @@ class _HomePageState extends State<HomePage> {
                       child: Text("Auto Expo 2025 Registration",style: TextStyle(fontSize: 16.dw,fontWeight: FontWeight.bold),),
                     ),
                     ElevatedButton(onPressed: ()async{
-
                       Navigator.pushNamed(context, AppRoutes.autoRegistrationPage);
                     },
                       style: ElevatedButton.styleFrom(backgroundColor: AppColors.green),

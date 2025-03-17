@@ -28,13 +28,12 @@ class _VideoPlayPageState extends State<VideoPlayPage> {
       ),
     );
 
-    // Initialize the controller and store the Future for later use.
     _initializeVideoPlayerFuture = _controller.initialize();
 
     // Use the controller to loop the video.
     _controller.setLooping(true);
     _controller.play();
-   // print(widget.link);
+    print(widget.link);
   }
 
   @override

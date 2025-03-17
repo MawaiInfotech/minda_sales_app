@@ -12,7 +12,6 @@ import 'package:minda_sales/state/pending_qty_state.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import '../bloc/employee_list_bloc.dart';
 import '../model/employee_list_model.dart';
 import '../prefbox.dart';
 import '../state/employee_list_state.dart';

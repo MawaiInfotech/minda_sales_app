@@ -360,7 +360,6 @@ class _WishlistPageState extends State<WishlistPage> {
               ),
               _buildItemQuantityRow(index),
               model[index].schemflag == "Y" ? _buildSchemes(model, index) : SizedBox(height: 10.dh,),
-
             ],
           ),
         ));

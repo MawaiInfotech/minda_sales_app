@@ -30,6 +30,8 @@ mixin _$PopupMediaModel {
   String get type => throw _privateConstructorUsedError;
   @JsonKey(name: "media")
   String get media => throw _privateConstructorUsedError;
+  @JsonKey(name: "vid_type")
+  String get vidType => throw _privateConstructorUsedError;
   @JsonKey(name: "image_path")
   String get image_path => throw _privateConstructorUsedError;
 
@@ -51,6 +53,7 @@ abstract class $PopupMediaModelCopyWith<$Res> {
       @JsonKey(name: "name") String name,
       @JsonKey(name: "type") String type,
       @JsonKey(name: "media") String media,
+      @JsonKey(name: "vid_type") String vidType,
       @JsonKey(name: "image_path") String image_path});
 }
 
@@ -72,6 +75,7 @@ class _$PopupMediaModelCopyWithImpl<$Res, $Val extends PopupMediaModel>
     Object? name = null,
     Object? type = null,
     Object? media = null,
+    Object? vidType = null,
     Object? image_path = null,
   }) {
     return _then(_value.copyWith(
@@ -95,6 +99,10 @@ class _$PopupMediaModelCopyWithImpl<$Res, $Val extends PopupMediaModel>
           ? _value.media
           : media // ignore: cast_nullable_to_non_nullable
               as String,
+      vidType: null == vidType
+          ? _value.vidType
+          : vidType // ignore: cast_nullable_to_non_nullable
+              as String,
       image_path: null == image_path
           ? _value.image_path
           : image_path // ignore: cast_nullable_to_non_nullable
@@ -117,6 +125,7 @@ abstract class _$$PopupMediaModelImplCopyWith<$Res>
       @JsonKey(name: "name") String name,
       @JsonKey(name: "type") String type,
       @JsonKey(name: "media") String media,
+      @JsonKey(name: "vid_type") String vidType,
       @JsonKey(name: "image_path") String image_path});
 }
 
@@ -136,6 +145,7 @@ class __$$PopupMediaModelImplCopyWithImpl<$Res>
     Object? name = null,
     Object? type = null,
     Object? media = null,
+    Object? vidType = null,
     Object? image_path = null,
   }) {
     return _then(_$PopupMediaModelImpl(
@@ -159,6 +169,10 @@ class __$$PopupMediaModelImplCopyWithImpl<$Res>
           ? _value.media
           : media // ignore: cast_nullable_to_non_nullable
               as String,
+      vidType: null == vidType
+          ? _value.vidType
+          : vidType // ignore: cast_nullable_to_non_nullable
+              as String,
       image_path: null == image_path
           ? _value.image_path
           : image_path // ignore: cast_nullable_to_non_nullable
@@ -176,6 +190,7 @@ class _$PopupMediaModelImpl implements _PopupMediaModel {
       @JsonKey(name: "name") this.name = "",
       @JsonKey(name: "type") this.type = "",
       @JsonKey(name: "media") this.media = "",
+      @JsonKey(name: "vid_type") this.vidType = "",
       @JsonKey(name: "image_path") this.image_path = ""});
 
   factory _$PopupMediaModelImpl.fromJson(Map<String, dynamic> json) =>
@@ -197,12 +212,15 @@ class _$PopupMediaModelImpl implements _PopupMediaModel {
   @JsonKey(name: "media")
   final String media;
   @override
+  @JsonKey(name: "vid_type")
+  final String vidType;
+  @override
   @JsonKey(name: "image_path")
   final String image_path;
 
   @override
   String toString() {
-    return 'PopupMediaModel(id: $id, prod_id: $prod_id, name: $name, type: $type, media: $media, image_path: $image_path)';
+    return 'PopupMediaModel(id: $id, prod_id: $prod_id, name: $name, type: $type, media: $media, vidType: $vidType, image_path: $image_path)';
   }
 
   @override
@@ -215,14 +233,15 @@ class _$PopupMediaModelImpl implements _PopupMediaModel {
             (identical(other.name, name) || other.name == name) &&
             (identical(other.type, type) || other.type == type) &&
             (identical(other.media, media) || other.media == media) &&
+            (identical(other.vidType, vidType) || other.vidType == vidType) &&
             (identical(other.image_path, image_path) ||
                 other.image_path == image_path));
   }
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, id, prod_id, name, type, media, image_path);
+  int get hashCode => Object.hash(
+      runtimeType, id, prod_id, name, type, media, vidType, image_path);
 
   @JsonKey(ignore: true)
   @override
@@ -246,6 +265,7 @@ abstract class _PopupMediaModel implements PopupMediaModel {
           @JsonKey(name: "name") final String name,
           @JsonKey(name: "type") final String type,
           @JsonKey(name: "media") final String media,
+          @JsonKey(name: "vid_type") final String vidType,
           @JsonKey(name: "image_path") final String image_path}) =
       _$PopupMediaModelImpl;
 
@@ -267,6 +287,9 @@ abstract class _PopupMediaModel implements PopupMediaModel {
   @override
   @JsonKey(name: "media")
   String get media;
+  @override
+  @JsonKey(name: "vid_type")
+  String get vidType;
   @override
   @JsonKey(name: "image_path")
   String get image_path;

@@ -12,8 +12,6 @@ class PendingQtyBloc extends Cubit<PendingQtyState>{
   Future<void> init(String custCode)async{
     emit(PendingQtyState.loading(state.pendingQtyModel));
     try{
-    //  final token = loginService.getCurrentUser?.token;
-    //  final userId = loginService.getCurrentUser?.userId;
       final cityList = await orderService.getPendingQtyList(token, userCode, custCode);
       emit(PendingQtyState.content(cityList));
     }on ApiError catch(error){

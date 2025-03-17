@@ -11,6 +11,7 @@ class PopupMediaModel with _$PopupMediaModel{
     @JsonKey(name: "name") @Default("") String name,
     @JsonKey(name: "type") @Default("") String type,
     @JsonKey(name: "media") @Default("") String media,
+    @JsonKey(name: "vid_type") @Default("") String vidType,
     @JsonKey(name: "image_path") @Default("") String image_path,
   }) = _PopupMediaModel;
 

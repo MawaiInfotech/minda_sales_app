@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:minda_sales/app.dart';
 import 'package:minda_sales/pages/add_market_page.dart';
+import 'package:minda_sales/pages/aging_page.dart';
 import 'package:minda_sales/pages/catalogue_page.dart';
 import 'package:minda_sales/pages/checkin_checkout_page.dart';
 import 'package:minda_sales/pages/complain_history_page.dart';
@@ -23,6 +24,7 @@ import 'package:minda_sales/pages/minda_network_page.dart';
 import 'package:minda_sales/pages/new_enrollment_page.dart';
 import 'package:minda_sales/pages/newsletter_page.dart';
 import 'package:minda_sales/pages/order_history_page.dart';
+import 'package:minda_sales/pages/outstanding_page.dart';
 import 'package:minda_sales/pages/privacy_policy_page.dart';
 import 'package:minda_sales/pages/profile_page.dart';
 import 'package:minda_sales/pages/report_history_page.dart';
@@ -69,6 +71,8 @@ class AppRoutes {
   static const autoRegistrationPage = '/autoRegistrationPage';
   static const schemePage = '/schemePage';
   static const ledgerPage = '/ledgerPage';
+  static const outstandingPage = '/outstandingPage';
+  static const agingPage = '/agingPage';
 
   static Map<String, Widget Function(BuildContext)> getRoutes(BuildContext _) {
     return <String, Widget Function(BuildContext)>{
@@ -105,6 +109,8 @@ class AppRoutes {
       autoRegistrationPage: (_) => const ExpoRegisterPage(),
       schemePage: (_) => const SchemePage(),
       ledgerPage: (_) => const LedgerPage(),
+      outstandingPage: (_) => const OutstandingPage(),
+      agingPage: (_) => const AgingPage(),
     };
   }
 }

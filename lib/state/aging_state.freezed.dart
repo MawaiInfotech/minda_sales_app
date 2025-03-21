@@ -16,29 +16,30 @@ final _privateConstructorUsedError = UnsupportedError(
 
 /// @nodoc
 mixin _$AgingState {
-  AgingModel get agingModel => throw _privateConstructorUsedError;
+  List<AgingModel> get agingModel => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function(AgingModel agingModel) loading,
-    required TResult Function(AgingModel agingModel) content,
-    required TResult Function(AgingModel agingModel) success,
-    required TResult Function(AgingModel agingModel, String message) failed,
+    required TResult Function(List<AgingModel> agingModel) loading,
+    required TResult Function(List<AgingModel> agingModel) content,
+    required TResult Function(List<AgingModel> agingModel) success,
+    required TResult Function(List<AgingModel> agingModel, String message)
+        failed,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(AgingModel agingModel)? loading,
-    TResult? Function(AgingModel agingModel)? content,
-    TResult? Function(AgingModel agingModel)? success,
-    TResult? Function(AgingModel agingModel, String message)? failed,
+    TResult? Function(List<AgingModel> agingModel)? loading,
+    TResult? Function(List<AgingModel> agingModel)? content,
+    TResult? Function(List<AgingModel> agingModel)? success,
+    TResult? Function(List<AgingModel> agingModel, String message)? failed,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function(AgingModel agingModel)? loading,
-    TResult Function(AgingModel agingModel)? content,
-    TResult Function(AgingModel agingModel)? success,
-    TResult Function(AgingModel agingModel, String message)? failed,
+    TResult Function(List<AgingModel> agingModel)? loading,
+    TResult Function(List<AgingModel> agingModel)? content,
+    TResult Function(List<AgingModel> agingModel)? success,
+    TResult Function(List<AgingModel> agingModel, String message)? failed,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -79,9 +80,7 @@ abstract class $AgingStateCopyWith<$Res> {
           AgingState value, $Res Function(AgingState) then) =
       _$AgingStateCopyWithImpl<$Res, AgingState>;
   @useResult
-  $Res call({AgingModel agingModel});
-
-  $AgingModelCopyWith<$Res> get agingModel;
+  $Res call({List<AgingModel> agingModel});
 }
 
 /// @nodoc
@@ -103,16 +102,8 @@ class _$AgingStateCopyWithImpl<$Res, $Val extends AgingState>
       agingModel: null == agingModel
           ? _value.agingModel
           : agingModel // ignore: cast_nullable_to_non_nullable
-              as AgingModel,
+              as List<AgingModel>,
     ) as $Val);
-  }
-
-  @override
-  @pragma('vm:prefer-inline')
-  $AgingModelCopyWith<$Res> get agingModel {
-    return $AgingModelCopyWith<$Res>(_value.agingModel, (value) {
-      return _then(_value.copyWith(agingModel: value) as $Val);
-    });
   }
 }
 
@@ -124,10 +115,7 @@ abstract class _$$LoadingImplCopyWith<$Res>
       __$$LoadingImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({AgingModel agingModel});
-
-  @override
-  $AgingModelCopyWith<$Res> get agingModel;
+  $Res call({List<AgingModel> agingModel});
 }
 
 /// @nodoc
@@ -145,9 +133,9 @@ class __$$LoadingImplCopyWithImpl<$Res>
   }) {
     return _then(_$LoadingImpl(
       null == agingModel
-          ? _value.agingModel
+          ? _value._agingModel
           : agingModel // ignore: cast_nullable_to_non_nullable
-              as AgingModel,
+              as List<AgingModel>,
     ));
   }
 }
@@ -155,10 +143,16 @@ class __$$LoadingImplCopyWithImpl<$Res>
 /// @nodoc
 
 class _$LoadingImpl implements _Loading {
-  const _$LoadingImpl(this.agingModel);
+  const _$LoadingImpl(final List<AgingModel> agingModel)
+      : _agingModel = agingModel;
 
+  final List<AgingModel> _agingModel;
   @override
-  final AgingModel agingModel;
+  List<AgingModel> get agingModel {
+    if (_agingModel is EqualUnmodifiableListView) return _agingModel;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_agingModel);
+  }
 
   @override
   String toString() {
@@ -170,12 +164,13 @@ class _$LoadingImpl implements _Loading {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$LoadingImpl &&
-            (identical(other.agingModel, agingModel) ||
-                other.agingModel == agingModel));
+            const DeepCollectionEquality()
+                .equals(other._agingModel, _agingModel));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, agingModel);
+  int get hashCode => Object.hash(
+      runtimeType, const DeepCollectionEquality().hash(_agingModel));
 
   @JsonKey(ignore: true)
   @override
@@ -186,10 +181,11 @@ class _$LoadingImpl implements _Loading {
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function(AgingModel agingModel) loading,
-    required TResult Function(AgingModel agingModel) content,
-    required TResult Function(AgingModel agingModel) success,
-    required TResult Function(AgingModel agingModel, String message) failed,
+    required TResult Function(List<AgingModel> agingModel) loading,
+    required TResult Function(List<AgingModel> agingModel) content,
+    required TResult Function(List<AgingModel> agingModel) success,
+    required TResult Function(List<AgingModel> agingModel, String message)
+        failed,
   }) {
     return loading(agingModel);
   }
@@ -197,10 +193,10 @@ class _$LoadingImpl implements _Loading {
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(AgingModel agingModel)? loading,
-    TResult? Function(AgingModel agingModel)? content,
-    TResult? Function(AgingModel agingModel)? success,
-    TResult? Function(AgingModel agingModel, String message)? failed,
+    TResult? Function(List<AgingModel> agingModel)? loading,
+    TResult? Function(List<AgingModel> agingModel)? content,
+    TResult? Function(List<AgingModel> agingModel)? success,
+    TResult? Function(List<AgingModel> agingModel, String message)? failed,
   }) {
     return loading?.call(agingModel);
   }
@@ -208,10 +204,10 @@ class _$LoadingImpl implements _Loading {
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function(AgingModel agingModel)? loading,
-    TResult Function(AgingModel agingModel)? content,
-    TResult Function(AgingModel agingModel)? success,
-    TResult Function(AgingModel agingModel, String message)? failed,
+    TResult Function(List<AgingModel> agingModel)? loading,
+    TResult Function(List<AgingModel> agingModel)? content,
+    TResult Function(List<AgingModel> agingModel)? success,
+    TResult Function(List<AgingModel> agingModel, String message)? failed,
     required TResult orElse(),
   }) {
     if (loading != null) {
@@ -259,10 +255,10 @@ class _$LoadingImpl implements _Loading {
 }
 
 abstract class _Loading implements AgingState {
-  const factory _Loading(final AgingModel agingModel) = _$LoadingImpl;
+  const factory _Loading(final List<AgingModel> agingModel) = _$LoadingImpl;
 
   @override
-  AgingModel get agingModel;
+  List<AgingModel> get agingModel;
   @override
   @JsonKey(ignore: true)
   _$$LoadingImplCopyWith<_$LoadingImpl> get copyWith =>
@@ -277,10 +273,7 @@ abstract class _$$ContentImplCopyWith<$Res>
       __$$ContentImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({AgingModel agingModel});
-
-  @override
-  $AgingModelCopyWith<$Res> get agingModel;
+  $Res call({List<AgingModel> agingModel});
 }
 
 /// @nodoc
@@ -298,9 +291,9 @@ class __$$ContentImplCopyWithImpl<$Res>
   }) {
     return _then(_$ContentImpl(
       null == agingModel
-          ? _value.agingModel
+          ? _value._agingModel
           : agingModel // ignore: cast_nullable_to_non_nullable
-              as AgingModel,
+              as List<AgingModel>,
     ));
   }
 }
@@ -308,10 +301,16 @@ class __$$ContentImplCopyWithImpl<$Res>
 /// @nodoc
 
 class _$ContentImpl implements _Content {
-  const _$ContentImpl(this.agingModel);
+  const _$ContentImpl(final List<AgingModel> agingModel)
+      : _agingModel = agingModel;
 
+  final List<AgingModel> _agingModel;
   @override
-  final AgingModel agingModel;
+  List<AgingModel> get agingModel {
+    if (_agingModel is EqualUnmodifiableListView) return _agingModel;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_agingModel);
+  }
 
   @override
   String toString() {
@@ -323,12 +322,13 @@ class _$ContentImpl implements _Content {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$ContentImpl &&
-            (identical(other.agingModel, agingModel) ||
-                other.agingModel == agingModel));
+            const DeepCollectionEquality()
+                .equals(other._agingModel, _agingModel));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, agingModel);
+  int get hashCode => Object.hash(
+      runtimeType, const DeepCollectionEquality().hash(_agingModel));
 
   @JsonKey(ignore: true)
   @override
@@ -339,10 +339,11 @@ class _$ContentImpl implements _Content {
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function(AgingModel agingModel) loading,
-    required TResult Function(AgingModel agingModel) content,
-    required TResult Function(AgingModel agingModel) success,
-    required TResult Function(AgingModel agingModel, String message) failed,
+    required TResult Function(List<AgingModel> agingModel) loading,
+    required TResult Function(List<AgingModel> agingModel) content,
+    required TResult Function(List<AgingModel> agingModel) success,
+    required TResult Function(List<AgingModel> agingModel, String message)
+        failed,
   }) {
     return content(agingModel);
   }
@@ -350,10 +351,10 @@ class _$ContentImpl implements _Content {
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(AgingModel agingModel)? loading,
-    TResult? Function(AgingModel agingModel)? content,
-    TResult? Function(AgingModel agingModel)? success,
-    TResult? Function(AgingModel agingModel, String message)? failed,
+    TResult? Function(List<AgingModel> agingModel)? loading,
+    TResult? Function(List<AgingModel> agingModel)? content,
+    TResult? Function(List<AgingModel> agingModel)? success,
+    TResult? Function(List<AgingModel> agingModel, String message)? failed,
   }) {
     return content?.call(agingModel);
   }
@@ -361,10 +362,10 @@ class _$ContentImpl implements _Content {
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function(AgingModel agingModel)? loading,
-    TResult Function(AgingModel agingModel)? content,
-    TResult Function(AgingModel agingModel)? success,
-    TResult Function(AgingModel agingModel, String message)? failed,
+    TResult Function(List<AgingModel> agingModel)? loading,
+    TResult Function(List<AgingModel> agingModel)? content,
+    TResult Function(List<AgingModel> agingModel)? success,
+    TResult Function(List<AgingModel> agingModel, String message)? failed,
     required TResult orElse(),
   }) {
     if (content != null) {
@@ -412,10 +413,10 @@ class _$ContentImpl implements _Content {
 }
 
 abstract class _Content implements AgingState {
-  const factory _Content(final AgingModel agingModel) = _$ContentImpl;
+  const factory _Content(final List<AgingModel> agingModel) = _$ContentImpl;
 
   @override
-  AgingModel get agingModel;
+  List<AgingModel> get agingModel;
   @override
   @JsonKey(ignore: true)
   _$$ContentImplCopyWith<_$ContentImpl> get copyWith =>
@@ -430,10 +431,7 @@ abstract class _$$SuccessImplCopyWith<$Res>
       __$$SuccessImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({AgingModel agingModel});
-
-  @override
-  $AgingModelCopyWith<$Res> get agingModel;
+  $Res call({List<AgingModel> agingModel});
 }
 
 /// @nodoc
@@ -451,9 +449,9 @@ class __$$SuccessImplCopyWithImpl<$Res>
   }) {
     return _then(_$SuccessImpl(
       null == agingModel
-          ? _value.agingModel
+          ? _value._agingModel
           : agingModel // ignore: cast_nullable_to_non_nullable
-              as AgingModel,
+              as List<AgingModel>,
     ));
   }
 }
@@ -461,10 +459,16 @@ class __$$SuccessImplCopyWithImpl<$Res>
 /// @nodoc
 
 class _$SuccessImpl implements _Success {
-  const _$SuccessImpl(this.agingModel);
+  const _$SuccessImpl(final List<AgingModel> agingModel)
+      : _agingModel = agingModel;
 
+  final List<AgingModel> _agingModel;
   @override
-  final AgingModel agingModel;
+  List<AgingModel> get agingModel {
+    if (_agingModel is EqualUnmodifiableListView) return _agingModel;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_agingModel);
+  }
 
   @override
   String toString() {
@@ -476,12 +480,13 @@ class _$SuccessImpl implements _Success {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$SuccessImpl &&
-            (identical(other.agingModel, agingModel) ||
-                other.agingModel == agingModel));
+            const DeepCollectionEquality()
+                .equals(other._agingModel, _agingModel));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, agingModel);
+  int get hashCode => Object.hash(
+      runtimeType, const DeepCollectionEquality().hash(_agingModel));
 
   @JsonKey(ignore: true)
   @override
@@ -492,10 +497,11 @@ class _$SuccessImpl implements _Success {
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function(AgingModel agingModel) loading,
-    required TResult Function(AgingModel agingModel) content,
-    required TResult Function(AgingModel agingModel) success,
-    required TResult Function(AgingModel agingModel, String message) failed,
+    required TResult Function(List<AgingModel> agingModel) loading,
+    required TResult Function(List<AgingModel> agingModel) content,
+    required TResult Function(List<AgingModel> agingModel) success,
+    required TResult Function(List<AgingModel> agingModel, String message)
+        failed,
   }) {
     return success(agingModel);
   }
@@ -503,10 +509,10 @@ class _$SuccessImpl implements _Success {
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(AgingModel agingModel)? loading,
-    TResult? Function(AgingModel agingModel)? content,
-    TResult? Function(AgingModel agingModel)? success,
-    TResult? Function(AgingModel agingModel, String message)? failed,
+    TResult? Function(List<AgingModel> agingModel)? loading,
+    TResult? Function(List<AgingModel> agingModel)? content,
+    TResult? Function(List<AgingModel> agingModel)? success,
+    TResult? Function(List<AgingModel> agingModel, String message)? failed,
   }) {
     return success?.call(agingModel);
   }
@@ -514,10 +520,10 @@ class _$SuccessImpl implements _Success {
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function(AgingModel agingModel)? loading,
-    TResult Function(AgingModel agingModel)? content,
-    TResult Function(AgingModel agingModel)? success,
-    TResult Function(AgingModel agingModel, String message)? failed,
+    TResult Function(List<AgingModel> agingModel)? loading,
+    TResult Function(List<AgingModel> agingModel)? content,
+    TResult Function(List<AgingModel> agingModel)? success,
+    TResult Function(List<AgingModel> agingModel, String message)? failed,
     required TResult orElse(),
   }) {
     if (success != null) {
@@ -565,10 +571,10 @@ class _$SuccessImpl implements _Success {
 }
 
 abstract class _Success implements AgingState {
-  const factory _Success(final AgingModel agingModel) = _$SuccessImpl;
+  const factory _Success(final List<AgingModel> agingModel) = _$SuccessImpl;
 
   @override
-  AgingModel get agingModel;
+  List<AgingModel> get agingModel;
   @override
   @JsonKey(ignore: true)
   _$$SuccessImplCopyWith<_$SuccessImpl> get copyWith =>
@@ -583,10 +589,7 @@ abstract class _$$FailedImplCopyWith<$Res>
       __$$FailedImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({AgingModel agingModel, String message});
-
-  @override
-  $AgingModelCopyWith<$Res> get agingModel;
+  $Res call({List<AgingModel> agingModel, String message});
 }
 
 /// @nodoc
@@ -605,9 +608,9 @@ class __$$FailedImplCopyWithImpl<$Res>
   }) {
     return _then(_$FailedImpl(
       null == agingModel
-          ? _value.agingModel
+          ? _value._agingModel
           : agingModel // ignore: cast_nullable_to_non_nullable
-              as AgingModel,
+              as List<AgingModel>,
       null == message
           ? _value.message
           : message // ignore: cast_nullable_to_non_nullable
@@ -619,10 +622,17 @@ class __$$FailedImplCopyWithImpl<$Res>
 /// @nodoc
 
 class _$FailedImpl implements _Failed {
-  const _$FailedImpl(this.agingModel, this.message);
+  const _$FailedImpl(final List<AgingModel> agingModel, this.message)
+      : _agingModel = agingModel;
 
+  final List<AgingModel> _agingModel;
   @override
-  final AgingModel agingModel;
+  List<AgingModel> get agingModel {
+    if (_agingModel is EqualUnmodifiableListView) return _agingModel;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_agingModel);
+  }
+
   @override
   final String message;
 
@@ -636,13 +646,14 @@ class _$FailedImpl implements _Failed {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$FailedImpl &&
-            (identical(other.agingModel, agingModel) ||
-                other.agingModel == agingModel) &&
+            const DeepCollectionEquality()
+                .equals(other._agingModel, _agingModel) &&
             (identical(other.message, message) || other.message == message));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, agingModel, message);
+  int get hashCode => Object.hash(
+      runtimeType, const DeepCollectionEquality().hash(_agingModel), message);
 
   @JsonKey(ignore: true)
   @override
@@ -653,10 +664,11 @@ class _$FailedImpl implements _Failed {
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function(AgingModel agingModel) loading,
-    required TResult Function(AgingModel agingModel) content,
-    required TResult Function(AgingModel agingModel) success,
-    required TResult Function(AgingModel agingModel, String message) failed,
+    required TResult Function(List<AgingModel> agingModel) loading,
+    required TResult Function(List<AgingModel> agingModel) content,
+    required TResult Function(List<AgingModel> agingModel) success,
+    required TResult Function(List<AgingModel> agingModel, String message)
+        failed,
   }) {
     return failed(agingModel, message);
   }
@@ -664,10 +676,10 @@ class _$FailedImpl implements _Failed {
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(AgingModel agingModel)? loading,
-    TResult? Function(AgingModel agingModel)? content,
-    TResult? Function(AgingModel agingModel)? success,
-    TResult? Function(AgingModel agingModel, String message)? failed,
+    TResult? Function(List<AgingModel> agingModel)? loading,
+    TResult? Function(List<AgingModel> agingModel)? content,
+    TResult? Function(List<AgingModel> agingModel)? success,
+    TResult? Function(List<AgingModel> agingModel, String message)? failed,
   }) {
     return failed?.call(agingModel, message);
   }
@@ -675,10 +687,10 @@ class _$FailedImpl implements _Failed {
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function(AgingModel agingModel)? loading,
-    TResult Function(AgingModel agingModel)? content,
-    TResult Function(AgingModel agingModel)? success,
-    TResult Function(AgingModel agingModel, String message)? failed,
+    TResult Function(List<AgingModel> agingModel)? loading,
+    TResult Function(List<AgingModel> agingModel)? content,
+    TResult Function(List<AgingModel> agingModel)? success,
+    TResult Function(List<AgingModel> agingModel, String message)? failed,
     required TResult orElse(),
   }) {
     if (failed != null) {
@@ -726,11 +738,11 @@ class _$FailedImpl implements _Failed {
 }
 
 abstract class _Failed implements AgingState {
-  const factory _Failed(final AgingModel agingModel, final String message) =
-      _$FailedImpl;
+  const factory _Failed(
+      final List<AgingModel> agingModel, final String message) = _$FailedImpl;
 
   @override
-  AgingModel get agingModel;
+  List<AgingModel> get agingModel;
   String get message;
   @override
   @JsonKey(ignore: true)

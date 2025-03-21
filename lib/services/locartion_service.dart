@@ -116,13 +116,14 @@ class LocationService {
     return const CheckInOutModel();
   }
 
-  Future<List<LocationDetailsModel>> getLocationListData(String token, String userId,String toDate,String fromDate) async {
+  Future<List<LocationDetailsModel>> getLocationListData(String token, String userId,String toDate,String fromDate,String custCode) async {
     const url = '${root}dashboard/checkinnoutdetails';
     final body = {
       "token" : token,
       "user_id" : userId,
       "to_date" : toDate,
-      "frm_date" : fromDate
+      "frm_date" : fromDate,
+      "cust_code" : custCode
     };
     try {
       final response = await http.post(Uri.parse(url), headers: headers, body: json.encode(body));

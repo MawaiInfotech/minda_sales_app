@@ -5,10 +5,10 @@ part 'aging_state.freezed.dart';
 
 @freezed
 class AgingState with _$AgingState {
-  const factory AgingState.loading(AgingModel agingModel) = _Loading;
-  const factory AgingState.content(AgingModel agingModel) = _Content;
-  const factory AgingState.success(AgingModel agingModel) = _Success;
-  const factory AgingState.failed( AgingModel agingModel, String message) = _Failed;
+  const factory AgingState.loading(List<AgingModel> agingModel) = _Loading;
+  const factory AgingState.content(List<AgingModel> agingModel) = _Content;
+  const factory AgingState.success(List<AgingModel> agingModel) = _Success;
+  const factory AgingState.failed( List<AgingModel> agingModel, String message) = _Failed;
 
-  factory AgingState.initial() => const AgingState.content(AgingModel());
+  factory AgingState.initial() => const AgingState.content([]);
 }

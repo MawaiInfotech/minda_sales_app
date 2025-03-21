@@ -10,12 +10,12 @@ class LocationDetailsBloc extends Cubit<LocationDetailsState>{
 
    LocationService locationService;
 
-  Future<void> init(String toDate, String fromDate)async{
+  Future<void> init(String toDate, String fromDate,String custCode)async{
     emit(LocationDetailsState.loading(state.locationDetailsModel));
     try{
     //  final token = loginService.getCurrentUser?.token;
     //  final userId = loginService.getCurrentUser?.userId;
-      final productList = await locationService.getLocationListData(token, userCode, toDate, fromDate);
+      final productList = await locationService.getLocationListData(token, userCode, toDate, fromDate, custCode);
       emit(LocationDetailsState.content(productList));
     }on ApiError catch(error){
       emit(LocationDetailsState.failed(state.locationDetailsModel,  error.message));

@@ -144,7 +144,6 @@ class ProductService {
       _handleError(e);
     }
     return null;
-
   }
 
   /// customers list
@@ -180,6 +179,29 @@ class ProductService {
     try {
       final response = await http.post(Uri.parse(url), headers: headers, body: json.encode(body));
       final responseBody = json.decode(response.body);
+      if (responseBody['status'] == true) {
+        final itemList = responseBody['data'] as List;
+        return itemList.map((e) => CartEmployeeListModel.fromJson(e)).toList();
+      }
+    } catch (e) {
+      _handleError(e);
+    }
+    return [];
+  }
+
+  /// Report Emp List
+
+  Future<List<CartEmployeeListModel>> getReportEmployeeListData(String token, String empCode) async {
+    const url = '${root}dashboard/emplistofreport';
+    final body = {
+      "token" : token,
+      "empcode" : empCode,
+    };
+    print(body);
+    try {
+      final response = await http.post(Uri.parse(url), headers: headers, body: json.encode(body));
+      final responseBody = json.decode(response.body);
+      print(responseBody);
       if (responseBody['status'] == true) {
         final itemList = responseBody['data'] as List;
         return itemList.map((e) => CartEmployeeListModel.fromJson(e)).toList();
@@ -250,11 +272,9 @@ class ProductService {
       "scheme_id" : schemeId,
       "part_no" : partNo
     };
-    print(body);
     try {
       final response = await http.post(Uri.parse(url), headers: headers, body: json.encode(body));
       final responseBody = json.decode(response.body);
-      print(responseBody);
       if (responseBody['status'] == true) {
         final itemList = responseBody['data'] as List;
         return itemList.map((e) => SchemeListModel.fromJson(e)).toList();

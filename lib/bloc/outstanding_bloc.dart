@@ -9,12 +9,12 @@ class OutstandingBloc extends Cubit<OutstandingState>{
 
   final HomePageService homePageService;
 
-  Future<void> init()async{
+  Future<void> init(String custCode)async{
     emit(OutstandingState.loading(state.outstandingModel));
     try{
     //  final token = loginService.getCurrentUser?.token;
     //  final userId = loginService.getCurrentUser?.userId;
-      final outstandingData = await homePageService.getOutStandingData(token, userCode);
+      final outstandingData = await homePageService.getOutStandingData(token, userCode,custCode);
       emit(OutstandingState.content(outstandingData!));
     }on ApiError catch(error){
       emit(OutstandingState.failed(state.outstandingModel,  error.message));

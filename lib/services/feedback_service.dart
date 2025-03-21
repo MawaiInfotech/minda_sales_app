@@ -241,8 +241,71 @@ class FeedbackService{
     return [];
   }
 
-  Future<String?> addComplainProgress(filePath,String token, String complainId, String status,String remark,String visible )async{
+  Future<String?> addComplainProgress(filePath,file,String token, String complainId, String status,String remark,String visible )async{
     const url = "${root}order/complaindetailadd";
+
+    final bytes = Io.File(file).readAsBytesSync();
+    String img64 = base64Encode(bytes);
+
+    String getBase64FileExtension(String img64) {
+      switch (img64.characters.first) {
+        case '/':
+          return 'jpeg';
+        case 'i':
+          return 'png';
+        case 'R':
+          return 'gif';
+        case 'U':
+          return 'webp';
+        case 'J':
+          return 'pdf';
+        default:
+          return 'unknown';
+      }
+    }
+    String type = getBase64FileExtension(img64);
+
+    String? base64File;
+
+    // Check if the file is selected
+    if (filePath != null && filePath.isNotEmpty) {
+      File file = File(filePath);
+
+      // Ensure the file exists
+      if (await file.exists()) {
+        List<int> fileBytes = await file.readAsBytes();
+        base64File = base64Encode(fileBytes);
+      } else {
+        throw Exception('File not found at the given path');
+      }
+    }
+    final body = {
+      "token" : token,
+      "com_token" : complainId,
+      "status" : status,
+      "remark" : remark,
+      "pdf" : base64File,
+      "image" : "data:image/$type;base64,$img64",
+      "visible_mode" : visible
+    };
+    final response = await http.post(Uri.parse(url),body: json.encode(body), headers: headers);
+    try{
+      final responseBody = json.decode(response.body);
+      if(responseBody["status"] == true){
+        return responseBody["message"];
+      }else{
+        throw ApiError.fromResponse(responseBody["message"]);
+      }
+    }catch(e){
+      _handleError(e);
+    }
+    return null;
+  }
+
+  Future<String?> addComplainProgress1(filePath,String img,String token, String complainId, String status,String remark,String visible )async{
+    const url = "${root}order/complaindetailadd";
+
+
 
 
     String? base64File;
@@ -265,6 +328,7 @@ class FeedbackService{
       "status" : status,
       "remark" : remark,
       "pdf" : base64File,
+      "image" : img,
       "visible_mode" : visible
     };
     final response = await http.post(Uri.parse(url),body: json.encode(body), headers: headers);

@@ -25,6 +25,10 @@ mixin _$CartEmployeeListModel {
   String get custCode => throw _privateConstructorUsedError;
   @JsonKey(name: "customer_name")
   String get customerName => throw _privateConstructorUsedError;
+  @JsonKey(name: "emp_code")
+  String get empCode => throw _privateConstructorUsedError;
+  @JsonKey(name: "empl_name")
+  String get empName => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -40,7 +44,9 @@ abstract class $CartEmployeeListModelCopyWith<$Res> {
   @useResult
   $Res call(
       {@JsonKey(name: "cust_code") String custCode,
-      @JsonKey(name: "customer_name") String customerName});
+      @JsonKey(name: "customer_name") String customerName,
+      @JsonKey(name: "emp_code") String empCode,
+      @JsonKey(name: "empl_name") String empName});
 }
 
 /// @nodoc
@@ -59,6 +65,8 @@ class _$CartEmployeeListModelCopyWithImpl<$Res,
   $Res call({
     Object? custCode = null,
     Object? customerName = null,
+    Object? empCode = null,
+    Object? empName = null,
   }) {
     return _then(_value.copyWith(
       custCode: null == custCode
@@ -68,6 +76,14 @@ class _$CartEmployeeListModelCopyWithImpl<$Res,
       customerName: null == customerName
           ? _value.customerName
           : customerName // ignore: cast_nullable_to_non_nullable
+              as String,
+      empCode: null == empCode
+          ? _value.empCode
+          : empCode // ignore: cast_nullable_to_non_nullable
+              as String,
+      empName: null == empName
+          ? _value.empName
+          : empName // ignore: cast_nullable_to_non_nullable
               as String,
     ) as $Val);
   }
@@ -84,7 +100,9 @@ abstract class _$$CartEmployeeListModelImplCopyWith<$Res>
   @useResult
   $Res call(
       {@JsonKey(name: "cust_code") String custCode,
-      @JsonKey(name: "customer_name") String customerName});
+      @JsonKey(name: "customer_name") String customerName,
+      @JsonKey(name: "emp_code") String empCode,
+      @JsonKey(name: "empl_name") String empName});
 }
 
 /// @nodoc
@@ -101,6 +119,8 @@ class __$$CartEmployeeListModelImplCopyWithImpl<$Res>
   $Res call({
     Object? custCode = null,
     Object? customerName = null,
+    Object? empCode = null,
+    Object? empName = null,
   }) {
     return _then(_$CartEmployeeListModelImpl(
       custCode: null == custCode
@@ -111,6 +131,14 @@ class __$$CartEmployeeListModelImplCopyWithImpl<$Res>
           ? _value.customerName
           : customerName // ignore: cast_nullable_to_non_nullable
               as String,
+      empCode: null == empCode
+          ? _value.empCode
+          : empCode // ignore: cast_nullable_to_non_nullable
+              as String,
+      empName: null == empName
+          ? _value.empName
+          : empName // ignore: cast_nullable_to_non_nullable
+              as String,
     ));
   }
 }
@@ -120,7 +148,9 @@ class __$$CartEmployeeListModelImplCopyWithImpl<$Res>
 class _$CartEmployeeListModelImpl implements _CartEmployeeListModel {
   const _$CartEmployeeListModelImpl(
       {@JsonKey(name: "cust_code") this.custCode = "",
-      @JsonKey(name: "customer_name") this.customerName = ""});
+      @JsonKey(name: "customer_name") this.customerName = "",
+      @JsonKey(name: "emp_code") this.empCode = "",
+      @JsonKey(name: "empl_name") this.empName = ""});
 
   factory _$CartEmployeeListModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$CartEmployeeListModelImplFromJson(json);
@@ -131,10 +161,16 @@ class _$CartEmployeeListModelImpl implements _CartEmployeeListModel {
   @override
   @JsonKey(name: "customer_name")
   final String customerName;
+  @override
+  @JsonKey(name: "emp_code")
+  final String empCode;
+  @override
+  @JsonKey(name: "empl_name")
+  final String empName;
 
   @override
   String toString() {
-    return 'CartEmployeeListModel(custCode: $custCode, customerName: $customerName)';
+    return 'CartEmployeeListModel(custCode: $custCode, customerName: $customerName, empCode: $empCode, empName: $empName)';
   }
 
   @override
@@ -145,12 +181,15 @@ class _$CartEmployeeListModelImpl implements _CartEmployeeListModel {
             (identical(other.custCode, custCode) ||
                 other.custCode == custCode) &&
             (identical(other.customerName, customerName) ||
-                other.customerName == customerName));
+                other.customerName == customerName) &&
+            (identical(other.empCode, empCode) || other.empCode == empCode) &&
+            (identical(other.empName, empName) || other.empName == empName));
   }
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode => Object.hash(runtimeType, custCode, customerName);
+  int get hashCode =>
+      Object.hash(runtimeType, custCode, customerName, empCode, empName);
 
   @JsonKey(ignore: true)
   @override
@@ -170,7 +209,9 @@ class _$CartEmployeeListModelImpl implements _CartEmployeeListModel {
 abstract class _CartEmployeeListModel implements CartEmployeeListModel {
   const factory _CartEmployeeListModel(
           {@JsonKey(name: "cust_code") final String custCode,
-          @JsonKey(name: "customer_name") final String customerName}) =
+          @JsonKey(name: "customer_name") final String customerName,
+          @JsonKey(name: "emp_code") final String empCode,
+          @JsonKey(name: "empl_name") final String empName}) =
       _$CartEmployeeListModelImpl;
 
   factory _CartEmployeeListModel.fromJson(Map<String, dynamic> json) =
@@ -182,6 +223,12 @@ abstract class _CartEmployeeListModel implements CartEmployeeListModel {
   @override
   @JsonKey(name: "customer_name")
   String get customerName;
+  @override
+  @JsonKey(name: "emp_code")
+  String get empCode;
+  @override
+  @JsonKey(name: "empl_name")
+  String get empName;
   @override
   @JsonKey(ignore: true)
   _$$CartEmployeeListModelImplCopyWith<_$CartEmployeeListModelImpl>

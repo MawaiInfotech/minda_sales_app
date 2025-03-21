@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:minda_sales/bloc/add_complain_progress_bloc.dart';
 import 'package:minda_sales/bloc/complain_progress_bloc.dart';
 import 'package:minda_sales/prefbox.dart';
@@ -42,6 +43,10 @@ class _ComplainProgressPageState extends State<ComplainProgressPage> {
 
   late ComplainProgressBloc complainProgressBloc;
 
+  bool fileUploaded = false;
+  bool imageUploaded = false;
+  XFile? pickedImage;
+
   @override
   void initState() {
     // TODO: implement initState
@@ -53,21 +58,62 @@ class _ComplainProgressPageState extends State<ComplainProgressPage> {
   }
 
   void openFiles() async {
-    FilePickerResult? resultFile = await FilePicker.platform.pickFiles(
-      // allowedExtensions: ['pdf', 'doc'],
-    );
-    if(resultFile != null){
+    FilePickerResult? resultFile = await FilePicker.platform.pickFiles();
+    if (resultFile != null) {
       PlatformFile file = resultFile.files.first;
-      fileName = file.path!;
       setState(() {
-
+        fileName = file.path!;
+        fileUploaded = true;
       });
-      // print(file.path);
-    }
-    else{
-
     }
   }
+
+
+  Future<void> pickImage() async {
+    showModalBottomSheet(
+      context: context,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (BuildContext context) {
+        return Wrap(
+          children: [
+            ListTile(
+              leading: const Icon(Icons.photo_library),
+              title: const Text('Gallery'),
+              onTap: () async {
+                Navigator.pop(context);
+                final pickedFile = await ImagePicker().pickImage(source: ImageSource.gallery,imageQuality: 10);
+                if (pickedFile != null) {
+                  setState(() {
+                    pickedImage = pickedFile;
+                    imageUploaded = true;
+                  });
+                }
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.camera_alt),
+              title: const Text('Camera'),
+              onTap: () async {
+                Navigator.pop(context);
+                final pickedFile = await ImagePicker().pickImage(source: ImageSource.camera,imageQuality: 10);
+                if (pickedFile != null) {
+                  setState(() {
+                    pickedImage = pickedFile;
+                    imageUploaded = true;
+                  });
+                }
+              },
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+
+
 
   @override
   Widget build(BuildContext context) {
@@ -276,6 +322,7 @@ class _ComplainProgressPageState extends State<ComplainProgressPage> {
   addComplain() async{
     await addComplainProgressBloc.init(
       fileName,
+        pickedImage?.path,
         widget.complainId,
         userCode == "E1744" ? status : "",
         textController.text,
@@ -288,6 +335,41 @@ class _ComplainProgressPageState extends State<ComplainProgressPage> {
           complainProgressBloc.init(widget.complainId);
           textController.clear();
           viewOnlyName.value = "Customer";
+          setState(() {
+            fileUploaded = false;
+            imageUploaded = false;
+          });
+
+        },
+        failed: (model, message){
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
+        },
+        orElse: (){
+
+        });
+  }
+
+  addComplain1() async{
+    await addComplainProgressBloc.init1(
+        fileName,
+        "",
+        widget.complainId,
+        userCode == "E1744" ? status : "",
+        textController.text,
+        viewOnlyName.value == "Customer" ? "C" : "I"
+    );
+    final state= addComplainProgressBloc.state;
+    state.maybeWhen(
+        success: (model, message){
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message!, style: const TextStyle(color: AppColors.white),)));
+          complainProgressBloc.init(widget.complainId);
+          textController.clear();
+          viewOnlyName.value = "Customer";
+          setState(() {
+            fileUploaded = false;
+            imageUploaded = false;
+          });
+
         },
         failed: (model, message){
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
@@ -314,11 +396,27 @@ class _ComplainProgressPageState extends State<ComplainProgressPage> {
               contentPadding:  EdgeInsets.symmetric(horizontal:10.dw),
               hintText: hintText,
               hintStyle:  TextStyle(fontSize: 16.dw, color: AppColors.grey),
-            suffixIcon:  IconButton(
-              onPressed: () => openFiles(),
-              icon: const Icon(Icons.upload_file),
+            suffixIcon: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                IconButton(
+                  onPressed: () => openFiles(),
+                  icon: Icon(
+                    fileUploaded ? Icons.check_circle : Icons.upload_file,
+                    color: fileUploaded ? Colors.green : null,
+                  ),
+                ),
+                IconButton(
+                  onPressed: () => pickImage(),
+                  icon: Icon(
+                    imageUploaded ? Icons.check_circle : Icons.image,
+                    color: imageUploaded ? Colors.green : null,
+                  ),
+                ),
+              ],
+            ),
 
-            ) ,
+
           ),
 
         ),
@@ -500,10 +598,12 @@ class _ComplainProgressPageState extends State<ComplainProgressPage> {
       padding:  EdgeInsets.only(bottom: 10.0.dw,left: 10.dw),
       child: Row(
         children: [
-          _buildTextField("Enter Text..", textController),
+          _buildTextField("Enter Text...", textController),
           ElevatedButton(
               onPressed: (){
-                addComplain();
+                 // print(pickedImage?.path);
+                 // print(fileName);
+                pickedImage?.path == null ? addComplain1() :addComplain();
               },
               style: ElevatedButton.styleFrom(
                   shape: const CircleBorder()

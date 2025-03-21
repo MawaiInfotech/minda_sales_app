@@ -485,7 +485,6 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
                         elevation: 10.dw,
                         shape: const RoundedRectangleBorder(
                             borderRadius: BorderRadius.only(
-
                               bottomLeft: Radius.circular(5),
                               bottomRight: Radius.circular(5),
                             )

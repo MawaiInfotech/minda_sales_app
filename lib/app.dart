@@ -57,20 +57,8 @@ class _SplashScreenState extends State<SplashScreen> {
     return Stack(
       fit: StackFit.expand,
       children: [
-        Image.asset("assets/images/Minda_App_cover_page.jpg",fit: BoxFit.fill,),
-        Positioned(
-          height: 560.dh,
-          left: 100.dw,
-          right: 80.dw,
-          child: Align(
-            alignment: Alignment.bottomCenter,
-            child: Image.asset(
-              "assets/images/E MITRA LOGO.png",
-              alignment: Alignment.topCenter,
-              scale: 13,
-            ),
-          ),
-        ),
+        Image.asset("assets/images/app_cover.jpg",fit: BoxFit.fill,),
+
         Positioned(
           height: 900.dh,
           left: 80.dw,

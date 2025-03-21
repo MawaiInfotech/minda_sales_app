@@ -176,11 +176,55 @@ class OrderService{
 
   Future<PendingOrderPdfModel?> getPendingOrderPdf(String token, String userId, String custCode)async{
     const url = "${root}order/pendorderpdf";
-
     final body = {
       "token" : token,
       "user_id" : userId,
       "cust_cd" : custCode
+    };
+
+    final response = await http.post(Uri.parse(url), body: json.encode(body), headers: headers);
+    try{
+      final responseBody = json.decode(response.body);
+      if(responseBody["status"] == true){
+        return PendingOrderPdfModel.fromJson(responseBody);
+      }else{
+        throw ApiError.fromResponse(responseBody["message"]);
+      }
+    }catch(e){
+      _handleError(e);
+    }
+    return const PendingOrderPdfModel();
+
+  }
+
+  Future<PendingOrderPdfModel?> getAgingPdf(String token, String userId, String custCode)async{
+    const url = "${root}order/aggingexcel";
+    final body = {
+      "token" : token,
+      "user_id" : userId,
+      "cust_code" : custCode
+    };
+
+    final response = await http.post(Uri.parse(url), body: json.encode(body), headers: headers);
+    try{
+      final responseBody = json.decode(response.body);
+      if(responseBody["status"] == true){
+        return PendingOrderPdfModel.fromJson(responseBody);
+      }else{
+        throw ApiError.fromResponse(responseBody["message"]);
+      }
+    }catch(e){
+      _handleError(e);
+    }
+    return const PendingOrderPdfModel();
+
+  }
+
+  Future<PendingOrderPdfModel?> getReportExcel(String token, String custCode)async{
+    const url = "${root}order/empreportgexcel";
+    final body = {
+      "token" : token,
+      "cust_code" : custCode
     };
 
     final response = await http.post(Uri.parse(url), body: json.encode(body), headers: headers);

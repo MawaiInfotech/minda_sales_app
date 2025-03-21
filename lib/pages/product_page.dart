@@ -210,7 +210,7 @@ class _ProductPageState extends State<ProductPage> {
     final listNotifier = SearchableListNotifier(model);
     return Column(
       children: [
-        widget.category == "ALL" ? const SizedBox() : _buildCategoryButton(),
+        widget.category == "KEYS" ? _buildCategoryButton() : const SizedBox(),
         _buildSearchField(model, listNotifier),
         Expanded(
           child: ValueListenableBuilder<List<ProductListModel>>(

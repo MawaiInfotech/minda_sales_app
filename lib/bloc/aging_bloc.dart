@@ -9,13 +9,13 @@ class AgingBloc extends Cubit<AgingState>{
 
   final HomePageService homePageService;
 
-  Future<void> init()async{
+  Future<void> init(String custCode)async{
     emit(AgingState.loading(state.agingModel));
     try{
       //  final token = loginService.getCurrentUser?.token;
       //  final userId = loginService.getCurrentUser?.userId;
-      final agingData = await homePageService.getAgingData(token, userCode);
-      emit(AgingState.content(agingData!));
+      final agingData = await homePageService.getAgingData(token, custCode);
+      emit(AgingState.content(agingData));
     }on ApiError catch(error){
       emit(AgingState.failed(state.agingModel,  error.message));
     }

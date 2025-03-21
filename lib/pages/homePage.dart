@@ -522,8 +522,8 @@ class _HomePageState extends State<HomePage> {
                       padding: EdgeInsets.all(8.0.dw),
                       child: Text("Auto Expo 2025 Registration",style: TextStyle(fontSize: 16.dw,fontWeight: FontWeight.bold),),
                     ),
-                    ElevatedButton(
-                        onPressed: () async {
+                    ElevatedButton(onPressed: ()async{
+
                       Navigator.pushNamed(context, AppRoutes.autoRegistrationPage);
                     },
                       style: ElevatedButton.styleFrom(backgroundColor: AppColors.green),

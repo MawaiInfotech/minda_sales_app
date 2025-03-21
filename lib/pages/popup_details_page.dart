@@ -81,6 +81,7 @@ class _PopupDetailsPageState extends State<PopupDetailsPage>
   }
 
   Widget _buildContent(PopUpDetailModel model) {
+
     return Column(
       children: [
         _buildImage(model),

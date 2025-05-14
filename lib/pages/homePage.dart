@@ -118,8 +118,9 @@ class _HomePageState extends State<HomePage> {
               builder: (context) =>  ProductPage(
                   "ALL",
                   "ALL",
-                  "Home", // set dummy text
-                userType
+                  userCode, // set dummy text
+                userType,
+                ""
               ),
             ),
           );

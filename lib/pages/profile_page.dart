@@ -161,6 +161,10 @@ class _ProfilePageState extends State<ProfilePage> {
               ? _buildReportContainer(
                   "assets/images/report.png", "Emp Details Report", 2)
               : const SizedBox(),
+          userType == "E"
+              ? _buildReportContainer(
+              "assets/images/report1.png", "Daily Emp Report", 3)
+              : const SizedBox(),
           userType == "E" ? _buildMarketButton() : const SizedBox()
         ],
       ),
@@ -277,6 +281,9 @@ class _ProfilePageState extends State<ProfilePage> {
         if (index == 2) {
           Navigator.pushNamed(context, AppRoutes.locationDetailPage);
         }
+        if (index == 3) {
+          Navigator.pushNamed(context, AppRoutes.dailyActivityPage);
+        }
       },
       child: Container(
         width: double.infinity,
@@ -325,7 +332,7 @@ class _ProfilePageState extends State<ProfilePage> {
         },
         child: Padding(
           padding: EdgeInsets.all(15.0.dw),
-          child: const Text("Add Market/Route"),
+          child: const Text("Add/View Market Route"),
         ));
   }
 

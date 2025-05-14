@@ -437,30 +437,32 @@ class _ComplainProgressPageState extends State<ComplainProgressPage> {
   }
 
   _buildBottomBar(){
-    return Container(
-      color: AppColors.white,
-      padding: MediaQuery.of(context).viewInsets,
-      child: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            userCode == "E1744" ? _buildRadioButtonRow() : Container(),
-            // Padding(
-            //   padding: EdgeInsets.all(8.0.dw),
-            //   child: Row(
-            //     children: [
-            //       _buildUploadFileButton(),
-            //       SizedBox(
-            //           width: 200.dw,
-            //           child: Text(fileName, overflow: TextOverflow.ellipsis,maxLines: 2,)),
-            //
-            //     ],
-            //   ),
-            // ),
-            userType == "E" ? _buildViewByDropdown() : Container(),
-            _buildTextFieldRow()
-          ],
+    return SafeArea(
+      child: Container(
+        color: AppColors.white,
+        padding: MediaQuery.of(context).viewInsets,
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              userCode == "E1744" ? _buildRadioButtonRow() : Container(),
+              // Padding(
+              //   padding: EdgeInsets.all(8.0.dw),
+              //   child: Row(
+              //     children: [
+              //       _buildUploadFileButton(),
+              //       SizedBox(
+              //           width: 200.dw,
+              //           child: Text(fileName, overflow: TextOverflow.ellipsis,maxLines: 2,)),
+              //
+              //     ],
+              //   ),
+              // ),
+              userType == "E" ? _buildViewByDropdown() : Container(),
+              _buildTextFieldRow()
+            ],
+          ),
         ),
       ),
     );

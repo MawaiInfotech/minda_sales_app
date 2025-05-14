@@ -146,7 +146,7 @@ class _AddMarketPageState extends State<AddMarketPage> {
                 context: context,
                 initialDate: DateTime.now(),
                 firstDate: DateTime(2000),
-                lastDate: DateTime.now(), //DateTime.now() - not to allow to choose after today.
+                lastDate: DateTime(DateTime.now().year, DateTime.now().month + 2, 0), //DateTime.now() - not to allow to choose after today.
               );
               if (pickedDate != null) {
                 String formattedDate = DateFormat('yyyy-MM-dd').format(pickedDate);
@@ -225,25 +225,27 @@ class _AddMarketPageState extends State<AddMarketPage> {
   }
 
   _buildBottomRowButton(){
-    return Padding(
-      padding:  EdgeInsets.all(10.dw),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Expanded(
+    return SafeArea(
+      child: Padding(
+        padding:  EdgeInsets.all(10.dw),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Expanded(
+                child: ElevatedButton(onPressed: () {
+                  Navigator.pushNamed(context, AppRoutes.routeDetailsPage);
+                },
+                child:  Text("My Route Details",style: TextStyle(fontSize: 12.dw)),),
+            ),
+            SizedBox(width: 10.dw,),
+            Expanded(
               child: ElevatedButton(onPressed: () {
-                Navigator.pushNamed(context, AppRoutes.routeDetailsPage);
+                Navigator.pushNamed(context, AppRoutes.empRouteDetailsPage);
               },
-              child:  Text("My Route Details",style: TextStyle(fontSize: 12.dw)),),
-          ),
-          SizedBox(width: 10.dw,),
-          Expanded(
-            child: ElevatedButton(onPressed: () {
-              Navigator.pushNamed(context, AppRoutes.empRouteDetailsPage);
-            },
-              child: Text("Employee Route Details",style: TextStyle(fontSize: 12.dw),),),
-          )
-        ],
+                child: Text("Employee Route Details",style: TextStyle(fontSize: 12.dw),),),
+            )
+          ],
+        ),
       ),
     );
   }

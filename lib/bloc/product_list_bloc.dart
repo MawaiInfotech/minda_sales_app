@@ -9,10 +9,10 @@ class ProductListBloc extends Cubit<ProductListState>{
 
   final ProductService productService;
 
-  Future<void> init(String category,String subCategory, String segment)async{
+  Future<void> init(String custCode,String category,String subCategory, String segment)async{
     emit(ProductListState.loading(state.productListModel));
     try{
-      final productList = await productService.getProductListData(token, userCode, category, subCategory, segment);
+      final productList = await productService.getProductListData(token, userCode, custCode,category, subCategory, segment);
       emit(ProductListState.content(productList));
     }on ApiError catch(error){
       emit(ProductListState.failed(state.productListModel,  error.message));

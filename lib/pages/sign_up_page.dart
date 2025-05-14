@@ -69,8 +69,8 @@ class _SignUpPageState extends State<SignUpPage> {
     super.initState();
     loginService = Provider.of<LoginService>(context, listen: false);
     profileService = Provider.of<ProfileService>(context, listen: false);
-    customerCategoryBloc = CustomerCategoryBloc(profileService);
-    customerCategoryBloc.init();
+    // customerCategoryBloc = CustomerCategoryBloc(profileService);
+    // customerCategoryBloc.init();
     stateCodeBloc = StateCodeBloc(loginService);
     stateCodeBloc.init();
     signupBloc = SignupBloc(loginService);

@@ -149,7 +149,7 @@ class _EditRoutePageState extends State<EditRoutePage> {
               DateTime? pickedDate = await showDatePicker(
                 context: context, initialDate: DateTime.now(),
                 firstDate: DateTime(2000),
-                lastDate: DateTime.now(), //DateTime.now() - not to allow to choose after today.
+                lastDate: DateTime(DateTime.now().year, DateTime.now().month + 2, 0), //DateTime.now() - not to allow to choose after today.
               );
               if (pickedDate != null) {
                 //  print(pickedDate);  pickedDate output format => 2021-03-10 00:00:00.000

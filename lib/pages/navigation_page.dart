@@ -176,82 +176,84 @@ class _NavigationPageState extends State<NavigationPage> {
             userType == "E" ?
             InkWell(
               onTap: (){
-                Navigator.pushNamed(context, AppRoutes.checkInCheckoutPage);
+                Navigator.pushNamed(context, AppRoutes.dayTrackerPage);
               },
                 child: Image.asset("assets/images/location.png",scale: 20.dw,),
             )
                 : const SizedBox()
           ],
         ),
-        bottomNavigationBar: CurvedNavigationBar(
-          backgroundColor: Colors.transparent,
-          items: [
-            Column(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: [
-                Image.asset(
-                  'assets/images/house.png',
-                  scale: 17.dw,
-                ),
-                Text("Home",style: TextStyle(fontSize: 11.dw),textAlign: TextAlign.center,)
-              ],
-            ),
-            Column(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: [
-                Image.asset(
-                  'assets/images/order.png',
-                  scale: 16.dw,
-                ),
-                Text("Products",style: TextStyle(fontSize: 11.dw),textAlign: TextAlign.center,)
-              ],
-            ),
-            Column(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: [
-                Image.asset(
-                  'assets/images/order_history.png',
-                  scale: 20.dw,
-                ),
-                Text("Order History",style: TextStyle(fontSize: 11.dw),textAlign: TextAlign.center,)
-              ],
-            ),
-            Column(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: [
-                badges.Badge(
-                  badgeContent: _buildCountBody(),
-                  child: Image.asset(
-                    'assets/images/pending_order.png',
+        bottomNavigationBar: SafeArea(
+          child: CurvedNavigationBar(
+            backgroundColor: Colors.transparent,
+            items: [
+              Column(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                children: [
+                  Image.asset(
+                    'assets/images/house.png',
+                    scale: 17.dw,
+                  ),
+                  Text("Home",style: TextStyle(fontSize: 11.dw),textAlign: TextAlign.center,)
+                ],
+              ),
+              Column(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                children: [
+                  Image.asset(
+                    'assets/images/order.png',
+                    scale: 16.dw,
+                  ),
+                  Text("Products",style: TextStyle(fontSize: 11.dw),textAlign: TextAlign.center,)
+                ],
+              ),
+              Column(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                children: [
+                  Image.asset(
+                    'assets/images/order_history.png',
                     scale: 20.dw,
                   ),
-                ),
-                Text("Pending Order",style: TextStyle(fontSize: 11.dw),textAlign: TextAlign.center,)
-              ],
-            ),
-            Column(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: [
-                Image.asset(
-                  'assets/images/wishlist.png',
-                  scale: 16.dw,
-                ),
-                Text("Wishlist",style: TextStyle(fontSize: 11.dw),textAlign: TextAlign.center,)
-              ],
-            ),
-            Column(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: [
-                Image.asset(
-                  'assets/images/cart.png',
-                  scale: 16.dw,
-                ),
-                Text("Cart",style: TextStyle(fontSize: 11.dw),textAlign: TextAlign.center,)
-              ],
-            ),
-          ],
-          index: pageIndex,
-          onTap: onTabTapped,
+                  Text("Order History",style: TextStyle(fontSize: 11.dw),textAlign: TextAlign.center,)
+                ],
+              ),
+              Column(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                children: [
+                  badges.Badge(
+                    badgeContent: _buildCountBody(),
+                    child: Image.asset(
+                      'assets/images/pending_order.png',
+                      scale: 20.dw,
+                    ),
+                  ),
+                  Text("Pending Order",style: TextStyle(fontSize: 11.dw),textAlign: TextAlign.center,)
+                ],
+              ),
+              Column(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                children: [
+                  Image.asset(
+                    'assets/images/wishlist.png',
+                    scale: 16.dw,
+                  ),
+                  Text("Wishlist",style: TextStyle(fontSize: 11.dw),textAlign: TextAlign.center,)
+                ],
+              ),
+              Column(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                children: [
+                  Image.asset(
+                    'assets/images/cart.png',
+                    scale: 16.dw,
+                  ),
+                  Text("Cart",style: TextStyle(fontSize: 11.dw),textAlign: TextAlign.center,)
+                ],
+              ),
+            ],
+            index: pageIndex,
+            onTap: onTabTapped,
+          ),
         ),
         body: PageView(
           onPageChanged: onPageChanged,

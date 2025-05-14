@@ -57,11 +57,12 @@ class ProductService {
 
   /// Product List Data
 
-  Future<List<ProductListModel>> getProductListData(String token, String userId,String category,String subCategory, String segment) async {
+  Future<List<ProductListModel>> getProductListData(String token, String userId,String custCode,String category,String subCategory, String segment) async {
     const url = '${root}product/get';
     final body = {
       "token" : token,
       "user_id" : userId,
+      "cust_code" : custCode,
       "category" : category,
       "subcategory": subCategory,
       "segment": segment
@@ -197,11 +198,10 @@ class ProductService {
       "token" : token,
       "empcode" : empCode,
     };
-    print(body);
+
     try {
       final response = await http.post(Uri.parse(url), headers: headers, body: json.encode(body));
       final responseBody = json.decode(response.body);
-      print(responseBody);
       if (responseBody['status'] == true) {
         final itemList = responseBody['data'] as List;
         return itemList.map((e) => CartEmployeeListModel.fromJson(e)).toList();

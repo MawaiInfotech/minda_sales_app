@@ -665,9 +665,18 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
                   style:
                       ElevatedButton.styleFrom(backgroundColor: AppColors.blue),
                   onPressed: () async {
-                    XFile? imagePicture =
-                        await launchCustomImagePicker(context);
-                    _applyCheckIn("I", imagePicture!.path);
+                    try {
+                      XFile? imagePicture = await launchCustomImagePicker(context);
+                      if (imagePicture != null) {
+                        _applyCheckIn("I", imagePicture.path);
+                      } else {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(content: Text("No image captured.")));
+                      }
+                    } catch (e, stack) {
+                      debugPrint("Error during check-in image capture: $e\n$stack");
+                    }
+
                   },
                   child: const Center(child: Text("Check In"))),
             );

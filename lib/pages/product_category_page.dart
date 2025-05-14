@@ -462,7 +462,7 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
                                     "ALL",
                                     "ALL",
                                     userType == "E" ? custCode.value : userCode,
-                                    userType == "E" ?userTypeCode.value : userType
+                                    userType == "E" ?userTypeCode.value : userType,""
                                 ),
                               ),
                             );
@@ -585,7 +585,7 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
                           mainContext,
                           MaterialPageRoute(
                             builder: (oldContext) => ProductPage(
-                                category, model[index].meaning, custCode.value,userTypeCode.value),
+                                category, model[index].meaning, custCode.value,userTypeCode.value,""),
                           ),
                         );
                       },

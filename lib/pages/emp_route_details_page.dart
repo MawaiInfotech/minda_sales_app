@@ -9,9 +9,14 @@ import 'package:minda_sales/state/report_employee_list_state.dart';
 import 'package:minda_sales/state/route_details_state.dart';
 import 'package:minda_sales/widgets/app_top_bar.dart';
 import 'package:provider/provider.dart';
+import '../bloc/cart_employee_list_bloc.dart';
 import '../bloc/report_employee_list_bloc.dart';
+import '../model/cart_employee_list_model.dart';
+import '../prefbox.dart';
 import '../services/locartion_service.dart';
 import '../services/login_service.dart';
+import '../services/product_service.dart';
+import '../state/cart_employee_list_state.dart';
 import '../themes/app_colors.dart';
 import '../utils/screen_size_config.dart';
 
@@ -33,7 +38,9 @@ class _EmpRouteDetailsPageState extends State<EmpRouteDetailsPage> {
 
   late LoginService loginService;
 
-  late ReportEmployeeListBloc reportEmployeeListBloc;
+  late ProductService productService;
+
+  late CartEmployeeListBloc cartEmployeeListBloc;
 
   late RouteDetailsBloc routeDetailsBloc;
   late ApproveRouteBloc approveRouteBloc;
@@ -44,10 +51,14 @@ class _EmpRouteDetailsPageState extends State<EmpRouteDetailsPage> {
     locationService = Provider.of<LocationService>(context, listen: false);
     profileService = Provider.of<ProfileService>(context, listen: false);
     loginService = Provider.of<LoginService>(context, listen: false);
+    productService = Provider.of<ProductService>(context, listen: false);
+    cartEmployeeListBloc = CartEmployeeListBloc(productService);
+    cartEmployeeListBloc.reportList(token, userCode);
     routeDetailsBloc = RouteDetailsBloc(profileService);
     routeDetailsBloc.init("");
-    reportEmployeeListBloc = ReportEmployeeListBloc(locationService,);
-    reportEmployeeListBloc.init();
+
+    // reportEmployeeListBloc = ReportEmployeeListBloc(locationService,);
+    // reportEmployeeListBloc.init();
     approveRouteBloc = ApproveRouteBloc(profileService);
   }
 
@@ -89,8 +100,8 @@ class _EmpRouteDetailsPageState extends State<EmpRouteDetailsPage> {
   }
 
   _buildEmployeeListBody(){
-    return BlocConsumer<ReportEmployeeListBloc, ReportEmployeeListState>(
-      bloc: reportEmployeeListBloc,
+    return BlocConsumer<CartEmployeeListBloc, CartEmployeeListState>(
+      bloc: cartEmployeeListBloc,
       listener: (_, state){},
       builder: (_, state){
         return state.when(
@@ -102,11 +113,11 @@ class _EmpRouteDetailsPageState extends State<EmpRouteDetailsPage> {
     );
   }
 
-  Widget _buildEmployeeLoading(List<ReportEmployeeListModel> model){
+  Widget _buildEmployeeLoading(List<CartEmployeeListModel> model){
     return const Center(child: CircularProgressIndicator(),);
   }
 
-  Widget  _buildEmployeeContent(List<ReportEmployeeListModel> model){
+  Widget _buildEmployeeContent(List<CartEmployeeListModel> model){
     return InkWell(
       onTap: (){
         _buildUserListDialog(model);
@@ -117,7 +128,7 @@ class _EmpRouteDetailsPageState extends State<EmpRouteDetailsPage> {
         padding: EdgeInsets.all(1.dw),
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10.dw),
-          color: AppColors.blue
+            color: AppColors.blue
         ),
         child: Container(
           alignment: Alignment.centerLeft,
@@ -127,69 +138,131 @@ class _EmpRouteDetailsPageState extends State<EmpRouteDetailsPage> {
             color: AppColors.white,
             borderRadius: BorderRadius.circular(8.0),
           ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                user.value,
-                style: TextStyle(
-                    color: (user.value ==
-                        "Select Customer")
-                        ? AppColors.grey
-                        : AppColors.black),
-              ),
-              const Icon(Icons.arrow_drop_down)
-            ],
+          child: ValueListenableBuilder<String>(
+            valueListenable: user,
+            builder: (context, value, child) => Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(user.value,
+                  style: TextStyle(
+                    color: (user.value == "Select User")
+                        ? AppColors.grey.shade700
+                        : AppColors.black,
+                  ),
+                ),
+                const Icon(Icons.arrow_drop_down)
+              ],
+            ),
           ),
         ),
       ),
     );
   }
 
-  Future<void> _buildUserListDialog(List<ReportEmployeeListModel> model) {
+
+  Future<void> _buildUserListDialog(List<CartEmployeeListModel> model) {
+    final listNotifier = SearchableEmployeeListNotifier(model);
     return showDialog(
         context: context,
         builder: (context) {
           return AlertDialog(
             shape: const RoundedRectangleBorder(
-                borderRadius: BorderRadius.all(Radius.circular(10))),
-            title: Center(child: Text("Select Customer",style: TextStyle(fontSize: 18.dw,fontWeight: FontWeight.bold,color: AppColors.blue),)),
-            titlePadding: EdgeInsets.only(top: 10.dw,),
+              borderRadius: BorderRadius.all(Radius.circular(10),),
+            ),
+            titlePadding: EdgeInsets.symmetric(horizontal: 20.dw,vertical: 5.dh),
+            contentPadding: EdgeInsets.symmetric(horizontal: 20.dw,vertical: 5.dh),
+            title: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Center(
+                  child: Text(
+                    "Select or search Customer",
+                    style:
+                    TextStyle(fontSize: 18.dw, fontWeight: FontWeight.w500,color: AppColors.blue),
+                  ),
+                ),
+                SizedBox(height: 10.dh,),
+                TextFormField(
+                  onChanged: listNotifier.filterBasedOn,
+                  decoration:  InputDecoration(
+                    contentPadding: EdgeInsets.all(5.dw),
+                    hintText: "search here...",
+                    hintStyle: TextStyle(fontSize: 14.dw),
+                    prefixIcon: Icon(
+                      Icons.search,
+                      color: AppColors.black,
+                      size: 22.dw,
+                    ),
+                    enabledBorder: OutlineInputBorder(
+                        borderSide: BorderSide(
+                          color: AppColors.grey.shade300,
+                        ),
+                        borderRadius: BorderRadius.circular(30.dw)
+                    ),
+                    focusedBorder:  OutlineInputBorder(
+                        borderSide: BorderSide(color: AppColors.grey.shade300),
+                        borderRadius: BorderRadius.circular(30.dw)
+
+                    ),
+                  ),
+                )
+              ],
+            ),
             content: SizedBox(
                 width: ScreenSizeConfig.getFullWidth,
-                child:ListView.builder(
-                    itemCount: model.length,
-                    shrinkWrap: true,
-                    itemBuilder: (context, index) {
-                      return Column(
-                        mainAxisSize: MainAxisSize.min,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          InkWell(
-                            onTap: () {
-                              user.value = model[index].empName;
-                              custCode.value = model[index].empCode;
-                              Navigator.pop(context);
-                              routeDetailsBloc.init(custCode.value);
-                            },
-                            child: Container(
-                              width: double.infinity,
-                              padding: EdgeInsets.all(5.0.dw),
-                              child: Text(model[index].empName,style: TextStyle(fontSize: 15.dw),),
-                            ),
-                          ),
-                          Padding(
-                            padding: EdgeInsets.all(5.0.dw),
-                            child: Divider(
-                              height: 0.8.dh,
-                              thickness: 1.dw,
-                              color: AppColors.grey,
-                            ),
-                          )
-                        ],
-                      );
-                    })
+                // height: 200.dw,
+                child:ValueListenableBuilder<List<CartEmployeeListModel>>(
+                    valueListenable: listNotifier,
+                    builder: (context, list, widget){
+                      return ListView.builder(
+                          itemCount: list.length,
+                          shrinkWrap: true,
+                          itemBuilder: (context, index) {
+                            return Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                InkWell(
+                                  onTap: () {
+                                    user.value = list[index].empName;
+                                    custCode.value = list[index].empCode;
+                                    Navigator.pop(context);
+                                   routeDetailsBloc.init(custCode.value);
+                                  },
+                                  child: Container(
+                                    width: double.infinity,
+                                    padding: EdgeInsets.all(5.0.dw),
+                                    child: Text(list[index].empName,style: TextStyle(fontSize: 15.dw),),
+                                  ),
+                                ),
+                                Padding(
+                                  padding: EdgeInsets.all(5.0.dw),
+                                  child: Divider(
+                                    height: 0.8.dh,
+                                    thickness: 1.dw,
+                                    color: AppColors.grey,
+                                  ),
+                                )
+                              ],
+                            );
+                          });
+                    }
+                )
             ),
+            actionsPadding: EdgeInsets.symmetric(vertical: 0.dw),
+            actions: [
+              Align(
+                alignment: Alignment.centerRight,
+                child: TextButton(
+                  onPressed: () {
+                    Navigator.pop(context);
+                  },
+                  child: Text(
+                    "close",
+                    style: TextStyle(color: AppColors.black, fontSize: 18.dw),
+                  ),
+                ),
+              )
+            ],
           );
         });
   }
@@ -291,4 +364,22 @@ class _EmpRouteDetailsPageState extends State<EmpRouteDetailsPage> {
     );
   }
 
+}
+
+class SearchableEmployeeListNotifier extends ValueNotifier<List<CartEmployeeListModel>> {
+  SearchableEmployeeListNotifier(super.value) {
+    initialValue = value;
+    //  print("INITIAL VALUE WAS $value");
+  }
+
+  late List<CartEmployeeListModel> initialValue;
+
+  void filterBasedOn(String query) {
+    if (query.isEmpty) {
+      value = initialValue;
+    } else {
+      value = initialValue.where((e) => e.empName.toLowerCase().startsWith(query)).toList();
+    }
+    notifyListeners();
+  }
 }

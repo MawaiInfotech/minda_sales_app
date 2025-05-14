@@ -22,12 +22,13 @@ import '../prefbox.dart';
 import '../themes/app_colors.dart';
 
 class ProductPage extends StatefulWidget {
-  const ProductPage(this.category, this.subCategory, this.custCode, this.custType, {super.key});
+  const ProductPage(this.category, this.subCategory, this.custCode, this.custType,this.flag, {super.key});
 
   final String category;
   final String subCategory;
   final String custCode;
   final String custType;
+  final String flag;
 
 
   @override
@@ -117,7 +118,7 @@ class _ProductPageState extends State<ProductPage> {
     productListBloc = ProductListBloc(productService);
     addToCartBloc = AddToCartBloc(productService);
     addWislistBloc = AddWislistBloc(wishlistService);
-    productListBloc.init(widget.category, widget.subCategory, "");
+    productListBloc.init(userType == "E" ? widget.custCode : userCode,widget.category, widget.subCategory, "");
     cartCountBloc = CartCountBloc(productService);
     cartCountBloc.init(widget.custCode);
     schemeListBloc = SchemeListBloc(productService);
@@ -253,27 +254,27 @@ class _ProductPageState extends State<ProductPage> {
                 onPressed: () {
                   onPressed(buttonList[index]);
                   if (index == 0) {
-                    productListBloc.init(widget.category, widget.subCategory, "");
+                    productListBloc.init(userType == "E" ? widget.custCode : userCode,widget.category, widget.subCategory, "");
                   }
                   if (index == 1) {
-                    productListBloc.init(widget.category, widget.subCategory, "2 WHEELER");
+                    productListBloc.init(userType == "E" ? widget.custCode : userCode,widget.category, widget.subCategory, "2 WHEELER");
                   }
                   if (index == 2) {
-                    productListBloc.init(widget.category, widget.subCategory, "3 WHEELER");
+                    productListBloc.init(userType == "E" ? widget.custCode : userCode,widget.category, widget.subCategory, "3 WHEELER");
                   }
                   if (index == 3) {
-                    productListBloc.init(widget.category, widget.subCategory, "4 WHEELER");
+                    productListBloc.init(userType == "E" ? widget.custCode : userCode,widget.category, widget.subCategory, "4 WHEELER");
                   }
                   if (index == 4) {
-                    productListBloc.init(widget.category, widget.subCategory, "DOMESTIC");
+                    productListBloc.init(userType == "E" ? widget.custCode : userCode,widget.category, widget.subCategory, "DOMESTIC");
                   }
                   if (index == 5) {
                     productListBloc.init(
-                        widget.category, widget.subCategory, "HCV LCV");
+                        userType == "E" ? widget.custCode : userCode,widget.category, widget.subCategory, "HCV LCV");
                   }
                   if (index == 6) {
                     productListBloc.init(
-                        widget.category, widget.subCategory, "EXCAVATORS");
+                        userType == "E" ? widget.custCode : userCode,widget.category, widget.subCategory, "EXCAVATORS");
                   }
                 },
                 child: Text(category[index])),
@@ -335,7 +336,7 @@ class _ProductPageState extends State<ProductPage> {
                     _buildProductDetailsColumn(model, index)
                   ],
                 ),
-                widget.custCode == "Home" ? const SizedBox() : _buildCartButtonRow(model, index),
+                widget.flag == "Home" ? const SizedBox() : _buildCartButtonRow(model, index),
               ],
             ),
           ),
@@ -389,6 +390,10 @@ class _ProductPageState extends State<ProductPage> {
                 height: 10.dh,
               ),
               _buildPriceRow(model, index),
+              SizedBox(
+                height: 10.dw,
+              ),
+              widget.custType == "LS" ? SizedBox() : model[index].specialOffer.isNotEmpty ?_buildSpecialPriceRow(model, index) : SizedBox(),
               SizedBox(
                 height: 10.dw,
               ),
@@ -517,7 +522,7 @@ class _ProductPageState extends State<ProductPage> {
       "product_code": model[index].partNo,
       "description": model[index].description,
       "quantity": _controllers[index].text,
-      "rate": model[index].mainPrice,
+      "rate":  widget.custType == "LS" ? model[index].mainPrice : model[index].specialOffer.isNotEmpty ? model[index].specialOffer : model[index].mainPrice,
       "moq": model[index].moq,
       "type": "",
       "wish_id": "",
@@ -720,6 +725,18 @@ class _ProductPageState extends State<ProductPage> {
       ],
     );
   }
+
+  _buildSpecialPriceRow(List<ProductListModel> model, int index) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _buildTitleText("Special Price"),
+        _buildText("INR ${model[index].specialOffer} + GST(per piece)"),
+      ],
+    );
+  }
+
+
 
   _buildTitleText(String text) {
     return Text(

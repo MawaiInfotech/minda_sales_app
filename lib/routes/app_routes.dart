@@ -8,6 +8,8 @@ import 'package:minda_sales/pages/complain_history_page.dart';
 import 'package:minda_sales/pages/complain_page.dart';
 import 'package:minda_sales/pages/contactus_page.dart';
 import 'package:minda_sales/pages/coupon_details_page.dart';
+import 'package:minda_sales/pages/daily_activity_page.dart';
+import 'package:minda_sales/pages/day_tracker_screen.dart';
 import 'package:minda_sales/pages/delete_account.dart';
 import 'package:minda_sales/pages/disclaimer_page.dart';
 import 'package:minda_sales/pages/emp_route_details_page.dart';
@@ -73,6 +75,8 @@ class AppRoutes {
   static const ledgerPage = '/ledgerPage';
   static const outstandingPage = '/outstandingPage';
   static const agingPage = '/agingPage';
+  static const dayTrackerPage = '/dayTrackerPage';
+  static const dailyActivityPage = '/dailyActivityPage';
 
   static Map<String, Widget Function(BuildContext)> getRoutes(BuildContext _) {
     return <String, Widget Function(BuildContext)>{
@@ -111,6 +115,8 @@ class AppRoutes {
       ledgerPage: (_) => const LedgerPage(),
       outstandingPage: (_) => const OutstandingPage(),
       agingPage: (_) => const AgingPage(),
+      dayTrackerPage: (_) =>  DayTrackerScreen(),
+      dailyActivityPage: (_) =>  DailyActivityPage(),
     };
   }
 }

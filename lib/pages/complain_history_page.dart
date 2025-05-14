@@ -895,16 +895,18 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
 
 
   _buildBottomBar(){
-    return Container(
-      height: 80.dh,
-      padding: EdgeInsets.all(10.dw),
-      child: ElevatedButton(
-        style: ElevatedButton.styleFrom(backgroundColor: AppColors.red),
-      onPressed: () {
-        Navigator.pushNamed(context, AppRoutes.complainPage);
-    },
-      child: const Center(child: Text("Add Complain")),
-    ),);
+    return SafeArea(
+      child: Container(
+        height: 80.dh,
+        padding: EdgeInsets.all(10.dw),
+        child: ElevatedButton(
+          style: ElevatedButton.styleFrom(backgroundColor: AppColors.red),
+        onPressed: () {
+          Navigator.pushNamed(context, AppRoutes.complainPage);
+      },
+        child: const Center(child: Text("Add Complain")),
+      ),),
+    );
   }
 
 }

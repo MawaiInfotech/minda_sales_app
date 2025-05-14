@@ -7,11 +7,13 @@ import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:http/http.dart' as http;
 import 'package:minda_sales/model/checkinout_model.dart';
+import 'package:minda_sales/model/daily_activity_model.dart';
 import 'package:minda_sales/model/location_details_model.dart';
 import 'package:minda_sales/model/remark_type_model.dart';
 import 'package:minda_sales/model/report_employee_list_model.dart';
 import 'package:minda_sales/model/report_history_model.dart';
 import '../error/api_error.dart';
+import '../model/day_checkinout_model.dart';
 import '../model/employee_list_model.dart';
 import '../pages/address.dart';
 import 'constant.dart';
@@ -115,6 +117,72 @@ class LocationService {
     }
     return const CheckInOutModel();
   }
+
+  /// Day check in out service
+
+  Future<DayCheckInOutModel?> getDayCheckInOutData(String token,String userId) async {
+    const url = '${root}dashboard/daycheckinnout';
+    final body = {
+      "token" : token,
+      "user_id" : userId
+    };
+    final response = await http.post(Uri.parse(url), headers: headers, body: json.encode(body));
+    final responseBody = json.decode(response.body);
+    try {
+      if (responseBody['status'] == true) {
+        return DayCheckInOutModel.fromJson(responseBody);
+      }
+    } catch (e) {
+      _handleError(e);
+    }
+    return const DayCheckInOutModel();
+  }
+
+  /// Day Start and end punch
+
+  Future<String?> punchDayInOut(String token, String userId, String inputType,)async{
+    const url = "${root}dashboard/daycheckinnoutentry";
+    try{
+
+      final location = await Geolocator.getCurrentPosition();
+      final results = await placemarkFromCoordinates(location.latitude, location.longitude);
+      var address = Address();
+      if (results.isNotEmpty) {
+        final placemark = results.first;
+        print(placemark.toJson());
+        address = Address.fromJson(placemark.toJson());
+      }
+
+      final body = {
+        "token" : token,
+        "user_id" : userId,
+        "type" : inputType,
+        "address" :  address.street +
+            " " +
+            address.name +
+            " " +
+            address.subLocality +
+            ' ' +
+            address.locality +
+            " " +
+            address.postalCode,
+      };
+      print(body);
+      final response = await http.post(Uri.parse(url),body: json.encode(body), headers: headers);
+
+      final responseBody = json.decode(response.body);
+      if(responseBody["status"] == true){
+
+        return responseBody["message"];
+      }else{
+        throw ApiError.fromResponse(responseBody["message"]);
+      }
+    }catch(e){
+      _handleError(e);
+    }
+    return null;
+  }
+
 
   Future<List<LocationDetailsModel>> getLocationListData(String token, String userId,String toDate,String fromDate,String custCode) async {
     const url = '${root}dashboard/checkinnoutdetails';
@@ -223,6 +291,28 @@ class LocationService {
       _handleError(e);
     }
     return [];
+  }
+
+  Future<DailyActivityModel?> getDailyActivityData(String token,String custCode,String date) async {
+    const url = '${root}dashboard/daycheckinnoutdetail';
+    final body = {
+      "token" : token,
+      "emp_cd" : custCode,
+      "date" : date
+    };
+   // print(body);
+    final response = await http.post(Uri.parse(url), headers: headers, body: json.encode(body));
+    final responseBody = json.decode(response.body);
+   // print(responseBody);
+    try {
+
+      if (responseBody['status'] == true) {
+        return DailyActivityModel.fromJson(responseBody);
+      }
+    } catch (e) {
+      _handleError(e);
+    }
+    return const DailyActivityModel();
   }
 
   _handleError(var e) {

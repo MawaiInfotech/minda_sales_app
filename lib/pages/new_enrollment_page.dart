@@ -1,6 +1,8 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:geocoding/geocoding.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:minda_sales/bloc/signup_address_bloc.dart';
 import 'package:minda_sales/model/signup_address_model.dart';
@@ -20,6 +22,7 @@ import '../state/state_code_state.dart';
 import '../themes/app_colors.dart';
 import '../utils/screen_size_config.dart';
 import '../widgets/app_top_bar.dart';
+import 'address.dart';
 
 class NewEnrollmentPage extends StatefulWidget {
   const NewEnrollmentPage({super.key});
@@ -41,7 +44,6 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
 
   ValueNotifier<String> stateName = ValueNotifier("SELECT STATE");
   ValueNotifier<String> stateCode = ValueNotifier("");
-  ValueNotifier<String> businessType = ValueNotifier("DEALER");
 
   late LoginService loginService;
 
@@ -62,18 +64,38 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
 
   var cAddress;
 
+  var address = Address();
+  String address1 = "";
+
   @override
   void initState() {
     loginService = Provider.of<LoginService>(context, listen: false);
     profileService = Provider.of<ProfileService>(context, listen: false);
-    customerCategoryBloc = CustomerCategoryBloc(profileService);
-    customerCategoryBloc.init();
+    // customerCategoryBloc = CustomerCategoryBloc(profileService);
+    // customerCategoryBloc.init();
     stateCodeBloc = StateCodeBloc(loginService);
     stateCodeBloc.init();
     signupBloc = SignupBloc(loginService);
-    signupAddressBloc = SignupAddressBloc(loginService);
-    signupAddressBloc.init(token);
+    // signupAddressBloc = SignupAddressBloc(loginService);
+    // signupAddressBloc.init(token);
+    getLocation();
     super.initState();
+  }
+
+  void getLocation() async {
+    final location = await Geolocator.getCurrentPosition();
+    final results = await placemarkFromCoordinates(location.latitude, location.longitude);
+
+    if (results.isNotEmpty) {
+      final placemark = results.first;
+      // print(placemark.toJson());
+      address = Address.fromJson(placemark.toJson());
+      setState(() {
+        address1 = "${address.street} ${address.name} ${address.subLocality} ${address.locality} ${address.postalCode}";
+
+      });
+    }
+
   }
 
   void clear(){
@@ -86,7 +108,6 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
     remarkController.clear();
     stateName.value = "Select State";
     stateCode.value = "";
-    businessType.value = "Dealer";
 
   }
 
@@ -109,7 +130,7 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildBusinessTypeBody(),
+          _buildUserType(),
           SizedBox(height: 8.dh,),
           _buildTextField(Icons.shop_2, "Enter Shop/Firm Name", false, shopController),
           _buildTextField(Icons.person_outline_outlined, "Enter Full Name", false, nameController),
@@ -122,7 +143,7 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
           _buildTextField(Icons.pin_drop_outlined, "Enter Pin Code", false, pinCodeController),
           _buildRemarkTextField(),
           SizedBox(height: 7.dh,),
-          _buildCurrentAddressBody(),
+          _buildCurrentAddressContent(),
           SizedBox(height: 7.dh,),
           _buildImageRow(),
           buildSubmitContainer()
@@ -353,126 +374,35 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
         });
   }
 
-  _buildBusinessTypeBody(){
-    return BlocConsumer<CustomerCategoryBloc, CustomerCategoryState>(
-      bloc: customerCategoryBloc,
-      listener: (_, state){},
-      builder: (_, state){
-        return state.when(
-            loading: _buildBusinessTypeLoading,
-            content: _buildBusinessTypeContent,
-            success: _buildBusinessTypeContent,
-            failed: (form, __) => _buildBusinessTypeContent(form));
-      },
-    );
-  }
 
-  Widget _buildBusinessTypeLoading(List<CustomerCategoryModel> model){
-    return const Center(child: CircularProgressIndicator(),);
-  }
-
-  Widget  _buildBusinessTypeContent(List<CustomerCategoryModel> model){
-    return InkWell(
-      onTap: (){
-        _buildBusinessListDialog(model);
-      },
-      child: Card(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(10.dw)
+  Widget  _buildUserType(){
+    return Card(
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(10.dw)
+      ),
+      child: Container(
+        height: 60.dh,
+        alignment: Alignment.centerLeft,
+        padding: EdgeInsets.all(10.dw),
+        width: double.infinity,
+        decoration: BoxDecoration(
+            color: AppColors.white,
+            borderRadius: BorderRadius.circular(8.0),
+            border: Border.all(width: 1.dw,color: AppColors.blue.shade100)
         ),
-        child: Container(
-          height: 60.dh,
-          alignment: Alignment.centerLeft,
-          padding: EdgeInsets.all(10.dw),
-          width: double.infinity,
-          decoration: BoxDecoration(
-              color: AppColors.white,
-              borderRadius: BorderRadius.circular(8.0),
-              border: Border.all(width: 1.dw,color: AppColors.blue.shade100)
-          ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              ValueListenableBuilder<String>(
-                valueListenable: businessType,
-                builder: (context, value, child) => Text(
-                  businessType.value,
-                  style: TextStyle(color: AppColors.black,fontSize: 16.dw,),
-                ),
-              ),
-              const Icon(Icons.arrow_drop_down)
-            ],
-          ),
+        child: Text(
+          "LOCK SMITH",
+          style: TextStyle(color: AppColors.black,fontSize: 16.dw,),
         ),
       ),
     );
   }
 
-  Future<void> _buildBusinessListDialog(List<CustomerCategoryModel> model) {
-    return showDialog(
-        context: context,
-        builder: (context) {
-          return AlertDialog(
-            shape: const RoundedRectangleBorder(
-                borderRadius: BorderRadius.all(Radius.circular(10)),
-            ),
-            content: SizedBox(
-                width: ScreenSizeConfig.getFullWidth,
-             //   height: 150.dw,
-                child:ListView.builder(
-                    itemCount: model.length,
-                    shrinkWrap: true,
-                    itemBuilder: (context, index) {
-                      return Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          InkWell(
-                            onTap: () {
-                              businessType.value = model[index].cust_grp_desc;
-                              Navigator.pop(context);
-                            },
-                            child: Padding(
-                              padding: EdgeInsets.all(5.0.dw),
-                              child: Text(model[index].cust_grp_desc,style: TextStyle(fontSize: 15.dw),),
-                            ),
-                          ),
-                          Padding(
-                            padding: EdgeInsets.all(5.0.dw),
-                            child: Divider(
-                              height: 0.8.dh,
-                              thickness: 1.dw,
-                              color: AppColors.grey,
-                            ),
-                          )
-                        ],
-                      );
-                    })
-            ),
 
-          );
-        });
-  }
 
-  _buildCurrentAddressBody(){
-    return BlocConsumer<SignupAddressBloc, SignupAddressState>(
-      bloc: signupAddressBloc,
-      listener: (_, state){},
-      builder: (_, state){
-        return state.when(
-            loading: _buildCurrentAddressLoading,
-            content: _buildCurrentAddressContent,
-            success: _buildCurrentAddressContent,
-            failed: (form, __) => _buildCurrentAddressContent(form));
-      },
-    );
-  }
 
-  Widget _buildCurrentAddressLoading(SignupAddressModel model){
-    return const Center(child: CircularProgressIndicator(),);
-  }
-
-  Widget  _buildCurrentAddressContent(SignupAddressModel model){
-    cAddress = model.address;
+  Widget  _buildCurrentAddressContent(){
+    // cAddress = model.address;
     return Card(
       shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(10.dw)
@@ -490,7 +420,7 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
            Text("Current Address : ",style: TextStyle(fontSize: 14.dw,fontWeight: FontWeight.w500,color: AppColors.blue),),
-            Text(model.address,style:  TextStyle(fontSize: 14.dw),)
+            Text(address1,style:  TextStyle(fontSize: 14.dw),)
           ],
         ),
       ),
@@ -578,7 +508,7 @@ class _NewEnrollmentPageState extends State<NewEnrollmentPage> {
                               stateCode.value,
                               pinCodeController.text,
                               addressController.text,
-                              businessType.value,
+                              "LS",
                               shopController.text,
                               "",
                               remarkController.text,

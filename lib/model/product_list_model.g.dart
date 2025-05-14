@@ -25,6 +25,7 @@ _$ProductListModelImpl _$$ProductListModelImplFromJson(
       schemeid: json['scheme_id'] as String? ?? "",
       schemremark: json['schemremark'] as String? ?? "",
       mainPrice: json['main_price'] as String? ?? "",
+      specialOffer: json['special_offer'] as String? ?? "",
       wishlistStatus: json['wishliststatus'] as bool? ?? false,
     );
 
@@ -47,5 +48,6 @@ Map<String, dynamic> _$$ProductListModelImplToJson(
       'scheme_id': instance.schemeid,
       'schemremark': instance.schemremark,
       'main_price': instance.mainPrice,
+      'special_offer': instance.specialOffer,
       'wishliststatus': instance.wishlistStatus,
     };

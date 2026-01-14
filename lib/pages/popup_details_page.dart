@@ -17,9 +17,10 @@ import '../bloc/addwishtlist_bloc.dart';
 import '../services/wishlist_service.dart';
 
 class PopupDetailsPage extends StatefulWidget {
-  const PopupDetailsPage({super.key, required this.partNo});
+  const PopupDetailsPage({super.key, required this.partNo, required this.custCode});
 
   final String partNo;
+  final String custCode;
 
   @override
   State<PopupDetailsPage> createState() => _PopupDetailsPageState();
@@ -50,7 +51,7 @@ class _PopupDetailsPageState extends State<PopupDetailsPage>
     wishlistService = Provider.of<WishlistService>(context, listen: false);
     addWislistBloc = AddWislistBloc(wishlistService);
     popUpDetailBloc = PopUpDetailBloc(homePageService);
-    popUpDetailBloc.init(widget.partNo);
+    popUpDetailBloc.init(widget.partNo,widget.custCode);
   }
 
   @override

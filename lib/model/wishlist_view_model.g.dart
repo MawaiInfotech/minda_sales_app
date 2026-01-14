@@ -25,6 +25,7 @@ _$WishlistViewModelImpl _$$WishlistViewModelImplFromJson(
       moq: json['moq'] as String? ?? "",
       image: json['image'] as String? ?? "",
       mainPrice: json['main_price'] as String? ?? "",
+      type: json['type'] as String? ?? "",
     );
 
 Map<String, dynamic> _$$WishlistViewModelImplToJson(
@@ -46,4 +47,5 @@ Map<String, dynamic> _$$WishlistViewModelImplToJson(
       'moq': instance.moq,
       'image': instance.image,
       'main_price': instance.mainPrice,
+      'type': instance.type,
     };

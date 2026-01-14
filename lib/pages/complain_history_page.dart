@@ -47,7 +47,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
   late LoginService loginService;
 
   late ComplainEmployeeListBloc complainEmployeeListBloc;
-  
+
   late ComplainHistoryBloc complainHistoryBloc;
 
   int selectedOption = 1;
@@ -57,7 +57,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
   @override
   void initState() {
     super.initState();
-     feedbackService = Provider.of<FeedbackService>(context, listen: false);
+    feedbackService = Provider.of<FeedbackService>(context, listen: false);
     loginService = Provider.of<LoginService>(context, listen: false);
     complainEmployeeListBloc = ComplainEmployeeListBloc(feedbackService, loginService);
     complainEmployeeListBloc.init();
@@ -79,7 +79,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
     return BlocConsumer<ComplainHistoryBloc, ComplainHistoryState>(
       bloc: complainHistoryBloc,
       listener: (_, state) {
-       //  print('Current state: $state');
+        //  print('Current state: $state');
       },
       builder: (_, state) {
         return state.when(
@@ -170,15 +170,15 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
         margin: EdgeInsets.all(10.dw),
         padding: EdgeInsets.all(1.dw),
         decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(10.dw),
-            gradient: const LinearGradient(
-                begin: Alignment.bottomLeft,
-                end: Alignment.topRight,
-                colors: [
-                  AppColors.blue,
-                  AppColors.blue
-                ],
-            ),
+          borderRadius: BorderRadius.circular(10.dw),
+          gradient: const LinearGradient(
+            begin: Alignment.bottomLeft,
+            end: Alignment.topRight,
+            colors: [
+              AppColors.blue,
+              AppColors.blue
+            ],
+          ),
         ),
         child: Container(
           alignment: Alignment.centerLeft,
@@ -213,13 +213,13 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
                 TextFormField(
                   onChanged: listNotifier.filterBasedOn,
                   decoration:  InputDecoration(
-                      hintText: "search here...",
-                      hintStyle: TextStyle(fontSize: 14.dw),
-                      prefixIcon: Icon(
-                        Icons.search,
-                        color: AppColors.black,
-                        size: 22.dw,
-                      ),
+                    hintText: "search here...",
+                    hintStyle: TextStyle(fontSize: 14.dw),
+                    prefixIcon: Icon(
+                      Icons.search,
+                      color: AppColors.black,
+                      size: 22.dw,
+                    ),
                   ),
                 ),
               ],
@@ -243,7 +243,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
                                     custCode.value = list[index].tokenId;
                                     Navigator.pop(context);
                                     complainHistoryBloc.init(
-                                      type1.value == "ALL" ? "" : type1.value,
+                                        type1.value == "ALL" ? "" : type1.value,
                                         userType ==  "E" ? custCode.value : userCode,
                                         statusValue,
                                         startDateInput.text,
@@ -302,7 +302,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
         padding: EdgeInsets.all(1.dw),
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10.dw),
-          color: AppColors.blue),
+            color: AppColors.blue),
         child: Container(
           alignment: Alignment.centerLeft,
           padding: EdgeInsets.all(10.dw),
@@ -342,7 +342,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
             ),
             content: SizedBox(
                 width: ScreenSizeConfig.getFullWidth,
-             //   height: 160.dw,
+                //   height: 160.dw,
                 child:ListView.builder(
                     itemCount: typeName.length,
                     shrinkWrap: true,
@@ -423,20 +423,20 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
             controller: controller,
             style: TextStyle(fontSize: 14.dw),
             decoration: InputDecoration(
-                hintText: hintText,
-                hintStyle: TextStyle(
+              hintText: hintText,
+              hintStyle: TextStyle(
                   fontSize: 14.dw
-                ),
-                border: InputBorder.none,
-                suffixIcon:  Icon(
-                  Icons.calendar_month,
-                  size: 22.dw,
-                ),
-                filled: true,
+              ),
+              border: InputBorder.none,
+              suffixIcon:  Icon(
+                Icons.calendar_month,
+                size: 22.dw,
+              ),
+              filled: true,
             ),
             readOnly: true,
             onTap: () async {
-                DateTime? pickedDate = await showDatePicker(
+              DateTime? pickedDate = await showDatePicker(
                 context: context, initialDate: DateTime.now(),
                 firstDate: DateTime(2000),
                 lastDate: DateTime.now(), //DateTime.now() - not to allow to choose after today.
@@ -477,27 +477,27 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
                 ])),
         child: Container(
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(10.dw),
-            color: AppColors.white
+              borderRadius: BorderRadius.circular(10.dw),
+              color: AppColors.white
           ),
           child: TextFormField(
             cursorColor: AppColors.black,
             controller: controller,
             style: TextStyle(fontSize: 14.dw),
             decoration: InputDecoration(
-                hintText: hintText,
-                hintStyle: TextStyle(
+              hintText: hintText,
+              hintStyle: TextStyle(
                   fontSize: 14.dw
-                ),
-                border: InputBorder.none,
-                suffixIcon:  Icon(
-                  Icons.calendar_month,
-                  size: 22.dw,
-                ),
-                filled: true,
-               ),
-              readOnly: true,
-              onTap: () async {
+              ),
+              border: InputBorder.none,
+              suffixIcon:  Icon(
+                Icons.calendar_month,
+                size: 22.dw,
+              ),
+              filled: true,
+            ),
+            readOnly: true,
+            onTap: () async {
               DateTime? pickedDate = await showDatePicker(
                 context: context, initialDate: DateTime.now(),
                 firstDate: DateTime(2000),
@@ -534,15 +534,15 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
         margin: EdgeInsets.all(10.dw),
         padding: EdgeInsets.all(1.dw),
         decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(10.dw),
-            gradient: const LinearGradient(
-                begin: Alignment.bottomLeft,
-                end: Alignment.topRight,
-                colors: [
-                  AppColors.blue,
-                  AppColors.blue
-                ],
-            ),
+          borderRadius: BorderRadius.circular(10.dw),
+          gradient: const LinearGradient(
+            begin: Alignment.bottomLeft,
+            end: Alignment.topRight,
+            colors: [
+              AppColors.blue,
+              AppColors.blue
+            ],
+          ),
         ),
         child: Container(
           alignment: Alignment.centerLeft,
@@ -575,7 +575,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
         builder: (context) {
           return AlertDialog(
             shape: const RoundedRectangleBorder(
-                borderRadius: BorderRadius.all(Radius.circular(10),),),
+              borderRadius: BorderRadius.all(Radius.circular(10),),),
             content: ListView.builder(
                 itemCount: statusName.length,
                 shrinkWrap: true,
@@ -645,13 +645,25 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
                     child: TextButton(onPressed: (){
                       Navigator.push(
                         context,
-                        MaterialPageRoute(builder: (context) =>   ComplainProgressPage(model[index].token)),
+                        MaterialPageRoute(
+                          builder: (context) => ComplainProgressPage(
+                            model[index].token,
+                            remark:  model[index].remark,
+                            images: [
+                              model[index].image1,
+                              model[index].image2,
+                              model[index].image3,
+                              model[index].image4,
+
+                            ],
+                          ),
+                        ),
                       );
                     },
                       style: TextButton.styleFrom(
                           tapTargetSize: MaterialTapTargetSize.shrinkWrap
                       ), child: Text("*Click to view complaint progress details ",
-                    style: TextStyle(fontSize: 15.dw,color: AppColors.red),textAlign: TextAlign.center,),
+                        style: TextStyle(fontSize: 15.dw,color: AppColors.red),textAlign: TextAlign.center,),
                     ),
                   )
                 ],
@@ -695,7 +707,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
   }
 
   _buildImage(List<ComplainHistoryModel> model,int index){
-  //  print(model[index].image1);
+    //  print(model[index].image1);
     return Expanded(
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -712,18 +724,18 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
               onTap: (){
                 _buildFullImage(model[index].image1);
               },
-                child:  Image.network(
-                    model[index].image1,
-                    errorBuilder: (BuildContext context,
-                        Object exception,
-                        StackTrace? stackTrace) {
-                      return Image.asset(
-                        "assets/images/no_image.png",
-                        fit: BoxFit.cover,
-                        width: 60.dw,
-                        height: 70.dh,
-                      );
-                    }),
+              child:  Image.network(
+                  model[index].image1,
+                  errorBuilder: (BuildContext context,
+                      Object exception,
+                      StackTrace? stackTrace) {
+                    return Image.asset(
+                      "assets/images/no_image.png",
+                      fit: BoxFit.cover,
+                      width: 60.dw,
+                      height: 70.dh,
+                    );
+                  }),
             ),
           ),
           //
@@ -735,20 +747,20 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
                 borderRadius: BorderRadius.circular(5.dw)
             ),
             child: InkWell(
-                onTap: (){
-                  _buildFullImage(model[index].image2);
-                },
-                child:  Image.network(model[index].image2,
-                    errorBuilder: (BuildContext context,
-                        Object exception,
-                        StackTrace? stackTrace) {
-                      return Image.asset(
-                        "assets/images/no_image.png",
-                        fit: BoxFit.cover,
-                        width: 60.dw,
-                        height: 70.dh,
-                      );
-                    }),
+              onTap: (){
+                _buildFullImage(model[index].image2);
+              },
+              child:  Image.network(model[index].image2,
+                  errorBuilder: (BuildContext context,
+                      Object exception,
+                      StackTrace? stackTrace) {
+                    return Image.asset(
+                      "assets/images/no_image.png",
+                      fit: BoxFit.cover,
+                      width: 60.dw,
+                      height: 70.dh,
+                    );
+                  }),
             ),
           ),
           Container(
@@ -759,20 +771,20 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
                 borderRadius: BorderRadius.circular(5.dw)
             ),
             child: InkWell(
-                onTap: (){
-                  _buildFullImage(model[index].image3);
-                },
-                child:  Image.network(model[index].image3,
-                    errorBuilder: (BuildContext context,
-                        Object exception,
-                        StackTrace? stackTrace) {
-                      return Image.asset(
-                        "assets/images/no_image.png",
-                        fit: BoxFit.cover,
-                        height: 70.dh,
-                        width: 60.dw,
-                      );
-                    }),
+              onTap: (){
+                _buildFullImage(model[index].image3);
+              },
+              child:  Image.network(model[index].image3,
+                  errorBuilder: (BuildContext context,
+                      Object exception,
+                      StackTrace? stackTrace) {
+                    return Image.asset(
+                      "assets/images/no_image.png",
+                      fit: BoxFit.cover,
+                      height: 70.dh,
+                      width: 60.dw,
+                    );
+                  }),
             ),
           ),
           Container(
@@ -783,20 +795,20 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
                 borderRadius: BorderRadius.circular(5.dw)
             ),
             child: InkWell(
-                onTap: (){
-                  _buildFullImage(model[index].image4);
-                },
-                child: Image.network(model[index].image4,
-                    errorBuilder: (BuildContext context,
-                        Object exception,
-                        StackTrace? stackTrace) {
-                      return Image.asset(
-                        "assets/images/no_image.png",
-                        fit: BoxFit.cover,
-                        height: 70.dh,
-                        width: 60.dw,
-                      );
-                    }),
+              onTap: (){
+                _buildFullImage(model[index].image4);
+              },
+              child: Image.network(model[index].image4,
+                  errorBuilder: (BuildContext context,
+                      Object exception,
+                      StackTrace? stackTrace) {
+                    return Image.asset(
+                      "assets/images/no_image.png",
+                      fit: BoxFit.cover,
+                      height: 70.dh,
+                      width: 60.dw,
+                    );
+                  }),
             ),
           ),
         ],
@@ -815,8 +827,8 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
             alignment: Alignment.topRight,
             child: IconButton(
               onPressed:(){
-              Navigator.pop(context);
-            },
+                Navigator.pop(context);
+              },
               icon: const Icon(Icons.close),
             ),
           ),
@@ -886,7 +898,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
             children: [
               _buildText1(text, AppColors.black),
               Text(text1,style: TextStyle(fontSize: 12.dw,fontWeight: FontWeight.w500,
-              color: text1 == "RESOLVED" ? AppColors.green : AppColors.black),)
+                  color: text1 == "RESOLVED" ? AppColors.green : AppColors.black),)
             ],
           ),
         )
@@ -901,11 +913,11 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
         padding: EdgeInsets.all(10.dw),
         child: ElevatedButton(
           style: ElevatedButton.styleFrom(backgroundColor: AppColors.red),
-        onPressed: () {
-          Navigator.pushNamed(context, AppRoutes.complainPage);
-      },
-        child: const Center(child: Text("Add Complain")),
-      ),),
+          onPressed: () {
+            Navigator.pushNamed(context, AppRoutes.complainPage);
+          },
+          child: const Center(child: Text("Add Complain")),
+        ),),
     );
   }
 
@@ -914,7 +926,7 @@ class _ComplainHistoryPageState extends State<ComplainHistoryPage> {
 class SearchableEmployeeListNotifier extends ValueNotifier<List<ComplainEmployeeListModel>> {
   SearchableEmployeeListNotifier(super.value) {
     initialValue = value;
-   // print("INITIAL VALUE WAS $value");
+    // print("INITIAL VALUE WAS $value");
   }
 
   late List<ComplainEmployeeListModel> initialValue;

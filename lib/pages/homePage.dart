@@ -156,7 +156,7 @@ class _HomePageState extends State<HomePage> {
             onTap: (){
               Navigator.push(
                 context,
-                MaterialPageRoute(builder: (context) =>  PopupDetailsPage(partNo: banner[index].part_no)),
+                MaterialPageRoute(builder: (context) =>  PopupDetailsPage(partNo: banner[index].part_no,custCode :"")),
               );
             },
             child: Container(

@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:io'; // Added for Platform check
 import 'package:flutter/material.dart';
-import 'package:in_app_update/in_app_update.dart';
 import 'package:lottie/lottie.dart';
 import 'package:minda_sales/pages/login_page.dart';
 import 'package:minda_sales/prefbox.dart';
@@ -28,32 +27,32 @@ class _MyAppState extends State<MyApp> {
   void initState(){
     super.initState();
 
-    if (Platform.isAndroid) {
-      InAppUpdate.checkForUpdate().then((updateInfo) {
-        if (updateInfo.updateAvailability == UpdateAvailability.updateAvailable) {
-          if (updateInfo.immediateUpdateAllowed) {
-            // Perform immediate update
-            InAppUpdate.performImmediateUpdate().then((appUpdateResult) {
-              if (appUpdateResult == AppUpdateResult.success) {
-                // App Update successful
-              }
-            });
-          } else if (updateInfo.flexibleUpdateAllowed) {
-            // Perform flexible update
-            InAppUpdate.startFlexibleUpdate().then((appUpdateResult) {
-              if (appUpdateResult == AppUpdateResult.success) {
-                // App Update successful
-                InAppUpdate.completeFlexibleUpdate();
-              }
-            });
-          }
-        }
-      }).catchError((e) {
-        print('InAppUpdate check failed: $e');
-      });
-    } else {
-      print('InAppUpdate not supported on this platform');
-    }
+    // if (Platform.isAndroid) {
+    //   InAppUpdate.checkForUpdate().then((updateInfo) {
+    //     if (updateInfo.updateAvailability == UpdateAvailability.updateAvailable) {
+    //       if (updateInfo.immediateUpdateAllowed) {
+    //         // Perform immediate update
+    //         InAppUpdate.performImmediateUpdate().then((appUpdateResult) {
+    //           if (appUpdateResult == AppUpdateResult.success) {
+    //             // App Update successful
+    //           }
+    //         });
+    //       } else if (updateInfo.flexibleUpdateAllowed) {
+    //         // Perform flexible update
+    //         InAppUpdate.startFlexibleUpdate().then((appUpdateResult) {
+    //           if (appUpdateResult == AppUpdateResult.success) {
+    //             // App Update successful
+    //             InAppUpdate.completeFlexibleUpdate();
+    //           }
+    //         });
+    //       }
+    //     }
+    //   }).catchError((e) {
+    //     print('InAppUpdate check failed: $e');
+    //   });
+    // } else {
+    //   print('InAppUpdate not supported on this platform');
+    // }
   }
 
   @override

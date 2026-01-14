@@ -352,7 +352,7 @@ class _ProductPageState extends State<ProductPage> {
           context,
           MaterialPageRoute(
               builder: (context) =>
-                  PopupDetailsPage(partNo: model[index].partNo)),
+                  PopupDetailsPage(partNo: model[index].partNo,custCode: widget.custCode)),
         );
       },
       child: SizedBox(
@@ -393,7 +393,7 @@ class _ProductPageState extends State<ProductPage> {
               SizedBox(
                 height: 10.dw,
               ),
-              widget.custType == "LS" ? SizedBox() : model[index].specialOffer.isNotEmpty ?_buildSpecialPriceRow(model, index) : SizedBox(),
+              widget.custType == "LS" ? const SizedBox() : model[index].specialOffer.isNotEmpty ?_buildSpecialPriceRow(model, index) : SizedBox(),
               SizedBox(
                 height: 10.dw,
               ),

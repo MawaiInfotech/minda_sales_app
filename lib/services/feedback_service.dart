@@ -48,6 +48,7 @@ class FeedbackService{
       "type" : userType,
       "user_id" : userId
     };
+    print(body);
     try {
       final response = await http.post(Uri.parse(url), headers: headers, body: json.encode(body));
       final responseBody = json.decode(response.body);
@@ -162,7 +163,7 @@ class FeedbackService{
     final bytes3 = Io.File(file3).readAsBytesSync();
     String img67 = base64Encode(bytes3);
     String type3 = getBase64FileExtension(img67);
-    print("data:image/$type;base64,$img64");
+  //  print("data:image/$type;base64,$img64");
 
     final body = {
       "token" : token,
@@ -180,6 +181,7 @@ class FeedbackService{
       "inv_no" :invNo,
       "sub_type" : subType
     };
+    print(body);
     final response = await http.post(Uri.parse(url),body: json.encode(body), headers: headers);
     try{
       final responseBody = json.decode(response.body);
@@ -226,7 +228,7 @@ class FeedbackService{
       "frm_date" : fromDate,
       "to_date" : toDate
     };
- //   print(body);
+    print(body);
     try {
       final response = await http.post(Uri.parse(url), headers: headers,body: json.encode(body));
 
@@ -384,7 +386,7 @@ class FeedbackService{
 
   Future<List<ComplainSubtypeModel>> getComplainSubtypeListData(String type) async {
      var url = '${root}order/complainsutype/$type';
-
+     print(url);
     try {
       final response = await http.get(Uri.parse(url), headers: headers,);
       final responseBody = json.decode(response.body);

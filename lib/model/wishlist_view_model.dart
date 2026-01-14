@@ -22,6 +22,7 @@ class WishlistViewModel with _$WishlistViewModel{
     @JsonKey(name: "moq") @Default("") String moq,
     @JsonKey(name: "image") @Default("") String image,
     @JsonKey(name: "main_price") @Default("") String mainPrice,
+    @JsonKey(name: "type") @Default("") String type,
   }) = _WishlistViewModel;
 
   factory WishlistViewModel.fromJson(Map<String, dynamic> json) => _$WishlistViewModelFromJson(json);

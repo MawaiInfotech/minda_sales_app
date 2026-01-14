@@ -72,7 +72,7 @@ class _ComplainPageState extends State<ComplainPage> {
   late SubmitComplainBloc submitComplainBloc;
 
   late ComplainTermsBloc complainTermsBloc;
-
+  bool _dialogShown = false;
 
 
   @override
@@ -84,11 +84,18 @@ class _ComplainPageState extends State<ComplainPage> {
     feedbackUserTypeBloc = FeedbackUserTypeBloc(feedbackService);
     feedbackUserTypeBloc.init();
     complainSubtypeBloc = ComplainSubtypeBloc(feedbackService);
+    complainSubtypeBloc.init("G");
     feedbackUserListBloc = FeedbackUserListBloc(feedbackService,);
     submitComplainBloc = SubmitComplainBloc(feedbackService,);
     complainTermsBloc = ComplainTermsBloc(feedbackService);
     complainTermsBloc.init();
-    _showDialog();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!_dialogShown) {
+        _dialogShown = true;  // prevent reopening
+        _showDialog();
+      }
+    });
   }
 
   void clear(){
@@ -250,10 +257,10 @@ class _ComplainPageState extends State<ComplainPage> {
 
           userType == "E"?_buildUserTypeDropdown(): const SizedBox(),
           userType == "E" ? (isOther ? _buildTextField("Customer name", nameController) : _buildEmployeeListBody()) : const SizedBox(),
-         _buildTypeDropdown(),
-          (type1.value == "COMMERCIALS" || type1.value == "LOGISTICS") ? _buildComplainSubtypeDropdown() : const SizedBox(),
-          isTechnical ? _buildTextField("Machine Name-Model", machineNameController) : const SizedBox(),
-          isTechnical ? _buildTextField("Machine Serial No.", machineSerialNoController) : const SizedBox(),
+          _buildTypeDropdown(),
+          _buildComplainSubtypeDropdown(),
+          isTechnical ? _buildTextField("Machine/Key Name-Model", machineNameController) : const SizedBox(),
+          isTechnical ? _buildTextField("Machine/Key Serial No.", machineSerialNoController) : const SizedBox(),
           _buildTextField("Enter Invoice No", invoiceNoController),
           _buildDetailsTextField(),
           _buildUploadImageContainer(),
@@ -276,7 +283,7 @@ class _ComplainPageState extends State<ComplainPage> {
         padding: EdgeInsets.all(1.dw),
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10.dw),
-           color: AppColors.blue),
+            color: AppColors.blue),
         child: Container(
           alignment: Alignment.centerLeft,
           padding: EdgeInsets.all(10.dw),
@@ -430,7 +437,7 @@ class _ComplainPageState extends State<ComplainPage> {
         padding: EdgeInsets.all(1.dw),
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10.dw),
-          color: AppColors.blue),
+            color: AppColors.blue),
         child: Container(
           alignment: Alignment.centerLeft,
           padding: EdgeInsets.all(10.dw),
@@ -501,14 +508,13 @@ class _ComplainPageState extends State<ComplainPage> {
                                   onTap: () {
                                     subUser.value = custCode.value == "LS" ? list[index].name : list[index].firmName;
                                     subCustCode.value = list[index].custCode;
-
                                     Navigator.pop(context);
                                   },
                                   child: Container(
                                     width: double.infinity,
                                     padding: EdgeInsets.all(5.0.dw),
                                     child: Text(
-                                      "${custCode.value == 'LS' ?list[index].name : list[index].firmName} - ${list[index].mobileNo}",style: TextStyle(fontSize: 15.dw),),
+                                      "${custCode.value == 'LS' ? list[index].name : list[index].firmName} - ${list[index].mobileNo}",style: TextStyle(fontSize: 15.dw),),
                                   ),
                                 ),
                                 Padding(
@@ -555,7 +561,7 @@ class _ComplainPageState extends State<ComplainPage> {
         padding: EdgeInsets.all(1.dw),
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10.dw),
-           color: AppColors.blue),
+            color: AppColors.blue),
         child: Container(
           alignment: Alignment.centerLeft,
           padding: EdgeInsets.all(10.dw),
@@ -582,8 +588,7 @@ class _ComplainPageState extends State<ComplainPage> {
         context: context,
         builder: (context) {
           return AlertDialog(
-            shape: const RoundedRectangleBorder(
-                borderRadius: BorderRadius.all(Radius.circular(10))),
+            shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(10))),
             title: Text(
               "Select User Type",
               style:
@@ -605,7 +610,14 @@ class _ComplainPageState extends State<ComplainPage> {
 
                               if(type1.value == "TECHNICAL"){
                                 setState(() {
+                                  complainSubtypeBloc.init("T");
                                   isTechnical = true;
+                                });
+                              }
+                              else if(type1.value == "GENERAL"){
+                                setState(() {
+                                  complainSubtypeBloc.init("G");
+                                  isTechnical = false;
                                 });
                               }
                               else if(type1.value == "COMMERCIALS"){
@@ -739,7 +751,7 @@ class _ComplainPageState extends State<ComplainPage> {
   Widget  _buildComplainSubtypeContent(List<ComplainSubtypeModel> model){
     return SizedBox(
         width: ScreenSizeConfig.getFullWidth,
-        height: 160.dw,
+        // height: 160.dw,
         child:ListView.builder(
             itemCount: model.length,
             shrinkWrap: true,
@@ -750,20 +762,20 @@ class _ComplainPageState extends State<ComplainPage> {
                   InkWell(
                     onTap: () {
                       subType.value = model[index].meaning;
-                    //  custCode.value = model[index].code;
-                    //   feedbackUserListBloc.init(custCode.value);
-                    //   subUser.value ="Select Customer";
-                    //   subCustCode.value = "";
-                    //   if(custCode.value == "OT"){
-                    //     setState(() {
-                    //       isOther = true;
-                    //     });
-                    //   }
-                    //   else{
-                    //     setState(() {
-                    //       isOther = false;
-                    //     });
-                    //   }
+                      //  custCode.value = model[index].code;
+                      //   feedbackUserListBloc.init(custCode.value);
+                      //   subUser.value ="Select Customer";
+                      //   subCustCode.value = "";
+                      //   if(custCode.value == "OT"){
+                      //     setState(() {
+                      //       isOther = true;
+                      //     });
+                      //   }
+                      //   else{
+                      //     setState(() {
+                      //       isOther = false;
+                      //     });
+                      //   }
                       Navigator.pop(context);
                     },
                     child: Padding(
@@ -792,7 +804,7 @@ class _ComplainPageState extends State<ComplainPage> {
       padding: EdgeInsets.all(1.dw),
       decoration:BoxDecoration(
           borderRadius: BorderRadius.circular(10.dw),
-         color: AppColors.blue),
+          color: AppColors.blue),
       child: Container(
         height: 50.dw,
         decoration: BoxDecoration(
@@ -824,7 +836,7 @@ class _ComplainPageState extends State<ComplainPage> {
       padding: EdgeInsets.all(1.dw),
       decoration:BoxDecoration(
           borderRadius: BorderRadius.circular(10.dw),
-         color: AppColors.blue
+          color: AppColors.blue
       ),
       child: Container(
         decoration: BoxDecoration(
@@ -863,8 +875,8 @@ class _ComplainPageState extends State<ComplainPage> {
                       height: 80.dw,
                       width: 80.dw,
                       decoration: BoxDecoration(
-                        color: AppColors.red,
-                        borderRadius: BorderRadius.circular(5.dw)
+                          color: AppColors.red,
+                          borderRadius: BorderRadius.circular(5.dw)
                       ),
                       child:
                       Center(
@@ -872,7 +884,14 @@ class _ComplainPageState extends State<ComplainPage> {
                         Icon(Icons.camera_alt_outlined,color: AppColors.white,size: 40.dw,),
                       )
                       ,))
-              else SizedBox(height: 80.dw,width: 80.dw,child:  Image.file(File(pickedImage!.path)),),
+              else SizedBox(
+                height: 80.dw,
+                width: 80.dw,
+                child: pickedImage == null
+                    ?  Center(child: Icon(Icons.camera_alt_outlined, color: AppColors.white, size: 40.dw))
+                    : Image.file(File(pickedImage!.path)),
+              ),
+
 
               if(pickedImage1 == null)
                 InkWell(
@@ -890,7 +909,14 @@ class _ComplainPageState extends State<ComplainPage> {
                         Icon(Icons.camera_alt_outlined,color: AppColors.white,size: 40.dw,),
                       )
                       ,))
-              else SizedBox(height: 80.dw,width: 80.dw,child:  Image.file(File(pickedImage1!.path)),),
+              else SizedBox(
+                height: 80.dw,
+                width: 80.dw,
+                child: pickedImage == null
+                    ?  Center(child: Icon(Icons.camera_alt_outlined, color: AppColors.white, size: 40.dw))
+                    : Image.file(File(pickedImage1!.path)),
+              )
+              ,
             ],
           ),
           SizedBox(height: 50.dh,),
@@ -913,7 +939,13 @@ class _ComplainPageState extends State<ComplainPage> {
                         Icon(Icons.camera_alt_outlined,color: AppColors.white,size: 40.dw,),
                       )
                       ,))
-              else SizedBox(height: 80.dw,width: 80.dw,child:  Image.file(File(pickedImage2!.path)),),
+              else SizedBox(
+                height: 80.dw,
+                width: 80.dw,
+                child: pickedImage == null
+                    ?  Center(child: Icon(Icons.camera_alt_outlined, color: AppColors.white, size: 40.dw))
+                    : Image.file(File(pickedImage2!.path)),
+              ),
 
               if(pickedImage3 == null)
                 InkWell(
@@ -931,15 +963,14 @@ class _ComplainPageState extends State<ComplainPage> {
                         Icon(Icons.camera_alt_outlined,color: AppColors.white,size: 40.dw,),
                       )
                       ,))
-              else Container(
+              else SizedBox(
                 height: 80.dw,
                 width: 80.dw,
-                decoration: BoxDecoration(
-                    image: DecorationImage(
-                        image: FileImage(File(pickedImage3!.path))
-                    )
-                ),
-              ),
+                child: pickedImage == null
+                    ?  Center(child: Icon(Icons.camera_alt_outlined, color: AppColors.white, size: 40.dw))
+                    : Image.file(File(pickedImage3!.path)),
+              )
+
             ],
           )
         ],),
@@ -980,7 +1011,7 @@ class _ComplainPageState extends State<ComplainPage> {
               padding:  EdgeInsets.all(10.dw),
               child: ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.red
+                      backgroundColor: AppColors.red
                   ),
                   onPressed: () async{
                     if(pickedImage == null || pickedImage1 == null || pickedImage2 == null || pickedImage3 == null ){
@@ -999,11 +1030,10 @@ class _ComplainPageState extends State<ComplainPage> {
                           pickedImage2?.path,
                           pickedImage3?.path,
                           invoiceNoController.text,
-                          type1.value == "COMMERCIALS" || type1.value == "LOGISTICS" ? subType.value != "Select specific reason" ? subType.value : "" : ""
+                          subType.value
                       );
                     }
-                  }
-                  ,
+                  },
                   child: const Center(child: Text("Submit"))),
             );
           });
@@ -1045,7 +1075,7 @@ class _ComplainPageState extends State<ComplainPage> {
       actions: [
         TextButton(onPressed: (){
           Navigator.pop(context);
-          }, child: const Text("ok"))
+        }, child: const Text("ok"))
       ],
     );
   }

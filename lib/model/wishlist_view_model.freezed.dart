@@ -52,6 +52,8 @@ mixin _$WishlistViewModel {
   String get image => throw _privateConstructorUsedError;
   @JsonKey(name: "main_price")
   String get mainPrice => throw _privateConstructorUsedError;
+  @JsonKey(name: "type")
+  String get type => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -81,7 +83,8 @@ abstract class $WishlistViewModelCopyWith<$Res> {
       @JsonKey(name: "model") String model,
       @JsonKey(name: "moq") String moq,
       @JsonKey(name: "image") String image,
-      @JsonKey(name: "main_price") String mainPrice});
+      @JsonKey(name: "main_price") String mainPrice,
+      @JsonKey(name: "type") String type});
 }
 
 /// @nodoc
@@ -113,6 +116,7 @@ class _$WishlistViewModelCopyWithImpl<$Res, $Val extends WishlistViewModel>
     Object? moq = null,
     Object? image = null,
     Object? mainPrice = null,
+    Object? type = null,
   }) {
     return _then(_value.copyWith(
       id: null == id
@@ -179,6 +183,10 @@ class _$WishlistViewModelCopyWithImpl<$Res, $Val extends WishlistViewModel>
           ? _value.mainPrice
           : mainPrice // ignore: cast_nullable_to_non_nullable
               as String,
+      type: null == type
+          ? _value.type
+          : type // ignore: cast_nullable_to_non_nullable
+              as String,
     ) as $Val);
   }
 }
@@ -207,7 +215,8 @@ abstract class _$$WishlistViewModelImplCopyWith<$Res>
       @JsonKey(name: "model") String model,
       @JsonKey(name: "moq") String moq,
       @JsonKey(name: "image") String image,
-      @JsonKey(name: "main_price") String mainPrice});
+      @JsonKey(name: "main_price") String mainPrice,
+      @JsonKey(name: "type") String type});
 }
 
 /// @nodoc
@@ -237,6 +246,7 @@ class __$$WishlistViewModelImplCopyWithImpl<$Res>
     Object? moq = null,
     Object? image = null,
     Object? mainPrice = null,
+    Object? type = null,
   }) {
     return _then(_$WishlistViewModelImpl(
       id: null == id
@@ -303,6 +313,10 @@ class __$$WishlistViewModelImplCopyWithImpl<$Res>
           ? _value.mainPrice
           : mainPrice // ignore: cast_nullable_to_non_nullable
               as String,
+      type: null == type
+          ? _value.type
+          : type // ignore: cast_nullable_to_non_nullable
+              as String,
     ));
   }
 }
@@ -326,7 +340,8 @@ class _$WishlistViewModelImpl implements _WishlistViewModel {
       @JsonKey(name: "model") this.model = "",
       @JsonKey(name: "moq") this.moq = "",
       @JsonKey(name: "image") this.image = "",
-      @JsonKey(name: "main_price") this.mainPrice = ""});
+      @JsonKey(name: "main_price") this.mainPrice = "",
+      @JsonKey(name: "type") this.type = ""});
 
   factory _$WishlistViewModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$WishlistViewModelImplFromJson(json);
@@ -379,10 +394,13 @@ class _$WishlistViewModelImpl implements _WishlistViewModel {
   @override
   @JsonKey(name: "main_price")
   final String mainPrice;
+  @override
+  @JsonKey(name: "type")
+  final String type;
 
   @override
   String toString() {
-    return 'WishlistViewModel(id: $id, part: $part, schemflag: $schemflag, schemeid: $schemeid, schemremark: $schemremark, partNo: $partNo, description: $description, hsn: $hsn, category: $category, subCategory: $subCategory, segment: $segment, oem: $oem, model: $model, moq: $moq, image: $image, mainPrice: $mainPrice)';
+    return 'WishlistViewModel(id: $id, part: $part, schemflag: $schemflag, schemeid: $schemeid, schemremark: $schemremark, partNo: $partNo, description: $description, hsn: $hsn, category: $category, subCategory: $subCategory, segment: $segment, oem: $oem, model: $model, moq: $moq, image: $image, mainPrice: $mainPrice, type: $type)';
   }
 
   @override
@@ -412,7 +430,8 @@ class _$WishlistViewModelImpl implements _WishlistViewModel {
             (identical(other.moq, moq) || other.moq == moq) &&
             (identical(other.image, image) || other.image == image) &&
             (identical(other.mainPrice, mainPrice) ||
-                other.mainPrice == mainPrice));
+                other.mainPrice == mainPrice) &&
+            (identical(other.type, type) || other.type == type));
   }
 
   @JsonKey(ignore: true)
@@ -434,7 +453,8 @@ class _$WishlistViewModelImpl implements _WishlistViewModel {
       model,
       moq,
       image,
-      mainPrice);
+      mainPrice,
+      type);
 
   @JsonKey(ignore: true)
   @override
@@ -453,23 +473,23 @@ class _$WishlistViewModelImpl implements _WishlistViewModel {
 
 abstract class _WishlistViewModel implements WishlistViewModel {
   const factory _WishlistViewModel(
-          {@JsonKey(name: "id") final int id,
-          @JsonKey(name: "part") final String part,
-          @JsonKey(name: "schemflag") final String schemflag,
-          @JsonKey(name: "scheme_id") final String schemeid,
-          @JsonKey(name: "schemremark") final String schemremark,
-          @JsonKey(name: "part_no") final String partNo,
-          @JsonKey(name: "description") final String description,
-          @JsonKey(name: "hsn") final String hsn,
-          @JsonKey(name: "category") final String category,
-          @JsonKey(name: "sub_category") final String subCategory,
-          @JsonKey(name: "segment") final String segment,
-          @JsonKey(name: "oem") final String oem,
-          @JsonKey(name: "model") final String model,
-          @JsonKey(name: "moq") final String moq,
-          @JsonKey(name: "image") final String image,
-          @JsonKey(name: "main_price") final String mainPrice}) =
-      _$WishlistViewModelImpl;
+      {@JsonKey(name: "id") final int id,
+      @JsonKey(name: "part") final String part,
+      @JsonKey(name: "schemflag") final String schemflag,
+      @JsonKey(name: "scheme_id") final String schemeid,
+      @JsonKey(name: "schemremark") final String schemremark,
+      @JsonKey(name: "part_no") final String partNo,
+      @JsonKey(name: "description") final String description,
+      @JsonKey(name: "hsn") final String hsn,
+      @JsonKey(name: "category") final String category,
+      @JsonKey(name: "sub_category") final String subCategory,
+      @JsonKey(name: "segment") final String segment,
+      @JsonKey(name: "oem") final String oem,
+      @JsonKey(name: "model") final String model,
+      @JsonKey(name: "moq") final String moq,
+      @JsonKey(name: "image") final String image,
+      @JsonKey(name: "main_price") final String mainPrice,
+      @JsonKey(name: "type") final String type}) = _$WishlistViewModelImpl;
 
   factory _WishlistViewModel.fromJson(Map<String, dynamic> json) =
       _$WishlistViewModelImpl.fromJson;
@@ -522,6 +542,9 @@ abstract class _WishlistViewModel implements WishlistViewModel {
   @override
   @JsonKey(name: "main_price")
   String get mainPrice;
+  @override
+  @JsonKey(name: "type")
+  String get type;
   @override
   @JsonKey(ignore: true)
   _$$WishlistViewModelImplCopyWith<_$WishlistViewModelImpl> get copyWith =>

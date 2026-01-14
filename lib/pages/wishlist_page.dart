@@ -322,7 +322,7 @@ class _WishlistPageState extends State<WishlistPage> {
       onTap: (){
         Navigator.push(
           context,
-          MaterialPageRoute(builder: (context) =>  PopupDetailsPage(partNo: model[index].partNo)),
+          MaterialPageRoute(builder: (context) =>  PopupDetailsPage(partNo: model[index].partNo,custCode : userType == "E" ?custCode.value : userCode,)),
         );
       },
       child: SizedBox(
@@ -374,7 +374,7 @@ class _WishlistPageState extends State<WishlistPage> {
         SizedBox(
           width: 10.dw,
         ),
-        _buildAddToCartButton(model,index)
+        model[0].type != "LS" ?_buildAddToCartButton(model,index) : SizedBox()
       ],
     );
   }

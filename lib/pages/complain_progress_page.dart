@@ -18,9 +18,11 @@ import 'package:file_picker/file_picker.dart';
 
 
 class ComplainProgressPage extends StatefulWidget {
-   const ComplainProgressPage(this.complainId,{super.key});
+  final String complainId;
+  final List<String>? images;
+  final String? remark;
 
- final String complainId;
+  const ComplainProgressPage(this.complainId, {super.key, this.images, this.remark});
 
   @override
   State<ComplainProgressPage> createState() => _ComplainProgressPageState();
@@ -143,21 +145,124 @@ class _ComplainProgressPageState extends State<ComplainProgressPage> {
     return const Center(child: CircularProgressIndicator());
   }
 
-  Widget _buildContent(List<ComplainProgressModel> model){
+  Widget _buildContent(List<ComplainProgressModel> model) {
     return Padding(
-      padding:  EdgeInsets.symmetric(vertical: 30.0.dw,horizontal: 15.dw),
-      child: ListView.builder(
-        itemCount: model.length,
-        itemBuilder: (BuildContext context, int index) {
-        return IntrinsicHeight(
-          child: Row(
-            children: [
-              _buildStepper(model,index),
-              _buildList(model,index)
-            ],
+      padding: EdgeInsets.symmetric(vertical: 10.0.dw, horizontal: 15.dw),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if ((widget.images != null && widget.images!.isNotEmpty) || (widget.remark?.isNotEmpty ?? false))
+            _buildHeader(),
+          Expanded(
+            child: ListView.builder(
+              itemCount: model.length,
+              itemBuilder: (BuildContext context, int index) {
+                return IntrinsicHeight(
+                  child: Row(
+                    children: [
+                      _buildStepper(model, index),
+                      _buildList(model, index),
+                    ],
+                  ),
+                );
+              },
+            ),
           ),
-        );
-      },),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildHeader() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              "Remark :  ",
+              style: TextStyle(
+                fontSize: 16.dw,
+                fontWeight: FontWeight.w500,
+                color: AppColors.blue,
+              ),
+            ),
+            Expanded(
+              child: Text(
+                "${widget.remark}",
+                style: const TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w500,
+                  color: AppColors.black,
+                ),
+              ),
+            ),
+          ],
+        ),
+        SizedBox(height: 10.dh),
+        SizedBox(
+          height: 70.dh,
+          child: ListView.builder(
+            itemCount: widget.images?.length,
+            scrollDirection: Axis.horizontal,
+            itemBuilder: (context, index) {
+              return InkWell(
+                onTap: (){
+                  _buildFullImage1(widget.images![index]);
+                },
+                child: Container(
+                  margin: EdgeInsets.only(right: 15.dw),
+                  width: 70.dw,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(8.dw),
+                    color: AppColors.grey.shade200,
+                  ),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(8.dw),
+                    child: Image.network(
+                      widget.images![index],
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, __, ___) => Image.asset(
+                        "assets/images/error.jpg",
+                        fit: BoxFit.cover,
+                      ),
+                    ),
+                  ),
+                ),
+              );
+            },
+          ),
+        ),
+        Divider(height: 30.dh, thickness: 1, color: AppColors.grey.shade300),
+      ],
+    );
+  }
+
+  _buildFullImage1(String img){
+    return  showDialog(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          titlePadding:  EdgeInsets.all(0.dw),
+          contentPadding: EdgeInsets.all(20.dw),
+          insetPadding: EdgeInsets.all(20.dw),
+          title: Container(
+            alignment: Alignment.topRight,
+            child: IconButton(
+              onPressed:(){
+                Navigator.pop(context);
+              },
+              icon: const Icon(Icons.close),
+            ),
+          ),
+          content:SizedBox(
+              width: double.maxFinite,
+              child: PhotoView(
+                tightMode: true,
+                imageProvider:  NetworkImage(img,),
+              )
+          ),
+        )
     );
   }
 

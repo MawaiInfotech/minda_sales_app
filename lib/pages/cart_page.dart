@@ -412,44 +412,46 @@ class _CartPageState extends State<CartPage> {
 
 
   _bottomNavContainer(CartModel model){
-    return Container(
-      padding: EdgeInsets.all(10.dw),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: [
-            Text("Total(INR): ",style: TextStyle(fontSize: 13.dw),),
-             Text(model.totalAmount,style:  TextStyle(fontWeight: FontWeight.w600,fontSize: 15.dw),),
-          ],),
-          Align(alignment:Alignment.centerRight,child: Text("*Excluding GST",style: TextStyle(color: AppColors.red,fontSize: 12.dw),)),
-          RichText(
-            text:TextSpan(
-              children: <TextSpan>[
-                TextSpan(text: "Disclaimer",style: TextStyle(fontWeight: FontWeight.bold,color: AppColors.red,fontSize: 12.dw)),
-                TextSpan(text: ' : Prices & the availability of products are subject to change at the time of Invoicing. Management reserves the right to accept and execute any order.',
-                    style: TextStyle(color: AppColors.red,fontSize: 12.dw),
-                ),
-              ],
+    return SafeArea(
+      child: Container(
+        padding: EdgeInsets.all(10.dw),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+              Text("Total(INR): ",style: TextStyle(fontSize: 13.dw),),
+               Text(model.totalAmount,style:  TextStyle(fontWeight: FontWeight.w600,fontSize: 15.dw),),
+            ],),
+            Align(alignment:Alignment.centerRight,child: Text("*Excluding GST",style: TextStyle(color: AppColors.red,fontSize: 12.dw),)),
+            RichText(
+              text:TextSpan(
+                children: <TextSpan>[
+                  TextSpan(text: "Disclaimer",style: TextStyle(fontWeight: FontWeight.bold,color: AppColors.red,fontSize: 12.dw)),
+                  TextSpan(text: ' : Prices & the availability of products are subject to change at the time of Invoicing. Management reserves the right to accept and execute any order.',
+                      style: TextStyle(color: AppColors.red,fontSize: 12.dw),
+                  ),
+                ],
+              ),
             ),
-          ),
-          ElevatedButton(
-              onPressed: (){
-                if(custCode.value.isNotEmpty || userType != "E"){
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (context) =>  CartAddressPage(token: token, userCode: userType == "E" ? custCode.value: userCode)),
-                  );
+            ElevatedButton(
+                onPressed: (){
+                  if(custCode.value.isNotEmpty || userType != "E"){
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (context) =>  CartAddressPage(token: token, userCode: userType == "E" ? custCode.value: userCode)),
+                    );
 
-                }
-                else{
-                  ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("No Customer found!", style: TextStyle(color: AppColors.white),)));
-                }
-              },
-              child: const Center(child: Text("Proceed",),),)
-        ],
+                  }
+                  else{
+                    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("No Customer found!", style: TextStyle(color: AppColors.white),)));
+                  }
+                },
+                child: const Center(child: Text("Proceed",),),)
+          ],
+        ),
       ),
     );
   }

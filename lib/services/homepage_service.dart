@@ -121,12 +121,13 @@ class HomePageService {
 
   /// Product details api inside popup details screen
 
-  Future<PopUpDetailModel?> getPopUpDetail(String token, String userId, String partNo) async {
+  Future<PopUpDetailModel?> getPopUpDetail(String token, String userId, String partNo,String custCode) async {
     const url = '${root}product/popdatadetail';
     final body = {
       "token" : token,
       "user_id" : userId,
-      "part_no" : partNo
+      "part_no" : partNo,
+      "cust_code" : custCode
     };
     try {
       final response = await http.post(Uri.parse(url), headers: headers, body: json.encode(body));

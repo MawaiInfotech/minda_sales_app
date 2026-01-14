@@ -34,9 +34,11 @@ class LoginService{
   Future<LoginModel?> logIn(String userCode, String password,[bool shouldRemember = false]) async {
     final data = {'user_id': userCode, 'user_pass': password};
     const url = '${root}login';
+    // print(data);
     try {
       final response = await http.post(Uri.parse(url), body: json.encode(data), headers: headers);
       final responseBody = json.decode(response.body);
+     // print(responseBody);
       if (responseBody["status"] == true) {
         _loginModel = LoginModel.fromJson(responseBody["data"]);
        //  await prefsBox.put(kUserCode, userCode);

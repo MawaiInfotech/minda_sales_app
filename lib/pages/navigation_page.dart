@@ -443,7 +443,7 @@ class _NavigationPageState extends State<NavigationPage> {
               ),
               ElevatedButton(
                   onPressed: (){
-                    Navigator.push(context, MaterialPageRoute(builder: (context) =>  PopupDetailsPage(partNo: model[index].partNo)),);
+                    Navigator.push(context, MaterialPageRoute(builder: (context) =>  PopupDetailsPage(partNo: model[index].partNo,custCode :"")),);
                   },
                   style: ElevatedButton.styleFrom(
                       backgroundColor: AppColors.red,

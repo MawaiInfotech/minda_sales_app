@@ -4,9 +4,9 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_app_badge_control/flutter_app_badge_control.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:hive/hive.dart';
+import 'package:minda_sales/pages/complain_history_page.dart';
 import 'package:minda_sales/pages/complain_progress_page.dart';
 import 'package:minda_sales/pages/event_page.dart';
 import 'package:minda_sales/pages/order_history_page.dart';
@@ -83,7 +83,6 @@ Future<void> _initLocalNotifications() async {
   await flutterLocalNotificationsPlugin.initialize(initializationSettings);
 }
 
-
 Future<void> _setupFirebaseMessaging() async {
   await _firebaseMessaging.requestPermission();
 
@@ -124,15 +123,23 @@ Future<void> _setupFirebaseMessaging() async {
 }
 
 void _handleMessageNavigation(RemoteMessage message) {
-  FlutterAppBadgeControl.removeBadge();
+  // FlutterAppBadger.removeBadge();
 
   final data = message.data;
   final nav = navigatorKey.currentState;
-  print("FCM tapped: ${data['url']}");
+ //  print("FCM tapped: ${data['url']}");
+  //print("FCM tapped: ${data['complain_id']}");
 
   if (data['url'] == 'complain') {
-    nav?.pushReplacement(MaterialPageRoute(builder: (_) => ComplainProgressPage(data['complain_id'])));
-  } else if (data['url'] == 'scheme') {
+    if(data['complain_id'] != "NA") {
+      nav?.pushReplacement(MaterialPageRoute(builder: (_) => ComplainProgressPage(data['complain_id'])));
+    }
+    else{
+      nav?.pushReplacement(MaterialPageRoute(builder: (_) => ComplainHistoryPage()));
+
+    }
+  }
+  else if (data['url'] == 'scheme') {
     nav?.pushReplacement(MaterialPageRoute(builder: (_) => const SchemePage()));
   } else if (data['url'] == 'product') {
     nav?.pushReplacement(MaterialPageRoute(builder: (_) => const ProductCategoryPage()));

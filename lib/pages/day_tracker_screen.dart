@@ -35,7 +35,6 @@ class _DayTrackerScreenState extends State<DayTrackerScreen> {
   late DayCheckInOutBloc dayCheckInOutBloc;
   late DayCheckinoutEntryBloc dayCheckinoutEntryBloc;
 
-  bool _locationPermissionGranted = false;
 
 
   @override
@@ -50,24 +49,6 @@ class _DayTrackerScreenState extends State<DayTrackerScreen> {
     Geolocator.requestPermission();
   }
 
-  Future<void> _checkLocationPermissionAndInit() async {
-    try {
-      Position position = await _getCurrentPosition();
-      setState(() {
-        _locationPermissionGranted = true;
-      });
-
-    //  dayCheckInOutBloc.init();
-    } catch (e) {
-      setState(() {
-        _locationPermissionGranted = false;
-      });
-
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text("Location permission is required to use this feature.")),
-      );
-    }
-  }
 
 
   Future<Position> _getCurrentPosition() async {
@@ -175,7 +156,8 @@ class _DayTrackerScreenState extends State<DayTrackerScreen> {
     );
   }
 
-  Widget _buildStylishCard({
+  Widget _buildStylishCard(
+      {
     required IconData icon,
     required String title,
     required String time,

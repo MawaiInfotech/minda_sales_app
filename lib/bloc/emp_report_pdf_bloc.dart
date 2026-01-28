@@ -10,11 +10,11 @@ class EmpReportPdfBloc extends Cubit<PendingOrderPdfState>{
   EmpReportPdfBloc(this.orderService,): super(PendingOrderPdfState.initial());
 
   OrderService orderService;
-  Future<void> init(String custCode)async{
+  Future<void> init(String custCode,String fDate,String tDate)async{
     try{
 
       emit(PendingOrderPdfState.loading(state.pendingOrderPdfModel));
-      final message = await orderService.getReportExcel(token, custCode);
+      final message = await orderService.getReportExcel(token, custCode,fDate,tDate);
       emit(PendingOrderPdfState.content(message!));
     }on ApiError catch(error){
       emit(PendingOrderPdfState.failed(state.pendingOrderPdfModel,  error.message));

@@ -193,6 +193,8 @@ class LocationService {
       "frm_date" : fromDate,
       "cust_code" : custCode
     };
+    print(url);
+    print(body);
     try {
       final response = await http.post(Uri.parse(url), headers: headers, body: json.encode(body));
       final responseBody = json.decode(response.body);

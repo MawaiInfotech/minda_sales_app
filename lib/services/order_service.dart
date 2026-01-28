@@ -220,13 +220,15 @@ class OrderService{
 
   }
 
-  Future<PendingOrderPdfModel?> getReportExcel(String token, String custCode)async{
+  Future<PendingOrderPdfModel?> getReportExcel(String token, String custCode,String fDate,String tDate)async{
     const url = "${root}order/empreportgexcel";
     final body = {
       "token" : token,
-      "cust_code" : custCode
+      "cust_code" : custCode,
+      "frm_date" : fDate,
+      "to_date" : tDate
     };
-
+    print(body);
     final response = await http.post(Uri.parse(url), body: json.encode(body), headers: headers);
     try{
       final responseBody = json.decode(response.body);

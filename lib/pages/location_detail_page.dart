@@ -63,7 +63,7 @@ class _LocationDetailsPageState extends State<LocationDetailsPage> {
     locationDetailsBloc = LocationDetailsBloc(locationService,);
     locationDetailsBloc.init("", "","");
     empReportPdfBloc = EmpReportPdfBloc(orderService);
-    empReportPdfBloc.init(userType == "E" ? custCode.value : userCode);
+    empReportPdfBloc.init(userType == "E" ? custCode.value : userCode,"", "");
   }
 
   @override
@@ -234,8 +234,8 @@ class _LocationDetailsPageState extends State<LocationDetailsPage> {
                                     user.value = list[index].empName;
                                     custCode.value = list[index].empCode;
                                     Navigator.pop(context);
-                                    locationDetailsBloc.init(startDateInput.text, endDateInput.text,custCode.value);
-                                    empReportPdfBloc.init(custCode.value);
+                                    locationDetailsBloc.init(endDateInput.text, startDateInput.text,custCode.value);
+                                    empReportPdfBloc.init(custCode.value,startDateInput.text, endDateInput.text);
                                   },
                                   child: Container(
                                     width: double.infinity,
@@ -277,7 +277,7 @@ class _LocationDetailsPageState extends State<LocationDetailsPage> {
   }
 
 
-  _buildDateInputRow(){
+  Padding _buildDateInputRow(){
     return Padding(
       padding:  EdgeInsets.all(10.dw),
       child: Row(
@@ -292,7 +292,7 @@ class _LocationDetailsPageState extends State<LocationDetailsPage> {
     );
   }
 
-  _buildStartDateContainer(String hintText, TextEditingController controller){
+  Flexible _buildStartDateContainer(String hintText, TextEditingController controller){
     return  Flexible(
       child: Container(
         width: ScreenSizeConfig.getFullWidth,
@@ -336,6 +336,7 @@ class _LocationDetailsPageState extends State<LocationDetailsPage> {
 
                 if(startDateInput.text.isNotEmpty && endDateInput.text.isNotEmpty){
                   locationDetailsBloc.init(endDateInput.text, startDateInput.text,custCode.value);
+                  empReportPdfBloc.init(custCode.value,startDateInput.text, endDateInput.text);
                 }
               } else {
                 // print("Date is not selected");
@@ -347,7 +348,7 @@ class _LocationDetailsPageState extends State<LocationDetailsPage> {
     );
   }
 
-  _buildEndDateContainer(String hintText, TextEditingController controller){
+  Flexible _buildEndDateContainer(String hintText, TextEditingController controller){
     return  Flexible(
       child: Container(
         width: ScreenSizeConfig.getFullWidth,
@@ -388,6 +389,7 @@ class _LocationDetailsPageState extends State<LocationDetailsPage> {
                 });
                 if(startDateInput.text.isNotEmpty && endDateInput.text.isNotEmpty){
                   locationDetailsBloc.init(endDateInput.text, startDateInput.text,custCode.value);
+                  empReportPdfBloc.init(custCode.value,startDateInput.text, endDateInput.text);
                 }
               } else {
                 // print("Date is not selected");
@@ -400,7 +402,7 @@ class _LocationDetailsPageState extends State<LocationDetailsPage> {
   }
 
 
-  _buildReportList(List<LocationDetailsModel> model){
+  ListView _buildReportList(List<LocationDetailsModel> model){
     return ListView.builder(
       itemCount: model.length,
       shrinkWrap: true,
@@ -435,7 +437,7 @@ class _LocationDetailsPageState extends State<LocationDetailsPage> {
     );
   }
 
-  _buildCardRow(String heading, String text){
+  Row _buildCardRow(String heading, String text){
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -446,7 +448,7 @@ class _LocationDetailsPageState extends State<LocationDetailsPage> {
     );
   }
 
-  _buildImageRow(String heading,List<LocationDetailsModel> model, int index){
+  Row _buildImageRow(String heading,List<LocationDetailsModel> model, int index){
     return Row(
       children: [
         _buildHeading(heading),
@@ -462,7 +464,14 @@ class _LocationDetailsPageState extends State<LocationDetailsPage> {
           onTap: (){
             _buildFullImage(model[index].imagePath);
           },
-            child: Image.network(model[index].imagePath,height: 60.dw,width: 50.dw,)),
+            child: Image.network(model[index].imagePath,height: 60.dw,width: 50.dw,
+                errorBuilder: (BuildContext context, Object exception, StackTrace? stackTrace) {
+                  return Image.asset(
+                    "assets/images/no_image.png",
+                    fit: BoxFit.scaleDown,
+                    height: 60.dw,width: 50.dw,
+                  );
+                })),
       ],
     );
   }

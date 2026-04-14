@@ -211,7 +211,7 @@ class _SignUpPageState extends State<SignUpPage> {
       );
     }
 
-    _buildTopTitleText() {
+    Padding _buildTopTitleText() {
       return Padding(
         padding:  EdgeInsets.only(bottom: 10.0.dw),
         child: Align(
@@ -228,12 +228,12 @@ class _SignUpPageState extends State<SignUpPage> {
       );
     }
 
-    _buildTitleText(String text){
+    Text _buildTitleText(String text){
     return Text(text,style: const TextStyle(color: AppColors.blue),);
     }
 
 
-  _buildTextField(IconData icon, String hintText, bool isPassword,TextEditingController controller) {
+  Container _buildTextField(IconData icon, String hintText, bool isPassword,TextEditingController controller) {
     return Container(
       padding:  EdgeInsets.only(bottom: 8.0.dh),
       child: TextField(

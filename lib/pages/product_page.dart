@@ -410,7 +410,7 @@ class _ProductPageState extends State<ProductPage> {
         ));
   }
 
-  _buildCartButtonRow(List<ProductListModel> model, int index) {
+  Row _buildCartButtonRow(List<ProductListModel> model, int index) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       children: [
@@ -418,12 +418,12 @@ class _ProductPageState extends State<ProductPage> {
         SizedBox(
           width: 10.dw,
         ),
-       widget.custType == "LS" ? Container() : _buildAddToCartButton(model, index)
+       (widget.custType == "LS" || userType=="LS") ? Container() : _buildAddToCartButton(model, index)
       ],
     );
   }
 
-  _buildWishlistButton(List<ProductListModel> model, int index) {
+  Expanded _buildWishlistButton(List<ProductListModel> model, int index) {
     return Expanded(
       child: ElevatedButton(
           onPressed: () {

@@ -107,7 +107,6 @@ class _ComplainPageState extends State<ComplainPage> {
     feedbackController.clear();
   }
 
-
   //Image Picker function to get image from gallery
   Future getImageFromGallery(int number) async {
     final XFile? image = await _picker.pickImage(source: ImageSource.gallery, imageQuality: 10);
@@ -250,7 +249,7 @@ class _ComplainPageState extends State<ComplainPage> {
     );
   }
 
-  _buildBody(){
+  SingleChildScrollView _buildBody(){
     return SingleChildScrollView(
       child: Column(
         children: [
@@ -272,7 +271,7 @@ class _ComplainPageState extends State<ComplainPage> {
   }
 
 
-  _buildUserTypeDropdown(){
+  InkWell _buildUserTypeDropdown(){
     return InkWell(
       onTap: (){
         _buildUserTypeListDialog();
@@ -306,7 +305,7 @@ class _ComplainPageState extends State<ComplainPage> {
     );
   }
 
-  _buildUserTypeListDialog() {
+  Future<dynamic> _buildUserTypeListDialog() {
     return showDialog(
         context: context,
         builder: (context) {
@@ -338,7 +337,7 @@ class _ComplainPageState extends State<ComplainPage> {
         });
   }
 
-  _buildUserTypeDropdownBody(){
+  BlocConsumer<FeedbackUserTypeBloc, FeedbackUserTypeState> _buildUserTypeDropdownBody(){
     return BlocConsumer<FeedbackUserTypeBloc, FeedbackUserTypeState>(
       bloc: feedbackUserTypeBloc,
       listener: (_, state){},

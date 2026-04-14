@@ -7,7 +7,6 @@ import 'package:minda_sales/pages/checkin_checkout_page.dart';
 import 'package:minda_sales/pages/complain_history_page.dart';
 import 'package:minda_sales/pages/complain_page.dart';
 import 'package:minda_sales/pages/contactus_page.dart';
-import 'package:minda_sales/pages/coupon_details_page.dart';
 import 'package:minda_sales/pages/daily_activity_page.dart';
 import 'package:minda_sales/pages/day_tracker_screen.dart';
 import 'package:minda_sales/pages/delete_account.dart';
@@ -31,7 +30,6 @@ import 'package:minda_sales/pages/privacy_policy_page.dart';
 import 'package:minda_sales/pages/profile_page.dart';
 import 'package:minda_sales/pages/report_history_page.dart';
 import 'package:minda_sales/pages/route_details.dart';
-import 'package:minda_sales/pages/scan_coupon_page.dart';
 import 'package:minda_sales/pages/scheme_page.dart';
 import 'package:minda_sales/pages/sign_up_page.dart';
 import 'package:minda_sales/pages/wishlist_page.dart';
@@ -42,7 +40,6 @@ class AppRoutes {
   static const loginPage = '/login_page';
   static const signUpPage = '/signUpPage';
   static const homePage = '/home_page';
- // static const navigationPage = '/navigationPage';
   static const splashScreenPage = '/splashScreenPage';
   static const forgetPasswordPage = '/forgetPasswordPage';
   static const loginOtpPage = '/loginOtpPage';
@@ -108,8 +105,6 @@ class AppRoutes {
       routeDetailsPage: (_) => const RouteDetailsPage(),
       empRouteDetailsPage: (_) => const EmpRouteDetailsPage(),
       deleteAccount: (_) => const DeleteAccountPage(),
-      // couponDetailsPage: (_) => const CouponDetailsPage(),
-      // scanCouponPage: (_) => const ScanCouponPage(),
       autoRegistrationPage: (_) => const ExpoRegisterPage(),
       schemePage: (_) => const SchemePage(),
       ledgerPage: (_) => const LedgerPage(),

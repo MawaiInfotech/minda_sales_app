@@ -92,7 +92,6 @@ class _CartPageState extends State<CartPage> {
               itemBuilder: (BuildContext context, int index) {
                 return _buildProductDetailsCard(model.data,index);
               },
-
             ),
           ),
         ],),
@@ -100,7 +99,7 @@ class _CartPageState extends State<CartPage> {
   }
 
 
-  _buildCartEmployeeListBody(){
+  BlocConsumer<CartEmployeeListBloc, CartEmployeeListState> _buildCartEmployeeListBody(){
     return BlocConsumer<CartEmployeeListBloc, CartEmployeeListState>(
       bloc: cartEmployeeListBloc,
       listener: (_, state){},
@@ -298,7 +297,7 @@ class _CartPageState extends State<CartPage> {
     );
   }
 
-  _buildImageRow(List<CartListModel> model,int index) {
+  SizedBox _buildImageRow(List<CartListModel> model,int index) {
     return SizedBox(
       width: 120.dw,
       height: 160.dw,
@@ -310,7 +309,7 @@ class _CartPageState extends State<CartPage> {
     );
   }
 
-  _buildDetailsColumn(List<CartListModel> model, int index){
+  Expanded _buildDetailsColumn(List<CartListModel> model, int index){
     return Expanded(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

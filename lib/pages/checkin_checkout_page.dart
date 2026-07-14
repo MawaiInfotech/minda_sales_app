@@ -203,11 +203,13 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
   }
 
   Widget _buildUserTypeContent(List<FeedbackUserTypeModel> model) {
+    final filteredList =
+    model.where((item) => item.name.toLowerCase() != "other").toList();
     return SizedBox(
         width: ScreenSizeConfig.getFullWidth,
         height: 160.dw,
         child: ListView.builder(
-            itemCount: model.length,
+            itemCount: filteredList.length,
             shrinkWrap: true,
             itemBuilder: (context, index) {
               return Column(
@@ -215,8 +217,8 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
                 children: [
                   InkWell(
                     onTap: () {
-                      userType.value = model[index].name;
-                      userTypeCode.value = model[index].code;
+                      userType.value = filteredList[index].name;
+                      userTypeCode.value = filteredList[index].code;
                       locationEmployeeListBloc.init(userTypeCode.value);
                       // feedbackUserListBloc.init(custCode.value);
                       // subUser.value ="Select Customer";
@@ -236,7 +238,7 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
                     child: Padding(
                       padding: EdgeInsets.all(5.0.dw),
                       child: Text(
-                        model[index].name,
+                        filteredList[index].name,
                         style: TextStyle(fontSize: 15.dw),
                       ),
                     ),

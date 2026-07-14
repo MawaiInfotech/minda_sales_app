@@ -54,7 +54,7 @@ class _MenuScreenState extends State<MenuScreen> {
           const Divider(),
           _buildProfileTile("Profile", "assets/images/user-profile.png"),
           // _buildEventTile("Events", "assets/images/events.png"),
-          // _buildScheme("Schemes", "assets/images/scheme.png"),
+           _buildServiceForm("Service Form", "assets/images/service-form.png"),
           _buildLedger("Ledger", "assets/images/ledger.png") ,
           _buildHolidays("Holidays", "assets/images/holiday.png"),
           _buildFeedback("Feedback", "assets/images/feedback.png"),
@@ -68,7 +68,7 @@ class _MenuScreenState extends State<MenuScreen> {
     );
   }
 
-  _buildHeaderBody() {
+  BlocConsumer<ProfileBloc, ProfileState> _buildHeaderBody() {
     return BlocConsumer<ProfileBloc, ProfileState>(
       bloc: profileBloc,
       listener: (_, state) {},
@@ -96,7 +96,7 @@ class _MenuScreenState extends State<MenuScreen> {
     ],);
   }
 
-  _buildHeaderImage(ProfileModel model){
+  Center _buildHeaderImage(ProfileModel model){
     return  Center(
       child: Container(
         margin: EdgeInsets.only(top: 50.dw),
@@ -129,7 +129,7 @@ class _MenuScreenState extends State<MenuScreen> {
     );
   }
 
-  _buildHeaderName(ProfileModel model){
+  Text _buildHeaderName(ProfileModel model){
     return Text(model.user_name,
       style: TextStyle(
           fontSize: 18.dw,
@@ -137,7 +137,7 @@ class _MenuScreenState extends State<MenuScreen> {
       ),textAlign: TextAlign.center,);
   }
 
-  _buildEmailText(ProfileModel model){
+  Padding _buildEmailText(ProfileModel model){
     return  Padding(
       padding:  EdgeInsets.symmetric(vertical: 8.0.dw),
       child: Text(model.email_id,textAlign: TextAlign.center,
@@ -147,7 +147,7 @@ class _MenuScreenState extends State<MenuScreen> {
     );
   }
 
-  _buildContactListTile(String text, String image){
+  ListTile _buildContactListTile(String text, String image){
     return ListTile(
       visualDensity: const VisualDensity(horizontal: 0, vertical: -4),
       horizontalTitleGap: 0,
@@ -159,7 +159,7 @@ class _MenuScreenState extends State<MenuScreen> {
     );
   }
 
-  _buildDisclaimerListTile(String text, String image){
+  ListTile _buildDisclaimerListTile(String text, String image){
     return ListTile(
       visualDensity: const VisualDensity(horizontal: 0, vertical: -4),
       horizontalTitleGap: 0,
@@ -171,7 +171,7 @@ class _MenuScreenState extends State<MenuScreen> {
     );
   }
 
-  _buildPrivacyListTile(String text, String image){
+  ListTile _buildPrivacyListTile(String text, String image){
     return ListTile(
       visualDensity: const VisualDensity(horizontal: 0, vertical: -4),
       horizontalTitleGap: 0,
@@ -183,7 +183,7 @@ class _MenuScreenState extends State<MenuScreen> {
     );
   }
 
-  _buildProfileTile(String text, String image){
+  ListTile _buildProfileTile(String text, String image){
     return ListTile(
       visualDensity: const VisualDensity(horizontal: 0, vertical: -4),
       horizontalTitleGap: 0,
@@ -196,7 +196,7 @@ class _MenuScreenState extends State<MenuScreen> {
   }
 
 
-  _buildDeleteAccountTile(String text, String image){
+  ListTile _buildDeleteAccountTile(String text, String image){
     return ListTile(
       visualDensity: const VisualDensity(horizontal: 0, vertical: -4),
       horizontalTitleGap: 0,
@@ -210,7 +210,7 @@ class _MenuScreenState extends State<MenuScreen> {
 
 
 
-  _buildFeedback(String text, String image){
+  ListTile _buildFeedback(String text, String image){
     return ListTile(
       visualDensity: const VisualDensity(horizontal: 0, vertical: -4),
       horizontalTitleGap: 0,
@@ -222,7 +222,7 @@ class _MenuScreenState extends State<MenuScreen> {
     );
   }
 
-  _buildHolidays(String text, String image){
+  ListTile _buildHolidays(String text, String image){
     return ListTile(
       visualDensity: const VisualDensity(horizontal: 0, vertical: -4),
       horizontalTitleGap: 0,
@@ -234,7 +234,7 @@ class _MenuScreenState extends State<MenuScreen> {
     );
   }
 
-  _buildLedger(String text, String image){
+  ListTile _buildLedger(String text, String image){
     return ListTile(
       visualDensity: const VisualDensity(horizontal: 0, vertical: -4),
       horizontalTitleGap: 0,
@@ -246,7 +246,19 @@ class _MenuScreenState extends State<MenuScreen> {
     );
   }
 
-  _buildLogoutTile(String text, String image){
+  ListTile _buildServiceForm(String text, String image){
+    return ListTile(
+      visualDensity: const VisualDensity(horizontal: 0, vertical: -4),
+      horizontalTitleGap: 0,
+      leading:Image.asset(image,scale: 25.dw,),
+      title:  Text(text,style:  TextStyle(fontSize: 16.dw,fontWeight: FontWeight.w500),),
+      onTap: () {
+        Navigator.pushNamed(context, AppRoutes.serviceReportListScreen);
+      },
+    );
+  }
+
+  ListTile _buildLogoutTile(String text, String image){
     return ListTile(
       visualDensity: const VisualDensity(horizontal: 0, vertical: -4),
       horizontalTitleGap: 0,
@@ -258,7 +270,7 @@ class _MenuScreenState extends State<MenuScreen> {
     );
   }
 
-  _applyLogout() async {
+  Future<void> _applyLogout() async {
     await logoutBloc.init();
     final state= logoutBloc.state;
     state.maybeWhen(

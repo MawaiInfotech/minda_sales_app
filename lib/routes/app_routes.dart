@@ -31,9 +31,11 @@ import 'package:minda_sales/pages/profile_page.dart';
 import 'package:minda_sales/pages/report_history_page.dart';
 import 'package:minda_sales/pages/route_details.dart';
 import 'package:minda_sales/pages/scheme_page.dart';
+import 'package:minda_sales/pages/service_report_screen.dart';
 import 'package:minda_sales/pages/sign_up_page.dart';
 import 'package:minda_sales/pages/wishlist_page.dart';
 import '../pages/login_page.dart';
+import '../pages/service_report_list_screen.dart';
 
 
 class AppRoutes {
@@ -74,6 +76,8 @@ class AppRoutes {
   static const agingPage = '/agingPage';
   static const dayTrackerPage = '/dayTrackerPage';
   static const dailyActivityPage = '/dailyActivityPage';
+  static const serviceReportScreen = '/serviceReportScreen';
+  static const serviceReportListScreen = '/serviceReportListScreen';
 
   static Map<String, Widget Function(BuildContext)> getRoutes(BuildContext _) {
     return <String, Widget Function(BuildContext)>{
@@ -112,6 +116,8 @@ class AppRoutes {
       agingPage: (_) => const AgingPage(),
       dayTrackerPage: (_) =>  DayTrackerScreen(),
       dailyActivityPage: (_) =>  DailyActivityPage(),
+      serviceReportScreen: (_) =>  ServiceReportScreen(),
+      serviceReportListScreen: (_) =>  ServiceReportListScreen(),
     };
   }
 }

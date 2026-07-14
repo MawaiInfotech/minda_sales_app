@@ -15,6 +15,7 @@ _$ProfileModelImpl _$$ProfileModelImplFromJson(Map<String, dynamic> json) =>
       user_type: json['user_type'] as String? ?? "",
       designation: json['designation'] as String? ?? "",
       reportmane_empid: json['reportmane_empid'] as String? ?? "",
+      address: json['address'] as String? ?? "",
     );
 
 Map<String, dynamic> _$$ProfileModelImplToJson(_$ProfileModelImpl instance) =>
@@ -26,4 +27,5 @@ Map<String, dynamic> _$$ProfileModelImplToJson(_$ProfileModelImpl instance) =>
       'user_type': instance.user_type,
       'designation': instance.designation,
       'reportmane_empid': instance.reportmane_empid,
+      'address': instance.address,
     };

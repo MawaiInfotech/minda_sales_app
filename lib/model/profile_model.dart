@@ -13,6 +13,7 @@ class ProfileModel with _$ProfileModel{
     @Default("") String user_type,
     @Default("") String designation,
     @Default("") String reportmane_empid,
+    @Default("") String address,
   }) = _ProfileModel;
 
   factory ProfileModel.fromJson(Map<String, dynamic> json) => _$ProfileModelFromJson(json);

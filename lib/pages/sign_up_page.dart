@@ -10,7 +10,6 @@ import 'package:minda_sales/bloc/signup_bloc.dart';
 import 'package:minda_sales/model/customer_category_model.dart';
 import 'package:minda_sales/model/state_code_model.dart';
 import 'package:minda_sales/services/profile_service.dart';
-import 'package:minda_sales/state/customer_category_state.dart';
 import 'package:minda_sales/state/signup_state.dart';
 import 'package:minda_sales/state/state_code_state.dart';
 import 'package:minda_sales/widgets/app_top_bar.dart';
@@ -107,7 +106,6 @@ class _SignUpPageState extends State<SignUpPage> {
     stateName.value = "Select State";
     stateCode.value = "";
     businessType.value = "Select Business Type";
-
   }
 
   @override
@@ -129,7 +127,7 @@ class _SignUpPageState extends State<SignUpPage> {
   }
 
 
-  buildSignupSection()  {
+  SingleChildScrollView buildSignupSection()  {
      //   print(address.subLocality);
       return SingleChildScrollView(
         child: Container(
@@ -254,19 +252,19 @@ class _SignUpPageState extends State<SignUpPage> {
     );
   }
 
-  _border(){
+  OutlineInputBorder _border(){
     return OutlineInputBorder(
         borderSide:  BorderSide(color: AppColors.blue.shade100, width: 1.dw),
         borderRadius: BorderRadius.circular(10.dw));
   }
 
-  _focusBorder(){
+  OutlineInputBorder _focusBorder(){
     return OutlineInputBorder(
         borderSide:  BorderSide(color: AppColors.blue, width: 1.dw),
         borderRadius: BorderRadius.circular(10.dw));
   }
 
-  _buildStateListContainer(){
+  InkWell _buildStateListContainer(){
     return InkWell(
       onTap: (){
         _buildStateListDialog();
@@ -299,7 +297,7 @@ class _SignUpPageState extends State<SignUpPage> {
     );
   }
 
-  _buildStateListBody(){
+  BlocConsumer<StateCodeBloc, StateCodeState> _buildStateListBody(){
     return BlocConsumer<StateCodeBloc, StateCodeState>(
       bloc: stateCodeBloc,
       listener: (_, state){},
@@ -413,19 +411,6 @@ class _SignUpPageState extends State<SignUpPage> {
         });
   }
 
-  _buildBusinessTypeBody(){
-    return BlocConsumer<CustomerCategoryBloc, CustomerCategoryState>(
-      bloc: customerCategoryBloc,
-      listener: (_, state){},
-      builder: (_, state){
-        return state.when(
-            loading: _buildBusinessTypeLoading,
-            content: _buildBusinessTypeContent,
-            success: _buildBusinessTypeContent,
-            failed: (form, __) => _buildBusinessTypeContent(form));
-      },
-    );
-  }
 
   Widget _buildBusinessTypeLoading(List<CustomerCategoryModel> model){
     return const Center(child: CircularProgressIndicator(),);
@@ -550,7 +535,7 @@ class _SignUpPageState extends State<SignUpPage> {
   }
 
 
-  _buildImageRow(){
+  Row _buildImageRow(){
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceAround,
       children: [

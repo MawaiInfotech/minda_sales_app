@@ -27,6 +27,7 @@ mixin _$ProfileModel {
   String get user_type => throw _privateConstructorUsedError;
   String get designation => throw _privateConstructorUsedError;
   String get reportmane_empid => throw _privateConstructorUsedError;
+  String get address => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -47,7 +48,8 @@ abstract class $ProfileModelCopyWith<$Res> {
       String img,
       String user_type,
       String designation,
-      String reportmane_empid});
+      String reportmane_empid,
+      String address});
 }
 
 /// @nodoc
@@ -70,6 +72,7 @@ class _$ProfileModelCopyWithImpl<$Res, $Val extends ProfileModel>
     Object? user_type = null,
     Object? designation = null,
     Object? reportmane_empid = null,
+    Object? address = null,
   }) {
     return _then(_value.copyWith(
       user_name: null == user_name
@@ -100,6 +103,10 @@ class _$ProfileModelCopyWithImpl<$Res, $Val extends ProfileModel>
           ? _value.reportmane_empid
           : reportmane_empid // ignore: cast_nullable_to_non_nullable
               as String,
+      address: null == address
+          ? _value.address
+          : address // ignore: cast_nullable_to_non_nullable
+              as String,
     ) as $Val);
   }
 }
@@ -119,7 +126,8 @@ abstract class _$$ProfileModelImplCopyWith<$Res>
       String img,
       String user_type,
       String designation,
-      String reportmane_empid});
+      String reportmane_empid,
+      String address});
 }
 
 /// @nodoc
@@ -140,6 +148,7 @@ class __$$ProfileModelImplCopyWithImpl<$Res>
     Object? user_type = null,
     Object? designation = null,
     Object? reportmane_empid = null,
+    Object? address = null,
   }) {
     return _then(_$ProfileModelImpl(
       user_name: null == user_name
@@ -170,6 +179,10 @@ class __$$ProfileModelImplCopyWithImpl<$Res>
           ? _value.reportmane_empid
           : reportmane_empid // ignore: cast_nullable_to_non_nullable
               as String,
+      address: null == address
+          ? _value.address
+          : address // ignore: cast_nullable_to_non_nullable
+              as String,
     ));
   }
 }
@@ -184,7 +197,8 @@ class _$ProfileModelImpl implements _ProfileModel {
       this.img = "",
       this.user_type = "",
       this.designation = "",
-      this.reportmane_empid = ""});
+      this.reportmane_empid = "",
+      this.address = ""});
 
   factory _$ProfileModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$ProfileModelImplFromJson(json);
@@ -210,10 +224,13 @@ class _$ProfileModelImpl implements _ProfileModel {
   @override
   @JsonKey()
   final String reportmane_empid;
+  @override
+  @JsonKey()
+  final String address;
 
   @override
   String toString() {
-    return 'ProfileModel(user_name: $user_name, email_id: $email_id, mob_no: $mob_no, img: $img, user_type: $user_type, designation: $designation, reportmane_empid: $reportmane_empid)';
+    return 'ProfileModel(user_name: $user_name, email_id: $email_id, mob_no: $mob_no, img: $img, user_type: $user_type, designation: $designation, reportmane_empid: $reportmane_empid, address: $address)';
   }
 
   @override
@@ -232,13 +249,14 @@ class _$ProfileModelImpl implements _ProfileModel {
             (identical(other.designation, designation) ||
                 other.designation == designation) &&
             (identical(other.reportmane_empid, reportmane_empid) ||
-                other.reportmane_empid == reportmane_empid));
+                other.reportmane_empid == reportmane_empid) &&
+            (identical(other.address, address) || other.address == address));
   }
 
   @JsonKey(ignore: true)
   @override
   int get hashCode => Object.hash(runtimeType, user_name, email_id, mob_no, img,
-      user_type, designation, reportmane_empid);
+      user_type, designation, reportmane_empid, address);
 
   @JsonKey(ignore: true)
   @override
@@ -262,7 +280,8 @@ abstract class _ProfileModel implements ProfileModel {
       final String img,
       final String user_type,
       final String designation,
-      final String reportmane_empid}) = _$ProfileModelImpl;
+      final String reportmane_empid,
+      final String address}) = _$ProfileModelImpl;
 
   factory _ProfileModel.fromJson(Map<String, dynamic> json) =
       _$ProfileModelImpl.fromJson;
@@ -281,6 +300,8 @@ abstract class _ProfileModel implements ProfileModel {
   String get designation;
   @override
   String get reportmane_empid;
+  @override
+  String get address;
   @override
   @JsonKey(ignore: true)
   _$$ProfileModelImplCopyWith<_$ProfileModelImpl> get copyWith =>

@@ -22,6 +22,7 @@ import 'package:minda_sales/services/login_service.dart';
 import 'package:minda_sales/services/order_service.dart';
 import 'package:minda_sales/services/product_service.dart';
 import 'package:minda_sales/services/profile_service.dart';
+import 'package:minda_sales/services/service_report_service.dart';
 import 'package:minda_sales/services/wishlist_service.dart';
 import 'package:provider/provider.dart';
 import 'app.dart';
@@ -62,7 +63,8 @@ Future<void> main() async {
       Provider<ForgetPasswordService>(create: (_) => ForgetPasswordService()),
       Provider<FeedbackService>(create: (_) => FeedbackService()),
       Provider<ProfileService>(create: (_) => ProfileService()),
-      Provider<CouponService>(create: (_) => CouponService())
+      Provider<CouponService>(create: (_) => CouponService()),
+      Provider<ServiceReportService>(create: (_) => ServiceReportService())
     ],
     child: MyApp(),
   ));

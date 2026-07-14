@@ -53,7 +53,7 @@ class _AddMarketPageState extends State<AddMarketPage> {
     );
   }
 
-  _buildDateInputRow(){
+  Row _buildDateInputRow(){
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -65,7 +65,7 @@ class _AddMarketPageState extends State<AddMarketPage> {
     );
   }
 
-  _buildStartDateContainer(String hintText, TextEditingController controller){
+  Flexible _buildStartDateContainer(String hintText, TextEditingController controller){
     return  Flexible(
       child: Container(
         width: ScreenSizeConfig.getFullWidth,
@@ -84,7 +84,6 @@ class _AddMarketPageState extends State<AddMarketPage> {
             decoration: InputDecoration(
               hintText: hintText,
               border: InputBorder.none,
-
               filled: true,
               suffixIcon: const Icon(
                 Icons.calendar_month,
@@ -93,7 +92,8 @@ class _AddMarketPageState extends State<AddMarketPage> {
             readOnly: true,
             onTap: () async {
               DateTime? pickedDate = await showDatePicker(
-                context: context, initialDate: DateTime.now(),
+                context: context,
+                initialDate: DateTime.now(),
                 firstDate: DateTime(2000),
                 lastDate: DateTime(2048), //DateTime.now() - not to allow to choose after today.
               );
@@ -114,16 +114,15 @@ class _AddMarketPageState extends State<AddMarketPage> {
     );
   }
 
-  _buildEndDateContainer(String hintText, TextEditingController controller){
+  Flexible _buildEndDateContainer(String hintText, TextEditingController controller){
     return  Flexible(
-
       child: Container(
         width: ScreenSizeConfig.getFullWidth,
         padding: EdgeInsets.all(1.dw),
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10.dw),
-          color: AppColors.blue
-            ),
+            color: AppColors.blue
+        ),
         child: Container(
           decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(10.dw),
@@ -163,7 +162,7 @@ class _AddMarketPageState extends State<AddMarketPage> {
     );
   }
 
-  _buildTextField(){
+  Container _buildTextField(){
     return Container(
       width: ScreenSizeConfig.getFullWidth,
       padding: EdgeInsets.all(1.dw),
@@ -192,7 +191,7 @@ class _AddMarketPageState extends State<AddMarketPage> {
     );
   }
 
-  _buildSubmitButton(){
+  ElevatedButton _buildSubmitButton(){
     return ElevatedButton(
         style: ElevatedButton.styleFrom(
             backgroundColor: AppColors.red,
@@ -207,7 +206,7 @@ class _AddMarketPageState extends State<AddMarketPage> {
     );
   }
 
-  addMarketRoute() async{
+  Future<void> addMarketRoute() async{
     await addMarketBloc.init(startDateInput.text,endDateInput.text,marketController.text);
     final state= addMarketBloc.state;
     state.maybeWhen(
@@ -224,7 +223,7 @@ class _AddMarketPageState extends State<AddMarketPage> {
         });
   }
 
-  _buildBottomRowButton(){
+  SafeArea _buildBottomRowButton(){
     return SafeArea(
       child: Padding(
         padding:  EdgeInsets.all(10.dw),

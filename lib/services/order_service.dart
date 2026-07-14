@@ -56,7 +56,6 @@ class OrderService{
     } catch (e) {
       _handleError(e);
     }
-    // return [];
     return const OrderDetailsModel();
   }
 
@@ -228,7 +227,6 @@ class OrderService{
       "frm_date" : fDate,
       "to_date" : tDate
     };
-    print(body);
     final response = await http.post(Uri.parse(url), body: json.encode(body), headers: headers);
     try{
       final responseBody = json.decode(response.body);
@@ -244,7 +242,7 @@ class OrderService{
 
   }
 
-  _handleError(var e) {
+  void _handleError(var e) {
     if (e is String) throw e;
     if (e is SocketException) throw ApiError.internet();
     if (e is TimeoutException) throw ApiError.timeOut();

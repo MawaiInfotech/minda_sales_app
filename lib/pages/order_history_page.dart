@@ -68,7 +68,7 @@ class _OrderHistoryPageState extends State<OrderHistoryPage> {
   }
 
 
-  _buildCard(List<OrderHistoryModel> model){
+  ListView _buildCard(List<OrderHistoryModel> model){
     return ListView.builder(
       itemCount: model.length,
       shrinkWrap: true,
@@ -107,8 +107,7 @@ class _OrderHistoryPageState extends State<OrderHistoryPage> {
                             Icon(Icons.check_circle,color: AppColors.white,size: 20.dw,)
                           ],
                         ),
-                    ),
-                      ),
+                    ),),
                    _buildStatusRow(model,index),
                    _buildCardRow("Order id", model[index].orderNo),
                    _buildCardRow("Total Amount", model[index].totalAmount),
@@ -130,7 +129,7 @@ class _OrderHistoryPageState extends State<OrderHistoryPage> {
     );
   }
 
-  _buildStatusRow(List<OrderHistoryModel> model,int index){
+  Row _buildStatusRow(List<OrderHistoryModel> model,int index){
     return  Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -141,7 +140,7 @@ class _OrderHistoryPageState extends State<OrderHistoryPage> {
     );
   }
 
-  _buildCardRow(String heading, String text){
+  Row _buildCardRow(String heading, String text){
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -152,7 +151,7 @@ class _OrderHistoryPageState extends State<OrderHistoryPage> {
     );
   }
 
-  _buildText(String title, Color color) {
+  Padding _buildText(String title, Color color) {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 5.0.dw,vertical: 3.dh),
       child: Text(
@@ -168,25 +167,25 @@ class _OrderHistoryPageState extends State<OrderHistoryPage> {
     );
   }
 
-  _buildHeading(String heading) {
+  SizedBox _buildHeading(String heading) {
     return SizedBox(
       width: 120.dw,
       child: _buildText(heading, AppColors.black),
     );
   }
 
-  _buildColon() {
+  SizedBox _buildColon() {
     return SizedBox(
       width: 50.dw,
       child: _buildText(":", AppColors.black),
     );
   }
 
-  _buildSideText(String text) {
+  Expanded _buildSideText(String text) {
     return Expanded(child: _buildText(text, AppColors.black));
   }
 
-  _buildElevatedButton(List<OrderHistoryModel> model, int index) {
+  Align _buildElevatedButton(List<OrderHistoryModel> model, int index) {
     return Align(
       alignment: Alignment.center,
       child: Padding(

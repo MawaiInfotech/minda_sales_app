@@ -161,7 +161,7 @@ class _ProductPageState extends State<ProductPage> {
         body: _buildBody());
   }
 
-  _buildCountBody() {
+  BlocConsumer<CartCountBloc, CartCountState> _buildCountBody() {
     return BlocConsumer<CartCountBloc, CartCountState>(
       bloc: cartCountBloc,
       listener: (_, state) {},
@@ -189,7 +189,7 @@ class _ProductPageState extends State<ProductPage> {
     );
   }
 
-  _buildBody() {
+  BlocConsumer<ProductListBloc, ProductListState> _buildBody() {
     return BlocConsumer<ProductListBloc, ProductListState>(
       bloc: productListBloc,
       listener: (_, state) {},
@@ -233,7 +233,7 @@ class _ProductPageState extends State<ProductPage> {
     );
   }
 
-  _buildCategoryButton() {
+  SizedBox _buildCategoryButton() {
     return SizedBox(
       height: 60.dw,
       child: ListView.builder(
@@ -284,7 +284,7 @@ class _ProductPageState extends State<ProductPage> {
     );
   }
 
-  _buildSearchField(
+  Container _buildSearchField(
       List<ProductListModel> model, SearchableListNotifier listNotifier) {
     return Container(
       width: ScreenSizeConfig.getFullWidth,
@@ -313,7 +313,7 @@ class _ProductPageState extends State<ProductPage> {
     );
   }
 
-  _buildCard(List<ProductListModel> model, int index) {
+  Container _buildCard(List<ProductListModel> model, int index) {
     return Container(
       padding: EdgeInsets.all(1.5.dw),
       margin: EdgeInsets.all(10.dw),
@@ -345,7 +345,7 @@ class _ProductPageState extends State<ProductPage> {
     );
   }
 
-  _buildImageRow(List<ProductListModel> model, int index) {
+  InkWell _buildImageRow(List<ProductListModel> model, int index) {
     return InkWell(
       onTap: () {
         Navigator.push(
@@ -372,7 +372,7 @@ class _ProductPageState extends State<ProductPage> {
     );
   }
 
-  _buildProductDetailsColumn(List<ProductListModel> model, int index) {
+  Expanded _buildProductDetailsColumn(List<ProductListModel> model, int index) {
     return Expanded(
         flex: 3,
         child: Padding(
@@ -454,7 +454,7 @@ class _ProductPageState extends State<ProductPage> {
     );
   }
 
-  _applyWishList(List<ProductListModel> model, int index) async {
+  Future<void> _applyWishList(List<ProductListModel> model, int index) async {
     final data = {
       "token": token,
       "user_id": userCode,
@@ -481,7 +481,7 @@ class _ProductPageState extends State<ProductPage> {
         orElse: () {});
   }
 
-  _buildAddToCartButton(List<ProductListModel> model, int index) {
+  Expanded _buildAddToCartButton(List<ProductListModel> model, int index) {
     return Expanded(
       child: ElevatedButton(
           onPressed: () {
@@ -509,8 +509,9 @@ class _ProductPageState extends State<ProductPage> {
     );
   }
 
-  _applyAddToCart(List<ProductListModel> model, int index) async {
-    String val = '';String  partNo = "";
+  Future<void> _applyAddToCart(List<ProductListModel> model, int index) async {
+    String val = '';
+    String  partNo = "";
     if(schemePartNo.isNotEmpty) {
       val = schemePartNo.split(" ")[0];
       partNo = schemePartNo.split(" ")[1];
@@ -564,7 +565,7 @@ class _ProductPageState extends State<ProductPage> {
         orElse: () {});
   }
 
-  _buildPartNumberRow(List<ProductListModel> model, int index) {
+  Padding _buildPartNumberRow(List<ProductListModel> model, int index) {
     return Padding(
       padding: EdgeInsets.only(right: 20.0.dw),
       child: Row(
@@ -589,7 +590,7 @@ class _ProductPageState extends State<ProductPage> {
     );
   }
 
-  _buildDescriptionRow(List<ProductListModel> model, int index) {
+  Column _buildDescriptionRow(List<ProductListModel> model, int index) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -599,7 +600,7 @@ class _ProductPageState extends State<ProductPage> {
     );
   }
 
-  _buildSchemes(List<ProductListModel> model, int index) {
+  Column _buildSchemes(List<ProductListModel> model, int index) {
     return Column(
       children: [
         TextButton(
@@ -621,7 +622,7 @@ class _ProductPageState extends State<ProductPage> {
     );
   }
 
-  _buildSchemeDialog(List<ProductListModel> model, int index) {
+  Future<dynamic> _buildSchemeDialog(List<ProductListModel> model, int index) {
     return showDialog(
       context: context,
       builder: (BuildContext context) {
@@ -630,7 +631,7 @@ class _ProductPageState extends State<ProductPage> {
     );
   }
 
-  _buildSchemeListBody(ProductListModel productListModel){
+  BlocConsumer<SchemeListBloc, SchemeListState> _buildSchemeListBody(ProductListModel productListModel){
     return BlocConsumer<SchemeListBloc, SchemeListState>(
       bloc: schemeListBloc,
       listener: (_, state){},
@@ -716,7 +717,7 @@ class _ProductPageState extends State<ProductPage> {
 
 
 
-  _buildPriceRow(List<ProductListModel> model, int index) {
+  Column _buildPriceRow(List<ProductListModel> model, int index) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -726,7 +727,7 @@ class _ProductPageState extends State<ProductPage> {
     );
   }
 
-  _buildSpecialPriceRow(List<ProductListModel> model, int index) {
+  Column _buildSpecialPriceRow(List<ProductListModel> model, int index) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -738,7 +739,7 @@ class _ProductPageState extends State<ProductPage> {
 
 
 
-  _buildTitleText(String text) {
+  Text _buildTitleText(String text) {
     return Text(
       text,
       style: TextStyle(
@@ -748,17 +749,18 @@ class _ProductPageState extends State<ProductPage> {
     );
   }
 
-  _buildText(String text) {
+  Text _buildText(String text) {
     return Text(
       text,
       maxLines: 2,
       overflow: TextOverflow.ellipsis,
       style: TextStyle(
-          fontSize: 14.dw, color: AppColors.black, fontWeight: FontWeight.w500),
+          fontSize: 14.dw, color: AppColors.black, fontWeight: FontWeight.w500
+      ),
     );
   }
 
-  _buildItemQuantityRow(int index) {
+  Row _buildItemQuantityRow(int index) {
     return Row(
       children: [
         _buildTitleText("QTY : "),
@@ -770,7 +772,7 @@ class _ProductPageState extends State<ProductPage> {
     );
   }
 
-  _buildQtyTextField(int index) {
+  Expanded _buildQtyTextField(int index) {
     return Expanded(
       child: SizedBox(
         height: 35.dw,
@@ -789,7 +791,7 @@ class _ProductPageState extends State<ProductPage> {
     );
   }
 
-  _border() => OutlineInputBorder(
+  OutlineInputBorder _border() => OutlineInputBorder(
     borderRadius: BorderRadius.circular(10.dh),
     borderSide: const BorderSide(color: AppColors.black),
   );

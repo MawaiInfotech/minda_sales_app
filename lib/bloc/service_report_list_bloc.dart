@@ -10,11 +10,11 @@ class ServiceReportListBloc extends Cubit<ServiceReportListState>{
   ServiceReportListBloc(this.serviceReportService,) : super(ServiceReportListState.initial());
 
   ServiceReportService serviceReportService;
-  Future<void> init()async{
+  Future<void> init(String fromDate, String toDate, String empCode)async{
     emit(ServiceReportListState.loading(state.serviceReportListModel));
     try{
       //   final token = loginService.getCurrentUser?.token;
-      final serviceReportList = await serviceReportService.getServiceReportList();
+      final serviceReportList = await serviceReportService.getServiceReportList(fromDate, toDate, empCode);
       emit(ServiceReportListState.content(serviceReportList));
     }on ApiError catch(error){
       emit(ServiceReportListState.failed(state.serviceReportListModel,  error.message));

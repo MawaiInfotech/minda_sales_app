@@ -130,12 +130,12 @@ class _ServiceReportViewScreenState extends State<ServiceReportViewScreen> {
             "Machine Details",
             Icons.precision_manufacturing,
             [
-              infoTile("Make", report.make),
+           //   infoTile("Make", report.make),
               infoTile("Model", report.machineModelName),
-              infoTile("Model No", report.mchin_modelno),
+              // infoTile("Model No", report.mchin_modelno),
               infoTile("Machine Type", report.type_of_mchin),
               infoTile("Serial No", report.machine_slno),
-              infoTile("Others", report.others),
+              infoTile("Remarks", report.others),
             ],
           ),
 
@@ -177,13 +177,13 @@ class _ServiceReportViewScreenState extends State<ServiceReportViewScreen> {
           ),
 
           /// Nature of Work
-          section(
-            "Nature Of Work",
-            Icons.build,
-            [
-              infoTile("Nature Of Work", report.nature_of_service ?? ""),
-            ],
-          ),
+          // section(
+          //   "Nature Of Work",
+          //   Icons.build,
+          //   [
+          //     infoTile("Nature Of Work", report.nature_of_service ?? ""),
+          //   ],
+          // ),
 
           /// Engineer Remarks
           section(
@@ -209,7 +209,7 @@ class _ServiceReportViewScreenState extends State<ServiceReportViewScreen> {
             Icons.assignment,
             [
               infoTile("Further Action", report.action_takenby ?? ""),
-              infoTile("Target Date", report.target_dt ?? ""),
+             // infoTile("Target Date", report.target_dt ?? ""),
               infoTile("Action Plan", report.action_plan ?? ""),
             ],
           ),

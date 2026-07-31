@@ -80,6 +80,11 @@ class _ServiceReportScreenState extends State<ServiceReportScreen> {
 
   final amcVisit = TextEditingController();
 
+  //---------------- CHARGEABLE ----------------
+
+  bool isChargeable = false; // Default = No
+  final chargeDetails = TextEditingController();
+
 //---------------- VISIT ----------------
 
   String visitType = "Service";
@@ -100,6 +105,7 @@ class _ServiceReportScreenState extends State<ServiceReportScreen> {
   XFile? afterServiceImage;
   File? engineerSignature;
   File? customerSignature;
+  XFile? serialNoImage;
 
   bool declaration = false;
 
@@ -112,6 +118,15 @@ class _ServiceReportScreenState extends State<ServiceReportScreen> {
   ValueNotifier<String> custCode = ValueNotifier("");
   ValueNotifier<String> visitTypeName = ValueNotifier("Select Visit Type");
   ValueNotifier<String> visitTypeCode = ValueNotifier("");
+  ValueNotifier<String> machineTypeName =
+  ValueNotifier("Select Machine Type");
+  ValueNotifier<String> machineTypeCode =
+  ValueNotifier("");
+
+  ValueNotifier<String> furtherActionName =
+  ValueNotifier("Select Further Action");
+  ValueNotifier<String> furtherActionCode =
+  ValueNotifier("");
 
   late ProductService productService;
   late FeedbackService feedbackService;
@@ -120,6 +135,8 @@ class _ServiceReportScreenState extends State<ServiceReportScreen> {
   late FeedbackUserTypeBloc feedbackUserTypeBloc;
   late EmployeeListBloc employeeListBloc;
   late VisitTypeBloc visitTypeBloc;
+  late VisitTypeBloc machineTypeBloc;
+  late VisitTypeBloc furtherActionBloc;
   late SubmitServiceReportBloc submitServiceReportBloc;
   late ServiceUserDataBloc serviceUserDataBloc;
 
@@ -135,7 +152,13 @@ class _ServiceReportScreenState extends State<ServiceReportScreen> {
     feedbackUserTypeBloc.init();
     employeeListBloc = EmployeeListBloc(productService);
     visitTypeBloc = VisitTypeBloc(serviceReportService);
-    visitTypeBloc.init();
+    visitTypeBloc.init("Service_Form");
+
+    machineTypeBloc = VisitTypeBloc(serviceReportService);
+    machineTypeBloc.init("Machine_type");
+
+    furtherActionBloc = VisitTypeBloc(serviceReportService);
+    furtherActionBloc.init("Further_info");
     submitServiceReportBloc = SubmitServiceReportBloc(serviceReportService);
     serviceUserDataBloc = ServiceUserDataBloc(serviceReportService);
 
@@ -298,9 +321,20 @@ class _ServiceReportScreenState extends State<ServiceReportScreen> {
                 children: [
                   title("Machine Details", Icons.precision_manufacturing),
                   field(label: "Model Name", controller: modelName),
+                  SizedBox(height: 15,),
+                  _buildMachineTypeDropdown(),
+                  field(label: "Serial Number*", controller: serialNo),
 
-                  field(label: "Machine Type", controller: machineType),
+
                   field(label: "Remarks", controller: others),
+                  SizedBox(height: 10,),
+                  uploadCard(
+                    title: "Image of machine lable",
+                    image: serialNoImage,
+                    onTap: () {
+                      showImagePicker("serial");
+                    },
+                  ),
                 ],
               ),
             ),
@@ -311,7 +345,9 @@ class _ServiceReportScreenState extends State<ServiceReportScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   title("Warranty Details", Icons.verified),
+
                   const SizedBox(height: 20),
+
                   SwitchListTile(
                     value: underWarranty,
                     title: const Text("Under Warranty"),
@@ -321,6 +357,7 @@ class _ServiceReportScreenState extends State<ServiceReportScreen> {
                       });
                     },
                   ),
+
                   SwitchListTile(
                     value: underAMC,
                     title: const Text("Under AMC"),
@@ -330,14 +367,69 @@ class _ServiceReportScreenState extends State<ServiceReportScreen> {
                       });
                     },
                   ),
+
                   field(
                     label: "AMC Visit Number",
                     controller: amcVisit,
                   ),
+
+                  const SizedBox(height: 20),
+
+                  const Text(
+                    "Is this visit/service Chargeable?",
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+
+                  const SizedBox(height: 10),
+
+                  Row(
+                    children: [
+                      Expanded(
+                        child: RadioListTile<bool>(
+                          dense: true,
+                          contentPadding: EdgeInsets.zero,
+                          title: const Text("No"),
+                          value: false,
+                          groupValue: isChargeable,
+                          activeColor: Colors.red,
+                          onChanged: (value) {
+                            setState(() {
+                              isChargeable = false;
+                              chargeDetails.clear();
+                            });
+                          },
+                        ),
+                      ),
+                      Expanded(
+                        child: RadioListTile<bool>(
+                          dense: true,
+                          contentPadding: EdgeInsets.zero,
+                          title: const Text("Yes"),
+                          value: true,
+                          groupValue: isChargeable,
+                          activeColor: Colors.red,
+                          onChanged: (value) {
+                            setState(() {
+                              isChargeable = true;
+                            });
+                          },
+                        ),
+                      ),
+                    ],
+                  ),
+
+                  if (isChargeable)
+                    field(
+                      label: "Charge Details",
+                      controller: chargeDetails,
+                      lines: 2,
+                    ),
                 ],
               ),
             ),
-
 //================ TYPE OF VISIT =================
 
             card(
@@ -359,7 +451,7 @@ class _ServiceReportScreenState extends State<ServiceReportScreen> {
                 children: [
                   title("Complaint Description", Icons.report_problem),
                   field(
-                    label: "Complaint Description",
+                    label: "Details",
                     controller: complaint,
                     lines: 3,
                   ),
@@ -422,10 +514,8 @@ class _ServiceReportScreenState extends State<ServiceReportScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   title("Further Action", Icons.assignment),
-                  field(
-                    label: "Further Action To Be Taken",
-                    controller: furtherAction,
-                  ),
+                 SizedBox(height: 15,),
+                 _buildFurtherActionDropdown(),
                   // const SizedBox(height: 20),
                   // InkWell(
                   //   onTap: pickTargetDate,
@@ -471,9 +561,8 @@ class _ServiceReportScreenState extends State<ServiceReportScreen> {
                     title: "Before Service Image",
                     image: beforeServiceImage,
                     onTap: () {
-                      pickImage(
-                        isCamera: true,
-                        type: "before",
+                      showImagePicker(
+                        "before",
                       );
                     },
                   ),
@@ -591,7 +680,7 @@ class _ServiceReportScreenState extends State<ServiceReportScreen> {
                       mobile.text,
                       address.text,
                       modelName.text,
-                      "",
+                      serialNo.text,
                       "",
                       "",
                       "",
@@ -602,7 +691,7 @@ class _ServiceReportScreenState extends State<ServiceReportScreen> {
                       designation.text,
                       email.text,
                       "SILCA",
-                      machineType.text,
+                      machineTypeCode.value,
                       "",
                       others.text,
                       underWarranty ? "Y" : "N",
@@ -612,12 +701,14 @@ class _ServiceReportScreenState extends State<ServiceReportScreen> {
                       complaint.text,
                       engineerRemarks.text,
                       customerRemarks.text,
-                      furtherAction.text,
+                      furtherActionCode.value,
                       "",
                       actionPlan.text,
-                      "",
+                      serialNoImage?.path ?? "",
                       beforeServiceImage?.path ?? "",
                       afterServiceImage?.path ?? "",
+                        isChargeable ? "Y" : "N",
+                        chargeDetails.text
                     );
                   }
                 },
@@ -794,6 +885,9 @@ class _ServiceReportScreenState extends State<ServiceReportScreen> {
 
         case "customer":
           customerSignature = savedImage;
+          break;
+        case "serial":
+          serialNoImage = XFile(savedImage.path);
           break;
       }
     });
@@ -979,7 +1073,7 @@ class _ServiceReportScreenState extends State<ServiceReportScreen> {
       context: context,
       initialDate: serviceDate ?? DateTime.now(),
       firstDate: DateTime(2020),
-      lastDate: DateTime(2100),
+      lastDate: DateTime.now(),
     );
 
     if (picked != null) {
@@ -990,7 +1084,7 @@ class _ServiceReportScreenState extends State<ServiceReportScreen> {
     }
   }
 
-  _buildVisitTypeDropdown() {
+  InkWell _buildVisitTypeDropdown() {
     return InkWell(
       onTap: () {
         _buildVisitTypeListDialog();
@@ -1054,7 +1148,7 @@ class _ServiceReportScreenState extends State<ServiceReportScreen> {
         });
   }
 
-  _buildVisitTypeDropdownBody() {
+  BlocConsumer<VisitTypeBloc, ComplainSubtypeState> _buildVisitTypeDropdownBody() {
     return BlocConsumer<VisitTypeBloc, ComplainSubtypeState>(
       bloc: visitTypeBloc,
       listener: (_, state) {},
@@ -1090,6 +1184,254 @@ class _ServiceReportScreenState extends State<ServiceReportScreen> {
                 onTap: () {
                   visitTypeName.value = model[actualIndex].meaning;
                   visitTypeCode.value = model[actualIndex].controlCode;
+                  Navigator.pop(context);
+                },
+                child: Container(
+                  width: double.infinity,
+                  padding: EdgeInsets.all(5.0.dw),
+                  child: Text(
+                    model[actualIndex].meaning,
+                    style: TextStyle(fontSize: 15.dw),
+                  ),
+                ),
+              ),
+              Padding(
+                padding: EdgeInsets.all(5.0.dw),
+                child: Divider(
+                  height: 0.8.dh,
+                  thickness: 1.dw,
+                  color: AppColors.grey,
+                ),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+
+  /// machine type dropdown
+
+  InkWell _buildMachineTypeDropdown() {
+    return InkWell(
+      onTap: () => _buildMachineTypeListDialog(),
+      child: Container(
+        alignment: Alignment.centerLeft,
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 16),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(8),
+          border: Border.all(color: AppColors.grey),
+        ),
+        child: ValueListenableBuilder<String>(
+          valueListenable: machineTypeName,
+          builder: (_, value, __) {
+            return Text(
+              value,
+              style: TextStyle(
+                color: value == "Select Machine Type"
+                    ? AppColors.grey
+                    : AppColors.black,
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
+
+  Future<dynamic> _buildMachineTypeListDialog() {
+    return showDialog(
+        context: context,
+        builder: (context) {
+          return AlertDialog(
+            shape: const RoundedRectangleBorder(
+                borderRadius: BorderRadius.all(Radius.circular(10))),
+            title: Text(
+              "Select Machine Type",
+              style: TextStyle(fontSize: 20.dw, fontWeight: FontWeight.w500),
+            ),
+            content: _buildMachineTypeDropdownBody(),
+            actionsPadding: EdgeInsets.symmetric(vertical: 0.dw),
+            actions: [
+              Align(
+                alignment: Alignment.centerRight,
+                child: TextButton(
+                  onPressed: () {
+                    Navigator.pop(context);
+                  },
+                  child: Text(
+                    "close",
+                    style: TextStyle(color: AppColors.black, fontSize: 18.dw),
+                  ),
+                ),
+              )
+            ],
+          );
+        });
+  }
+
+  BlocConsumer<VisitTypeBloc, ComplainSubtypeState> _buildMachineTypeDropdownBody() {
+    return BlocConsumer<VisitTypeBloc, ComplainSubtypeState>(
+      bloc: machineTypeBloc,
+      listener: (_, state) {},
+      builder: (_, state) {
+        return state.when(
+            loading: _buildMachineTypeLoading,
+            content: _buildMachineTypeContent,
+            success: _buildMachineTypeContent,
+            failed: (form, __) => _buildMachineTypeContent(form));
+      },
+    );
+  }
+
+  Widget _buildMachineTypeLoading(List<ComplainSubtypeModel> model) {
+    return const Center(
+      child: CircularProgressIndicator(),
+    );
+  }
+
+  Widget _buildMachineTypeContent(List<ComplainSubtypeModel> model) {
+    return SizedBox(
+      width: ScreenSizeConfig.getFullWidth,
+      // height: 160.dw,
+      child: ListView.builder(
+        itemCount: model.length, // Exclude the first item
+        shrinkWrap: true,
+        itemBuilder: (context, index) {
+          int actualIndex = index; // Adjust index to skip the first item
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              InkWell(
+                onTap: () {
+                  machineTypeName.value = model[index].meaning;
+                  machineTypeCode.value = model[index].controlCode;
+                  machineType.text = model[index].meaning;
+                  Navigator.pop(context);
+                },
+                child: Container(
+                  width: double.infinity,
+                  padding: EdgeInsets.all(5.0.dw),
+                  child: Text(
+                    model[actualIndex].meaning,
+                    style: TextStyle(fontSize: 15.dw),
+                  ),
+                ),
+              ),
+              Padding(
+                padding: EdgeInsets.all(5.0.dw),
+                child: Divider(
+                  height: 0.8.dh,
+                  thickness: 1.dw,
+                  color: AppColors.grey,
+                ),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+
+  /// Further Action Dialog
+
+  Widget _buildFurtherActionDropdown() {
+    return InkWell(
+      onTap: () => _buildFurtherActionListDialog(),
+      child: Container(
+        alignment: Alignment.centerLeft,
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 16),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(8),
+          border: Border.all(color: AppColors.grey),
+        ),
+        child: ValueListenableBuilder<String>(
+          valueListenable: furtherActionName,
+          builder: (_, value, __) {
+            return Text(
+              value,
+              style: TextStyle(
+                color: value == "Select Further Action"
+                    ? AppColors.grey
+                    : AppColors.black,
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
+
+  Future<dynamic> _buildFurtherActionListDialog() {
+    return showDialog(
+        context: context,
+        builder: (context) {
+          return AlertDialog(
+            shape: const RoundedRectangleBorder(
+                borderRadius: BorderRadius.all(Radius.circular(10))),
+            title: Text(
+              "Select Further Action",
+              style: TextStyle(fontSize: 20.dw, fontWeight: FontWeight.w500),
+            ),
+            content: _buildFurtherActionDropdownBody(),
+            actionsPadding: EdgeInsets.symmetric(vertical: 0.dw),
+            actions: [
+              Align(
+                alignment: Alignment.centerRight,
+                child: TextButton(
+                  onPressed: () {
+                    Navigator.pop(context);
+                  },
+                  child: Text(
+                    "close",
+                    style: TextStyle(color: AppColors.black, fontSize: 18.dw),
+                  ),
+                ),
+              )
+            ],
+          );
+        });
+  }
+
+  BlocConsumer<VisitTypeBloc, ComplainSubtypeState> _buildFurtherActionDropdownBody() {
+    return BlocConsumer<VisitTypeBloc, ComplainSubtypeState>(
+      bloc: furtherActionBloc,
+      listener: (_, state) {},
+      builder: (_, state) {
+        return state.when(
+            loading: _buildFurtherActionLoading,
+            content: _buildFurtherActionContent,
+            success: _buildFurtherActionContent,
+            failed: (form, __) => _buildFurtherActionContent(form));
+      },
+    );
+  }
+
+  Widget _buildFurtherActionLoading(List<ComplainSubtypeModel> model) {
+    return const Center(
+      child: CircularProgressIndicator(),
+    );
+  }
+
+  Widget _buildFurtherActionContent(List<ComplainSubtypeModel> model) {
+    return SizedBox(
+      width: ScreenSizeConfig.getFullWidth,
+      // height: 160.dw,
+      child: ListView.builder(
+        itemCount: model.length, // Exclude the first item
+        shrinkWrap: true,
+        itemBuilder: (context, index) {
+          int actualIndex = index; // Adjust index to skip the first item
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              InkWell(
+                onTap: () {
+                  furtherActionName.value = model[index].meaning;
+                  furtherActionCode.value = model[index].controlCode;
+                  furtherAction.text = model[index].meaning;
                   Navigator.pop(context);
                 },
                 child: Container(
@@ -1468,7 +1810,7 @@ class _ServiceReportScreenState extends State<ServiceReportScreen> {
         });
   }
 
-  _buildCustInfoBody() {
+  BlocConsumer<ServiceUserDataBloc, ProfileState> _buildCustInfoBody() {
     return BlocConsumer<ServiceUserDataBloc, ProfileState>(
       bloc: serviceUserDataBloc,
       listener: (_, state) {},
@@ -1538,7 +1880,7 @@ class _ServiceReportScreenState extends State<ServiceReportScreen> {
         field(
           label: "Email",
           controller: email,
-          readOnly: true,
+          readOnly: false,
         ),
       ],
     );

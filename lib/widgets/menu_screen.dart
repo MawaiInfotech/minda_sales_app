@@ -53,8 +53,8 @@ class _MenuScreenState extends State<MenuScreen> {
           _buildHeaderBody(),
           const Divider(),
           _buildProfileTile("Profile", "assets/images/user-profile.png"),
-          // _buildEventTile("Events", "assets/images/events.png"),
-           _buildServiceForm("Service Form", "assets/images/service-form.png"),
+          _buildServiceForm("Service Form", "assets/images/service-form.png"),
+          _buildIot("IOT", "assets/images/devices.png"),
           _buildLedger("Ledger", "assets/images/ledger.png") ,
           _buildHolidays("Holidays", "assets/images/holiday.png"),
           _buildFeedback("Feedback", "assets/images/feedback.png"),
@@ -254,6 +254,18 @@ class _MenuScreenState extends State<MenuScreen> {
       title:  Text(text,style:  TextStyle(fontSize: 16.dw,fontWeight: FontWeight.w500),),
       onTap: () {
         Navigator.pushNamed(context, AppRoutes.serviceReportListScreen);
+      },
+    );
+  }
+
+  ListTile _buildIot(String text, String image){
+    return ListTile(
+      visualDensity: const VisualDensity(horizontal: 0, vertical: -4),
+      horizontalTitleGap: 0,
+      leading:Image.asset(image,scale: 25.dw,),
+      title:  Text(text,style:  TextStyle(fontSize: 16.dw,fontWeight: FontWeight.w500),),
+      onTap: () {
+        Navigator.pushNamed(context, AppRoutes.allDeviceScreen);
       },
     );
   }

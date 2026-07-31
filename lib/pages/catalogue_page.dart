@@ -23,6 +23,9 @@ class _CataloguePageState extends State<CataloguePage> {
 
   late CatalogueBloc catalogueBloc;
 
+  final TextEditingController _searchController = TextEditingController();
+  String _searchText = "";
+
   @override
   void initState() {
     super.initState();
@@ -30,6 +33,13 @@ class _CataloguePageState extends State<CataloguePage> {
         Provider.of<HomePageService>(context, listen: false);
     catalogueBloc = CatalogueBloc(homePageService);
     catalogueBloc.init();
+  }
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    catalogueBloc.close();
+    super.dispose();
   }
 
   @override
@@ -59,33 +69,76 @@ class _CataloguePageState extends State<CataloguePage> {
   }
 
   Widget _buildContent(List<CatalogueModel> catalogueModel) {
-    return SingleChildScrollView(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.start,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          _buildCatalogueList(catalogueModel)
-        ],
-      ),
+    final filteredList = catalogueModel.where((item) {
+      return item.name
+          .toLowerCase()
+          .contains(_searchText.toLowerCase());
+    }).toList();
+
+    return Column(
+      children: [
+        Padding(
+          padding: EdgeInsets.all(10.dw),
+          child: TextField(
+            controller: _searchController,
+            onChanged: (value) {
+              setState(() {
+                _searchText = value;
+              });
+            },
+            decoration: InputDecoration(
+              hintText: "Search catalogue...",
+              prefixIcon: const Icon(Icons.search),
+              suffixIcon: _searchText.isNotEmpty
+                  ? IconButton(
+                icon: const Icon(Icons.clear),
+                onPressed: () {
+                  _searchController.clear();
+                  setState(() {
+                    _searchText = "";
+                  });
+                },
+              )
+                  : null,
+              filled: true,
+              fillColor: Colors.white,
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(12),
+                borderSide: BorderSide.none,
+              ),
+            ),
+          ),
+        ),
+        Expanded(
+          child: filteredList.isEmpty
+              ? const Center(
+            child: Text("No catalogue found"),
+          )
+              : _buildCatalogueList(filteredList),
+        ),
+      ],
     );
   }
 
 
-  _buildCatalogueList(List<CatalogueModel> catalogueModel) {
+  Widget _buildCatalogueList(List<CatalogueModel> catalogueModel) {
     return ListView.builder(
+      padding: EdgeInsets.only(bottom: 10.dw),
       itemCount: catalogueModel.length,
-      shrinkWrap: true,
-      physics: const ScrollPhysics(),
-      itemBuilder: (BuildContext context, int index) {
+      itemBuilder: (context, index) {
         return Card(
-          margin: EdgeInsets.only(left:10.dw,right: 10.dw,top: 10.dw),
+          margin: EdgeInsets.only(
+            left: 10.dw,
+            right: 10.dw,
+            top: 10.dw,
+          ),
           color: AppColors.white,
           child: Padding(
-            padding: EdgeInsets.all(8.0.dw),
+            padding: EdgeInsets.all(8.dw),
             child: Row(
               children: [
                 InkWell(
-                  onTap: (){
+                  onTap: () {
                     _buildFullImage(catalogueModel, index);
                   },
                   child: Image.network(
@@ -93,37 +146,42 @@ class _CataloguePageState extends State<CataloguePage> {
                     height: 40.dw,
                     width: 70.dw,
                     fit: BoxFit.fill,
-                      errorBuilder: (BuildContext context, Object exception, StackTrace? stackTrace) {
-                              return Image.asset("assets/images/silcaman.jpg",width: 40.dw, height: 40.dw,scale: 2,fit: BoxFit.cover,);
-                      }
+                    errorBuilder: (_, __, ___) {
+                      return Image.asset(
+                        "assets/images/silcaman.jpg",
+                        width: 40.dw,
+                        height: 40.dw,
+                        fit: BoxFit.cover,
+                      );
+                    },
                   ),
                 ),
                 Expanded(
                   child: Padding(
-                    padding: EdgeInsets.only(left: 8.0.dw),
+                    padding: EdgeInsets.only(left: 8.dw),
                     child: Text(
                       catalogueModel[index].name,
-                      style: TextStyle(color: AppColors.black, fontSize: 13.dw),
+                      style: TextStyle(
+                        color: AppColors.black,
+                        fontSize: 13.dw,
+                      ),
                     ),
                   ),
                 ),
                 ElevatedButton(
                   style: ElevatedButton.styleFrom(
                     padding: EdgeInsets.zero,
-                      minimumSize: Size.zero,
-                      backgroundColor: AppColors.red,
-                      fixedSize: Size(40.dw, 40.dh)
+                    minimumSize: Size.zero,
+                    backgroundColor: AppColors.red,
+                    fixedSize: Size(40.dw, 40.dh),
                   ),
                   onPressed: () async {
                     final url = catalogueModel[index].pdfPath;
                     if (await canLaunchUrl(Uri.parse(url))) {
-                      await launch(url);
-                    } else
-                    {
-                      throw 'Could not launch : $url';
+                      await launchUrl(Uri.parse(url));
                     }
                   },
-                  child: const Icon(Icons.arrow_downward_outlined)
+                  child: const Icon(Icons.arrow_downward_outlined),
                 ),
               ],
             ),
@@ -134,7 +192,7 @@ class _CataloguePageState extends State<CataloguePage> {
   }
 
 
-  _buildFullImage(List<CatalogueModel> model, int index){
+  Future<dynamic> _buildFullImage(List<CatalogueModel> model, int index){
     return  showDialog(
         context: context,
         builder: (ctx) => AlertDialog(

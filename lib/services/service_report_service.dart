@@ -5,10 +5,7 @@ import 'dart:io';
 import 'dart:io' as Io;
 import 'package:flutter/cupertino.dart';
 import 'package:http/http.dart' as http;
-import 'package:minda_sales/model/contact_model.dart';
-import 'package:minda_sales/model/customer_category_model.dart';
 import 'package:minda_sales/model/profile_model.dart';
-import 'package:minda_sales/model/route_details_model.dart';
 import 'package:minda_sales/model/service_report_list_model.dart';
 import 'package:minda_sales/model/submit_service_report_model.dart';
 import '../error/api_error.dart';
@@ -20,10 +17,11 @@ class ServiceReportService{
 
 
   /// Customer Type List Data
-  Future<List<ComplainSubtypeModel>> getVisitTypeData() async {
+  Future<List<ComplainSubtypeModel>> getVisitTypeData(String type) async {
     var url = '${root}product/sendcodelist';
     final body = {
       "token" : token,
+      "type" : type
   };
     try {
       final response = await http.post(Uri.parse(url), headers: headers, body: json.encode(body));
@@ -73,6 +71,9 @@ class ServiceReportService{
     String? customerImage,
     String? imageOne,
     String? imageTwo,
+    required String isChargable,
+    required String chargeDetails,
+
   }) async {
     const url = "${root}product/serviceform";
 
@@ -132,13 +133,15 @@ class ServiceReportService{
       "action_takenby": actionTakenBy,
       "target_dt": targetDate,
       "action_plan": actionPlan,
-      "cust_img": convertToBase64(customerImage),
+      "slnoimage": convertToBase64(customerImage),
       "image_one": convertToBase64(imageOne),
       "image_two": convertToBase64(imageTwo),
       "otp_type": "Y",
+      "charge_status": isChargable,
+      "charge_val": chargeDetails,
     };
 
-    print(jsonEncode(body));
+    // print(body);
 
     final response = await http.post(
       Uri.parse(url),
@@ -168,11 +171,11 @@ class ServiceReportService{
       "id" : id,
       "happy_code" : otp
     };
-    print(body);
+
     final response = await http.post(Uri.parse(url),body: json.encode(body), headers: headers);
     try{
       final responseBody = json.decode(response.body);
-      print(responseBody);
+
       if(responseBody["status"] == true){
 
         return responseBody["message"];
@@ -185,15 +188,18 @@ class ServiceReportService{
     return null;
   }
 
-  Future<List<ServiceReportListModel>> getServiceReportList( ) async {
+  Future<List<ServiceReportListModel>> getServiceReportList(
+      String fromDate, String toDate, String empCode
+      ) async {
     const url = '${root}product/serviceFormList';
     final body = {
       "token" : token,
       "type" : userType,
-      "user_id" : userCode
+      "user_id" : userCode,
+      "from_dt": fromDate,
+      "to_dt": toDate,
+      "emp_code": empCode
     };
-
-    // print(body);
 
     try {
       final response = await http.post(Uri.parse(url), headers: headers, body: json.encode(body));
@@ -237,7 +243,7 @@ class ServiceReportService{
     final response = await http.post(Uri.parse(url),body: json.encode(body), headers: headers);
     try{
       final responseBody = json.decode(response.body);
-      print(responseBody);
+      // print(responseBody);
       if(responseBody["status"] == true){
 
         return responseBody["message"];

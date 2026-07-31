@@ -9,10 +9,10 @@ class VisitTypeBloc extends Cubit<ComplainSubtypeState> {
 
   final ServiceReportService serviceReportService;
 
-  Future<void> init() async {
+  Future<void> init(String type) async {
     emit(ComplainSubtypeState.loading(state.complainSubtypeModel));
     try {
-      final subType = await serviceReportService.getVisitTypeData();
+      final subType = await serviceReportService.getVisitTypeData(type);
       emit(ComplainSubtypeState.content(subType));
     } on ApiError catch (error) {
       emit(ComplainSubtypeState.failed(

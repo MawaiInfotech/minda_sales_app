@@ -4,7 +4,7 @@ description: Minda group sales app for dealer and employees
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 
-version: 1.8.18+33
+version: 1.8.19+34
 
 
 environment:
@@ -55,6 +55,10 @@ dependencies:
   upgrader: ^12.3.0
   smart_auth: ^3.2.0
   signature: ^5.5.0
+  dropdown_search: ^7.0.0
+  syncfusion_flutter_gauges: ^29.2.11
+  syncfusion_flutter_charts: ^29.2.4
+  in_app_update: ^4.2.1
 
  # in_app_update: ^4.2.2
 

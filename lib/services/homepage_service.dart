@@ -362,7 +362,7 @@ class HomePageService {
   }
 
 
-  _handleError(var e) {
+  void _handleError(var e) {
     if (e is String) throw e;
     if (e is SocketException) throw ApiError.internet();
     if (e is TimeoutException) throw ApiError.timeOut();

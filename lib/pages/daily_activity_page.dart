@@ -25,7 +25,6 @@ class _DailyActivityPageState extends State<DailyActivityPage> {
   String? selectedEmployee;
   DateTime selectedDate = DateTime.now();
 
-  final List<String> employees = ['Anurag', 'Jatin', 'Pranav'];
   final List<Map<String, dynamic>> visits = [
     {
       'customerName': 'ABC Store',

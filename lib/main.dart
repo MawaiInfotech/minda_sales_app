@@ -17,6 +17,7 @@ import 'package:minda_sales/services/coupon_service.dart';
 import 'package:minda_sales/services/feedback_service.dart';
 import 'package:minda_sales/services/forget_password_service.dart';
 import 'package:minda_sales/services/homepage_service.dart';
+import 'package:minda_sales/services/iot_service.dart';
 import 'package:minda_sales/services/locartion_service.dart';
 import 'package:minda_sales/services/login_service.dart';
 import 'package:minda_sales/services/order_service.dart';
@@ -64,7 +65,8 @@ Future<void> main() async {
       Provider<FeedbackService>(create: (_) => FeedbackService()),
       Provider<ProfileService>(create: (_) => ProfileService()),
       Provider<CouponService>(create: (_) => CouponService()),
-      Provider<ServiceReportService>(create: (_) => ServiceReportService())
+      Provider<ServiceReportService>(create: (_) => ServiceReportService()),
+      Provider<IotService>(create: (_) => IotService()),
     ],
     child: MyApp(),
   ));

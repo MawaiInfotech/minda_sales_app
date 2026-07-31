@@ -631,7 +631,7 @@ class _ServiceReportListScreenState extends State<ServiceReportListScreen> {
           duration: const Duration(milliseconds: 250),
           curve: Curves.easeInOut,
           padding: const EdgeInsets.symmetric(
-            horizontal: 10,
+            horizontal: 5,
             vertical: 4,
           ),
           decoration: BoxDecoration(

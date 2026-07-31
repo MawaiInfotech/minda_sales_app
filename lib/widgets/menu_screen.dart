@@ -54,7 +54,7 @@ class _MenuScreenState extends State<MenuScreen> {
           const Divider(),
           _buildProfileTile("Profile", "assets/images/user-profile.png"),
           _buildServiceForm("Service Form", "assets/images/service-form.png"),
-          _buildIot("IOT", "assets/images/devices.png"),
+         // _buildIot("IOT", "assets/images/devices.png"),
           _buildLedger("Ledger", "assets/images/ledger.png") ,
           _buildHolidays("Holidays", "assets/images/holiday.png"),
           _buildFeedback("Feedback", "assets/images/feedback.png"),

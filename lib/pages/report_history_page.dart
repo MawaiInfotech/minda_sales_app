@@ -111,7 +111,7 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
 
   /// Build User Type List Dialog
 
-  _buildUserTypeDropdown(){
+  InkWell _buildUserTypeDropdown(){
     return InkWell(
       onTap: (){
         _buildUserTypeListDialog();
@@ -145,7 +145,7 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
     );
   }
 
-  _buildUserTypeListDialog() {
+  Future<dynamic> _buildUserTypeListDialog() {
     return showDialog(
         context: context,
         builder: (context) {
@@ -177,7 +177,7 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
         });
   }
 
-  _buildUserTypeDropdownBody(){
+  BlocConsumer<FeedbackUserTypeBloc, FeedbackUserTypeState> _buildUserTypeDropdownBody(){
     return BlocConsumer<FeedbackUserTypeBloc, FeedbackUserTypeState>(
       bloc: feedbackUserTypeBloc,
       listener: (_, state){},
@@ -249,7 +249,7 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
 
 
 
-  _buildEmployeeListBody(){
+  BlocConsumer<LocationEmployeeListBloc, EmployeeListState> _buildEmployeeListBody(){
     return BlocConsumer<LocationEmployeeListBloc, EmployeeListState>(
       bloc: locationEmployeeListBloc,
       listener: (_, state){},
@@ -415,7 +415,7 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
         });
   }
 
-  _buildRemarkTypeBody(){
+  BlocConsumer<RemarkTypeBloc, RemarkTypeState> _buildRemarkTypeBody(){
     return BlocConsumer<RemarkTypeBloc, RemarkTypeState>(
       bloc: remarkTypeBloc,
       listener: (_, state){},
@@ -516,7 +516,7 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
         });
   }
 
-  _buildDateInputRow(){
+  Padding _buildDateInputRow(){
     return Padding(
       padding:  EdgeInsets.all(10.dw),
       child: Row(
@@ -531,7 +531,7 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
     );
   }
 
-  _buildReportHistoryList(List<ReportHistoryModel> model){
+  Widget _buildReportHistoryList(List<ReportHistoryModel> model){
     return ListView.builder(
       itemCount: model.length,
       shrinkWrap: true,
@@ -725,7 +725,7 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
     );
   }
 
-  _buildEndDateContainer(String hintText, TextEditingController controller){
+  Flexible _buildEndDateContainer(String hintText, TextEditingController controller){
     return  Flexible(
       child: Container(
         width: ScreenSizeConfig.getFullWidth,
@@ -780,7 +780,7 @@ class _ReportHistoryPageState extends State<ReportHistoryPage> {
     );
   }
 
-  _buildFloatingButton(List<ReportHistoryModel> model){
+  FloatingActionButton _buildFloatingButton(List<ReportHistoryModel> model){
     return FloatingActionButton(
       onPressed: () async {
         final url = model[0].downloadLink;

@@ -211,62 +211,64 @@ class _NewsletterPageState extends State<NewsletterPage> {
 
 
   _buildNewsletterList(List<NewletterModel> model){
-    return ListView.builder(
-      itemCount: model.length,
-      shrinkWrap: true,
-      physics: const ScrollPhysics(),
-      itemBuilder: (BuildContext context, int index) {
-        return Card(
-          margin: EdgeInsets.only(left:10.dw,right: 10.dw,top: 10.dw),
-          color: AppColors.white,
-          child: Padding(
-            padding: EdgeInsets.all(8.0.dw),
-            child: Row(
-              children: [
-                InkWell(
-                  onTap: (){
-                    _buildFullImage(model, index);
-                  },
-                  child: Image.network(
-                  model[index].imagePath,
-                  width: 70.dw,
-                  height: 50.dw,
-                  fit: BoxFit.contain,
-                  errorBuilder: (BuildContext context, Object exception,
-                      StackTrace? stackTrace) {
-                    return  Image.asset("assets/images/silcaman.jpg",width: 40.dw, height: 40.dw,scale: 2,fit: BoxFit.cover,);
-                  },),
-                ),
-                Expanded(
-                  child: Padding(
-                    padding: EdgeInsets.only(left: 8.0.dw),
-                    child: Text(
-                      model[index].name,
-                      style: TextStyle(color: AppColors.black, fontSize: 13.dw),
+    return SafeArea(
+      child: ListView.builder(
+        itemCount: model.length,
+        shrinkWrap: true,
+        physics: const ScrollPhysics(),
+        itemBuilder: (BuildContext context, int index) {
+          return Card(
+            margin: EdgeInsets.only(left:10.dw,right: 10.dw,top: 10.dw),
+            color: AppColors.white,
+            child: Padding(
+              padding: EdgeInsets.all(8.0.dw),
+              child: Row(
+                children: [
+                  InkWell(
+                    onTap: (){
+                      _buildFullImage(model, index);
+                    },
+                    child: Image.network(
+                    model[index].imagePath,
+                    width: 70.dw,
+                    height: 50.dw,
+                    fit: BoxFit.contain,
+                    errorBuilder: (BuildContext context, Object exception,
+                        StackTrace? stackTrace) {
+                      return  Image.asset("assets/images/silcaman.jpg",width: 40.dw, height: 40.dw,scale: 2,fit: BoxFit.cover,);
+                    },),
+                  ),
+                  Expanded(
+                    child: Padding(
+                      padding: EdgeInsets.only(left: 8.0.dw),
+                      child: Text(
+                        model[index].name,
+                        style: TextStyle(color: AppColors.black, fontSize: 13.dw),
+                      ),
                     ),
                   ),
-                ),
-                ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                      padding: EdgeInsets.zero,
-                      minimumSize: Size.zero,
-                      backgroundColor: AppColors.red,
-                      fixedSize: Size(40.dw, 40.dh)),
-                  onPressed: () async {
-                    final url = model[index].pdfPath;
-                    if (await canLaunchUrl(Uri.parse(url))) {
-                      await launch(url);
-                    } else {
-                      throw 'Could not launch : $url';
-                    }
-                  },
-                  child: const Icon(Icons.file_download_outlined),
-                ),
-              ],
+                  ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                        padding: EdgeInsets.zero,
+                        minimumSize: Size.zero,
+                        backgroundColor: AppColors.red,
+                        fixedSize: Size(40.dw, 40.dh)),
+                    onPressed: () async {
+                      final url = model[index].pdfPath;
+                      if (await canLaunchUrl(Uri.parse(url))) {
+                        await launch(url);
+                      } else {
+                        throw 'Could not launch : $url';
+                      }
+                    },
+                    child: const Icon(Icons.file_download_outlined),
+                  ),
+                ],
+              ),
             ),
-          ),
-        );
-      },
+          );
+        },
+      ),
     );
   }
 

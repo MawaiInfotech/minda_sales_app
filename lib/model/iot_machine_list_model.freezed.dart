@@ -48,10 +48,14 @@ mixin _$IotMachineListModel {
   String get bitCutterHealth => throw _privateConstructorUsedError;
   @JsonKey(name: "owner")
   String get owner => throw _privateConstructorUsedError;
+  @JsonKey(name: "firm")
+  String get firm => throw _privateConstructorUsedError;
   @JsonKey(name: "keycount")
   String get keyCount => throw _privateConstructorUsedError;
   @JsonKey(name: "motorHealthname")
   String get motorHealthName => throw _privateConstructorUsedError;
+  @JsonKey(name: "machine_code")
+  String get machineCode => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -80,8 +84,10 @@ abstract class $IotMachineListModelCopyWith<$Res> {
       @JsonKey(name: "flat_cutter_health") String flatCutterHealth,
       @JsonKey(name: "bit_cutter_health") String bitCutterHealth,
       @JsonKey(name: "owner") String owner,
+      @JsonKey(name: "firm") String firm,
       @JsonKey(name: "keycount") String keyCount,
-      @JsonKey(name: "motorHealthname") String motorHealthName});
+      @JsonKey(name: "motorHealthname") String motorHealthName,
+      @JsonKey(name: "machine_code") String machineCode});
 }
 
 /// @nodoc
@@ -111,8 +117,10 @@ class _$IotMachineListModelCopyWithImpl<$Res, $Val extends IotMachineListModel>
     Object? flatCutterHealth = null,
     Object? bitCutterHealth = null,
     Object? owner = null,
+    Object? firm = null,
     Object? keyCount = null,
     Object? motorHealthName = null,
+    Object? machineCode = null,
   }) {
     return _then(_value.copyWith(
       id: null == id
@@ -171,6 +179,10 @@ class _$IotMachineListModelCopyWithImpl<$Res, $Val extends IotMachineListModel>
           ? _value.owner
           : owner // ignore: cast_nullable_to_non_nullable
               as String,
+      firm: null == firm
+          ? _value.firm
+          : firm // ignore: cast_nullable_to_non_nullable
+              as String,
       keyCount: null == keyCount
           ? _value.keyCount
           : keyCount // ignore: cast_nullable_to_non_nullable
@@ -178,6 +190,10 @@ class _$IotMachineListModelCopyWithImpl<$Res, $Val extends IotMachineListModel>
       motorHealthName: null == motorHealthName
           ? _value.motorHealthName
           : motorHealthName // ignore: cast_nullable_to_non_nullable
+              as String,
+      machineCode: null == machineCode
+          ? _value.machineCode
+          : machineCode // ignore: cast_nullable_to_non_nullable
               as String,
     ) as $Val);
   }
@@ -206,8 +222,10 @@ abstract class _$$IotMachineListModelImplCopyWith<$Res>
       @JsonKey(name: "flat_cutter_health") String flatCutterHealth,
       @JsonKey(name: "bit_cutter_health") String bitCutterHealth,
       @JsonKey(name: "owner") String owner,
+      @JsonKey(name: "firm") String firm,
       @JsonKey(name: "keycount") String keyCount,
-      @JsonKey(name: "motorHealthname") String motorHealthName});
+      @JsonKey(name: "motorHealthname") String motorHealthName,
+      @JsonKey(name: "machine_code") String machineCode});
 }
 
 /// @nodoc
@@ -235,8 +253,10 @@ class __$$IotMachineListModelImplCopyWithImpl<$Res>
     Object? flatCutterHealth = null,
     Object? bitCutterHealth = null,
     Object? owner = null,
+    Object? firm = null,
     Object? keyCount = null,
     Object? motorHealthName = null,
+    Object? machineCode = null,
   }) {
     return _then(_$IotMachineListModelImpl(
       id: null == id
@@ -295,6 +315,10 @@ class __$$IotMachineListModelImplCopyWithImpl<$Res>
           ? _value.owner
           : owner // ignore: cast_nullable_to_non_nullable
               as String,
+      firm: null == firm
+          ? _value.firm
+          : firm // ignore: cast_nullable_to_non_nullable
+              as String,
       keyCount: null == keyCount
           ? _value.keyCount
           : keyCount // ignore: cast_nullable_to_non_nullable
@@ -302,6 +326,10 @@ class __$$IotMachineListModelImplCopyWithImpl<$Res>
       motorHealthName: null == motorHealthName
           ? _value.motorHealthName
           : motorHealthName // ignore: cast_nullable_to_non_nullable
+              as String,
+      machineCode: null == machineCode
+          ? _value.machineCode
+          : machineCode // ignore: cast_nullable_to_non_nullable
               as String,
     ));
   }
@@ -325,8 +353,10 @@ class _$IotMachineListModelImpl implements _IotMachineListModel {
       @JsonKey(name: "flat_cutter_health") this.flatCutterHealth = "",
       @JsonKey(name: "bit_cutter_health") this.bitCutterHealth = "",
       @JsonKey(name: "owner") this.owner = "",
+      @JsonKey(name: "firm") this.firm = "",
       @JsonKey(name: "keycount") this.keyCount = "",
-      @JsonKey(name: "motorHealthname") this.motorHealthName = ""});
+      @JsonKey(name: "motorHealthname") this.motorHealthName = "",
+      @JsonKey(name: "machine_code") this.machineCode = ""});
 
   factory _$IotMachineListModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$IotMachineListModelImplFromJson(json);
@@ -374,15 +404,21 @@ class _$IotMachineListModelImpl implements _IotMachineListModel {
   @JsonKey(name: "owner")
   final String owner;
   @override
+  @JsonKey(name: "firm")
+  final String firm;
+  @override
   @JsonKey(name: "keycount")
   final String keyCount;
   @override
   @JsonKey(name: "motorHealthname")
   final String motorHealthName;
+  @override
+  @JsonKey(name: "machine_code")
+  final String machineCode;
 
   @override
   String toString() {
-    return 'IotMachineListModel(id: $id, usrId: $usrId, usrType: $usrType, machineSlno: $machineSlno, status: $status, dealerId: $dealerId, entryDt: $entryDt, machineType: $machineType, machineNo: $machineNo, machinePurDt: $machinePurDt, motorHealth: $motorHealth, flatCutterHealth: $flatCutterHealth, bitCutterHealth: $bitCutterHealth, owner: $owner, keyCount: $keyCount, motorHealthName: $motorHealthName)';
+    return 'IotMachineListModel(id: $id, usrId: $usrId, usrType: $usrType, machineSlno: $machineSlno, status: $status, dealerId: $dealerId, entryDt: $entryDt, machineType: $machineType, machineNo: $machineNo, machinePurDt: $machinePurDt, motorHealth: $motorHealth, flatCutterHealth: $flatCutterHealth, bitCutterHealth: $bitCutterHealth, owner: $owner, firm: $firm, keyCount: $keyCount, motorHealthName: $motorHealthName, machineCode: $machineCode)';
   }
 
   @override
@@ -412,10 +448,13 @@ class _$IotMachineListModelImpl implements _IotMachineListModel {
             (identical(other.bitCutterHealth, bitCutterHealth) ||
                 other.bitCutterHealth == bitCutterHealth) &&
             (identical(other.owner, owner) || other.owner == owner) &&
+            (identical(other.firm, firm) || other.firm == firm) &&
             (identical(other.keyCount, keyCount) ||
                 other.keyCount == keyCount) &&
             (identical(other.motorHealthName, motorHealthName) ||
-                other.motorHealthName == motorHealthName));
+                other.motorHealthName == motorHealthName) &&
+            (identical(other.machineCode, machineCode) ||
+                other.machineCode == machineCode));
   }
 
   @JsonKey(ignore: true)
@@ -436,8 +475,10 @@ class _$IotMachineListModelImpl implements _IotMachineListModel {
       flatCutterHealth,
       bitCutterHealth,
       owner,
+      firm,
       keyCount,
-      motorHealthName);
+      motorHealthName,
+      machineCode);
 
   @JsonKey(ignore: true)
   @override
@@ -470,8 +511,10 @@ abstract class _IotMachineListModel implements IotMachineListModel {
           @JsonKey(name: "flat_cutter_health") final String flatCutterHealth,
           @JsonKey(name: "bit_cutter_health") final String bitCutterHealth,
           @JsonKey(name: "owner") final String owner,
+          @JsonKey(name: "firm") final String firm,
           @JsonKey(name: "keycount") final String keyCount,
-          @JsonKey(name: "motorHealthname") final String motorHealthName}) =
+          @JsonKey(name: "motorHealthname") final String motorHealthName,
+          @JsonKey(name: "machine_code") final String machineCode}) =
       _$IotMachineListModelImpl;
 
   factory _IotMachineListModel.fromJson(Map<String, dynamic> json) =
@@ -520,11 +563,17 @@ abstract class _IotMachineListModel implements IotMachineListModel {
   @JsonKey(name: "owner")
   String get owner;
   @override
+  @JsonKey(name: "firm")
+  String get firm;
+  @override
   @JsonKey(name: "keycount")
   String get keyCount;
   @override
   @JsonKey(name: "motorHealthname")
   String get motorHealthName;
+  @override
+  @JsonKey(name: "machine_code")
+  String get machineCode;
   @override
   @JsonKey(ignore: true)
   _$$IotMachineListModelImplCopyWith<_$IotMachineListModelImpl> get copyWith =>

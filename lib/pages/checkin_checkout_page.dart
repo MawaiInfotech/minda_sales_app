@@ -117,7 +117,7 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
 
   /// Build User Type List Dialog
 
-  _buildUserTypeDropdown() {
+  InkWell _buildUserTypeDropdown() {
     return InkWell(
       onTap: () {
         _buildUserTypeListDialog();
@@ -151,7 +151,7 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
     );
   }
 
-  _buildUserTypeListDialog() {
+  Future<dynamic> _buildUserTypeListDialog() {
     return showDialog(
         context: context,
         builder: (context) {
@@ -182,7 +182,7 @@ class _CheckInCheckOutPageState extends State<CheckInCheckOutPage> {
         });
   }
 
-  _buildUserTypeDropdownBody() {
+  BlocConsumer<FeedbackUserTypeBloc, FeedbackUserTypeState> _buildUserTypeDropdownBody() {
     return BlocConsumer<FeedbackUserTypeBloc, FeedbackUserTypeState>(
       bloc: feedbackUserTypeBloc,
       listener: (_, state) {},

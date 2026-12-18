@@ -3,7 +3,7 @@ import 'package:minda_sales/services/product_service.dart';
 import 'package:minda_sales/state/cart_state.dart';
 import '../error/api_error.dart';
 
-class CartBloc extends Cubit<CartState>{
+class CartBloc extends Cubit<                                         CartState>{
   CartBloc(this.productService) : super(CartState.initial());
 
   final ProductService productService;

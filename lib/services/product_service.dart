@@ -196,10 +196,11 @@ class ProductService {
       "token" : token,
       "empcode" : empCode,
     };
-
+    print(body);
     try {
       final response = await http.post(Uri.parse(url), headers: headers, body: json.encode(body));
       final responseBody = json.decode(response.body);
+      print(responseBody);
       if (responseBody['status'] == true) {
         final itemList = responseBody['data'] as List;
         return itemList.map((e) => CartEmployeeListModel.fromJson(e)).toList();

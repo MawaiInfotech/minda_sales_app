@@ -264,7 +264,8 @@ class _ComplainPageState extends State<ComplainPage> {
           _buildDetailsTextField(),
           _buildUploadImageContainer(),
           _buildCameraText(),
-          _buildSubmit()
+          _buildSubmit(),
+          SizedBox(height: 80.dh,)
         ],
       ),
     );

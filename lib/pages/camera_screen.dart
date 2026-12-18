@@ -44,7 +44,96 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
     log("disposed");
     super.dispose();
   }
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    final CameraController? cameraController = controller;
 
+    if (cameraController == null ||
+        !cameraController.value.isInitialized) {
+      return;
+    }
+
+    if (state == AppLifecycleState.inactive) {
+      cameraController.dispose();
+    } else if (state == AppLifecycleState.resumed) {
+      _reinitializeCamera();
+    }
+  }
+
+  Future<void> _reinitializeCamera() async {
+    if (!mounted || cameras.isEmpty) {
+      return;
+    }
+
+    final currentCamera = cameras.firstWhere(
+          (camera) =>
+      camera.lensDirection ==
+          (_isRearCameraSelected
+              ? CameraLensDirection.back
+              : CameraLensDirection.front),
+      orElse: () => cameras.first,
+    );
+
+    await onNewCameraSelected(currentCamera);
+  }
+
+  Future<void> onNewCameraSelected(
+      CameraDescription cameraDescription) async {
+    final oldController = controller;
+
+    final newController = CameraController(
+      cameraDescription,
+      currentResolutionPreset,
+      enableAudio: false,
+      imageFormatGroup: ImageFormatGroup.jpeg,
+    );
+
+    if (mounted) {
+      setState(() {
+        _isCameraInitialized = false;
+        controller = newController;
+      });
+    }
+
+    await oldController?.dispose();
+
+    try {
+      await newController.initialize();
+
+      if (!mounted) {
+        await newController.dispose();
+        return;
+      }
+
+      await newController.setFocusMode(
+        FocusMode.auto,
+      );
+
+      await newController.setExposureMode(
+        ExposureMode.auto,
+      );
+
+      setState(() {
+        _isCameraInitialized = true;
+      });
+
+      // Let autofocus/exposure settle.
+      await Future.delayed(
+        const Duration(milliseconds: 300),
+      );
+    } on CameraException catch (e) {
+      log(
+        "Error initializing camera: "
+            "${e.code} - ${e.description}",
+      );
+
+      if (mounted) {
+        setState(() {
+          _isCameraInitialized = false;
+        });
+      }
+    }
+  }
   Future<void> getPermissionStatus() async {
     await Permission.camera.request();
     var status = await Permission.camera.status;
@@ -59,76 +148,153 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
   }
 
   Future<void> initializeCameras() async {
-    cameras = await availableCameras();
+    try {
+      cameras = await availableCameras();
 
-    if (cameras.isEmpty) {
-      log('No cameras available');
+      if (cameras.isEmpty) {
+        log('No cameras available');
+        return;
+      }
+
+      final desiredDirection = widget.camera == CameraDevice.front
+          ? CameraLensDirection.front
+          : CameraLensDirection.back;
+
+      final selectedCamera = cameras.firstWhere(
+            (camera) => camera.lensDirection == desiredDirection,
+        orElse: () => cameras.first,
+      );
+
+      _isRearCameraSelected =
+          selectedCamera.lensDirection == CameraLensDirection.back;
+
+      await onNewCameraSelected(selectedCamera);
+    } catch (e) {
+      log('Camera initialization error: $e');
+    }
+  }
+
+  void onViewFinderTap(
+      TapDownDetails details,
+      BoxConstraints constraints,
+      ) {
+    final cameraController = controller;
+
+    if (cameraController == null ||
+        !cameraController.value.isInitialized) {
       return;
     }
-
-    // Default to rear camera if available
-    final CameraDescription selectedCamera = cameras.firstWhere(
-          (camera) => camera.lensDirection == CameraLensDirection.back,
-      orElse: () => cameras.first,
-    );
-
-    onNewCameraSelected(selectedCamera);
-    _isRearCameraSelected = selectedCamera.lensDirection == CameraLensDirection.back;
-
-    setState(() {});
-  }
-
-  void onNewCameraSelected(CameraDescription cameraDescription) async {
-    final previousCameraController = controller;
-    final CameraController cameraController = CameraController(
-      cameraDescription,
-      currentResolutionPreset,
-      imageFormatGroup: ImageFormatGroup.jpeg,
-    );
-
-    await previousCameraController?.dispose();
-
-    setState(() {
-      controller = cameraController;
-    });
-
-    cameraController.addListener(() {
-      if (mounted) setState(() {});
-    });
-
-    try {
-      await cameraController.initialize();
-    } on CameraException catch (e) {
-      log('Error initializing camera: $e');
-    }
-
-    if (mounted) {
-      setState(() {
-        _isCameraInitialized = controller!.value.isInitialized;
-      });
-    }
-  }
-
-  void onViewFinderTap(TapDownDetails details, BoxConstraints constraints) {
-    if (controller == null) return;
 
     final offset = Offset(
       details.localPosition.dx / constraints.maxWidth,
       details.localPosition.dy / constraints.maxHeight,
     );
-    controller!.setExposurePoint(offset);
-    controller!.setFocusPoint(offset);
-  }
-
-  Future<XFile?> takePicture() async {
-    final CameraController? cameraController = controller;
-    if (cameraController == null || cameraController.value.isTakingPicture) return null;
 
     try {
-      XFile file = await cameraController.takePicture();
+      cameraController.setExposurePoint(offset);
+      cameraController.setFocusPoint(offset);
+    } catch (e) {
+      log("Error setting focus/exposure point: $e");
+    }
+  }
+
+  // void onNewCameraSelected(CameraDescription cameraDescription) async {
+  //   final previousCameraController = controller;
+  //   final CameraController cameraController = CameraController(
+  //     cameraDescription,
+  //     currentResolutionPreset,
+  //     imageFormatGroup: ImageFormatGroup.jpeg,
+  //   );
+  //
+  //   await previousCameraController?.dispose();
+  //
+  //   setState(() {
+  //     controller = cameraController;
+  //   });
+  //
+  //   cameraController.addListener(() {
+  //     if (mounted) setState(() {});
+  //   });
+  //
+  //   try {
+  //     await cameraController.initialize();
+  //   } on CameraException catch (e) {
+  //     log('Error initializing camera: $e');
+  //   }
+  //
+  //   if (mounted) {
+  //     setState(() {
+  //       _isCameraInitialized = controller!.value.isInitialized;
+  //     });
+  //   }
+  // }
+  //
+  // void onViewFinderTap(TapDownDetails details, BoxConstraints constraints) {
+  //   if (controller == null) return;
+  //
+  //   final offset = Offset(
+  //     details.localPosition.dx / constraints.maxWidth,
+  //     details.localPosition.dy / constraints.maxHeight,
+  //   );
+  //   controller!.setExposurePoint(offset);
+  //   controller!.setFocusPoint(offset);
+  // }
+
+  Future<XFile?> takePicture() async {
+    final cameraController = controller;
+
+    if (cameraController == null) {
+      log("Camera controller is null");
+      return null;
+    }
+
+    if (!cameraController.value.isInitialized) {
+      log("Camera is not initialized");
+      return null;
+    }
+
+    if (cameraController.value.isTakingPicture) {
+      log("Camera is already taking picture");
+      return null;
+    }
+
+    if (cameraController.value.hasError) {
+      log(
+        "Camera has error: ${cameraController.value.errorDescription}",
+      );
+      return null;
+    }
+
+    try {
+      // Give camera autofocus/exposure a moment to settle.
+      await Future.delayed(
+        const Duration(milliseconds: 300),
+      );
+
+      final XFile file =
+      await cameraController.takePicture();
+
+      final fileSize = await File(file.path).length();
+
+      log(
+        "Captured image: ${file.path}, size: $fileSize bytes",
+      );
+
+      // A very small file is suspicious.
+      if (fileSize < 10 * 1024) {
+        log("Captured image seems invalid/too small");
+        return null;
+      }
+
       return file;
     } on CameraException catch (e) {
-      log('Error occurred while taking picture: $e');
+      log(
+        "CameraException while taking picture: "
+            "${e.code} - ${e.description}",
+      );
+      return null;
+    } catch (e) {
+      log("Error while taking picture: $e");
       return null;
     }
   }
@@ -202,21 +368,32 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
                       InkWell(
-                        onTap: () {
-                          if (isImageReady) return;
-                          _isCameraInitialized = false;
+                        onTap: () async {
+                          if (isImageReady || !_isCameraInitialized) {
+                            return;
+                          }
+
+                          final nextDirection = _isRearCameraSelected
+                              ? CameraLensDirection.front
+                              : CameraLensDirection.back;
 
                           final nextCamera = cameras.firstWhere(
-                                (cam) =>
-                            cam.lensDirection ==
-                                (_isRearCameraSelected
-                                    ? CameraLensDirection.front
-                                    : CameraLensDirection.back),
+                                (cam) => cam.lensDirection == nextDirection,
                             orElse: () => cameras.first,
                           );
 
-                          onNewCameraSelected(nextCamera);
-                          _isRearCameraSelected = !_isRearCameraSelected;
+                          setState(() {
+                            _isCameraInitialized = false;
+                          });
+
+                          await onNewCameraSelected(nextCamera);
+
+                          if (!mounted) return;
+
+                          setState(() {
+                            _isRearCameraSelected =
+                                nextCamera.lensDirection == CameraLensDirection.back;
+                          });
                         },
                         child: const Stack(
                           alignment: Alignment.center,
@@ -250,21 +427,79 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
                             if (!isImageReady)
                               InkWell(
                                 onTap: () async {
+                                  if (!_isCameraInitialized || isImageReady) {
+                                    return;
+                                  }
+
                                   final rawImage = await takePicture();
-                                  if (rawImage == null) return;
 
-                                  File imageFile = File(rawImage.path);
-                                  int timestamp = DateTime.now().millisecondsSinceEpoch;
-                                  final directory = await getApplicationDocumentsDirectory();
-                                  String fileFormat = imageFile.path.split('.').last;
+                                  if (rawImage == null) {
+                                    if (!mounted) return;
 
-                                  await imageFile.copy('${directory.path}/$timestamp.$fileFormat');
+                                    ScaffoldMessenger.of(context).showSnackBar(
+                                      const SnackBar(
+                                        content: Text(
+                                          "Unable to capture image. Please try again.",
+                                        ),
+                                      ),
+                                    );
 
-                                  setState(() {
-                                    isImageReady = true;
-                                  });
+                                    return;
+                                  }
 
-                                  refreshAlreadyCapturedImages();
+                                  try {
+                                    final imageFile = File(rawImage.path);
+
+                                    final directory =
+                                    await getApplicationDocumentsDirectory();
+
+                                    final timestamp =
+                                        DateTime.now().millisecondsSinceEpoch;
+
+                                    final extension =
+                                        rawImage.path.split('.').last;
+
+                                    final savedFile = File(
+                                      '${directory.path}/$timestamp.$extension',
+                                    );
+
+                                    await imageFile.copy(savedFile.path);
+
+                                    final fileSize = await savedFile.length();
+
+                                    if (fileSize < 10 * 1024) {
+                                      if (!mounted) return;
+
+                                      ScaffoldMessenger.of(context).showSnackBar(
+                                        const SnackBar(
+                                          content: Text(
+                                            "Captured image is invalid. Please try again.",
+                                          ),
+                                        ),
+                                      );
+
+                                      return;
+                                    }
+
+                                    if (!mounted) return;
+
+                                    setState(() {
+                                      _capturedImage = savedFile;
+                                      isImageReady = true;
+                                    });
+                                  } catch (e) {
+                                    log("Error saving captured image: $e");
+
+                                    if (!mounted) return;
+
+                                    ScaffoldMessenger.of(context).showSnackBar(
+                                      const SnackBar(
+                                        content: Text(
+                                          "Unable to save image. Please try again.",
+                                        ),
+                                      ),
+                                    );
+                                  }
                                 },
                                 child: const Stack(
                                   alignment: Alignment.center,

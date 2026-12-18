@@ -13,6 +13,10 @@ _$CartEmployeeListModelImpl _$$CartEmployeeListModelImplFromJson(
       customerName: json['customer_name'] as String? ?? "",
       empCode: json['emp_code'] as String? ?? "",
       empName: json['empl_name'] as String? ?? "",
+      name: json['name'] as String? ?? "",
+      mobNo: json['mob_no'] as String? ?? "",
+      firm: json['firm'] as String? ?? "",
+      userId: json['user_id'] as String? ?? "",
     );
 
 Map<String, dynamic> _$$CartEmployeeListModelImplToJson(
@@ -22,4 +26,8 @@ Map<String, dynamic> _$$CartEmployeeListModelImplToJson(
       'customer_name': instance.customerName,
       'emp_code': instance.empCode,
       'empl_name': instance.empName,
+      'name': instance.name,
+      'mob_no': instance.mobNo,
+      'firm': instance.firm,
+      'user_id': instance.userId,
     };

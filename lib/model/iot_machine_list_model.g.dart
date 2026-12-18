@@ -23,8 +23,10 @@ _$IotMachineListModelImpl _$$IotMachineListModelImplFromJson(
       flatCutterHealth: json['flat_cutter_health'] as String? ?? "",
       bitCutterHealth: json['bit_cutter_health'] as String? ?? "",
       owner: json['owner'] as String? ?? "",
+      firm: json['firm'] as String? ?? "",
       keyCount: json['keycount'] as String? ?? "",
       motorHealthName: json['motorHealthname'] as String? ?? "",
+      machineCode: json['machine_code'] as String? ?? "",
     );
 
 Map<String, dynamic> _$$IotMachineListModelImplToJson(
@@ -44,6 +46,8 @@ Map<String, dynamic> _$$IotMachineListModelImplToJson(
       'flat_cutter_health': instance.flatCutterHealth,
       'bit_cutter_health': instance.bitCutterHealth,
       'owner': instance.owner,
+      'firm': instance.firm,
       'keycount': instance.keyCount,
       'motorHealthname': instance.motorHealthName,
+      'machine_code': instance.machineCode,
     };

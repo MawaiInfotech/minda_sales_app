@@ -2,13 +2,22 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:minda_sales/bloc/iot_machine_list_bloc.dart';
 import 'package:minda_sales/pages/edit_device_screen.dart';
+import 'package:minda_sales/prefbox.dart';
 import 'package:minda_sales/services/iot_service.dart';
+import 'package:minda_sales/services/product_service.dart';
 import 'package:minda_sales/state/iot_machine_list_state.dart';
 import 'package:minda_sales/themes/app_colors.dart';
 import 'package:minda_sales/widgets/app_top_bar.dart';
 import 'package:provider/provider.dart';
 
+import '../bloc/Iot_dealer_ls_list_bloc.dart';
+import '../bloc/cart_employee_list_bloc.dart';
+import '../bloc/feedback_user_type_bloc.dart';
+import '../model/cart_employee_list_model.dart';
+import '../model/employee_list_model.dart';
 import '../model/iot_machine_list_model.dart';
+import '../services/feedback_service.dart';
+import '../state/cart_employee_list_state.dart';
 import 'add_device_screen.dart';
 import 'device_information_screen.dart';
 
@@ -20,8 +29,10 @@ class AllDeviceScreen extends StatefulWidget {
 }
 
 class _AllDeviceScreenState extends State<AllDeviceScreen> {
-  final TextEditingController searchController = TextEditingController();
 
+
+  final TextEditingController searchController = TextEditingController();
+  List<CartEmployeeListModel> dealerList = [];
   List<IotMachineListModel> allDevices = [];
   List<IotMachineListModel> filteredDevices = [];
 
@@ -40,7 +51,19 @@ class _AllDeviceScreenState extends State<AllDeviceScreen> {
     "100",
   ];
 
+  CartEmployeeListModel? selectedEmployee;
+  CartEmployeeListModel? selectedDealer;
+  CartEmployeeListModel? selectedLocksmith;
 
+  String selectedEmployeeCode = "";
+  String selectedDealerCode = "";
+  String selectedLocksmithCode = "";
+
+  bool get showFilterButton {
+    return userType == "E" ||
+        userType == "DE" ||
+        userType == "SP";
+  }
 
   void _searchDevice() {
     final query = searchController.text.trim().toLowerCase();
@@ -136,12 +159,50 @@ class _AllDeviceScreenState extends State<AllDeviceScreen> {
   late IotService iotService;
   late IotMachineListBloc iotMachineListBloc;
 
+  late ProductService productService;
+  late FeedbackService feedbackService;
+  late FeedbackUserTypeBloc feedbackUserTypeBloc;
+  late CartEmployeeListBloc cartEmployeeListBloc;
+  late IotDealerLsListBloc iotDealerLsListBloc;
+
   @override
   void initState() {
     super.initState();
-    iotService = Provider.of<IotService>(context, listen: false);
-    iotMachineListBloc = IotMachineListBloc(iotService);
-    iotMachineListBloc.init();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _showWifiWarningDialog(context);
+    });
+
+    iotService = Provider.of<IotService>(
+      context,
+      listen: false,
+    );
+
+    productService = Provider.of<ProductService>(
+      context,
+      listen: false,
+    );
+
+    feedbackService = Provider.of<FeedbackService>(
+      context,
+      listen: false,
+    );
+
+    feedbackUserTypeBloc =
+        FeedbackUserTypeBloc(feedbackService);
+
+    feedbackUserTypeBloc.init();
+
+    cartEmployeeListBloc =
+        CartEmployeeListBloc(productService);
+
+    iotDealerLsListBloc =
+        IotDealerLsListBloc(iotService);
+
+    iotMachineListBloc =
+        IotMachineListBloc(iotService);
+
+    iotMachineListBloc.init("", "");
 
     searchController.addListener(_searchDevice);
   }
@@ -159,7 +220,7 @@ class _AllDeviceScreenState extends State<AllDeviceScreen> {
       backgroundColor: const Color(0xffF4F6F9),
 
       appBar: AppTopBar("All Devices"),
-      floatingActionButton: FloatingActionButton.extended(
+      floatingActionButton:( userType == "LS") ? FloatingActionButton.extended(
         backgroundColor: AppColors.red,
         foregroundColor: Colors.white,
         elevation: 6,
@@ -177,16 +238,16 @@ class _AllDeviceScreenState extends State<AllDeviceScreen> {
           );
 
           if (result == true) {
-            iotMachineListBloc.init();
+            iotMachineListBloc.init("", "");
           }
          },
-      ),
+      ): SizedBox(),
 
       body: _buildBody(),
     );
   }
 
-  _buildBody() {
+  BlocConsumer<IotMachineListBloc, IotMachineListState> _buildBody() {
     return BlocConsumer<IotMachineListBloc, IotMachineListState>(
       bloc: iotMachineListBloc,
       listener: (_, state) {},
@@ -235,21 +296,25 @@ class _AllDeviceScreenState extends State<AllDeviceScreen> {
 
           //  const SizedBox(height: 20),
 
+          // userType == "E" ? _buildUserTypeDropdown() : const SizedBox(),
+          // SizedBox(height: 10,),
+          // userType == "E" ? _buildEmployeeListBody() : const SizedBox(),
 
-          TextField(
-            controller: searchController,
-            decoration: InputDecoration(
-              isDense: true,
-              hintText: "Search device...",
-              filled: true,
-              fillColor: Colors.white,
-              prefixIcon: const Icon(Icons.search),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(8),
-              ),
-            ),
-          ),
-          SizedBox(height: 20),
+//SizedBox(height: 10),
+          // TextField(
+          //   controller: searchController,
+          //   decoration: InputDecoration(
+          //     isDense: true,
+          //     hintText: "Search device...",
+          //     filled: true,
+          //     fillColor: Colors.white,
+          //     prefixIcon: const Icon(Icons.search),
+          //     border: OutlineInputBorder(
+          //       borderRadius: BorderRadius.circular(8),
+          //     ),
+          //   ),
+          // ),
+          // SizedBox(height: 10),
 
           /// Show Entries
           Row(
@@ -288,10 +353,38 @@ class _AllDeviceScreenState extends State<AllDeviceScreen> {
               const SizedBox(width: 10),
 
               const Text("entries"),
+              Spacer(),
+              if (showFilterButton) ...[
+                ElevatedButton.icon(
+                  onPressed: _openFilterDialog,
+                  icon: const Icon(
+                    Icons.filter_alt_outlined,
+                    size: 20,
+                  ),
+                  label: const Text(
+                    "Filter",
+                    style: TextStyle(
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.red,
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 18,
+                      vertical: 12,
+                    ),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 10),
+              ],
             ],
           ),
 
-          const SizedBox(height: 20),
+          const SizedBox(height: 10),
 
           /// White Container
           Expanded(
@@ -332,37 +425,29 @@ class _AllDeviceScreenState extends State<AllDeviceScreen> {
                         child: Row(
                           children: [
 
-                            const _HeaderCell("S.No", 40),
+                            const _HeaderCell("S.No", 30),
 
+                            const _HeaderCell("Machine Name", 100),
+                            const _HeaderCell("Firm Name", 100),
                             InkWell(
                               onTap: () => sort("serial", 1),
                               child: const _HeaderCell(
                                 "Serial Number",
-                                150,
+                                120,
                               ),
                             ),
 
-                            const _HeaderCell("Device ID", 150),
+                            const _HeaderCell("Device ID", 120),
 
-                            const _HeaderCell("Owner", 150),
+                            const _HeaderCell("Owner", 120),
 
-                            const _HeaderCell("Health", 150),
+                            const _HeaderCell("Health", 120),
 
-                            const _HeaderCell("Total Key Cut", 130),
+                            const _HeaderCell("Total Key Cut", 100),
 
                             const _HeaderCell("Status", 50),
 
-                            const Expanded(
-                              child: Center(
-                                child: Text(
-                                  "Action",
-                                  style: TextStyle(
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                              ),
-                            ),
+                            const _HeaderCell("Action", 100),
                           ],
                         ),
                       ),
@@ -374,7 +459,7 @@ class _AllDeviceScreenState extends State<AllDeviceScreen> {
                             final item = paginatedData[index];
 
                             return Container(
-                              height: 65,
+                              height: 40,
                               color: index.isEven
                                   ? Colors.white
                                   : Colors.grey.shade50,
@@ -383,11 +468,46 @@ class _AllDeviceScreenState extends State<AllDeviceScreen> {
 
                                   _BodyCell(
                                     "${index + 1}",
-                                    40,
+                                    30,
+                                  ),
+                                  SizedBox(
+                                    width: 100,
+                                    child: InkWell(
+                                      onTap: () {
+                                        Navigator.push(
+                                          context,
+                                          MaterialPageRoute(
+                                            builder: (_) => DeviceInformationScreen(
+                                              machineId: item.machineNo, // or item.machineSlno
+                                            ),
+                                          ),
+                                        );
+                                      },
+                                      child: Padding(
+                                        padding: const EdgeInsets.symmetric(horizontal: 8),
+                                        child: Text(
+                                          item.machineType,
+                                          textAlign: TextAlign.center,
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: const TextStyle(
+                                            color: Colors.blue,
+                                            fontWeight: FontWeight.w600,
+                                            fontSize: 11,
+                                            decoration: TextDecoration.underline,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+
+                                  _BodyCell(
+                                    item.firm,
+                                    100,
                                   ),
 
                                   SizedBox(
-                                    width: 150,
+                                    width: 120,
                                     child: InkWell(
                                       onTap: () {
                                         Navigator.push(
@@ -409,6 +529,7 @@ class _AllDeviceScreenState extends State<AllDeviceScreen> {
                                           style: const TextStyle(
                                             color: Colors.blue,
                                             fontWeight: FontWeight.w600,
+                                            fontSize: 11,
                                             decoration: TextDecoration.underline,
                                           ),
                                         ),
@@ -418,23 +539,23 @@ class _AllDeviceScreenState extends State<AllDeviceScreen> {
 
                                   _BodyCell(
                                     item.machineNo,
-                                    150,
+                                    120,
                                   ),
 
                                   _BodyCell(
                                     item.owner,
-                                    150,
+                                    120,
                                   ),
 
                                   SizedBox(
-                                    width: 150,
+                                    width: 120,
                                     child: Center(
                                       child: buildHealthBadge(item.motorHealthName),
                                     ),
                                   ),
 
                                   SizedBox(
-                                    width: 130,
+                                    width: 100,
                                     child: Center(
                                       child: Text(
                                         item.keyCount,
@@ -458,57 +579,52 @@ class _AllDeviceScreenState extends State<AllDeviceScreen> {
                                     ),
                                   ),
 
-                                  Expanded(
-                                    child: Center(
-                                      child: InkWell(
-                                        borderRadius:
-                                        BorderRadius.circular(8),
-                                        onTap: () async {
-                                          final result = await Navigator.push(
-                                            context,
-                                            MaterialPageRoute(
-                                              builder: (_) => EditDeviceScreen(device: model[index]),
+                                  Center(
+                                    child: InkWell(
+                                      borderRadius:
+                                      BorderRadius.circular(8),
+                                      onTap: () async {
+                                        final result = await Navigator.push(
+                                          context,
+                                          MaterialPageRoute(
+                                            builder: (_) => EditDeviceScreen(device: item),
+                                          ),
+                                        );
+
+                                        if (result == true) {
+                                          iotMachineListBloc.init("", "");
+                                        }
+                                      },
+                                      child: Container(
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 14,
+                                          vertical: 8,
+                                        ),
+                                        decoration: BoxDecoration(
+                                          color: Colors.blue.shade50,
+                                          borderRadius: BorderRadius.circular(8),
+                                        ),
+                                        child: const Row(
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+
+                                            Icon(
+                                              Icons.edit,
+                                              size: 18,
+                                              color: Colors.blue,
                                             ),
-                                          );
 
-                                          if (result == true) {
-                                            iotMachineListBloc.init();
-                                          }
-                                        },
-                                        child: Container(
-                                          padding:
-                                          const EdgeInsets.symmetric(
-                                            horizontal: 14,
-                                            vertical: 8,
-                                          ),
-                                          decoration: BoxDecoration(
-                                            color: Colors.blue.shade50,
-                                            borderRadius:
-                                            BorderRadius.circular(8),
-                                          ),
-                                          child: const Row(
-                                            mainAxisSize:
-                                            MainAxisSize.min,
-                                            children: [
+                                            SizedBox(width: 5),
 
-                                              Icon(
-                                                Icons.edit,
-                                                size: 18,
+                                            Text(
+                                              "Edit",
+                                              style: TextStyle(
                                                 color: Colors.blue,
+                                                fontWeight:
+                                                FontWeight.w600,
                                               ),
-
-                                              SizedBox(width: 5),
-
-                                              Text(
-                                                "Edit",
-                                                style: TextStyle(
-                                                  color: Colors.blue,
-                                                  fontWeight:
-                                                  FontWeight.w600,
-                                                ),
-                                              ),
-                                            ],
-                                          ),
+                                            ),
+                                          ],
                                         ),
                                       ),
                                     ),
@@ -584,6 +700,517 @@ class _AllDeviceScreenState extends State<AllDeviceScreen> {
     );
   }
 
+  Future<void> _openFilterDialog() async {
+    if (userType == "E") {
+      _loadEmployees();
+    } else if (userType == "DE" || userType == "SP") {
+      await iotDealerLsListBloc.lsList(userCode);
+    }
+
+    await showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (dialogContext) {
+        return StatefulBuilder(
+          builder: (context, dialogSetState) {
+            return AlertDialog(
+              title: const Text(
+                "Filter Devices",
+                style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+
+              content: SizedBox(
+                width: 450,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+
+                    // =========================
+                    // EMPLOYEE
+                    // =========================
+                    if (userType == "E") ...[
+                      _buildEmployeeFilterDropdown(
+                        onChanged: () {
+                          dialogSetState(() {});
+                        },
+                      ),
+
+                      const SizedBox(height: 15),
+
+                      // =========================
+                      // DEALER
+                      // =========================
+                      _buildDealerFilterDropdown(
+                        onChanged: () {
+                          dialogSetState(() {});
+                        },
+                      ),
+
+                      const SizedBox(height: 15),
+
+                      // =========================
+                      // LOCKSMITH
+                      // =========================
+                      _buildLocksmithFilterDropdown(
+                        onChanged: () {
+                          dialogSetState(() {});
+                        },
+                      ),
+                    ],
+
+                    // =========================
+                    // DE / SP
+                    // =========================
+                    if (userType == "DE" || userType == "SP") ...[
+                      _buildLocksmithFilterDropdown(
+                        onChanged: () {
+                          dialogSetState(() {});
+                        },
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+
+              actions: [
+                TextButton(
+                  onPressed: () {
+                    _clearFilter();
+
+                    // Refresh dialog after clear
+                    dialogSetState(() {});
+
+                    Navigator.pop(dialogContext);
+                  },
+                  child: const Text("Clear"),
+                ),
+
+                ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.red,
+                    foregroundColor: Colors.white,
+                  ),
+                  onPressed: () {
+                    _applyDeviceFilter();
+                    Navigator.pop(dialogContext);
+                  },
+                  child: const Text("Apply"),
+                ),
+              ],
+            );
+          },
+        );
+      },
+    );
+  }
+
+  Widget _buildEmployeeFilterDropdown({
+    VoidCallback? onChanged,
+  }) {
+    return BlocBuilder<CartEmployeeListBloc, CartEmployeeListState>(
+      bloc: cartEmployeeListBloc,
+      builder: (context, state) {
+        return state.when(
+          loading: (_) {
+            return _filterDropdown(
+              text: "Loading employees...",
+              enabled: false,
+            );
+          },
+
+          content: (list) {
+            return _filterDropdown(
+              text: selectedEmployee == null
+                  ? "Select Employee"
+                  : selectedEmployee!.empName,
+              enabled: list.isNotEmpty,
+              onTap: () {
+                _showEmployeeSelectionDialog(
+                  list,
+                  onChanged: onChanged,
+                );
+              },
+            );
+          },
+
+          success: (list) {
+            return _filterDropdown(
+              text: selectedEmployee == null
+                  ? "Select Employee"
+                  : selectedEmployee!.empName,
+              enabled: list.isNotEmpty,
+              onTap: () {
+                _showEmployeeSelectionDialog(
+                  list,
+                  onChanged: onChanged,
+                );
+              },
+            );
+          },
+
+          failed: (list, message) {
+            return _filterDropdown(
+              text: "Unable to load employees",
+              enabled: true,
+              onTap: _loadEmployees,
+            );
+          },
+        );
+      },
+    );
+  }
+
+  void _loadEmployees() {
+    cartEmployeeListBloc.reportList(
+      token,
+      userCode,
+    );
+  }
+
+  void _clearFilter() {
+    setState(() {
+      selectedEmployee = null;
+      selectedEmployeeCode = "";
+
+      selectedDealer = null;
+      selectedDealerCode = "";
+
+      selectedLocksmith = null;
+      selectedLocksmithCode = "";
+    });
+  }
+
+  void _applyDeviceFilter() {
+    debugPrint(
+      "========== DEVICE FILTER ==========",
+    );
+
+    debugPrint(
+      "User Type: $userType",
+    );
+
+    debugPrint(
+      "Employee Code: $selectedEmployeeCode",
+    );
+
+    debugPrint(
+      "Dealer Code: $selectedDealerCode",
+    );
+
+    debugPrint(
+      "Locksmith Code: $selectedLocksmithCode",
+    );
+
+    debugPrint(
+      "===================================",
+    );
+
+
+  iotMachineListBloc.init(
+      selectedDealerCode,
+      selectedLocksmithCode,
+  );
+  //
+  }
+
+  Future<void> _showEmployeeSelectionDialog(
+      List<CartEmployeeListModel> list, {
+        VoidCallback? onChanged,
+      }) async {
+    final result = await showDialog<CartEmployeeListModel>(
+      context: context,
+      builder: (context) {
+        return _SearchSelectionDialog(
+          title: "Select Employee",
+          items: list,
+          getTitle: (item) => item.empName,
+          getSubtitle: (item) => item.empCode,
+        );
+      },
+    );
+
+    if (result == null) return;
+
+    setState(() {
+      selectedEmployee = result;
+      selectedEmployeeCode = result.empCode;
+
+      selectedDealer = null;
+      selectedDealerCode = "";
+
+      selectedLocksmith = null;
+      selectedLocksmithCode = "";
+
+      // Clear old dealer list
+      dealerList = [];
+    });
+
+    onChanged?.call();
+
+    // Employee -> Dealer
+    await iotDealerLsListBloc.init(
+      selectedEmployeeCode,
+    );
+
+    // IMPORTANT:
+    // Get dealer list from the Bloc state and store it
+    final state = iotDealerLsListBloc.state;
+
+    state.when(
+      loading: (_) {},
+      content: (list) {
+        dealerList = List.from(list);
+      },
+      success: (list) {
+        dealerList = List.from(list);
+      },
+      failed: (list, message) {
+        dealerList = [];
+      },
+    );
+
+    onChanged?.call();
+  }
+
+  Widget _buildDealerFilterDropdown({
+    VoidCallback? onChanged,
+  }) {
+    if (selectedEmployee == null) {
+      return _filterDropdown(
+        text: "Select Employee first",
+        enabled: false,
+      );
+    }
+
+    // Employee selected but dealers are still loading
+    if (dealerList.isEmpty && selectedDealer == null) {
+      return _filterDropdown(
+        text: "No dealers available",
+        enabled: false,
+      );
+    }
+
+    return _filterDropdown(
+      text: selectedDealer == null
+          ? "Select Dealer"
+          : selectedDealer!.firm.isNotEmpty
+          ? selectedDealer!.firm
+          : selectedDealer!.name,
+      enabled: dealerList.isNotEmpty,
+      onTap: () {
+        _showDealerSelectionDialog(
+          dealerList,
+          onChanged: onChanged,
+        );
+      },
+    );
+  }
+
+  Future<void> _showDealerSelectionDialog(
+      List<CartEmployeeListModel> list, {
+        VoidCallback? onChanged,
+      }) async {
+    final result = await showDialog<CartEmployeeListModel>(
+      context: context,
+      builder: (context) {
+        return _SearchSelectionDialog(
+          title: "Select Dealer",
+          items: list,
+          getTitle: (item) {
+            if (item.firm.isNotEmpty) {
+              return item.firm;
+            }
+
+            return item.name;
+          },
+          getSubtitle: (item) {
+            return "${item.name}  •  ${item.custCode}";
+          },
+        );
+      },
+    );
+
+    if (result == null) return;
+
+    setState(() {
+      selectedDealer = result;
+      selectedDealerCode = result.custCode;
+
+      // Dealer changed -> reset locksmith
+      selectedLocksmith = null;
+      selectedLocksmithCode = "";
+    });
+
+    // Rebuild filter dialog
+    onChanged?.call();
+
+    // Dealer -> Locksmith
+    await iotDealerLsListBloc.lsList(
+      selectedDealerCode,
+    );
+
+    // Refresh dialog after locksmith data arrives
+    onChanged?.call();
+  }
+
+  Widget _buildLocksmithFilterDropdown({
+    VoidCallback? onChanged,
+  }) {
+    final bool isDirectLocksmith =
+        userType == "DE" || userType == "SP";
+
+    if (!isDirectLocksmith && selectedDealer == null) {
+      return _filterDropdown(
+        text: "Select Dealer first",
+        enabled: false,
+      );
+    }
+
+    return BlocBuilder<IotDealerLsListBloc, CartEmployeeListState>(
+      bloc: iotDealerLsListBloc,
+      builder: (context, state) {
+        return state.when(
+          loading: (_) {
+            return _filterDropdown(
+              text: "Loading locksmiths...",
+              enabled: false,
+            );
+          },
+
+          content: (list) {
+            return _filterDropdown(
+              text: selectedLocksmith == null
+                  ? "Select Locksmith"
+                  : selectedLocksmith!.userId,
+              enabled: list.isNotEmpty,
+              onTap: () {
+                _showLocksmithSelectionDialog(
+                  list,
+                  onChanged: onChanged,
+                );
+              },
+            );
+          },
+
+          success: (list) {
+            return _filterDropdown(
+              text: selectedLocksmith == null
+                  ? "Select Locksmith"
+                  : selectedLocksmith!.userId,
+              enabled: list.isNotEmpty,
+              onTap: () {
+                _showLocksmithSelectionDialog(
+                  list,
+                  onChanged: onChanged,
+                );
+              },
+            );
+          },
+
+          failed: (list, message) {
+            return _filterDropdown(
+              text: "Unable to load locksmiths",
+              enabled: false,
+            );
+          },
+        );
+      },
+    );
+  }
+
+  Future<void> _showLocksmithSelectionDialog(
+      List<CartEmployeeListModel> list, {
+        VoidCallback? onChanged,
+      }) async {
+    final result = await showDialog<CartEmployeeListModel>(
+      context: context,
+      builder: (context) {
+        return _SearchSelectionDialog(
+          title: "Select Locksmith",
+          items: list,
+          getTitle: (item) {
+            if (item.name.isNotEmpty) {
+              return item.name;
+            }
+
+            if (item.firm.isNotEmpty) {
+              return item.firm;
+            }
+
+            return item.userId;
+          },
+          getSubtitle: (item) {
+            return item.userId;
+          },
+        );
+      },
+    );
+
+    if (result == null) return;
+
+    setState(() {
+      selectedLocksmith = result;
+      selectedLocksmithCode = result.userId;
+    });
+
+    // Refresh filter dialog
+    onChanged?.call();
+  }
+
+  Widget _filterDropdown({
+    required String text,
+    required bool enabled,
+    VoidCallback? onTap,
+  }) {
+    return InkWell(
+      onTap: enabled ? onTap : null,
+      borderRadius: BorderRadius.circular(8),
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.symmetric(
+          horizontal: 14,
+          vertical: 14,
+        ),
+        decoration: BoxDecoration(
+          color: enabled
+              ? Colors.white
+              : Colors.grey.shade100,
+          borderRadius: BorderRadius.circular(8),
+          border: Border.all(
+            color: enabled
+                ? Colors.grey.shade300
+                : Colors.grey.shade200,
+          ),
+        ),
+        child: Row(
+          children: [
+            Expanded(
+              child: Text(
+                text,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  color: enabled
+                      ? Colors.black87
+                      : Colors.grey,
+                ),
+              ),
+            ),
+            Icon(
+              Icons.keyboard_arrow_down,
+              color: enabled
+                  ? Colors.black54
+                  : Colors.grey,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+
   Widget buildHealthBadge(String health) {
     Color color;
     IconData icon;
@@ -638,6 +1265,98 @@ class _AllDeviceScreenState extends State<AllDeviceScreen> {
     );
   }
 
+  void _showWifiWarningDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) {
+        return Dialog(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Container(
+                      width: 52,
+                      height: 52,
+                      decoration: const BoxDecoration(
+                        color: Color(0xFFFFA000),
+                        shape: BoxShape.circle,
+                      ),
+                      child: const Icon(
+                        Icons.warning_amber_rounded,
+                        color: Colors.white,
+                        size: 30,
+                      ),
+                    ),
+
+                    const SizedBox(width: 14),
+
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text(
+                            'Device operation active for 15 hours without Wi-Fi connection.',
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                              color: Color(0xFF9E4100),
+                            ),
+                          ),
+                          const SizedBox(height: 8),
+                          const Text(
+                            'Please ensure the device is connected to maintain optimal performance.',
+                            style: TextStyle(
+                              fontSize: 14,
+                              color: Color(0xFFB65A00),
+                              height: 1.4,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+
+                const SizedBox(height: 20),
+
+                SizedBox(
+                  width: double.infinity,
+                  child: ElevatedButton(
+                    onPressed: () {
+                      Navigator.of(context).pop();
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: AppColors.red,
+                      foregroundColor: Colors.white,
+                      padding: const EdgeInsets.symmetric(vertical: 13),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                    ),
+                    child: const Text(
+                      'OK',
+                      style: TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
 }
 
 class _HeaderCell extends StatelessWidget {
@@ -657,6 +1376,7 @@ class _HeaderCell extends StatelessWidget {
           style: const TextStyle(
             color: Colors.white,
             fontWeight: FontWeight.bold,
+            fontSize: 11
           ),
         ),
       ),
@@ -681,6 +1401,165 @@ class _BodyCell extends StatelessWidget {
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           textAlign: TextAlign.center,
+          style: TextStyle(
+            fontSize: 10
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class SearchableEmployeeListNotifier
+    extends ValueNotifier<List<EmployeeListModel>> {
+  SearchableEmployeeListNotifier(super.value) {
+    initialValue = value;
+  }
+
+  late List<EmployeeListModel> initialValue;
+
+  void filterBasedOn(String query) {
+    if (query.isEmpty) {
+      value = initialValue;
+    } else {
+      value = initialValue
+          .where((e) => e.name.toLowerCase().contains(query)
+          || e.mobileNo.toLowerCase().contains(query)
+          || e.firmName.toLowerCase().contains(query),
+      )
+          .toList();
+    }
+    notifyListeners();
+  }
+}
+
+class _SearchSelectionDialog extends StatefulWidget {
+  const _SearchSelectionDialog({
+    required this.title,
+    required this.items,
+    required this.getTitle,
+    required this.getSubtitle,
+  });
+
+  final String title;
+  final List<CartEmployeeListModel> items;
+
+  final String Function(CartEmployeeListModel) getTitle;
+  final String Function(CartEmployeeListModel) getSubtitle;
+
+  @override
+  State<_SearchSelectionDialog> createState() =>
+      _SearchSelectionDialogState();
+}
+
+class _SearchSelectionDialogState
+    extends State<_SearchSelectionDialog> {
+  late List<CartEmployeeListModel> filteredList;
+
+  @override
+  void initState() {
+    super.initState();
+
+    filteredList = List.from(widget.items);
+  }
+
+  void _search(String value) {
+    final query = value.trim().toLowerCase();
+
+    setState(() {
+      if (query.isEmpty) {
+        filteredList = List.from(widget.items);
+      } else {
+        filteredList = widget.items.where((item) {
+          final title =
+          widget.getTitle(item).toLowerCase();
+
+          final subtitle =
+          widget.getSubtitle(item).toLowerCase();
+
+          return title.contains(query) ||
+              subtitle.contains(query);
+        }).toList();
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(14),
+      ),
+      title: Text(
+        widget.title,
+        style: const TextStyle(
+          fontWeight: FontWeight.w600,
+        ),
+      ),
+      content: SizedBox(
+        width: 450,
+        height: 450,
+        child: Column(
+          children: [
+            TextField(
+              onChanged: _search,
+              decoration: InputDecoration(
+                hintText: "Search...",
+                prefixIcon: const Icon(
+                  Icons.search,
+                ),
+                border: OutlineInputBorder(
+                  borderRadius:
+                  BorderRadius.circular(10),
+                ),
+              ),
+            ),
+
+            const SizedBox(height: 10),
+
+            Expanded(
+              child: filteredList.isEmpty
+                  ? const Center(
+                child: Text(
+                  "No data found",
+                ),
+              )
+                  : ListView.separated(
+                itemCount: filteredList.length,
+                separatorBuilder: (_, __) =>
+                const Divider(height: 1),
+                itemBuilder: (context, index) {
+                  final item =
+                  filteredList[index];
+
+                  return ListTile(
+                    title: Text(
+                      widget.getTitle(item),
+                      maxLines: 1,
+                      overflow:
+                      TextOverflow.ellipsis,
+                    ),
+                    subtitle: Text(
+                      widget.getSubtitle(item),
+                      maxLines: 1,
+                      overflow:
+                      TextOverflow.ellipsis,
+                    ),
+                    trailing: const Icon(
+                      Icons.arrow_forward_ios,
+                      size: 15,
+                    ),
+                    onTap: () {
+                      Navigator.pop(
+                        context,
+                        item,
+                      );
+                    },
+                  );
+                },
+              ),
+            ),
+          ],
         ),
       ),
     );

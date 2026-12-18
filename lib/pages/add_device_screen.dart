@@ -7,9 +7,14 @@ import 'package:minda_sales/state/iot_dealer_list_state.dart';
 import 'package:minda_sales/state/otp_verify_state.dart';
 import 'package:provider/provider.dart';
 import 'package:dropdown_search/dropdown_search.dart';
+import '../bloc/visit_type_bloc.dart';
+import '../model/complain_subtype_model.dart';
 import '../model/iot_dealer_list_model.dart';
 import '../services/iot_service.dart';
+import '../services/service_report_service.dart';
+import '../state/complain_subtype_state.dart';
 import '../themes/app_colors.dart';
+import '../utils/screen_size_config.dart';
 
 class AddDeviceScreen extends StatefulWidget {
   const AddDeviceScreen({super.key});
@@ -35,24 +40,18 @@ class _AddDeviceScreenState extends State<AddDeviceScreen> {
 
   String? selectedMachine;
 
-  final List<String> machineTypes = [
-    "DUO IQ",
-    "Twister II",
-    "DUO IQ Pro",
-    "Twister X",
-  ];
+  final machineType = TextEditingController();
 
-  final List<String> dealers = [
-    "ABC Enterprises",
-    "XYZ Tools",
-    "Minda Sales",
-    "Raj Motors",
-    "Sharma Dealer",
-  ];
+  ValueNotifier<String> machineTypeName =
+  ValueNotifier("Select Machine Type");
+  ValueNotifier<String> machineTypeCode =
+  ValueNotifier("");
 
   late IotService iotService;
+  late ServiceReportService serviceReportService;
   late IotDealerListBloc iotDealerListBloc;
   late AddDeviceBloc addDeviceBloc;
+  late VisitTypeBloc machineTypeBloc;
 
   @override
   void initState() {
@@ -61,6 +60,9 @@ class _AddDeviceScreenState extends State<AddDeviceScreen> {
     iotDealerListBloc = IotDealerListBloc(iotService);
     iotDealerListBloc.init();
     addDeviceBloc = AddDeviceBloc(iotService);
+    serviceReportService = Provider.of<ServiceReportService>(context, listen: false);
+    machineTypeBloc = VisitTypeBloc(serviceReportService);
+    machineTypeBloc.init("Machine_type_iot");
   }
 
   @override
@@ -194,7 +196,8 @@ class _AddDeviceScreenState extends State<AddDeviceScreen> {
                                 const SizedBox(height: 18),
                                 buildDeviceIdField(),
                                 const SizedBox(height: 18),
-                                buildMachineDropdown(),
+                                // buildMachineDropdown(),
+                                _buildMachineTypeDropdown(),
                                 const SizedBox(height: 18),
                                 _buildDealerDropdown(),
                               ],
@@ -216,7 +219,7 @@ class _AddDeviceScreenState extends State<AddDeviceScreen> {
                                 Row(
                                   children: [
                                     Expanded(
-                                      child: buildMachineDropdown(),
+                                      child: _buildMachineTypeDropdown()
                                     ),
                                     const SizedBox(width: 20),
                                     Expanded(
@@ -238,84 +241,83 @@ class _AddDeviceScreenState extends State<AddDeviceScreen> {
                     const SizedBox(height: 25),
 
                     /// HEALTH TITLE
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 22),
-                      child: Row(
-                        children: [
-                           Icon(
-                            Icons.favorite,
-                            color: AppColors.red,
-                            size: 20,
-                          ),
-                          const SizedBox(width: 8),
-                          Text(
-                            "Health Metrics",
-                            style: TextStyle(
-                              color: AppColors.red,
-                              fontWeight: FontWeight.bold,
-                              fontSize: 17,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-
-                    const SizedBox(height: 20),
-
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 22),
-                      child: mobile
-                          ? Column(
-                              children: [
-                                buildHealthField(
-                                  controller: motorHealthController,
-                                  label: "Motor Health",
-                                  icon: Icons.settings,
-                                ),
-                                const SizedBox(height: 18),
-                                buildHealthField(
-                                  controller: flatHealthController,
-                                  label: "Flat Cutter Health",
-                                  icon: Icons.build,
-                                ),
-                                const SizedBox(height: 18),
-                                buildHealthField(
-                                  controller: bitHealthController,
-                                  label: "Bit Cutter Health",
-                                  icon: Icons.construction,
-                                ),
-                              ],
-                            )
-                          : Row(
-                              children: [
-                                Expanded(
-                                  child: buildHealthField(
-                                    controller: motorHealthController,
-                                    label: "Motor Health",
-                                    icon: Icons.settings,
-                                  ),
-                                ),
-                                const SizedBox(width: 18),
-                                Expanded(
-                                  child: buildHealthField(
-                                    controller: flatHealthController,
-                                    label: "Flat Cutter Health",
-                                    icon: Icons.build,
-                                  ),
-                                ),
-                                const SizedBox(width: 18),
-                                Expanded(
-                                  child: buildHealthField(
-                                    controller: bitHealthController,
-                                    label: "Bit Cutter Health",
-                                    icon: Icons.construction,
-                                  ),
-                                ),
-                              ],
-                            ),
-                    ),
-
-                    const SizedBox(height: 30),
+                    // Padding(
+                    //   padding: const EdgeInsets.symmetric(horizontal: 22),
+                    //   child: Row(
+                    //     children: [
+                    //        Icon(
+                    //         Icons.favorite,
+                    //         color: AppColors.red,
+                    //         size: 20,
+                    //       ),
+                    //       const SizedBox(width: 8),
+                    //       Text(
+                    //         "Health Metrics",
+                    //         style: TextStyle(
+                    //           color: AppColors.red,
+                    //           fontWeight: FontWeight.bold,
+                    //           fontSize: 17,
+                    //         ),
+                    //       ),
+                    //     ],
+                    //   ),
+                    // ),
+                    //
+                    // const SizedBox(height: 20),
+                    //
+                    // Padding(
+                    //   padding: const EdgeInsets.symmetric(horizontal: 22),
+                    //   child: mobile
+                    //       ? Column(
+                    //           children: [
+                    //             buildHealthField(
+                    //               controller: motorHealthController,
+                    //               label: "Motor Health",
+                    //               icon: Icons.settings,
+                    //             ),
+                    //             const SizedBox(height: 18),
+                    //             buildHealthField(
+                    //               controller: flatHealthController,
+                    //               label: "Flat Cutter Health",
+                    //               icon: Icons.build,
+                    //             ),
+                    //             const SizedBox(height: 18),
+                    //             buildHealthField(
+                    //               controller: bitHealthController,
+                    //               label: "Bit Cutter Health",
+                    //               icon: Icons.construction,
+                    //             ),
+                    //           ],
+                    //         ) : Row(
+                    //           children: [
+                    //             Expanded(
+                    //               child: buildHealthField(
+                    //                 controller: motorHealthController,
+                    //                 label: "Motor Health",
+                    //                 icon: Icons.settings,
+                    //               ),
+                    //             ),
+                    //             const SizedBox(width: 18),
+                    //             Expanded(
+                    //               child: buildHealthField(
+                    //                 controller: flatHealthController,
+                    //                 label: "Flat Cutter Health",
+                    //                 icon: Icons.build,
+                    //               ),
+                    //             ),
+                    //             const SizedBox(width: 18),
+                    //             Expanded(
+                    //               child: buildHealthField(
+                    //                 controller: bitHealthController,
+                    //                 label: "Bit Cutter Health",
+                    //                 icon: Icons.construction,
+                    //               ),
+                    //             ),
+                    //           ],
+                    //         ),
+                    // ),
+                    //
+                    // const SizedBox(height: 30),
 
                     Divider(
                       color: Colors.grey.shade300,
@@ -331,9 +333,9 @@ class _AddDeviceScreenState extends State<AddDeviceScreen> {
                             onPressed: () {
                               Navigator.pop(context);
                             },
-                            icon: const Icon(Icons.close,color: Colors.white,),
-                            label: const Text("CANCEL",
-                            style: const TextStyle(
+                            icon: const Icon(Icons.arrow_back, color: Colors.white,),
+                            label: const Text("Back",
+                            style:  TextStyle(
                               color: Colors.white,
                               fontSize: 16,
                             ),),
@@ -464,50 +466,50 @@ class _AddDeviceScreenState extends State<AddDeviceScreen> {
   //   );
   // }
 
-  Widget buildMachineDropdown() {
-    return TextFormField(
-      controller: machineTypeController,
-      decoration: InputDecoration(
-        labelText: "Machine Type",
-        hintText: "Enter machine type",
-        prefixIcon: const Icon(
-          Icons.keyboard,
-          color: Colors.grey,
-        ),
-        filled: true,
-        fillColor: Colors.white,
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: 16,
-          vertical: 16,
-        ),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(8),
-          borderSide: BorderSide(
-            color: Colors.grey.shade400,
-          ),
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(8),
-          borderSide: BorderSide(
-            color: Colors.grey.shade400,
-          ),
-        ),
-        focusedBorder: const OutlineInputBorder(
-          borderRadius: BorderRadius.all(Radius.circular(8)),
-          borderSide: BorderSide(
-            color: Color(0xff1976D2),
-            width: 2,
-          ),
-        ),
-      ),
-      validator: (value) {
-        if (value == null || value.trim().isEmpty) {
-          return "Please enter machine type";
-        }
-        return null;
-      },
-    );
-  }
+  // Widget buildMachineDropdown() {
+  //   return TextFormField(
+  //     controller: machineTypeController,
+  //     decoration: InputDecoration(
+  //       labelText: "Machine Type",
+  //       hintText: "Enter machine type",
+  //       prefixIcon: const Icon(
+  //         Icons.keyboard,
+  //         color: Colors.grey,
+  //       ),
+  //       filled: true,
+  //       fillColor: Colors.white,
+  //       contentPadding: const EdgeInsets.symmetric(
+  //         horizontal: 16,
+  //         vertical: 16,
+  //       ),
+  //       border: OutlineInputBorder(
+  //         borderRadius: BorderRadius.circular(8),
+  //         borderSide: BorderSide(
+  //           color: Colors.grey.shade400,
+  //         ),
+  //       ),
+  //       enabledBorder: OutlineInputBorder(
+  //         borderRadius: BorderRadius.circular(8),
+  //         borderSide: BorderSide(
+  //           color: Colors.grey.shade400,
+  //         ),
+  //       ),
+  //       focusedBorder: const OutlineInputBorder(
+  //         borderRadius: BorderRadius.all(Radius.circular(8)),
+  //         borderSide: BorderSide(
+  //           color: Color(0xff1976D2),
+  //           width: 2,
+  //         ),
+  //       ),
+  //     ),
+  //     validator: (value) {
+  //       if (value == null || value.trim().isEmpty) {
+  //         return "Please enter machine type";
+  //       }
+  //       return null;
+  //     },
+  //   );
+  // }
 
 
 
@@ -780,7 +782,137 @@ class _AddDeviceScreenState extends State<AddDeviceScreen> {
     );
   }
 
-  _buildSubmit() {
+  /// machine type dropdown
+
+  InkWell _buildMachineTypeDropdown() {
+    return InkWell(
+      onTap: () => _buildMachineTypeListDialog(),
+      child: Container(
+        alignment: Alignment.centerLeft,
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 16),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(8),
+          border: Border.all(color: AppColors.grey),
+        ),
+        child: Row(
+          children: [
+            Icon(Icons.keyboard,color: Colors.grey,),
+            SizedBox(width: 8),
+            ValueListenableBuilder<String>(
+              valueListenable: machineTypeName,
+              builder: (_, value, __) {
+                return Text(
+                  value,
+                  style: TextStyle(
+                    color: value == "Select Machine Type"
+                        ? AppColors.grey
+                        : AppColors.black,
+                  ),
+                );
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<dynamic> _buildMachineTypeListDialog() {
+    return showDialog(
+        context: context,
+        builder: (context) {
+          return AlertDialog(
+            shape: const RoundedRectangleBorder(
+                borderRadius: BorderRadius.all(Radius.circular(10))),
+            title: Text(
+              "Select Machine Type",
+              style: TextStyle(fontSize: 20.dw, fontWeight: FontWeight.w500),
+            ),
+            content: _buildMachineTypeDropdownBody(),
+            actionsPadding: EdgeInsets.symmetric(vertical: 0.dw),
+            actions: [
+              Align(
+                alignment: Alignment.centerRight,
+                child: TextButton(
+                  onPressed: () {
+                    Navigator.pop(context);
+                  },
+                  child: Text(
+                    "close",
+                    style: TextStyle(color: AppColors.black, fontSize: 18.dw),
+                  ),
+                ),
+              )
+            ],
+          );
+        });
+  }
+
+  BlocConsumer<VisitTypeBloc, ComplainSubtypeState> _buildMachineTypeDropdownBody() {
+    return BlocConsumer<VisitTypeBloc, ComplainSubtypeState>(
+      bloc: machineTypeBloc,
+      listener: (_, state) {},
+      builder: (_, state) {
+        return state.when(
+            loading: _buildMachineTypeLoading,
+            content: _buildMachineTypeContent,
+            success: _buildMachineTypeContent,
+            failed: (form, __) => _buildMachineTypeContent(form));
+      },
+    );
+  }
+
+  Widget _buildMachineTypeLoading(List<ComplainSubtypeModel> model) {
+    return const Center(
+      child: CircularProgressIndicator(),
+    );
+  }
+
+  Widget _buildMachineTypeContent(List<ComplainSubtypeModel> model) {
+    return SizedBox(
+      width: ScreenSizeConfig.getFullWidth,
+      // height: 160.dw,
+      child: ListView.builder(
+        itemCount: model.length, // Exclude the first item
+        shrinkWrap: true,
+        itemBuilder: (context, index) {
+          int actualIndex = index; // Adjust index to skip the first item
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              InkWell(
+                onTap: () {
+                  machineTypeName.value = model[index].meaning;
+                  machineTypeCode.value = model[index].controlCode;
+                  machineType.text = model[index].meaning;
+                  Navigator.pop(context);
+                },
+                child: Container(
+                  width: double.infinity,
+                  padding: EdgeInsets.all(5.0.dw),
+                  child: Text(
+                    model[actualIndex].meaning,
+                    style: TextStyle(fontSize: 15.dw),
+                  ),
+                ),
+              ),
+              Padding(
+                padding: EdgeInsets.all(5.0.dw),
+                child: Divider(
+                  height: 0.8.dh,
+                  thickness: 1.dw,
+                  color: AppColors.grey,
+                ),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+
+  BlocConsumer<AddDeviceBloc, OtpVerifyState> _buildSubmit() {
     return BlocConsumer<AddDeviceBloc, OtpVerifyState>(
         bloc: addDeviceBloc,
         listener: (_, state) {
@@ -810,10 +942,10 @@ class _AddDeviceScreenState extends State<AddDeviceScreen> {
                   "",
                   serialController.text,
                   deviceIdController.text,
-                  machineTypeController.text,
-                  motorHealthController.text,
-                  flatHealthController.text,
-                  bitHealthController.text,
+                  machineTypeCode.value,
+                  // motorHealthController.text,
+                  // flatHealthController.text,
+                  // bitHealthController.text,
                   selectedDealer?.dealerId ?? "",
                 );
               },

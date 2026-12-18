@@ -122,72 +122,74 @@ class _CataloguePageState extends State<CataloguePage> {
 
 
   Widget _buildCatalogueList(List<CatalogueModel> catalogueModel) {
-    return ListView.builder(
-      padding: EdgeInsets.only(bottom: 10.dw),
-      itemCount: catalogueModel.length,
-      itemBuilder: (context, index) {
-        return Card(
-          margin: EdgeInsets.only(
-            left: 10.dw,
-            right: 10.dw,
-            top: 10.dw,
-          ),
-          color: AppColors.white,
-          child: Padding(
-            padding: EdgeInsets.all(8.dw),
-            child: Row(
-              children: [
-                InkWell(
-                  onTap: () {
-                    _buildFullImage(catalogueModel, index);
-                  },
-                  child: Image.network(
-                    catalogueModel[index].imagePath,
-                    height: 40.dw,
-                    width: 70.dw,
-                    fit: BoxFit.fill,
-                    errorBuilder: (_, __, ___) {
-                      return Image.asset(
-                        "assets/images/silcaman.jpg",
-                        width: 40.dw,
-                        height: 40.dw,
-                        fit: BoxFit.cover,
-                      );
+    return SafeArea(
+      child: ListView.builder(
+        padding: EdgeInsets.only(bottom: 10.dw),
+        itemCount: catalogueModel.length,
+        itemBuilder: (context, index) {
+          return Card(
+            margin: EdgeInsets.only(
+              left: 10.dw,
+              right: 10.dw,
+              top: 10.dw,
+            ),
+            color: AppColors.white,
+            child: Padding(
+              padding: EdgeInsets.all(8.dw),
+              child: Row(
+                children: [
+                  InkWell(
+                    onTap: () {
+                      _buildFullImage(catalogueModel, index);
                     },
+                    child: Image.network(
+                      catalogueModel[index].imagePath,
+                      height: 40.dw,
+                      width: 70.dw,
+                      fit: BoxFit.fill,
+                      errorBuilder: (_, __, ___) {
+                        return Image.asset(
+                          "assets/images/silcaman.jpg",
+                          width: 40.dw,
+                          height: 40.dw,
+                          fit: BoxFit.cover,
+                        );
+                      },
+                    ),
                   ),
-                ),
-                Expanded(
-                  child: Padding(
-                    padding: EdgeInsets.only(left: 8.dw),
-                    child: Text(
-                      catalogueModel[index].name,
-                      style: TextStyle(
-                        color: AppColors.black,
-                        fontSize: 13.dw,
+                  Expanded(
+                    child: Padding(
+                      padding: EdgeInsets.only(left: 8.dw),
+                      child: Text(
+                        catalogueModel[index].name,
+                        style: TextStyle(
+                          color: AppColors.black,
+                          fontSize: 13.dw,
+                        ),
                       ),
                     ),
                   ),
-                ),
-                ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    padding: EdgeInsets.zero,
-                    minimumSize: Size.zero,
-                    backgroundColor: AppColors.red,
-                    fixedSize: Size(40.dw, 40.dh),
+                  ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      padding: EdgeInsets.zero,
+                      minimumSize: Size.zero,
+                      backgroundColor: AppColors.red,
+                      fixedSize: Size(40.dw, 40.dh),
+                    ),
+                    onPressed: () async {
+                      final url = catalogueModel[index].pdfPath;
+                      if (await canLaunchUrl(Uri.parse(url))) {
+                        await launchUrl(Uri.parse(url));
+                      }
+                    },
+                    child: const Icon(Icons.arrow_downward_outlined),
                   ),
-                  onPressed: () async {
-                    final url = catalogueModel[index].pdfPath;
-                    if (await canLaunchUrl(Uri.parse(url))) {
-                      await launchUrl(Uri.parse(url));
-                    }
-                  },
-                  child: const Icon(Icons.arrow_downward_outlined),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
-        );
-      },
+          );
+        },
+      ),
     );
   }
 

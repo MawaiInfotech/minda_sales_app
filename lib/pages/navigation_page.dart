@@ -106,7 +106,19 @@ class _NavigationPageState extends State<NavigationPage> {
     final loginService = Provider.of<LoginService>(context, listen: false);
     orderService = Provider.of<OrderService>(context,listen: false);
     homePageBloc = HomePageBloc(homePageService);
+    homePageBloc.stream.listen((state) async {
+      state.whenOrNull(
+        content: (model) async {
+          print("User Status: ${model.userStatus}");
+
+          if (model.userStatus == "N") {
+            await _applyLogout();
+          }
+        },
+      );
+    });
     homePageBloc.init();
+
     popUpBloc = PopUpBloc(homePageService);
     popUpBloc.init();
     logoutBloc = LogoutBloc(loginService);
@@ -311,7 +323,7 @@ class _NavigationPageState extends State<NavigationPage> {
         false;
   }
 
-  _applyLogout() async {
+  Future<void> _applyLogout() async {
     await logoutBloc.init();
     final state= logoutBloc.state;
     state.maybeWhen(
@@ -333,7 +345,7 @@ class _NavigationPageState extends State<NavigationPage> {
         });
   }
 
-  _showDialog() async{
+  Future<void> _showDialog() async{
     await Future.delayed(const Duration(milliseconds: 50));
     return showDialog(
       context: context,

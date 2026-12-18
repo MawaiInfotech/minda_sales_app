@@ -98,7 +98,7 @@ class _DailyActivityPageState extends State<DailyActivityPage> {
     );
   }
 
-  _buildBody() {
+  BlocConsumer<DailyActivityBloc, DailyActivityState> _buildBody() {
     return BlocConsumer<DailyActivityBloc, DailyActivityState>(
       bloc: dailyActivityBloc,
       listener: (_, state) {},

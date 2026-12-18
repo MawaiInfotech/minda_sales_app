@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:minda_sales/bloc/device_info_bloc.dart';
+import 'package:minda_sales/bloc/machine_switch_bloc.dart';
 import 'package:minda_sales/model/device_info_model.dart';
-import 'package:minda_sales/model/devicefeed_details_model.dart';
 import 'package:minda_sales/pages/device_detailed_analysis_screen.dart';
 import 'package:provider/provider.dart';
 
 import '../services/iot_service.dart';
 import '../state/device_info_state.dart';
+import '../state/machine_switch_state.dart';
 
 class DeviceInformationScreen extends StatefulWidget {
   const DeviceInformationScreen({super.key, required this.machineId});
@@ -21,10 +22,11 @@ class DeviceInformationScreen extends StatefulWidget {
 
 class _DeviceInformationScreenState extends State<DeviceInformationScreen> {
 
-  bool immobilizer = true;
+  bool? immobilizer;
 
   late IotService iotService;
   late DeviceInfoBloc deviceInfoBloc;
+  late MachineSwitchBloc machineSwitchBloc;
 
   @override
   void initState() {
@@ -32,6 +34,7 @@ class _DeviceInformationScreenState extends State<DeviceInformationScreen> {
     iotService = Provider.of<IotService>(context, listen: false);
     deviceInfoBloc = DeviceInfoBloc(iotService);
     deviceInfoBloc.init(widget.machineId);
+    machineSwitchBloc = MachineSwitchBloc(iotService);
   }
 
   @override
@@ -87,7 +90,7 @@ class _DeviceInformationScreenState extends State<DeviceInformationScreen> {
 
           const SizedBox(height: 15),
 
-          _deviceControlCard(),
+          _deviceControlCard(model),
 
           const SizedBox(height: 15),
 
@@ -281,92 +284,164 @@ class _DeviceInformationScreenState extends State<DeviceInformationScreen> {
     );
   }
 
-  Widget _deviceControlCard() {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(18),
+  Widget _deviceControlCard(DeviceInfoModel model) {
+    // Initialize local switch state from API only once.
+    immobilizer ??= model.machineStatus == "1";
 
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.grey.withOpacity(.15),
-            blurRadius: 10,
-            offset: const Offset(0, 5),
-          ),
-        ],
-      ),
+    return BlocConsumer<MachineSwitchBloc, MachineSwitchState>(
+      bloc: machineSwitchBloc,
 
-      child: Column(
-        children: [
+      listener: (context, state) {
+        state.when(
+          loading: (_) {},
 
-          const Text(
-            "DEVICE CONTROL",
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
-              letterSpacing: 1,
-              fontSize: 13,
-            ),
-          ),
+          content: (_) {},
 
-          const SizedBox(height: 18),
-
-          const Text(
-            "Immobilize Switch",
-            style: TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-
-          const SizedBox(height: 18),
-
-          Container(
-            padding: const EdgeInsets.symmetric(
-              horizontal: 18,
-              vertical: 10,
-            ),
-            decoration: BoxDecoration(
-              color: Colors.green.withOpacity(.08),
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(
-                color: Colors.green,
+          success: (_, message) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(
+                  message ?? "Switch updated successfully",
+                ),
+                backgroundColor: Colors.green,
               ),
-            ),
+            );
+          },
 
-            child: Row(
-              children: [
+          failed: (_, message) {
+            // API failed → revert the switch
+            setState(() {
+              immobilizer = !(immobilizer ?? false);
+            });
 
-                Text(
-                  immobilizer ? "Active" : "Inactive",
-                  style: TextStyle(
-                    color: immobilizer
-                        ? Colors.green
-                        : Colors.red,
-                    fontWeight: FontWeight.bold,
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(message),
+                backgroundColor: Colors.red,
+              ),
+            );
+          },
+        );
+      },
+
+      builder: (context, state) {
+        final isLoading = state.maybeWhen(
+          loading: (_) => true,
+          orElse: () => false,
+        );
+
+        final isOn = immobilizer ?? false;
+
+        return Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(18),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(18),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.grey.withOpacity(.15),
+                blurRadius: 10,
+                offset: const Offset(0, 5),
+              ),
+            ],
+          ),
+
+          child: Column(
+            children: [
+              const Text(
+                "DEVICE CONTROL",
+                style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                  letterSpacing: 1,
+                  fontSize: 13,
+                ),
+              ),
+
+              const SizedBox(height: 18),
+
+              const Text(
+                "Immobilize Switch",
+                style: TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+
+              const SizedBox(height: 18),
+
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 18,
+                  vertical: 10,
+                ),
+                decoration: BoxDecoration(
+                  color: isOn
+                      ? Colors.green.withOpacity(.08)
+                      : Colors.red.withOpacity(.08),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(
+                    color: isOn ? Colors.green : Colors.red,
                   ),
                 ),
 
-                const Spacer(),
+                child: Row(
+                  children: [
+                    Icon(
+                      isOn ? Icons.lock_open : Icons.lock,
+                      color: isOn ? Colors.green : Colors.red,
+                    ),
 
-                Switch(
-                  value: immobilizer,
-                  activeColor: Colors.green,
-                  onChanged: (v) {
-                    setState(() {
-                      immobilizer = v;
-                    });
-                  },
+                    const SizedBox(width: 10),
+
+                    Text(
+                      isOn ? "Active" : "Inactive",
+                      style: TextStyle(
+                        color: isOn ? Colors.green : Colors.red,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+
+                    const Spacer(),
+
+                    if (isLoading)
+                      const SizedBox(
+                        width: 24,
+                        height: 24,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                        ),
+                      )
+                    else
+                      Switch(
+                        value: isOn,
+                        activeColor: Colors.green,
+
+                        onChanged: (value) async {
+                          // Update UI immediately
+                          setState(() {
+                            immobilizer = value;
+                          });
+
+                          // 1 = ON
+                          // 0 = OFF
+                          final switchStatus = value ? "1" : "0";
+
+                          await machineSwitchBloc.init(
+                            model.machineId,
+                            switchStatus,
+                          );
+                        },
+                      ),
+                  ],
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
-        ],
-      ),
+        );
+      },
     );
   }
-
   Widget _deviceFeedCard(DeviceInfoModel model) {
     return Container(
       width: double.infinity,
@@ -401,7 +476,7 @@ class _DeviceInformationScreenState extends State<DeviceInformationScreen> {
             icon: Icons.key,
             iconColor: Colors.orange,
             title: "Total Key Cut",
-            value: model.deviceFeed?.keyCount ?? "0",
+            value: "${model.deviceFeed?.keyCount ?? 0} nos",
           ),
 
           const SizedBox(height: 12),
@@ -410,7 +485,7 @@ class _DeviceInformationScreenState extends State<DeviceInformationScreen> {
             icon: Icons.bolt,
             iconColor: Colors.amber,
             title: "Energy Consumption",
-            value: model.deviceFeed?.energy ?? "0",
+            value: "${model.deviceFeed?.energy ?? 0} kWh",
           ),
 
           const SizedBox(height: 12),
@@ -419,7 +494,7 @@ class _DeviceInformationScreenState extends State<DeviceInformationScreen> {
             icon: Icons.access_time_filled,
             iconColor: Colors.indigo,
             title: "Motor Runtime",
-            value: model.deviceFeed?.runtime ?? "0",
+            value: "${model.deviceFeed?.runtime ?? 0} hours",
           ),
 
           const SizedBox(height: 12),
@@ -476,7 +551,7 @@ class _DeviceInformationScreenState extends State<DeviceInformationScreen> {
             child: Text(
               title,
               style: const TextStyle(
-                fontSize: 15,
+                fontSize: 13,
                 color: Colors.black87,
               ),
             ),
@@ -485,7 +560,7 @@ class _DeviceInformationScreenState extends State<DeviceInformationScreen> {
           Text(
             value,
             style: const TextStyle(
-              fontSize: 16,
+              fontSize: 12,
               fontWeight: FontWeight.bold,
             ),
           ),

@@ -229,84 +229,84 @@ class _EditDeviceScreenState extends State<EditDeviceScreen> {
                     const SizedBox(height: 25),
 
                     /// HEALTH TITLE
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 22),
-                      child: Row(
-                        children: [
-                          Icon(
-                            Icons.favorite,
-                            color: AppColors.red,
-                            size: 20,
-                          ),
-                          const SizedBox(width: 8),
-                          Text(
-                            "Health Metrics",
-                            style: TextStyle(
-                              color: AppColors.red,
-                              fontWeight: FontWeight.bold,
-                              fontSize: 17,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-
-                    const SizedBox(height: 20),
-
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 22),
-                      child: mobile
-                          ? Column(
-                        children: [
-                          buildHealthField(
-                            controller: motorHealthController,
-                            label: "Motor Health",
-                            icon: Icons.settings,
-                          ),
-                          const SizedBox(height: 18),
-                          buildHealthField(
-                            controller: flatHealthController,
-                            label: "Flat Cutter Health",
-                            icon: Icons.build,
-                          ),
-                          const SizedBox(height: 18),
-                          buildHealthField(
-                            controller: bitHealthController,
-                            label: "Bit Cutter Health",
-                            icon: Icons.construction,
-                          ),
-                        ],
-                      )
-                          : Row(
-                        children: [
-                          Expanded(
-                            child: buildHealthField(
-                              controller: motorHealthController,
-                              label: "Motor Health",
-                              icon: Icons.settings,
-                            ),
-                          ),
-                          const SizedBox(width: 18),
-                          Expanded(
-                            child: buildHealthField(
-                              controller: flatHealthController,
-                              label: "Flat Cutter Health",
-                              icon: Icons.build,
-                            ),
-                          ),
-                          const SizedBox(width: 18),
-                          Expanded(
-                            child: buildHealthField(
-                              controller: bitHealthController,
-                              label: "Bit Cutter Health",
-                              icon: Icons.construction,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-
-                    const SizedBox(height: 30),
+                    // Padding(
+                    //   padding: const EdgeInsets.symmetric(horizontal: 22),
+                    //   child: Row(
+                    //     children: [
+                    //       Icon(
+                    //         Icons.favorite,
+                    //         color: AppColors.red,
+                    //         size: 20,
+                    //       ),
+                    //       const SizedBox(width: 8),
+                    //       Text(
+                    //         "Health Metrics",
+                    //         style: TextStyle(
+                    //           color: AppColors.red,
+                    //           fontWeight: FontWeight.bold,
+                    //           fontSize: 17,
+                    //         ),
+                    //       ),
+                    //     ],
+                    //   ),
+                    // ),
+                    //
+                    // const SizedBox(height: 20),
+                    //
+                    // Padding(
+                    //   padding: const EdgeInsets.symmetric(horizontal: 22),
+                    //   child: mobile
+                    //       ? Column(
+                    //     children: [
+                    //       buildHealthField(
+                    //         controller: motorHealthController,
+                    //         label: "Motor Health",
+                    //         icon: Icons.settings,
+                    //       ),
+                    //       const SizedBox(height: 18),
+                    //       buildHealthField(
+                    //         controller: flatHealthController,
+                    //         label: "Flat Cutter Health",
+                    //         icon: Icons.build,
+                    //       ),
+                    //       const SizedBox(height: 18),
+                    //       buildHealthField(
+                    //         controller: bitHealthController,
+                    //         label: "Bit Cutter Health",
+                    //         icon: Icons.construction,
+                    //       ),
+                    //     ],
+                    //   )
+                    //       : Row(
+                    //     children: [
+                    //       Expanded(
+                    //         child: buildHealthField(
+                    //           controller: motorHealthController,
+                    //           label: "Motor Health",
+                    //           icon: Icons.settings,
+                    //         ),
+                    //       ),
+                    //       const SizedBox(width: 18),
+                    //       Expanded(
+                    //         child: buildHealthField(
+                    //           controller: flatHealthController,
+                    //           label: "Flat Cutter Health",
+                    //           icon: Icons.build,
+                    //         ),
+                    //       ),
+                    //       const SizedBox(width: 18),
+                    //       Expanded(
+                    //         child: buildHealthField(
+                    //           controller: bitHealthController,
+                    //           label: "Bit Cutter Health",
+                    //           icon: Icons.construction,
+                    //         ),
+                    //       ),
+                    //     ],
+                    //   ),
+                    // ),
+                    //
+                    // const SizedBox(height: 30),
 
                     Divider(
                       color: Colors.grey.shade300,
@@ -793,10 +793,10 @@ class _EditDeviceScreenState extends State<EditDeviceScreen> {
                   widget.device.id,
                   serialController.text,
                   deviceIdController.text,
-                  machineTypeController.text,
-                  motorHealthController.text,
-                  flatHealthController.text,
-                  bitHealthController.text,
+                  widget.device.machineCode,
+                  // motorHealthController.text,
+                  // flatHealthController.text,
+                  // bitHealthController.text,
                   selectedDealer?.dealerId ?? "",
                 );
               },

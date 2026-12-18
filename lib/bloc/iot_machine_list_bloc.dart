@@ -8,11 +8,11 @@ class IotMachineListBloc extends Cubit<IotMachineListState>{
 
    IotService iotService;
 
-  Future<void> init()async{
+  Future<void> init(String dealerId,String lsId)async{
     emit(IotMachineListState.loading(state.iotMachineListModel));
     try{
 
-      final iotMachineList = await iotService.getIotMachineList();
+      final iotMachineList = await iotService.getIotMachineList(dealerId, lsId);
       emit(IotMachineListState.content(iotMachineList));
     }on ApiError catch(error){
       emit(IotMachineListState.failed(state.iotMachineListModel,  error.message));

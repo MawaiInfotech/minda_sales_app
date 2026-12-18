@@ -20,8 +20,10 @@ class IotMachineListModel with _$IotMachineListModel{
     @JsonKey(name: "flat_cutter_health") @Default("") String flatCutterHealth,
     @JsonKey(name: "bit_cutter_health") @Default("") String bitCutterHealth,
     @JsonKey(name: "owner") @Default("") String owner,
+    @JsonKey(name: "firm") @Default("") String firm,
     @JsonKey(name: "keycount") @Default("") String keyCount,
     @JsonKey(name: "motorHealthname") @Default("") String motorHealthName,
+    @JsonKey(name: "machine_code") @Default("") String machineCode,
 
   }) = _IotMachineListModel;
 

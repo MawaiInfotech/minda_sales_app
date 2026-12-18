@@ -12,10 +12,10 @@ class AddDeviceBloc extends Cubit<OtpVerifyState>{
 
   IotService iotService;
 
-  Future<void> init(String mainId,String serialNo, String deviceId, String machineType, String motorHealth,String fch, String bch, String dealerId)async{
+  Future<void> init(String mainId,String serialNo, String deviceId, String machineType,  String dealerId)async{
     try{
       emit(OtpVerifyState.loading(state.otpVerifyModel));
-      final message = await iotService.addDevice(mainId,serialNo, deviceId, machineType, motorHealth, fch, bch, dealerId);
+      final message = await iotService.addDevice(mainId,serialNo, deviceId, machineType, dealerId);
       emit(OtpVerifyState.success(state.otpVerifyModel, message));
     }on ApiError catch(error){
       emit(OtpVerifyState.failed(state.otpVerifyModel,  error.message));

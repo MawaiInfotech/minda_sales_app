@@ -157,7 +157,7 @@ class _DeviceDetailedAnalysisScreenState
                 title: "TOTAL FLAT CUT",
                 value: model.flatcut,
                 unit: "cuts",
-                icon: Icons.edit,
+                iconPath: "assets/images/total-flat.png",
                 color: Colors.deepPurple,
               ),
 
@@ -165,7 +165,7 @@ class _DeviceDetailedAnalysisScreenState
                 title: "SINGLE FLAT",
                 value: model.singleside,
                 unit: "cuts",
-                icon: Icons.remove,
+                iconPath: "assets/images/single-flat.png",
                 color: Colors.black87,
               ),
 
@@ -173,7 +173,7 @@ class _DeviceDetailedAnalysisScreenState
                 title: "DOUBLE FLAT",
                 value: model.doubleside,
                 unit: "cuts",
-                icon: Icons.add,
+                iconPath: "assets/images/double-flat.png",
                 color: Colors.indigo,
               ),
 
@@ -181,7 +181,7 @@ class _DeviceDetailedAnalysisScreenState
                 title: "TOTAL BIT CUT",
                 value: model.bitcut,
                 unit: "cuts",
-                icon: Icons.memory,
+                iconPath: "assets/images/total-bit.png",
                 color: Colors.deepOrange,
               ),
             ],
@@ -398,7 +398,7 @@ class _DeviceDetailedAnalysisScreenState
     required String title,
     required String value,
     required String unit,
-    required IconData icon,
+    required String iconPath,
     required Color color,
   }) {
     return Container(
@@ -418,17 +418,19 @@ class _DeviceDetailedAnalysisScreenState
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
 
-          Container(
-            width: 42,
-            height: 42,
-            decoration: BoxDecoration(
-              color: color,
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: Icon(
-              icon,
-              color: Colors.white,
-              size: 22,
+          SizedBox(
+            width: 50,
+            height: 50,
+            // padding: const EdgeInsets.all(9),
+            // decoration: BoxDecoration(
+            //   color: color,
+            //   borderRadius: BorderRadius.circular(10),
+            // ),
+            child: Image.asset(
+              iconPath,
+              width: 24,
+              height: 24,
+              fit: BoxFit.contain,
             ),
           ),
 
@@ -457,11 +459,15 @@ class _DeviceDetailedAnalysisScreenState
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
 
-                    Text(
-                      value,
-                      style: const TextStyle(
-                        fontSize: 24,
-                        fontWeight: FontWeight.bold,
+                    Flexible(
+                      child: Text(
+                        value,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontSize: 24,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                     ),
 

@@ -24,6 +24,8 @@ class _OrderHistoryPageState extends State<OrderHistoryPage> {
   late OrderService orderService;
   late OrderHistoryBloc orderHistoryBloc;
 
+  final ScrollController _scrollController = ScrollController();
+
 
   @override
   void initState() {
@@ -31,8 +33,21 @@ class _OrderHistoryPageState extends State<OrderHistoryPage> {
     orderService = Provider.of<OrderService>(context, listen: false);
     orderHistoryBloc = OrderHistoryBloc(orderService);
     orderHistoryBloc.init(token, userCode);
+
+    _scrollController.addListener(() {
+      if (_scrollController.position.pixels >=
+          _scrollController.position.maxScrollExtent - 100) {
+        orderHistoryBloc.loadMore();
+      }
+    });
   }
 
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    orderHistoryBloc.close();
+    super.dispose();
+  }
 
 
   @override
@@ -62,24 +77,29 @@ class _OrderHistoryPageState extends State<OrderHistoryPage> {
   }
 
   Widget _buildContent(List<OrderHistoryModel> model) {
-    return SingleChildScrollView(
-      child: _buildCard(model),
-    );
+    return _buildCard(model);
   }
 
-
-  ListView _buildCard(List<OrderHistoryModel> model){
+  ListView _buildCard(List<OrderHistoryModel> model) {
     return ListView.builder(
-      itemCount: model.length,
-      shrinkWrap: true,
-      physics: const ScrollPhysics(),
-      itemBuilder: (BuildContext context, int index) {
+      controller: _scrollController,
+      itemCount: model.length +
+          (orderHistoryBloc.hasMoreData ? 1 : 0),
+      itemBuilder: (context, index) {
+
+        if (index == model.length) {
+          return const Padding(
+            padding: EdgeInsets.all(20),
+            child: Center(
+              child: CircularProgressIndicator(),
+            ),
+          );
+        }
         return Padding(
-          padding: EdgeInsets.only(left: 10.dw, right: 10.dw,top: 10.dw),
-          child: Container(
-            decoration:BoxDecoration(
-              borderRadius: BorderRadius.circular(5.dw),
-              color: AppColors.blue
+            padding: EdgeInsets.only(
+              left: 10.dw,
+              right: 10.dw,
+              top: 10.dw,
             ),
             child: Card(
               margin: EdgeInsets.all(1.dw),
@@ -94,26 +114,26 @@ class _OrderHistoryPageState extends State<OrderHistoryPage> {
                       Align(
                         alignment: Alignment.center,
                         child: Container(
-                        padding: EdgeInsets.symmetric(vertical:2.dw,horizontal: 10.dw),
-                        decoration: BoxDecoration(
-                            color: AppColors.green,
-                            borderRadius: BorderRadius.circular(30.dw)
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text("Scheme Applied  ",style: TextStyle(color: Colors.white
-                                ,fontSize: 12.dw,fontWeight: FontWeight.w500),),
-                            Icon(Icons.check_circle,color: AppColors.white,size: 20.dw,)
-                          ],
-                        ),
-                    ),),
-                   _buildStatusRow(model,index),
-                   _buildCardRow("Order id", model[index].orderNo),
-                   _buildCardRow("Total Amount", model[index].totalAmount),
-                   _buildCardRow("Distributor", model[index].custName),
-                   _buildCardRow("Remark", ""),
-                   _buildCardRow("Date", model[index].orderDate),
+                          padding: EdgeInsets.symmetric(vertical:2.dw,horizontal: 10.dw),
+                          decoration: BoxDecoration(
+                              color: AppColors.green,
+                              borderRadius: BorderRadius.circular(30.dw)
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text("Scheme Applied  ",style: TextStyle(color: Colors.white
+                                  ,fontSize: 12.dw,fontWeight: FontWeight.w500),),
+                              Icon(Icons.check_circle,color: AppColors.white,size: 20.dw,)
+                            ],
+                          ),
+                        ),),
+                    _buildStatusRow(model,index),
+                    _buildCardRow("Order id", model[index].orderNo),
+                    _buildCardRow("Total Amount", model[index].totalAmount),
+                    _buildCardRow("Distributor", model[index].custName),
+                    _buildCardRow("Remark", ""),
+                    _buildCardRow("Date", model[index].orderDate),
                     Divider(
                       height: 5.dh,
                       color: AppColors.black,
@@ -122,12 +142,72 @@ class _OrderHistoryPageState extends State<OrderHistoryPage> {
                   ],
                 ),
               ),
-            ),
-          ),
+            ),// Your existing card
         );
       },
     );
   }
+
+  // ListView _buildCard(List<OrderHistoryModel> model){
+  //   return ListView.builder(
+  //     itemCount: model.length,
+  //     shrinkWrap: true,
+  //     physics: const ScrollPhysics(),
+  //     itemBuilder: (BuildContext context, int index) {
+  //       return Padding(
+  //         padding: EdgeInsets.only(left: 10.dw, right: 10.dw,top: 10.dw),
+  //         child: Container(
+  //           decoration:BoxDecoration(
+  //             borderRadius: BorderRadius.circular(5.dw),
+  //             color: AppColors.blue
+  //           ),
+  //           child: Card(
+  //             margin: EdgeInsets.all(1.dw),
+  //             color: AppColors.white,
+  //             child: Padding(
+  //               padding:  EdgeInsets.all(5.dw),
+  //               child: Column(
+  //                 mainAxisAlignment: MainAxisAlignment.start,
+  //                 crossAxisAlignment: CrossAxisAlignment.start,
+  //                 children: [
+  //                   if(model[index].schemeflag == "Y")
+  //                     Align(
+  //                       alignment: Alignment.center,
+  //                       child: Container(
+  //                       padding: EdgeInsets.symmetric(vertical:2.dw,horizontal: 10.dw),
+  //                       decoration: BoxDecoration(
+  //                           color: AppColors.green,
+  //                           borderRadius: BorderRadius.circular(30.dw)
+  //                       ),
+  //                       child: Row(
+  //                         mainAxisSize: MainAxisSize.min,
+  //                         children: [
+  //                           Text("Scheme Applied  ",style: TextStyle(color: Colors.white
+  //                               ,fontSize: 12.dw,fontWeight: FontWeight.w500),),
+  //                           Icon(Icons.check_circle,color: AppColors.white,size: 20.dw,)
+  //                         ],
+  //                       ),
+  //                   ),),
+  //                  _buildStatusRow(model,index),
+  //                  _buildCardRow("Order id", model[index].orderNo),
+  //                  _buildCardRow("Total Amount", model[index].totalAmount),
+  //                  _buildCardRow("Distributor", model[index].custName),
+  //                  _buildCardRow("Remark", ""),
+  //                  _buildCardRow("Date", model[index].orderDate),
+  //                   Divider(
+  //                     height: 5.dh,
+  //                     color: AppColors.black,
+  //                   ),
+  //                   _buildElevatedButton(model,index)
+  //                 ],
+  //               ),
+  //             ),
+  //           ),
+  //         ),
+  //       );
+  //     },
+  //   );
+  // }
 
   Row _buildStatusRow(List<OrderHistoryModel> model,int index){
     return  Row(

@@ -9,6 +9,7 @@ part 'dashboard_model.freezed.dart';
 @freezed
 class DashboardModel with _$DashboardModel{
   const factory DashboardModel({
+    @JsonKey(name: "userstatus") @Default("") String userStatus,
     @Default(<HomeDataModel> []) List<HomeDataModel> data,
     @Default(<BannerModel> []) List<BannerModel> banner_data,
     @Default(<VideoBannerModel> []) List<VideoBannerModel> videobanner,

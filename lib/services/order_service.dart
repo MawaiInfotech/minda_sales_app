@@ -19,22 +19,37 @@ class OrderService{
 
   /// Order history list data
 
-  Future<List<OrderHistoryModel>> getOrderHistoryData(String token, String userId) async {
-    const url = '${root}order/orderview';
+  Future<List<OrderHistoryModel>> getOrderHistoryData(
+      String page,
+      String token,
+      String userId,
+      ) async {
+    final url = '${root}order/orderview?page=$page';
+
     final body = {
-      "token" : token,
-      "user_id" : userId
+      "token": token,
+      "user_id": userId,
     };
+
     try {
-      final response = await http.post(Uri.parse(url), headers: headers, body: json.encode(body));
-      final responseBody = json.decode(response.body);
-      if (responseBody['status'] == true) {
-        final itemList = responseBody['data'] as List;
-        return itemList.map((e) => OrderHistoryModel.fromJson(e)).toList();
+      final response = await http.post(
+        Uri.parse(url),
+        headers: headers,
+        body: jsonEncode(body),
+      );
+
+      final responseBody = jsonDecode(response.body);
+
+      if (responseBody["status"] == true) {
+        final itemList = responseBody["data"] as List;
+        return itemList
+            .map((e) => OrderHistoryModel.fromJson(e))
+            .toList();
       }
     } catch (e) {
       _handleError(e);
     }
+
     return [];
   }
 
@@ -250,3 +265,4 @@ class OrderService{
     throw ApiError.unKnown();
   }
 }
+
